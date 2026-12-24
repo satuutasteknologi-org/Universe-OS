@@ -1,0 +1,32 @@
+[package]
+name = "rust_net"
+version = "0.1.0"
+edition = "2021"
+# Kernel network stack (ethernet/arp/ipv4/icmp/udp/dhcp), linked into
+# kernel.exe as a static library. Freestanding: no std, no alloc.
+description = "Universe OS kernel network stack (no_std)"
+
+[lib]
+name = "rust_net"
+crate-type = ["staticlib", "lib"]
+path = "src/lib.rs"
+
+# Host test profile: compile as std for `cargo test` (the no_std kernel
+# build uses --target x86_64-unknown-none, which never reads this section).
+[features]
+std = []
+
+# The lib compiles no_std for the kernel; the test harness on the host
+# links it with std available. The panic handler is cfg'd by target_os.
+
+[profile.release]
+opt-level = 2
+debug = true
+debug-assertions = false
+overflow-checks = false
+panic = "abort"
+lto = true
+codegen-units = 1
+strip = false
+
+[dependencies]

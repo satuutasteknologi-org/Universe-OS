@@ -9,8 +9,8 @@ This roadmap plans a set of network client apps: a VNC remote desktop viewer, an
 
 **Today.** The kernel network stack has Ethernet, ARP, IPv4, ICMP, UDP and DHCP ([`net.h`](../../include/kernel/net/net.h)), with no TCP or sockets. What the diagnostics part can already build on:
 
-- **ARP.** `arp_init()`, `arp_resolve()`, `arp_request()` and `arp_handle()` ([`arp.c`](../../src/kernel/net/arp.c)) keep the address cache, but nothing can list or delete its entries yet.
-- **Routing.** There is no routing table: IP sends off-link traffic to the single gateway from the network configuration ([`ip.c`](../../src/kernel/net/ip.c)).
+- **ARP.** `arp_init()`, `arp_resolve()`, `arp_request()` and `arp_handle()` ([`arp.c`](../../src/rust_net/src/arp.rs)) keep the address cache, but nothing can list or delete its entries yet.
+- **Routing.** There is no routing table: IP sends off-link traffic to the single gateway from the network configuration ([`ip.c`](../../src/rust_net/src/ip.rs)).
 - **ICMP.** `icmp_send_echo()` sends echo requests, and the shell's `ping` and `ifconfig` commands live in [`cmd.c`](../../user/cmd.c).
 - **Windows.** `wm_create_window()` and `wm_mark_dirty()` ([`wm.h`](../../include/desktop/wm.h)); the capture and input-injection hooks a VNC server needs do not exist.
 

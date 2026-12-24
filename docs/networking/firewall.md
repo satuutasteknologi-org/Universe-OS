@@ -7,7 +7,7 @@ The firewall decides which network packets the system accepts and which it sends
 
 ## How does it work?
 
-**Today.** Nothing filters traffic. What the stack accepts is limited only by what it implements: `ipv4_handle()` in [`ip.c`](../../src/kernel/net/ip.c) passes ICMP and UDP up and drops TCP because TCP does not exist, and `udp_handle()` in [`udp.c`](../../src/kernel/net/udp.c) delivers only port 68 to the DHCP client. That narrow surface is the whole of today's exposure, and it has gaps a firewall would not close on its own: `ipv4_handle()` accepts packets addressed to any IP and does not verify the header checksum, and the DHCP client in [`dhcp.c`](../../src/kernel/net/dhcp.c) uses a fixed transaction ID, so any host on the local network can answer it.
+**Today.** Nothing filters traffic. What the stack accepts is limited only by what it implements: `ipv4_handle()` in [`ip.c`](../../src/rust_net/src/ip.rs) passes ICMP and UDP up and drops TCP because TCP does not exist, and `udp_handle()` in [`udp.c`](../../src/rust_net/src/udp.rs) delivers only port 68 to the DHCP client. That narrow surface is the whole of today's exposure, and it has gaps a firewall would not close on its own: `ipv4_handle()` accepts packets addressed to any IP and does not verify the header checksum, and the DHCP client in [`dhcp.c`](../../src/rust_net/src/dhcp.rs) uses a fixed transaction ID, so any host on the local network can answer it.
 
 **Planned design.**
 

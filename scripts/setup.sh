@@ -39,6 +39,7 @@ REQUIRED_SENTINELS=(
     "__GNU_TIMEOUT__:GNU timeout (the gates rely on it killing a stalled child; Ubuntu 26.04 defaults to uutils)"
     "__PYTEST__:pytest for python3 (scripts/overnight/tests/run-all.sh, the commit and push gate, runs fixture tests under it)"
     "clang-19:clang-19 (Makefile CC)"
+    "cargo:cargo (Rust network stack, src/rust_net -- rustup target add x86_64-unknown-none)"
     "ld.lld-19:ld.lld-19 (Makefile LD)"
     "llvm-objcopy-19:llvm-objcopy-19 (Makefile OBJCOPY)"
     "llvm-ar-19:llvm-ar-19 (Makefile AR, userland archives)"
@@ -75,6 +76,7 @@ OVMF_VARS_CANDIDATES=(
 # from the tool's output. Keeping these inline so docs and script stay aligned.
 VERSION_SPECS=(
     "clang-19:clang-19:19.1.0:clang-19 --version 2>&1 | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1"
+    "cargo:cargo:1.90.0:cargo --version 2>&1 | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1"
     "ld.lld-19:ld.lld-19:19.1.0:ld.lld-19 --version 2>&1 | head -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1"
     "llvm-objcopy-19:llvm-objcopy-19:19.1.0:llvm-objcopy-19 --version 2>&1 | head -3 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1"
     "llvm-ar-19:llvm-ar-19:19.1.0:llvm-ar-19 --version 2>&1 | head -3 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1"

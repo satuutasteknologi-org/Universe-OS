@@ -7,7 +7,7 @@ This roadmap gives programs two things every networked application needs: turnin
 
 ## How does it work?
 
-**What exists.** DHCP already learns a DNS server: `dhcp.c` stores the first address from option 6 in `net_cfg.dns` ([`net.h`](../../include/kernel/net/net.h)), and `ifconfig` prints it. Nothing sends a query to it. UDP can send (`udp_send()` in [`udp.c`](../../src/kernel/net/udp.c)), but its receive side is a fixed switch that delivers only DHCP's port 68, so there is no way yet for a DNS reply to reach a resolver.
+**What exists.** DHCP already learns a DNS server: `dhcp.c` stores the first address from option 6 in `net_cfg.dns` ([`net.h`](../../include/kernel/net/net.h)), and `ifconfig` prints it. Nothing sends a query to it. UDP can send (`udp_send()` in [`udp.c`](../../src/rust_net/src/udp.rs)), but its receive side is a fixed switch that delivers only DHCP's port 68, so there is no way yet for a DNS reply to reach a resolver.
 
 Programs reach the network through two legacy `INT 0x80` system calls in [`syscall.h`](../../include/kernel/sched/syscall.h): `SYS_PING` (15) sends one ICMP echo request, and `SYS_NETINFO` (16) copies `net_cfg` into a caller buffer. The shell's `ping` and `ifconfig` in [`user/cmd.c`](../../user/cmd.c) are their only users.
 

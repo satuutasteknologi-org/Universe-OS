@@ -9,7 +9,7 @@ Remote syslog forwarding sends the kernel log to a log server on the network, so
 
 **Today.** The kernel log in [`klog.h`](../../include/kernel/klog.h) has five levels, `LOG_DEBUG`, `LOG_INFO`, `LOG_WARN`, `LOG_ERROR` and `LOG_FATAL`. Each entry (`klog_entry_t`) records its level, a subsystem tag such as `net`, a timestamp in 10 ms units since boot, the CPU, process and thread, and a message of up to 256 bytes. Entries land in a 1000-entry ring and are written to disk by [`klog_disk.c`](../../src/kernel/klog_disk.c). Settings already live in the Registry under `HKLM\SYSTEM\Logs` (per-subsystem `Levels` and `RateLimit`, and `MaxSize`, `MaxRotated` and `Compress` for disk files), read by [`klog.c`](../../src/kernel/klog.c). The full logging design is in [System Logging](../kernel/system-logging.md).
 
-The only network path a forwarder could use is `udp_send()` in [`udp.c`](../../src/kernel/net/udp.c). It returns nothing, silently discards a message larger than one packet, and drops the packet when the next hop's address is not yet known, so a forwarder built on it cannot tell whether a message left the machine.
+The only network path a forwarder could use is `udp_send()` in [`udp.c`](../../src/rust_net/src/udp.rs). It returns nothing, silently discards a message larger than one packet, and drops the packet when the next hop's address is not yet known, so a forwarder built on it cannot tell whether a message left the machine.
 
 **Planned design.**
 

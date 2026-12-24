@@ -1096,6 +1096,7 @@ extern void test_register_nt_misc(void);
 extern void test_register_nt_audit(void);
 extern void test_register_syscall_filter(void);
 extern void test_register_ipc(void);
+extern void test_register_net_audit(void);
 extern void test_register_url(void);
 extern void test_register_alpc(void);
 extern void test_register_storage(void);
@@ -1365,6 +1366,7 @@ static void test_runner_register_all(void)
 
     /* IPC */
     test_register_ipc();
+    test_register_net_audit();
     test_register_url();
     test_register_alpc();
 

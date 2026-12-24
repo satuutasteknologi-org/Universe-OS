@@ -514,13 +514,37 @@ ifeq ($(KERNEL_TESTS),off)
 endif
 C_OBJS   := $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(C_SRCS))
 
+# Rust network stack (src/rust_net/). Built with cargo as a freestanding
+# static library for x86_64-unknown-none, then converted to one relocatable
+# object file the linker consumes alongside the C objects. The C side of
+# the seam is src/kernel/net/net_bridge.c (auto-globbed above): net_cfg,
+# klog routing and the boot-random DHCP xid stay in C, every packet-path
+# symbol (net_rx, eth_send, arp_*, ipv4_*, icmp_*, udp_*, dhcp_*) is
+# defined in Rust and links unchanged against the existing callers
+# (rtl8139.c, syscall.c, boot_storage.c).
+# The whole .a is pulled in deliberately: the crate is one translation
+# unit's worth of packet-path code and the bridge references nearly every
+# symbol in it, so there is nothing to gc away.
+RUST_NET_DIR  := $(SRC_DIR)/rust_net
+RUST_NET_LIB  := $(RUST_NET_DIR)/target/x86_64-unknown-none/release/librust_net.a
+RUST_NET_OBJS := $(BUILD_DIR)/rust_net.o
+
+$(RUST_NET_LIB): $(shell find $(RUST_NET_DIR)/src -name '*.rs' 2>/dev/null) $(RUST_NET_DIR)/Cargo.toml
+	@mkdir -p $(dir $@)
+	cd $(RUST_NET_DIR) && cargo build --release --target x86_64-unknown-none
+	@echo "[RUST] rust_net built"
+
+$(BUILD_DIR)/rust_net.o: $(RUST_NET_LIB)
+	@mkdir -p $(dir $@)
+	$(LD) -r --whole-archive $(RUST_NET_LIB) -o $@
+
 # Vendored LZ4 block compressor (kernel embedded libraries). Built block-only with
 # LZ4_FREESTANDING=1; excluded from the C-source auto-glob (above) so only
 # lz4.c lands -- the .lz4 frame layer (lz4frame/lz4hc/xxhash) stays unported.
 LZ4_OBJ  := $(BUILD_DIR)/libs/lz4/lz4.o
 
 # All objects
-OBJS     := $(ASM_OBJS) $(C_OBJS) $(ACPICA_OBJS) $(AP_TRAMPOLINE_OBJ) $(LZ4_OBJ)
+OBJS     := $(ASM_OBJS) $(C_OBJS) $(ACPICA_OBJS) $(AP_TRAMPOLINE_OBJ) $(LZ4_OBJ) $(RUST_NET_OBJS)
 
 # Generated headers — must exist before any C compilation starts (-j safe)
 GENERATED_HDRS := include/build_info.h include/kernel/os_logo.h src/kernel/bsod_icon.h src/kernel/boot_splash_font_data.h $(BUILD_DIR)/boot_proto_sha.h $(BUILD_DIR)/boot_loader_identity.h $(SHIM_CA_H)

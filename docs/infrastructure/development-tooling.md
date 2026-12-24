@@ -41,6 +41,7 @@ Unsupported distros: `setup-deps.sh` exits with the required package list printe
 | Sentinel                                  | Source (Debian package) | Makefile consumer                        |
 | ----------------------------------------- | ----------------------- | ---------------------------------------- |
 | `clang-19`                                | `clang-19`              | `CC := clang-19`                         |
+| `cargo`                                   | `rustup` (non-dist)     | Rust network stack (`src/rust_net/`): `cargo build --release --target x86_64-unknown-none` per kernel build; needs `rustup target add x86_64-unknown-none` once |
 | `ld.lld-19`                               | `lld-19`                | `LD := ld.lld-19`                        |
 | `llvm-objcopy-19`                         | `llvm-19`               | `OBJCOPY := llvm-objcopy-19`             |
 | `llvm-ar-19`                              | `llvm-19`               | `AR := llvm-ar-19` (userland archives)   |

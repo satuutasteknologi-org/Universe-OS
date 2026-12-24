@@ -9,9 +9,9 @@ This roadmap finishes the everyday networking tools around the core stack: DHCP 
 
 **What exists.**
 
-- **DHCP** ([`dhcp.c`](../../src/kernel/net/dhcp.c)) gets one lease at boot. It reads only the subnet, router, DNS and message-type options, not the lease time, so it never renews: a machine that stays up past its lease keeps using an address the server may give to someone else.
+- **DHCP** ([`dhcp.c`](../../src/rust_net/src/dhcp.rs)) gets one lease at boot. It reads only the subnet, router, DNS and message-type options, not the lease time, so it never renews: a machine that stays up past its lease keeps using an address the server may give to someone else.
 - **`ifconfig`** (also `ipconfig`) in [`user/cmd.c`](../../user/cmd.c) prints the one interface's MAC, IPv4 address, subnet, gateway and DNS server. It has no MTU, counters, IPv6 or settings.
-- **`ping <ip>`** sends four ICMP echo requests through `icmp_send_echo()` ([`icmp.c`](../../src/kernel/net/icmp.c)) and prints `Sent echo request seq=N`. It never collects replies, although the kernel records them (`icmp_ping_got_reply()`) and logs each one.
+- **`ping <ip>`** sends four ICMP echo requests through `icmp_send_echo()` ([`icmp.c`](../../src/rust_net/src/icmp.rs)) and prints `Sent echo request seq=N`. It never collects replies, although the kernel records them (`icmp_ping_got_reply()`) and logs each one.
 - **Clock discipline.** [`ntp_adj.h`](../../include/kernel/time/ntp_adj.h) already provides `ke_ntp_adjtime()` and `ke_ntp_get_status()`, implemented in [`wall_clock.c`](../../src/kernel/time/wall_clock.c). An NTP client passes a measured offset and frequency error; the kernel slews offsets of up to one second (`NTP_STEP_THRESHOLD_NS`) at no more than 500 ppm and steps larger ones. The kernel never sends NTP traffic itself.
 - **Win32 DLLs.** The loader's built-in export tables in [`pe.c`](../../src/kernel/pe.c) cover `kernel32.dll` and `ntdll.dll` only; there is no `ws2_32.dll`.
 
@@ -22,7 +22,7 @@ This roadmap finishes the everyday networking tools around the core stack: DHCP 
 3. Per-interface byte, packet and error counters, a `net_stats()` call and a connected or disconnected icon in the notification area.
 4. `ifconfig` for several interfaces with IPv6, MTU and counters, plus manual address, up and down.
 5. `ping` that waits for replies, with `-4`, `-6`, `-c N` and `-t`.
-6. `traceroute`, sending probes with a rising TTL and reading the ICMP Time Exceeded replies. `ipv4_send()` in [`ip.c`](../../src/kernel/net/ip.c) always uses TTL 64 today, so it needs a TTL argument.
+6. `traceroute`, sending probes with a rising TTL and reading the ICMP Time Exceeded replies. `ipv4_send()` in [`ip.c`](../../src/rust_net/src/ip.rs) always uses TTL 64 today, so it needs a TTL argument.
 7. `netstat`, listing TCP connections and UDP and listening sockets from the socket table.
 8. `/sys/net`, one read-only file with interface statistics, the ARP and neighbour tables, the DNS cache and firewall counters.
 9. `ws2_32.dll` stubs (`WSAStartup`, `socket`, `connect`, `send`, `recv`, `getaddrinfo`, `select` and the rest) mapped onto the kernel socket layer.

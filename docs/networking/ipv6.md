@@ -7,7 +7,7 @@ IPv6 is the newer Internet Protocol. Many mobile and corporate networks now hand
 
 ## How does it work?
 
-**Today.** `net_rx()` in [`ethernet.c`](../../src/kernel/net/ethernet.c) switches on the EtherType of each received frame and handles only ARP (`0x0806`) and IPv4 (`0x0800`) ([`net.h`](../../include/kernel/net/net.h)). IPv6 frames (`0x86DD`) fall through to the default case and are discarded. There is no IPv6 constant, header structure or address field anywhere in the kernel, and the single interface configuration `net_cfg` holds IPv4 addresses only.
+**Today.** `net_rx()` in [`ethernet.c`](../../src/rust_net/src/eth.rs) switches on the EtherType of each received frame and handles only ARP (`0x0806`) and IPv4 (`0x0800`) ([`net.h`](../../include/kernel/net/net.h)). IPv6 frames (`0x86DD`) fall through to the default case and are discarded. There is no IPv6 constant, header structure or address field anywhere in the kernel, and the single interface configuration `net_cfg` holds IPv4 addresses only.
 
 **Planned design.** IPv6 is added as a parallel path rather than a rewrite of IPv4:
 
@@ -34,7 +34,7 @@ flowchart LR
     ND --> SL[SLAAC address]
 ```
 
-Two prerequisites from the base stack matter here. The roadmap stores IPv6 addresses in the planned `struct net_interface` from [TCP and Network Infrastructure](tcp-network-infrastructure.md), which does not exist yet. And DHCPv6 needs a way to receive on its own UDP port, but `udp_handle()` in [`udp.c`](../../src/kernel/net/udp.c) delivers only DHCP's port 68 today.
+Two prerequisites from the base stack matter here. The roadmap stores IPv6 addresses in the planned `struct net_interface` from [TCP and Network Infrastructure](tcp-network-infrastructure.md), which does not exist yet. And DHCPv6 needs a way to receive on its own UDP port, but `udp_handle()` in [`udp.c`](../../src/rust_net/src/udp.rs) delivers only DHCP's port 68 today.
 
 ## What are its interfaces?
 

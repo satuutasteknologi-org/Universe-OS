@@ -56,7 +56,7 @@ jobs:
     # The pinned CI image holds the whole toolchain (scripts/ci/image/Dockerfile);
     # this job installs nothing, so a package-mirror outage cannot fail it.
     container:
-      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:d5d684cc6bc2740e127b72c56189f9a424c800041db489844d1939e39b019176
+      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:6a5b5a96a32ba48d16f05e0744785cc53cf59965904768d0f5e32513606e7143
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -329,7 +329,7 @@ jobs:
     # The pinned CI image holds the whole toolchain (scripts/ci/image/Dockerfile);
     # this job installs nothing, so a package-mirror outage cannot fail it.
     container:
-      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:d5d684cc6bc2740e127b72c56189f9a424c800041db489844d1939e39b019176
+      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:6a5b5a96a32ba48d16f05e0744785cc53cf59965904768d0f5e32513606e7143
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -399,7 +399,7 @@ jobs:
     # The pinned CI image holds the whole toolchain (scripts/ci/image/Dockerfile);
     # this job installs nothing, so a package-mirror outage cannot fail it.
     container:
-      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:d5d684cc6bc2740e127b72c56189f9a424c800041db489844d1939e39b019176
+      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:6a5b5a96a32ba48d16f05e0744785cc53cf59965904768d0f5e32513606e7143
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

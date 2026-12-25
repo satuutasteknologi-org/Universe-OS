@@ -34,7 +34,7 @@ static const struct boot_uefi_guid s_fault_guid = {
 
 /* UCS-2 variable name. */
 static const uint16_t s_fault_name[] = {
-    'I','m','p','o','s','s','i','b','l','e','B','o','o','t',
+    'U','n','i','v','e','r','s','e','B','o','o','t',
     'P','r','o','t','o','F','a','u','l','t', 0
 };
 

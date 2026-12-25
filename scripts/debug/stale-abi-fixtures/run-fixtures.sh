@@ -34,8 +34,8 @@ boot_conf_lock_hold "$REPO_ROOT" 9 || exit 1
 FIXTURES_DIR="$REPO_ROOT/build/fixtures"
 BUILD_DIR="$REPO_ROOT/build"
 
-OVMF_CODE="/usr/share/OVMF/OVMF_CODE_4M.fd"
-OVMF_VARS_SRC="/usr/share/OVMF/OVMF_VARS_4M.fd"
+OVMF_CODE="${OVMF_CODE:-/usr/share/OVMF/OVMF_CODE_4M.fd}"
+OVMF_VARS_SRC="${OVMF_VARS_SRC:-/usr/share/OVMF/OVMF_VARS_4M.fd}"
 # KVM boots in ~2s; TCG in ~10-15s. The per-fixture deadline accounts
 # for the stale build + disk assemble + boot + fatal-fire; TCG tail is
 # longer so bump the timeout when falling back.

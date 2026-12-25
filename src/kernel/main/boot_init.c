@@ -1047,7 +1047,7 @@ static const struct boot_uefi_guid s_post_guid = {
 
 /* UCS-2 variable name: "UniversePOST" */
 static const uint16_t s_post_name[] = {
-    'I','m','p','o','s','s','i','b','l','e','P','O','S','T', 0
+    'U','n','i','v','e','r','s','e','P','O','S','T', 0
 };
 
 /* Attributes for persistent boot-visible variable */

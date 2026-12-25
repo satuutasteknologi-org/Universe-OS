@@ -475,7 +475,7 @@ static const struct boot_uefi_guid s_perf_guid = {
 
 /* UCS-2 variable name: "UniverseBootPerf" */
 static const uint16_t s_perf_name[] = {
-    'I','m','p','o','s','s','i','b','l','e',
+    'U','n','i','v','e','r','s','e',
     'B','o','o','t','P','e','r','f', 0
 };
 

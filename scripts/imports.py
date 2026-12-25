@@ -311,7 +311,7 @@ def find_checkouts(folder, repository, *, allow_tempdir=True, strict=False, inde
 def checkout(folder, repository, *, allow_tempdir=True, index=None):
     """The checkout of that repository in folder: the folder of its name, else the one folder whose origin is it.
 
-    A checkout may be named apart from its repository (SDK holds rizonesoft/ImpossibleSDK). When none or
+    A checkout may be named apart from its repository (SDK holds rizonesoft/UniverseSDK). When none or
     several match, the folder of its name is returned, and it is not there."""
     found = find_checkouts(folder, repository, allow_tempdir=allow_tempdir, strict=False, index=index)
     return found[0] if len(found) == 1 else Path(folder) / repository

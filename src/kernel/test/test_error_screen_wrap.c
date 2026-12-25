@@ -171,7 +171,7 @@ static void test_boot_menu_fit_text(void)
     char out[80];
     TEST_ASSERT_EQ(boot_menu_fit_text(bsod_aa_SUB, "Universe-OS", 800u, out, sizeof(out)), 0,
                    "a short label is kept");
-    TEST_ASSERT(out[0] == 'I' && out[12] == 'S' && out[13] == 0, "kept whole");
+    TEST_ASSERT(out[0] == 'U' && out[10] == 'S' && out[11] == 0, "kept whole");
 
     char wide[64];
     for (unsigned int i = 0; i < 63u; i++) wide[i] = 'W';

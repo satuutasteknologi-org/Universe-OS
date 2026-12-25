@@ -549,7 +549,7 @@ static void test_nt_io_user_buffer_refused(void)
     {
         /* By-name services: attributes or an output in the kernel are
          * refused before the file is touched. */
-        static const uint16_t wpath[] = { 'C', ':', '\\', 'I', 'm', 'p', 'o', 's', 's', 'i', 'b', 'l', 'e',
+        static const uint16_t wpath[] = { 'C', ':', '\\', 'U', 'n', 'i', 'v', 'e', 'r', 's', 'e',
                                           '\\', 't', 'e', 's', 't', '_', 's', '3', '5', '_', 'a', 'v', '.',
                                           't', 'x', 't' };
         static UNICODE_STRING wname = { .Length = sizeof(wpath), .MaximumLength = sizeof(wpath),
@@ -719,7 +719,7 @@ static void test_nt_volume_facts_of_c(void)
     TEST_ASSERT_EQ(vi->VolumeSerialNumber, info.serial, "its serial is the superblock's");
     TEST_ASSERT_EQ(vi->VolumeCreationTime, filetime_from_unix_seconds_checked(info.created_unix),
                    "and so is its creation time");
-    TEST_ASSERT(vi->VolumeLabelLength == 26u && vi->VolumeLabel[0] == 'I' && vi->VolumeLabel[12] == 'S',
+    TEST_ASSERT(vi->VolumeLabelLength == 22u && vi->VolumeLabel[0] == 'U' && vi->VolumeLabel[10] == 'S',
                 "its label is the one mkfs gave it");
     __builtin_memset(vb, 0xAB, sizeof(vb));
     TEST_ASSERT_EQ((uint64_t)ssdt_dispatch(SSDT_NtQueryVolumeInformationFile, (uint64_t)dh, (uint64_t)&iosb,
@@ -727,8 +727,8 @@ static void test_nt_volume_facts_of_c(void)
                                            __builtin_offsetof(FILE_FS_VOLUME_INFORMATION, VolumeLabel) + 6u,
                                            FileFsVolumeInformation, 0),
                    (uint64_t)STATUS_BUFFER_OVERFLOW, "a buffer short of the label is an overflow");
-    TEST_ASSERT(vi->VolumeLabelLength == 26u && vi->VolumeLabel[0] == 'I' && vi->VolumeLabel[1] == 'm' &&
-                    vi->VolumeLabel[2] == 'p',
+    TEST_ASSERT(vi->VolumeLabelLength == 22u && vi->VolumeLabel[0] == 'U' && vi->VolumeLabel[1] == 'n' &&
+                    vi->VolumeLabel[2] == 'i',
                 "that names the whole label's length, and writes its first three letters");
     TEST_ASSERT_EQ(iosb.Information, (uint64_t)(__builtin_offsetof(FILE_FS_VOLUME_INFORMATION, VolumeLabel) + 6u),
                    "and replies with what fit");

@@ -64,8 +64,8 @@ static void test_kimage_lifetime_gate(void)
  * are genuinely terminated, not just a single byte with a lying length. */
 static void test_kimage_field_roundtrip(void)
 {
-    /* full_path = "C:\Universe\System32\kernel.exe" (33 chars, NUL-terminated
-     * by the literal); name = "kernel.exe" (10); signer = "Universe-OS" (13). */
+    /* full_path = "C:\Universe\System32\kernel.exe" (31 chars, NUL-terminated
+     * by the literal); name = "kernel.exe" (10); signer = "Universe-OS" (11). */
     kimage_entry_t e = {
         .base = 0x1000,
         .size = 0x2000,
@@ -90,7 +90,7 @@ static void test_kimage_field_roundtrip(void)
         .identity_kind = KIMAGE_ID_PE_CODEVIEW,
         .identity_len = 20,
         .full_path = "C:\\Universe\\System32\\kernel.exe",
-        .full_path_len = 33,
+        .full_path_len = 31,
         .name = "kernel.exe",
         .name_len = 10,
         .signer = "Universe-OS",
@@ -128,16 +128,16 @@ static void test_kimage_field_roundtrip(void)
     TEST_ASSERT_EQ(e.identity[19], 0x99u, "durable identity bytes round-trip");
     /* full_path: length excludes NUL, is within capacity, and the byte at
      * [len] is the terminator -- the record invariant. */
-    TEST_ASSERT_EQ(e.full_path_len, 33u, "full_path_len round-trips");
+    TEST_ASSERT_EQ(e.full_path_len, 31u, "full_path_len round-trips");
     TEST_ASSERT(e.full_path_len < KIMAGE_PATH_MAX, "full_path_len within capacity");
     TEST_ASSERT_EQ(e.full_path[0], 'C', "full_path starts at 'C'");
-    TEST_ASSERT_EQ(e.full_path[32], 'e', "full_path ends at 'e'");
+    TEST_ASSERT_EQ(e.full_path[30], 'e', "full_path ends at 'e'");
     TEST_ASSERT_EQ(e.full_path[e.full_path_len], '\0', "full_path is NUL-terminated at len");
     TEST_ASSERT_EQ(e.name_len, 10u, "name_len round-trips");
     TEST_ASSERT(e.name_len < KIMAGE_NAME_MAX, "name_len within capacity");
     TEST_ASSERT_EQ(e.name[0], 'k', "name starts at 'k'");
     TEST_ASSERT_EQ(e.name[e.name_len], '\0', "name is NUL-terminated at len");
-    TEST_ASSERT_EQ(e.signer[0], 'I', "signer content round-trips");
+    TEST_ASSERT_EQ(e.signer[0], 'U', "signer content round-trips");
     TEST_ASSERT_EQ(e.signer[KIMAGE_SIGNER_MAX - 1], '\0', "signer stays bounded/terminated");
 }
 

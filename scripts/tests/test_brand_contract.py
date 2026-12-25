@@ -306,8 +306,8 @@ class ContractGeneration(unittest.TestCase):
         refused(self, self.root, "CURSOR_FORBIDDEN")
 
     def test_a_kernel_only_directory_change_is_refused(self):
-        edit(self.root, "src/kernel/drivers/cursor.c", '"C:\\\\Impossible\\\\System\\\\Cursors\\\\text"',
-             '"C:\\\\Impossible\\\\Cursors\\\\text"')
+        edit(self.root, "src/kernel/drivers/cursor.c", '"C:\\\\Universe\\\\System\\\\Cursors\\\\text"',
+             '"C:\\\\Universe\\\\Cursors\\\\text"')
         refused(self, self.root, "CURSOR_TEXT", "CURSOR_GUEST_DIR")
 
     def cursor_src(self, name: str) -> None:

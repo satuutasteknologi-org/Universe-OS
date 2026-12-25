@@ -513,7 +513,7 @@ class Imports(unittest.TestCase):
 
     def test_a_checkout_named_apart_from_its_repository_is_found_by_its_origin(self):
         repos = Path(self.temp.name, "repos")
-        for name, origin in (("SDK", "https://github.com/rizonesoft/ImpossibleSDK.git"), ("Calc", "git@github.com:rizonesoft/Calculator.git"),
+        for name, origin in (("SDK", "https://github.com/rizonesoft/UniverseSDK.git"), ("Calc", "git@github.com:rizonesoft/Calculator.git"),
                              ("Fork", "https://github.com/someone/Notepad.git"), ("Old", "https://github.com/rizonesoft/Notepad-old.git")):
             (repos / name).mkdir(parents=True)
             self.start(repos / name)
@@ -541,7 +541,7 @@ class Imports(unittest.TestCase):
         sdk = Path(self.temp.name, "SDK")
         sdk.mkdir()
         self.start(sdk)
-        self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=sdk)
+        self.git("remote", "add", "origin", "https://github.com/rizonesoft/UniverseSDK.git", root=sdk)
         self.write("abi/tiers.json", json.dumps({"tiers": [{"tier": 1, "functions": {"kernel32.dll": ["FunctionOfNobody"]}}]}), root=sdk)
         self.commit(root=sdk)
         self.ledger["sources"]["universe-sdk"] = {**self.ledger["sources"]["calculator"], "repository": "UniverseSDK", "kind": "part", "path": "src/libs/sdk", "commit": None, "tree": None, "section": f"{FILE} {imports.SIGN}2"}
@@ -593,7 +593,7 @@ class Imports(unittest.TestCase):
         sdk = repos / "SDK"
         sdk.mkdir(parents=True)
         self.start(sdk)
-        self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=sdk)
+        self.git("remote", "add", "origin", "https://github.com/rizonesoft/UniverseSDK.git", root=sdk)
         self.write("abi/tiers.json", json.dumps({"tiers": []}), root=sdk)
         self.commit(root=sdk)
         wt = repos / "SDK-codex"
@@ -610,7 +610,7 @@ class Imports(unittest.TestCase):
         second = repos / "SDK-second"
         second.mkdir(parents=True)
         self.start(second)
-        self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=second)
+        self.git("remote", "add", "origin", "https://github.com/rizonesoft/UniverseSDK.git", root=second)
         self.assertEqual(len(imports.find_checkouts(repos, "UniverseSDK", strict=True)), 2)
 
     def _run_check_42_block(self, repo_root: Path, env_extra: dict | None = None) -> subprocess.CompletedProcess:
@@ -639,7 +639,7 @@ class Imports(unittest.TestCase):
         sdk = repos / "SDK"
         sdk.mkdir(parents=True)
         self.start(sdk)
-        self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=sdk)
+        self.git("remote", "add", "origin", "https://github.com/rizonesoft/UniverseSDK.git", root=sdk)
         self.write("abi/tiers.json", json.dumps({"tiers": [{"tier": 1, "functions": {"kernel32.dll": ["NewNeededFunc"]}}]}), root=sdk)
         self.commit(root=sdk)
 
@@ -1541,7 +1541,7 @@ class Imports(unittest.TestCase):
                 cdir = ambig_repos / cname
                 cdir.mkdir(parents=True)
                 self.start(cdir)
-                self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=cdir)
+                self.git("remote", "add", "origin", "https://github.com/rizonesoft/UniverseSDK.git", root=cdir)
             with self.assertRaisesRegex(SystemExit, "ambiguous"):
                 imports_needs_job.main(["--root", str(os_local), "--repos", str(ambig_repos), "--no-fetch"])
 
@@ -1549,7 +1549,7 @@ class Imports(unittest.TestCase):
             bad_sdk = bad_sdk_repos / "SDK"
             bad_sdk.mkdir(parents=True)
             self.start(bad_sdk)
-            self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=bad_sdk)
+            self.git("remote", "add", "origin", "https://github.com/rizonesoft/UniverseSDK.git", root=bad_sdk)
             self.write("abi/tiers.json", "{not json", root=bad_sdk)
             self.commit(root=bad_sdk)
             with self.assertRaisesRegex(SystemExit, "cannot be read"):

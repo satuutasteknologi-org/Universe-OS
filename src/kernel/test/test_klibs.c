@@ -211,7 +211,7 @@ static void test_argon2id_smoke(void)
 /* ---- Password hashing (Monocypher Argon2i + csprng_fill) ---- */
 
 /* Independent known-answer vector computed with OpenSSL 3.x ARGON2I
- * (pass="universe-os-test-pw", salt=000102030405060708090a0b0c0d0e0f,
+ * (pass="impossible-os-test-pw", salt=000102030405060708090a0b0c0d0e0f,
  * memcost=4096 KiB, iter=3, lanes=1, keylen=64):
  * format = {salt_hex32}{tag_hex128}\0 (160 hex chars + NUL = 161 bytes). */
 static const uint8_t k_auth_kat_salt[AUTH_SALT_BYTES] = {
@@ -256,7 +256,7 @@ static void test_auth_password_hashing(void)
     /* 1. Independent KAT: exact 160-char lowercase hex + NUL + intact sentinel */
     memset(&out1, 0xCC, sizeof(out1));
     out1.sentinel = 0xA5u;
-    TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw",
+    TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw",
                                       k_auth_kat_salt, out1.hash),
                    0, "auth_hash_password succeeds on KAT input");
     TEST_ASSERT_EQ(out1.hash[AUTH_HASH_HEX_LEN], '\0',
@@ -267,14 +267,14 @@ static void test_auth_password_hashing(void)
                    "Argon2i output matches independent OpenSSL 3.x KAT");
 
     /* 2. Verify fixed KAT record: exact match, wrong password, 1-bit tag flip */
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", k_auth_kat_record),
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", k_auth_kat_record),
                    1, "auth_verify_password accepts matching KAT record");
     TEST_ASSERT_EQ(auth_verify_password("wrong-password", k_auth_kat_record),
                    0, "auth_verify_password rejects wrong password");
 
     memcpy(tampered, k_auth_kat_record, AUTH_HASH_STR_SIZE);
     tampered[AUTH_HASH_HEX_LEN - 1u] = (tampered[AUTH_HASH_HEX_LEN - 1u] == 'c') ? 'd' : 'c';
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", tampered),
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", tampered),
                    0, "auth_verify_password rejects 1-bit flipped tag");
 
     /* 3. Different salt changes the 128-char derived tag portion (not just salt prefix) */
@@ -282,7 +282,7 @@ static void test_auth_password_hashing(void)
     salt_b[0] ^= 0x80u;
     memset(&out2, 0xCC, sizeof(out2));
     out2.sentinel = 0xA5u;
-    TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw", salt_b, out2.hash),
+    TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw", salt_b, out2.hash),
                    0, "auth_hash_password succeeds with alternate salt");
     TEST_ASSERT_EQ(out2.sentinel, 0xA5u,
                    "alternate-salt hash leaves trailing sentinel intact");
@@ -302,29 +302,29 @@ static void test_auth_password_hashing(void)
     /* 5. Malformed stored hashes and invalid arguments fail closed + sentinel intact */
     TEST_ASSERT_EQ(auth_verify_password((const char *)0, k_auth_kat_record), 0,
                    "NULL password rejected");
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", (const char *)0), 0,
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", (const char *)0), 0,
                    "NULL stored hash rejected");
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", ""), 0,
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", ""), 0,
                    "empty stored hash rejected");
 
     memcpy(short_hash, k_auth_kat_record, AUTH_HASH_HEX_LEN - 1u);
     short_hash[AUTH_HASH_HEX_LEN - 1u] = '\0';
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", short_hash), 0,
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", short_hash), 0,
                    "159-char stored hash rejected");
 
     memcpy(long_hash, k_auth_kat_record, AUTH_HASH_HEX_LEN);
     long_hash[AUTH_HASH_HEX_LEN] = '0';
     long_hash[AUTH_HASH_HEX_LEN + 1u] = '\0';
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", long_hash), 0,
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", long_hash), 0,
                    "161-char stored hash rejected");
 
     memcpy(tampered, k_auth_kat_record, AUTH_HASH_STR_SIZE);
     tampered[5] = 'g';
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", tampered), 0,
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", tampered), 0,
                    "non-hex salt char rejected");
     memcpy(tampered, k_auth_kat_record, AUTH_HASH_STR_SIZE);
     tampered[AUTH_HASH_HEX_LEN - 1u] = 'z';
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", tampered), 0,
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", tampered), 0,
                    "non-hex tag char rejected");
 
     out1.sentinel = 0xA5u;
@@ -332,11 +332,11 @@ static void test_auth_password_hashing(void)
                    "NULL password fails auth_hash_password");
     TEST_ASSERT_EQ(out1.hash[0], '\0', "error path clears hash_out[0]");
     TEST_ASSERT_EQ(out1.sentinel, 0xA5u, "error path preserves trailing sentinel");
-    TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw", (const uint8_t *)0, out1.hash),
+    TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw", (const uint8_t *)0, out1.hash),
                    -1, "NULL salt fails auth_hash_password");
     TEST_ASSERT_EQ(out1.hash[0], '\0', "NULL salt clears hash_out[0]");
     TEST_ASSERT_EQ(out1.sentinel, 0xA5u, "NULL salt preserves trailing sentinel");
-    TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw", k_auth_kat_salt, (char *)0),
+    TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw", k_auth_kat_salt, (char *)0),
                    -1, "NULL hash_out fails auth_hash_password");
 
     /* Exact-limit 1024-byte password succeeds and verifies; 1025-byte rejected by both */
@@ -365,7 +365,7 @@ static void test_auth_password_hashing(void)
     /* In-place aliasing: password == hash_out and salt == hash_out produce exact KAT */
     memset(&out2, 0, sizeof(out2));
     out2.sentinel = 0xA5u;
-    memcpy(out2.hash, "universe-os-test-pw", 22);
+    memcpy(out2.hash, "impossible-os-test-pw", 22);
     TEST_ASSERT_EQ(auth_hash_password(out2.hash, k_auth_kat_salt, out2.hash), 0,
                    "in-place password==hash_out succeeds");
     TEST_ASSERT_EQ(out2.sentinel, 0xA5u, "in-place password==hash_out preserves sentinel");
@@ -375,7 +375,7 @@ static void test_auth_password_hashing(void)
     memset(&out2, 0, sizeof(out2));
     out2.sentinel = 0xA5u;
     memcpy(out2.hash, k_auth_kat_salt, AUTH_SALT_BYTES);
-    TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw",
+    TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw",
                                       (const uint8_t *)out2.hash, out2.hash), 0,
                    "in-place salt==hash_out succeeds");
     TEST_ASSERT_EQ(out2.sentinel, 0xA5u, "in-place salt==hash_out preserves sentinel");
@@ -388,7 +388,7 @@ static void test_auth_password_hashing(void)
         uint64_t irq_flags = local_irq_save();
         int h_rc, if_after_h;
         out1.sentinel = 0xA5u;
-        h_rc = auth_hash_password("universe-os-test-pw", k_auth_kat_salt, out1.hash);
+        h_rc = auth_hash_password("impossible-os-test-pw", k_auth_kat_salt, out1.hash);
         if_after_h = irqs_enabled();
         local_irq_restore(irq_flags);
         TEST_ASSERT_EQ(h_rc, -1, "IF=0 at PASSIVE_LEVEL fails auth_hash_password closed");
@@ -398,7 +398,7 @@ static void test_auth_password_hashing(void)
     {
         uint64_t irq_flags = local_irq_save();
         int v_rc, if_after_v;
-        v_rc = auth_verify_password("universe-os-test-pw", k_auth_kat_record);
+        v_rc = auth_verify_password("impossible-os-test-pw", k_auth_kat_record);
         if_after_v = irqs_enabled();
         local_irq_restore(irq_flags);
         TEST_ASSERT_EQ(v_rc, 0, "IF=0 at PASSIVE_LEVEL fails auth_verify_password closed");
@@ -409,8 +409,8 @@ static void test_auth_password_hashing(void)
         int h_rc, v_rc;
         KeRaiseIrql(DISPATCH_LEVEL, &old_irql);
         out1.sentinel = 0xA5u;
-        h_rc = auth_hash_password("universe-os-test-pw", k_auth_kat_salt, out1.hash);
-        v_rc = auth_verify_password("universe-os-test-pw", k_auth_kat_record);
+        h_rc = auth_hash_password("impossible-os-test-pw", k_auth_kat_salt, out1.hash);
+        v_rc = auth_verify_password("impossible-os-test-pw", k_auth_kat_record);
         KeLowerIrql(old_irql);
         TEST_ASSERT_EQ(h_rc, -1, "DISPATCH_LEVEL fails auth_hash_password closed");
         TEST_ASSERT_EQ(out1.sentinel, 0xA5u, "DISPATCH_LEVEL refusal preserves sentinel");
@@ -433,10 +433,10 @@ static void test_auth_password_hashing(void)
     auth_test_set_degraded(1);
     TEST_ASSERT_EQ(auth_ready(), 0, "degraded mode reports auth_ready == 0");
     out1.sentinel = 0xA5u;
-    TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw", k_auth_kat_salt, out1.hash),
+    TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw", k_auth_kat_salt, out1.hash),
                    -1, "degraded auth_hash_password fails closed");
     TEST_ASSERT_EQ(out1.sentinel, 0xA5u, "degraded error preserves trailing sentinel");
-    TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", k_auth_kat_record),
+    TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", k_auth_kat_record),
                    0, "degraded auth_verify_password fails closed");
     auth_test_set_degraded(0);
     TEST_ASSERT_EQ(auth_ready(), 1, "auth_ready restored after degraded test");
@@ -454,7 +454,7 @@ static void test_auth_password_hashing(void)
         char snap[AUTH_HASH_STR_SIZE];
         int acquired;
 
-        TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw", k_salt_nz, expected_nz),
+        TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw", k_salt_nz, expected_nz),
                        0, "baseline hash with nonzero-first-byte salt succeeds");
 
         acquired = auth_test_try_acquire_busy();
@@ -465,14 +465,14 @@ static void test_auth_password_hashing(void)
         /* 8a. Contended in-place password == hash_out leaves all 161 bytes intact */
         memset(out2.hash, 0x55, sizeof(out2.hash));
         out2.sentinel = 0xA5u;
-        memcpy(out2.hash, "universe-os-test-pw", 22);
+        memcpy(out2.hash, "impossible-os-test-pw", 22);
         memcpy(snap, out2.hash, sizeof(snap));
         TEST_ASSERT_EQ(auth_hash_password(out2.hash, k_auth_kat_salt, out2.hash),
                        AUTH_ERR_BUSY, "busy in-place password==hash_out returns AUTH_ERR_BUSY");
         TEST_ASSERT_EQ(memcmp(out2.hash, snap, AUTH_HASH_STR_SIZE), 0,
                        "busy hash refusal leaves all 161 bytes of hash_out untouched");
         TEST_ASSERT_EQ(out2.sentinel, 0xA5u, "busy hash refusal preserves trailing sentinel");
-        TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", k_auth_kat_record),
+        TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", k_auth_kat_record),
                        0, "busy work area fails auth_verify_password closed");
 
         auth_test_release_busy();
@@ -492,7 +492,7 @@ static void test_auth_password_hashing(void)
         out2.sentinel = 0xA5u;
         memcpy(out2.hash, k_salt_nz, AUTH_SALT_BYTES);
         memcpy(snap, out2.hash, sizeof(snap));
-        TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw",
+        TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw",
                                           (const uint8_t *)out2.hash, out2.hash),
                        AUTH_ERR_BUSY, "busy in-place salt==hash_out returns AUTH_ERR_BUSY");
         TEST_ASSERT_EQ(memcmp(out2.hash, snap, AUTH_HASH_STR_SIZE), 0,
@@ -500,13 +500,13 @@ static void test_auth_password_hashing(void)
         TEST_ASSERT_EQ(out2.sentinel, 0xA5u, "busy salt alias refusal preserves sentinel");
 
         auth_test_release_busy();
-        TEST_ASSERT_EQ(auth_hash_password("universe-os-test-pw",
+        TEST_ASSERT_EQ(auth_hash_password("impossible-os-test-pw",
                                           (const uint8_t *)out2.hash, out2.hash),
                        0, "retry of in-place salt==hash_out succeeds after release");
         TEST_ASSERT_EQ(out2.sentinel, 0xA5u, "retry salt==hash_out preserves sentinel");
         TEST_ASSERT_EQ(memcmp(out2.hash, expected_nz, AUTH_HASH_STR_SIZE), 0,
                        "retry salt==hash_out matches baseline record");
-        TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", out2.hash),
+        TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", out2.hash),
                        1, "verify succeeds on retried salt-aliased hash");
     }
 
@@ -516,7 +516,7 @@ static void test_auth_password_hashing(void)
      * frames, not the machine-wide free count other CPUs move. */
     {
         struct auth_work_obs wo;
-        int hrc = auth_test_hash_observed("universe-os-test-pw", salt_a, out1.hash, &wo);
+        int hrc = auth_test_hash_observed("impossible-os-test-pw", salt_a, out1.hash, &wo);
 
         TEST_ASSERT_EQ(hrc, 0, "hash with a per-call work area succeeds");
         TEST_ASSERT_EQ(wo.filled, 1, "this call reported its own work area");
@@ -531,7 +531,7 @@ static void test_auth_password_hashing(void)
         memset(out2.hash, 0x5A, sizeof(out2.hash));
         out2.sentinel = 0xA5u;
         pmm_alloc_fail_countdown_set(1);
-        int rc = auth_hash_password("universe-os-test-pw", salt_a, out2.hash);
+        int rc = auth_hash_password("impossible-os-test-pw", salt_a, out2.hash);
         pmm_alloc_fail_countdown_clear();
         TEST_ASSERT_EQ(rc, AUTH_ERR_NOMEM, "work-area allocation failure returns AUTH_ERR_NOMEM");
         all_zero = 1;
@@ -543,10 +543,10 @@ static void test_auth_password_hashing(void)
         auth_test_release_busy();
 
         pmm_alloc_fail_countdown_set(1);
-        rc = auth_verify_password("universe-os-test-pw", out1.hash);
+        rc = auth_verify_password("impossible-os-test-pw", out1.hash);
         pmm_alloc_fail_countdown_clear();
         TEST_ASSERT_EQ(rc, 0, "verify fails closed when the work area cannot be allocated");
-        TEST_ASSERT_EQ(auth_verify_password("universe-os-test-pw", out1.hash), 1,
+        TEST_ASSERT_EQ(auth_verify_password("impossible-os-test-pw", out1.hash), 1,
                        "and succeeds once memory is available");
     }
 }

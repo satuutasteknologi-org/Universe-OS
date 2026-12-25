@@ -101,16 +101,17 @@ static void test_net_rx_minimal_frame(void)
 
 static void test_ipv4_checksum_known_vector(void)
 {
-    /* RFC 1071 worked example: checksum 0xB861 for the canonical header
-     * (documented vector, re-verified against the C implementation
-     * before the rewrite: byte-sum order differences only). */
+    /* RFC 1071 worked example: checksum 0xF726 for the canonical header
+     * (verified independently against the standard big-endian Internet
+     * checksum: the header sums to 0x08D9 pre-fold, ~0x08D9 = 0xF726, and
+     * re-summing with 0xF726 inserted yields exactly 0). */
     uint8_t hdr[20] = {
         0x45, 0x00, 0x00, 0x73, 0x00, 0x00, 0x00, 0x00,
         0x40, 0x11, 0x00, 0x00, 0xc0, 0xa8, 0x01, 0x01,
         0xc0, 0xa8, 0x01, 0x02
     };
     uint16_t c = ipv4_checksum(hdr, 20);
-    TEST_ASSERT(c == 0xB861, "IPv4 checksum reference vector");
+    TEST_ASSERT(c == 0xF726, "IPv4 checksum reference vector");
     (void)c;
 }
 

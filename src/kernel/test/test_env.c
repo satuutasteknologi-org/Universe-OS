@@ -4756,7 +4756,7 @@ static void test_env_searchpath_a_sizing(void)
 static void test_env_searchpath_w_filepart(void)
 {
     static const uint16_t wname[] = {
-        'C', ':', '\\', 'I', 'm', 'p', 'o', 's', 's', 'i', 'b', 'l', 'e',
+        'C', ':', '\\', 'U', 'n', 'i', 'v', 'e', 'r', 's', 'e',
         '\\', 's', 'p', '_', 'w', '.', 'e', 'x', 'e', 0
     };
     uint16_t out16[64];
@@ -4802,7 +4802,7 @@ static void test_env_searchpath_w_filepart(void)
 static void test_env_searchpath_w_ignored_bad_ext(void)
 {
     static const uint16_t wname[] = {
-        'C', ':', '\\', 'I', 'm', 'p', 'o', 's', 's', 'i', 'b', 'l', 'e', '\\',
+        'C', ':', '\\', 'U', 'n', 'i', 'v', 'e', 'r', 's', 'e', '\\',
         'h', 'a', 's', 'e', 'x', 't', '.', 'd', 'l', 'l', 0
     };
     static const uint16_t wbadext[] = { 0xD800, 0 };   /* unpaired high surrogate */
@@ -4828,7 +4828,7 @@ static void test_env_searchpath_w_ignored_bad_ext(void)
      * lpExtension must be ignored (not converted) by the W wrapper. */
     {
         static const uint16_t wdot[] = {
-            'C', ':', '\\', 'I', 'm', 'p', 'o', 's', 's', 'i', 'b', 'l', 'e',
+            'C', ':', '\\', 'U', 'n', 'i', 'v', 'e', 'r', 's', 'e',
             '\\', '.', 'p', 'r', 'o', 'f', 'i', 'l', 'e', 0
         };
         if (sp_test_touch("C:\\Universe\\.profile") == 0) {
@@ -5212,19 +5212,19 @@ static void test_env_privilege_sensitive_names(void)
     TEST_ASSERT(env_name_is_privilege_sensitive("LD_LIBRARY_PATH", 15u),
                 "LD_LIBRARY_PATH is blocklisted");
     /* Prefix match for the debug family, case-insensitive. */
-    TEST_ASSERT(env_name_is_privilege_sensitive("_UNIVERSE_DEBUG_", 18u),
+    TEST_ASSERT(env_name_is_privilege_sensitive("_UNIVERSE_DEBUG_", 16u),
                 "_UNIVERSE_DEBUG_ (exact prefix) is blocklisted");
-    TEST_ASSERT(env_name_is_privilege_sensitive("_UNIVERSE_DEBUG_TRACE", 23u),
+    TEST_ASSERT(env_name_is_privilege_sensitive("_UNIVERSE_DEBUG_TRACE", 21u),
                 "_UNIVERSE_DEBUG_TRACE is blocklisted (prefix)");
-    TEST_ASSERT(env_name_is_privilege_sensitive("_impossible_debug_trace", 23u),
+    TEST_ASSERT(env_name_is_privilege_sensitive("_universe_debug_trace", 21u),
                 "lowercase debug prefix is blocklisted");
     /* Negatives: near-misses must NOT be blocklisted. */
     TEST_ASSERT(!env_name_is_privilege_sensitive("PATH", 4u),
                 "PATH is not blocklisted");
     TEST_ASSERT(!env_name_is_privilege_sensitive("LD_PRELOADX", 11u),
                 "LD_PRELOADX (superstring) is not blocklisted");
-    TEST_ASSERT(!env_name_is_privilege_sensitive("_IMPOSSIBLE_DEBUG", 17u),
-                "_IMPOSSIBLE_DEBUG (one short of prefix) is not blocklisted");
+    TEST_ASSERT(!env_name_is_privilege_sensitive("_UNIVERSE_DEBUG", 15u),
+                "_UNIVERSE_DEBUG (one short of prefix) is not blocklisted");
     TEST_ASSERT(!env_name_is_privilege_sensitive((const char *)0, 0u),
                 "NULL name is not blocklisted");
 }

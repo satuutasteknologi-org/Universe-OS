@@ -8,7 +8,7 @@ title: "TODO-06 -- Video Player"
 
 # TODO-06 -- Video Player
 
-> **Goal:** Build `player.exe` -- a video player for Universe OS backed by **pl_mpeg** (public
+> **Goal:** Build `player.exe` -- a video player for Universe-OS backed by **pl_mpeg** (public
 > domain, single-header MPEG-1/MPEG audio decoder). Decodes MPEG-1 video frames, converts YCbCr
 > to RGB via an SSE2-optimised path, synchronises A/V streams against a wall-clock baseline,
 > and presents a clean windowed UI with seek, zoom, fullscreen, playlist, and SRT subtitles.
@@ -207,7 +207,7 @@ Media Player is developed in its own repository and proved on Windows. This sect
 ## OS Comparison
 
 
-| ⭐  | Feature                                  | 🪟 Win11                    | 🐧 Linux              | 🚀 Universe OS                                       |
+| ⭐  | Feature                                  | 🪟 Win11                    | 🐧 Linux              | 🚀 Universe-OS                                       |
 | --- | ---------------------------------------- | --------------------------- | --------------------- | ---------------------------------------------------- |
 | 💎  | MPEG-1 video decode                      | ✅ Windows Media Player     | ✅ VLC / mpv          | ⬜ §1 -- pl_mpeg single-header port                  |
 | 💎  | YCbCr → RGB                              | ✅ WMP (GPU)                | ✅ VLC (libyuv)       | ⬜ §2 -- SSE2 4-pixel-at-a-time                      |
@@ -219,7 +219,7 @@ Media Player is developed in its own repository and proved on Windows. This sect
 | 💎  | File associations                        | ✅ WMP default              | ✅ `xdg-open`         | ⬜ §5 -- `file_assoc_set`                            |
 | 💎  | H.264 / MP4 support                      | ✅ WMP / HEVC codec         | ✅ VLC / mpv          | ⬜ §8 -- (Phase 2) -- ; h264bsd                      |
 
-Universe OS ships a fully native, zero-dependency video player backed by a public-domain single-header codec -- no COM, no DirectShow, no GStreamer pipeline. The SSE2 YCbCr converter and 3-frame ring buffer with drift correction give smooth playback on commodity hardware from day one.
+Universe-OS ships a fully native, zero-dependency video player backed by a public-domain single-header codec -- no COM, no DirectShow, no GStreamer pipeline. The SSE2 YCbCr converter and 3-frame ring buffer with drift correction give smooth playback on commodity hardware from day one.
 
 ---
 

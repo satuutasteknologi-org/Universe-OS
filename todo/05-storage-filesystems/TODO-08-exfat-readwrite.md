@@ -284,7 +284,7 @@ Verify 64-bit `DataLength` and `ValidDataLength` in the Stream Extension are han
 ## OS Comparison
 
 
-| ⭐  | Feature                                              | 🪟 Win11                                                | 🐧 Linux                                                                 | 🚀 Universe OS                                                              |
+| ⭐  | Feature                                              | 🪟 Win11                                                | 🐧 Linux                                                                 | 🚀 Universe-OS                                                              |
 | --- | ---------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | 💎  | VBR parse + boot checksum + backup VBR fallback      | ✅ `exfatfs.sys`; full VBR + 11-sector                  | ✅ `exfat.ko` (Linux 5.7+); VBR parse                                    | ⬜ §1 -- CRC32 11-sector checksum, backup VBR                               |
 | 💎  | Allocation Bitmap                                    | ✅ `exfatfs.sys`; bitmap maintained in sync             | ✅ `exfat.ko`; bitmap alloc + free                                       | ⬜ §2 -- `exfat_alloc_cluster()`, first-fit scan, `vol->bitmap_dirty` flush |
@@ -299,7 +299,7 @@ Verify 64-bit `DataLength` and `ValidDataLength` in the Stream Extension are han
 | 💎  | Unicode                                              | ✅ Full Unicode; all cases handled                      | ✅ `exfat.ko`; full UTF-8/UTF-16 conversion; `exfat_validate_filename()` | ⬜ §11 -- surrogate-pair decode, CJK identity upcase,                       |
 | 💎  | Large files > 4 GiB                                  | ✅ `exfatfs.sys`; 64-bit sizes; primary advantage       | ✅ `exfat.ko`; `i_size` is 64-bit; `ValidDataLength`                     | ⬜ §12 -- all offsets `uint64_t`, 5 GiB                                     |
 
-> **After §1–12:** Universe OS achieves full interoperability with every Windows-formatted exFAT USB drive and SDXC card. There is no architectural differentiation claim here -- the goal is spec-correct conformance with the published Microsoft exFAT specification (open-sourced 2019). The clean-room implementation using only the public spec is legally clean and functionally equivalent to the proprietary `exfatfs.sys` / `exfat.ko` implementations for all standard use cases.
+> **After §1–12:** Universe-OS achieves full interoperability with every Windows-formatted exFAT USB drive and SDXC card. There is no architectural differentiation claim here -- the goal is spec-correct conformance with the published Microsoft exFAT specification (open-sourced 2019). The clean-room implementation using only the public spec is legally clean and functionally equivalent to the proprietary `exfatfs.sys` / `exfat.ko` implementations for all standard use cases.
 
 ## Verification
 

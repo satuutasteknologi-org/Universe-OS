@@ -3,7 +3,7 @@
 
 > Schema owner: [Boot Artifact Matrix and Manifest Format](../../todo/01-boot-platform/TODO-06-boot-media-image-installer-handoff.md#1-boot-artifact-matrix-and-manifest-format). Production pipeline owner: [Disk Image, USB & Release Artifacts](../../todo/15-installer-release/TODO-01-release-artifacts.md). Bootloader-side verification owner: [Artifact Signing and Manifest Verification](../../todo/01-boot-platform/TODO-06-boot-media-image-installer-handoff.md#7-artifact-signing-and-manifest-verification). Offline inspector owner: [Offline Artifact Inspector](../../todo/01-boot-platform/TODO-06-boot-media-image-installer-handoff.md#8-offline-artifact-inspector).
 
-This document is the canonical schema for the **boot artifact manifest** -- a JSON file every Universe OS release artifact (raw / USB / VHD / VHDX / VDI / ISO / qcow2 / OVA / recovery / installer) ships alongside. The manifest pins the contents the bootloader must verify at load: file hashes, partition map, ABI version, Secure Boot status, media role, and an artifact UUID. The release-pipeline tooling produces it; the bootloader-side verifier consumes it; the offline inspector round-trips it.
+This document is the canonical schema for the **boot artifact manifest** -- a JSON file every Universe-OS release artifact (raw / USB / VHD / VHDX / VDI / ISO / qcow2 / OVA / recovery / installer) ships alongside. The manifest pins the contents the bootloader must verify at load: file hashes, partition map, ABI version, Secure Boot status, media role, and an artifact UUID. The release-pipeline tooling produces it; the bootloader-side verifier consumes it; the offline inspector round-trips it.
 
 ## Supported artifact formats
 

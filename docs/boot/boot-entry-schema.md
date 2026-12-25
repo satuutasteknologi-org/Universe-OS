@@ -16,7 +16,7 @@
 ## 1. Overview
 
 The boot entry store is the OS-owned counterpart to UEFI `Boot####` variables. Where firmware
-`Boot####` controls "which Universe OS boot loader runs", this store controls "which internal
+`Boot####` controls "which Universe-OS boot loader runs", this store controls "which internal
 entry the loader picks once running" -- a separate layer documented in the
 [Boot Policy Merge Order](../../todo/01-boot-platform/TODO-07-boot-entry-store-menu-policy.md#3-boot-policy-merge-order)
 section.
@@ -83,7 +83,7 @@ Each entry object carries an envelope plus a per-kind payload:
 ```json
 {
   "id":        "slot-a-normal",
-  "title":     "Universe OS (Slot A)",
+  "title":     "Universe-OS (Slot A)",
   "kind":      "split",
   "flags":     ["active"],
   "timeout_override": 5,
@@ -382,7 +382,7 @@ When neither copy can be used, or the store is absent, the bootloader synthesize
 | UKI fast path active  | `kind: uki`, `uki_path` = loaded UKI image path                    |
 | Split-path active     | `kind: split`, `kernel` = `\EFI\UniverseOS\kernel.exe`, `cmdline` from `boot.conf` |
 
-The synthesized entry has `id = "fallback"`, `title = "Universe OS (fallback)"`, `flags = ["active"]`, no per-entry `tries_left` counter (no rollback semantics in fallback mode).
+The synthesized entry has `id = "fallback"`, `title = "Universe-OS (fallback)"`, `flags = ["active"]`, no per-entry `tries_left` counter (no rollback semantics in fallback mode).
 
 `boot_info.selection_reason` is set to `ENTRY_STORE_INVALID` (or a more specific code per the audit trail TODO) so user-mode tooling can surface the fallback condition.
 

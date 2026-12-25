@@ -58,7 +58,7 @@
  * struct uses plain `unsigned int` and a _Static_assert below pins the size. Pattern
  * matches include/boot/uki_cmdline_check.h (header-only, no stdlib include).
  *
- * On every Universe OS target (x86_64 LP64 / LLP64), `unsigned int` is exactly 32
+ * On every Universe-OS target (x86_64 LP64 / LLP64), `unsigned int` is exactly 32
  * bits. The static assert catches any future port where that does not hold.
  */
 _Static_assert(sizeof(unsigned int) == 4, "boot_entries.h assumes 32-bit unsigned int");

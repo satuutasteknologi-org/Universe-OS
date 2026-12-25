@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# run-vbox.sh -- Launch Universe OS in VirtualBox (Linux/WSL)
+# run-vbox.sh -- Launch Universe-OS in VirtualBox (Linux/WSL)
 #
 # Prerequisites:
 #   1. Install VirtualBox: https://www.virtualbox.org/
@@ -170,7 +170,7 @@ done
 
 # ---- Launch ----
 echo ""
-echo -e "${GREEN}Launching Universe OS in VirtualBox...${NC}"
+echo -e "${GREEN}Launching Universe-OS in VirtualBox...${NC}"
 echo -e "  ${DIM}VM: $VM_NAME${NC}"
 echo -e "  ${DIM}Disk: $DISK_VDI${NC}"
 echo -e "  ${DIM}Display: VMSVGA 1280x720 (UEFI)${NC}"

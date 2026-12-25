@@ -1039,7 +1039,7 @@ boot_result_t boot_async_group_ex(const char *group_name,
 
 /* ---- UEFI NVRAM POST code persistence ----------------------------------- */
 
-/* Universe OS POST GUID: {494D504F-5354-4F53-504F-535447554944} */
+/* Universe-OS POST GUID: {494D504F-5354-4F53-504F-535447554944} */
 static const struct boot_uefi_guid s_post_guid = {
     0x494D504F, 0x5354, 0x4F53,
     { 0x50, 0x4F, 0x53, 0x54, 0x47, 0x55, 0x49, 0x44 }

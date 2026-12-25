@@ -182,7 +182,7 @@ WordPad is developed in its own repository and proved on Windows. This section b
 ## OS Comparison
 
 
-| ⭐  | Feature                                             | 🪟 Win11                          | 🐧 Linux                                | 🚀 Universe OS                                                     |
+| ⭐  | Feature                                             | 🪟 Win11                          | 🐧 Linux                                | 🚀 Universe-OS                                                     |
 | --- | --------------------------------------------------- | --------------------------------- | --------------------------------------- | ------------------------------------------------------------------ |
 | 💎  | Paragraph + run rich text document model            | ✅ WordPad (internal; RTF-backed) | ✅ AbiWord / LibreOffice Writer         | ⬜ §1 -- doubly-linked para list, per-run char_fmt,                |
 | 💎  | RTF 1.5 reader                                      | ✅ WordPad (full RTF 1.5)         | ✅ AbiWord (RTF import)                 | ⬜ §2 -- stack-based control word parser, font                     |
@@ -194,7 +194,7 @@ WordPad is developed in its own repository and proved on Windows. This section b
 | 💎  | `.rtf` + `.doc` file associations                   | ✅ WordPad (`.rtf` default)       | ⚠️ AbiWord (`.rtf`; no built-in `.doc`) | ⬜ §6 -- `file_assoc_set` for both                                 |
 | 💎  | Print preview + PDF export                          | ✅ WordPad (Print dialog → PDF    | ✅ AbiWord (PDF via evince/cups)        | ⬜ §7 -- (Stretch) -- ; `pdf_begin/draw_text/end` TODO-12          |
 
-Universe OS WordPad uses the same native TTF stack as every other desktop component -- no RichEdit COM object, no GTK, no external layout engine -- giving consistent glyph metrics and a zero-dependency rich-text editing surface from day one.
+Universe-OS WordPad uses the same native TTF stack as every other desktop component -- no RichEdit COM object, no GTK, no external layout engine -- giving consistent glyph metrics and a zero-dependency rich-text editing surface from day one.
 
 ---
 

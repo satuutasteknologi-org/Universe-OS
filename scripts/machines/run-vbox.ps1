@@ -1,4 +1,4 @@
-# run-vbox.ps1 -- Launch Universe OS in VirtualBox on Windows
+# run-vbox.ps1 -- Launch Universe-OS in VirtualBox on Windows
 #
 # Prerequisites:
 #   1. Install VirtualBox: https://www.virtualbox.org/
@@ -162,7 +162,7 @@ try { & $VBOX storageattach $VM_NAME --storagectl "IDE" --port 0 --device 0 --me
 
 # ---- Launch ----
 Write-Host ""
-Write-Host "Launching Universe OS in VirtualBox..." -ForegroundColor Green
+Write-Host "Launching Universe-OS in VirtualBox..." -ForegroundColor Green
 Write-Host "  VM: $VM_NAME" -ForegroundColor DarkGray
 Write-Host "  Disk: $DISK_VDI" -ForegroundColor DarkGray
 Write-Host "  Display: VMSVGA 1280x720 (UEFI)" -ForegroundColor DarkGray

@@ -160,7 +160,7 @@ This section owns the LOG-NOISE half only. The underlying performance defect -- 
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11                        | 🐧 Linux                               | 🚀 Universe OS                           |
+| ⭐  | Feature                              | 🪟 Win11                        | 🐧 Linux                               | 🚀 Universe-OS                           |
 | --- | ------------------------------------ | ------------------------------- | -------------------------------------- | ---------------------------------------- |
 | 💎  | Gate on unexpected kernel log output | ⚠️ WHQL/HLK scans, post-hoc     | ⚠️ selftests + `dmesg` diff, per-suite | ⬜ §2 runner-side, suite-attributed      |
 | ⭐  | Expected diagnostic output declared  | ❌ no equivalent                | ❌ no equivalent                       | ⬜ §1 declared at the emission site      |

@@ -17,7 +17,7 @@
  *
  * Mask design (see docs/boot/pcr-allocation.md):
  *   - SEAL default = PCR 7 only. BitLocker's PCR7+PCR11 default re-seals on any
- *     PCR-11 change, so a kernel rebuild would brick FDE unseal; Universe OS
+ *     PCR-11 change, so a kernel rebuild would brick FDE unseal; Universe-OS
  *     keeps PCR 11 OUT of the seal default (opt-in) and seals to the Secure Boot
  *     policy (PCR 7), which is stable across kernel updates under the same keys.
  *   - QUOTE + BASELINE = PCR 0-7 (firmware + Secure Boot) plus PCR 11
@@ -39,7 +39,7 @@ static const struct tpm_pcr_event_alloc s_alloc[] = {
     { "State transition",       6u, FW, TPM_PCR_LAYER_FIRMWARE,        0u, POL_QB },
     { "Secure Boot policy",     7u, FW, TPM_PCR_LAYER_SECUREBOOT,      0u, POL_SQB },
     /* PCR 11: two distinct events share the bank. UKI kernel-boot is the
-     * lowest-ordering (the convention Universe OS aligns to); the kernel-ABI
+     * lowest-ordering (the convention Universe-OS aligns to); the kernel-ABI
      * manifest is a separate higher-ordering event. Both are VOLATILE (they move
      * on a legitimate kernel rebuild) -- which is exactly why PCR 11 is excluded
      * from the seal default. */

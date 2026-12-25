@@ -170,7 +170,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Release:** 1
 
-> Novel user-mode heap: free-list + best-fit with coalescing. No prior Universe OS
+> Novel user-mode heap: free-list + best-fit with coalescing. No prior Universe-OS
 > user-mode allocator exists; `kmalloc` is ring-0 only.
 
 **Source file:** `src/user/ntdll/ntdll_heap.c`
@@ -201,7 +201,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Release:** 1
 
-> Novel: ntdll-side DLL loading pipeline. No prior Universe OS in-ntdll loader. Manages
+> Novel: ntdll-side DLL loading pipeline. No prior Universe-OS in-ntdll loader. Manages
 > the PEB loaded-modules list and drives recursive import resolution.
 
 **Source file:** `src/user/ntdll/ntdll_loader.c`
@@ -261,7 +261,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Design:** [`controls.md#dialog`](../../docs/design/controls.md#dialog), [`controls.md#status-colours`](../../docs/design/controls.md#status-colours)
 
-> Novel exception dispatch chain. No prior Universe OS VEH exists. Kernel delivers
+> Novel exception dispatch chain. No prior Universe-OS VEH exists. Kernel delivers
 > exceptions via `NtRaiseException`; ntdll dispatches VEH → SEH → VCH (Vectored Continue
 > Handlers, walked when dispatch continues execution -- via VEH or a frame handler -- before
 > resume) → UnhandledExceptionFilter.
@@ -370,7 +370,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Release:** later
 
-> Novel user-mode context switching. No prior Universe OS fiber/coroutine mechanism.
+> Novel user-mode context switching. No prior Universe-OS fiber/coroutine mechanism.
 > Requires explicit register save/restore at user level without OS involvement.
 
 **Source file:** `src/user/ntdll/ntdll_fiber.c`
@@ -442,7 +442,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 ## OS Comparison
 
 
-| ⭐  | Feature                                  | 🪟 Win11                                                     | 🐧 Linux                                                    | 🚀 Universe OS                                                       |
+| ⭐  | Feature                                  | 🪟 Win11                                                     | 🐧 Linux                                                    | 🚀 Universe-OS                                                       |
 | --- | ---------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------- |
 | 💎  | User-mode heap                           | ✅ `ntdll!RtlAllocateHeap`; LFH + segment heap               | ✅ glibc `malloc` (ptmalloc)                                | ⬜ §2 -- free-list best-fit with coalescing; `HEAP_ZERO_MEMORY`      |
 | 💎  | PE DLL loader in user-mode ntdll         | ✅ `ntdll!LdrLoadDll`; full PEB LDR chain                    | ❌ Not applicable (ELF native)                              | ⬜ §3 -- full PEB LDR list; recursive                                |
@@ -453,7 +453,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 | ⭐  | Fiber API                                | ✅ Windows fibers                                            | ⚠️ `makecontext`/`swapcontext` (POSIX; deprecated in glibc) | ⬜ §8 -- `SwitchToFiber` NASM context switch; `ConvertThreadToFiber` |
 | 💎  | WNF user runtime (Rtl publish/subscribe) | ✅ `ntdll!RtlSubscribeWnfStateChangeNotification` + dispatch | ✅ inotify/`sd-bus`/kdbus signals (different model)         | ⬜ §10 -- Rtl wrappers over kernel KNF; per-process table + 1 worker |
 
-Universe OS `ntdll.dll` maps at a fixed VA (`0x7FF000000000`) with **zero import dependencies** and issues raw `SYSCALL` instructions for all `Nt*` functions -- identical to Windows NT's design. The heap and Ldr are built on `VirtualAlloc` (no kernel-heap backing), giving the same performance profile as Windows. The `⭐` edge: the fiber API will serve as the foundation for a future async I/O runtime (completion-port + fiber-yield model) with no POSIX compatibility burden.
+Universe-OS `ntdll.dll` maps at a fixed VA (`0x7FF000000000`) with **zero import dependencies** and issues raw `SYSCALL` instructions for all `Nt*` functions -- identical to Windows NT's design. The heap and Ldr are built on `VirtualAlloc` (no kernel-heap backing), giving the same performance profile as Windows. The `⭐` edge: the fiber API will serve as the foundation for a future async I/O runtime (completion-port + fiber-yield model) with no POSIX compatibility burden.
 
 ---
 

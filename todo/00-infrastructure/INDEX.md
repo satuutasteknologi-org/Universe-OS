@@ -55,7 +55,7 @@ This domain tracks the tooling and workflow work that supports the whole project
   no-`--model`/no-`--effort` Codex invocation policy; convert advisory hooks into hard gates
   for `receiving-code-review`, the section-commit pipeline, and `review-todo-section` step-8
   four-dispatch policy; audit and dedupe the hook system; reconcile the superpowers plugin
-  catalog with Universe OS doctrine; cross-tool drift detection. XREFs: TODO-02 §3/§4 (Hook
+  catalog with Universe-OS doctrine; cross-tool drift detection. XREFs: TODO-02 §3/§4 (Hook
   Routing Matrix + External-Reviewer Contract -- mechanism owner; TODO-02 owns doctrine),
   TODO-06 §8 (todo-graph MCP consumer), TODO-07 §1 (lsp-bridge MCP consumer).
 - [TODO-09 Repository Transfer to rizonetech](./TODO-09-repository-transfer-rizonetech.md) -

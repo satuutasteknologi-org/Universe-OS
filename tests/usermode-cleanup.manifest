@@ -1,4 +1,4 @@
-# Universe OS user-mode test CROSS-TEST cleanup manifest
+# Universe-OS user-mode test CROSS-TEST cleanup manifest
 # ========================================================
 #
 # Deployed by `make userland` to C:\tests\usermode-cleanup.manifest.

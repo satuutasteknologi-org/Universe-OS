@@ -1,11 +1,11 @@
 name: 🖥️ Hardware Compatibility Report
-description: Report whether Universe OS boots on your hardware
+description: Report whether Universe-OS boots on your hardware
 labels: [hardware-compat]
 body:
   - type: markdown
     attributes:
       value: |
-        Help us build a hardware compatibility list! Report your results booting Universe OS on real hardware.
+        Help us build a hardware compatibility list! Report your results booting Universe-OS on real hardware.
 
   - type: input
     id: hardware-model
@@ -52,7 +52,7 @@ body:
     id: boot-result
     attributes:
       label: Boot Result
-      description: How far did Universe OS get?
+      description: How far did Universe-OS get?
       options:
         - "Success — desktop loaded"
         - "Partial — kernel booted but no desktop"

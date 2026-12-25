@@ -32,13 +32,13 @@ def test_split_keeps_required_check_and_the_pack_still_runs():
     # The ruleset requires this name, and it must answer for both jobs even when one
     # fails or is skipped, or a failing pack could merge.
     gate = jobs["required-check"]
-    assert gate["name"] == "Build Universe OS"
+    assert gate["name"] == "Build Universe-OS"
     assert set(gate["needs"]) == {"build", "tooling-pack"}
     assert gate["if"] == "always()"
     script = gate["steps"][0]["run"]
     assert 'OS_RESULT" = success' in script and 'PACK_RESULT" = success' in script
     assert not [j for k, j in jobs.items() if k != "required-check"
-                and j.get("name") == "Build Universe OS"]
+                and j.get("name") == "Build Universe-OS"]
     names = [s.get("name") for s in jobs["tooling-pack"]["steps"]]
     assert "Run tooling regression pack" in names
     assert not [s for s in jobs["build"]["steps"] if s.get("name") == "Run tooling regression pack"]

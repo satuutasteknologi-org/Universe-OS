@@ -648,7 +648,7 @@ Every element describes itself, so assistive tools work everywhere and the built
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11                   | 🐧 Linux                | 🚀 Universe OS      |
+| ⭐  | Feature                              | 🪟 Win11                   | 🐧 Linux                | 🚀 Universe-OS      |
 | --- | ------------------------------------ | -------------------------- | ----------------------- | ------------------- |
 | 💎  | Element tree and layout              | ✅ WinUI, XAML             | ✅ GTK, Qt              | ⬜ Planned -- §1-§4 |
 | 💎  | Styles and visual states             | ✅ Styles, state manager   | ✅ CSS in GTK, QSS      | ⬜ Planned -- §5    |

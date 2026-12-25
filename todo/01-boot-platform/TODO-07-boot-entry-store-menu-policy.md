@@ -82,7 +82,7 @@ title: "TODO-07 -- Boot Entry Store, Menu & Policy"
 | 💎  |  26   | Cross-section policy, menu and loader-variable seams                | §3, §5, §6, §9, §12, §15                |  [ ]   |
 
 > 💎 = parity work -- matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work -- Universe OS is superior or first.
+> ⭐ = exclusive work -- Universe-OS is superior or first.
 
 ---
 
@@ -147,7 +147,7 @@ Bootloader-side parser. Must be heap-free (UEFI pre-EBS), bounded, and reject ho
 
 ## 3. Boot Policy Merge Order
 
-Two distinct layers, deterministically composed. **Firmware layer**: UEFI `BootCurrent` / `BootNext` / `BootOrder` are read-only inputs -- the firmware has already deleted `BootNext` before our bootloader runs (UEFI 2.10 spec section 3.1.5), so we observe the *result* via `BootCurrent`, never override it. **OS layer**: once an Universe OS `Boot####` has been selected by firmware, this section picks the internal entry id from the store. Win11's BCD merge and Linux's per-loader rules conflate these layers, which makes precedence opaque -- documenting the split is where Universe OS earns ⭐. Live bootloader wiring (ESP read, counter mutation, `boot_info` populate) is owned by §4 + §5; this section ships only the pure-C ladder + ABI surface.
+Two distinct layers, deterministically composed. **Firmware layer**: UEFI `BootCurrent` / `BootNext` / `BootOrder` are read-only inputs -- the firmware has already deleted `BootNext` before our bootloader runs (UEFI 2.10 spec section 3.1.5), so we observe the *result* via `BootCurrent`, never override it. **OS layer**: once an Universe-OS `Boot####` has been selected by firmware, this section picks the internal entry id from the store. Win11's BCD merge and Linux's per-loader rules conflate these layers, which makes precedence opaque -- documenting the split is where Universe-OS earns ⭐. Live bootloader wiring (ESP read, counter mutation, `boot_info` populate) is owned by §4 + §5; this section ships only the pure-C ladder + ABI surface.
 
 - [x] Firmware-layer provenance: documented view over existing `boot_info.uefi_boot_*` fields per Codex design review; no duplicate aggregate added. Mapping in [`docs/boot/boot-policy.md`](../../docs/boot/boot-policy.md).
 - [x] OS-layer precedence ladder `boot_policy_decide()` in `src/boot/uefi/boot_policy.c`: hotkey > watchdog > A/B > recovery > store default (BootCurrent OptionalData hint) > fallback.
@@ -542,7 +542,7 @@ Publish the live entry list, capability bitmap, selected entry, and one-shot ove
   - Since §21: 10 of them, volatile and set or cleared every boot, via `boot_loader_vars_publish()` in `loader_vars.c`, driven by `loader_vars_report()` in `bootx64.c`.
 - [x] Consume + delete `LoaderEntryOneShot` + `LoaderConfigTimeoutOneShot`; EntryOneShot overlays `bootcurrent_entry_id`; TimeoutOneShot overrides the menu countdown with a pre-multiply overflow guard (3600s cap).
   - Since §21 the consumer is the pure `boot_loader_one_shot_consume()` in `loader_vars.c`: a value is honoured only when well formed and its delete succeeded.
-- [x] `LoaderFeatures` uses canonical systemd-boot bit positions (bit 1, 3, 4 advertised). Universe OS extensions in separate `UniverseOSLoaderFeaturesExt` var under our vendor GUID.
+- [x] `LoaderFeatures` uses canonical systemd-boot bit positions (bit 1, 3, 4 advertised). Universe-OS extensions in separate `UniverseOSLoaderFeaturesExt` var under our vendor GUID.
 - [x] Every published-variable write goes through one adapter, `loader_vars_fw_set()` in `bootx64.c` (since §21); any refusal flips `boot_info.loader_vars_degraded = 1` and boot continues.
   - One-shot deletes are checked too, in `boot_loader_one_shot_consume()`; a refused one is not honoured and also marks the boot degraded.
 - [x] Compatibility documented in [`docs/boot/loader-vars.md`](../../docs/boot/loader-vars.md): bit positions, one-shot protocol, Linux tool Just-Works statement, security model.
@@ -1025,7 +1025,7 @@ Each defect needs two or more sections to see: every section's own review passed
 
 ## OS Comparison
 
-| ⭐  | Feature                                               | 🪟 Win11                         | 🐧 Linux                            | 🚀 Universe OS                                                                   |
+| ⭐  | Feature                                               | 🪟 Win11                         | 🐧 Linux                            | 🚀 Universe-OS                                                                   |
 | --- | ----------------------------------------------------- | -------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
 | 💎  | Structured boot entries                               | ✅ BCD store + bcdedit           | ✅ systemd-boot/GRUB BLS            | ✅ §1, §2 schema, parser and verified store                                      |
 | 💎  | BootNext one-shot read (firmware-layer)               | ✅ Firmware BootNext + BCD       | ✅ efibootmgr -n                    | ✅ Firmware fields read + OS-side ladder + live ESP store wiring                 |
@@ -1048,8 +1048,8 @@ Each defect needs two or more sections to see: every section's own review passed
 | ⭐  | Unique + literally-spelled key names enforced         | ❌ Binary BCD, N/A               | ⚠️ Last-wins on repeated BLS key    | ✅ §19 hard reject at both object levels, host + firmware in agreement 🚀        |
 | ⭐  | Integrity header located structurally                 | ❌ Binary BCD, N/A               | ❌ No checksum to locate            | ✅ §20 root-member locate, firmware and host agree byte-for-byte                 |
 
-> **After §1-§16:** Universe OS matches Windows 11 and Linux on structured entries, BootNext provenance, recovery, safe mode, previous-kernel rollback, menu UX (renderer §6 + indicators §7), offline tooling, loop prevention (ladder §3 + crash-tolerant decrement §5), health-gated mark-good, entry kinds, OS-visible loader vars, and first-install bootstrap.
-> **After §3 + §9 + §12 + §1 ⭐ rows:** Universe OS surpasses both with documented two-layer precedence, demote-not-drop UX, per-decision audit, schema+CRC store, and per-entry mutation audit.
+> **After §1-§16:** Universe-OS matches Windows 11 and Linux on structured entries, BootNext provenance, recovery, safe mode, previous-kernel rollback, menu UX (renderer §6 + indicators §7), offline tooling, loop prevention (ladder §3 + crash-tolerant decrement §5), health-gated mark-good, entry kinds, OS-visible loader vars, and first-install bootstrap.
+> **After §3 + §9 + §12 + §1 ⭐ rows:** Universe-OS surpasses both with documented two-layer precedence, demote-not-drop UX, per-decision audit, schema+CRC store, and per-entry mutation audit.
 
 ---
 

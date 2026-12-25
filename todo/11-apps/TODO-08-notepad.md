@@ -8,7 +8,7 @@ title: "TODO-08 -- Notepad"
 
 # TODO-08 -- Notepad
 
-> **Goal:** Ship `notepad.exe` -- Universe OS's primary text editor, covering the gap buffer
+> **Goal:** Ship `notepad.exe` -- Universe-OS's primary text editor, covering the gap buffer
 > text engine, full keyboard/mouse editing, file operations, Find & Replace, undo/redo, and
 > file associations for `.txt`, `.log`, `.ini`, and `.conf` files.
 
@@ -285,7 +285,7 @@ Notepad is developed in its own repository and proved on Windows. This section b
 ## OS Comparison
 
 
-| ⭐  | Feature                                              | 🪟 Win11                               | 🐧 Linux                        | 🚀 Universe OS                                                        |
+| ⭐  | Feature                                              | 🪟 Win11                               | 🐧 Linux                        | 🚀 Universe-OS                                                        |
 | --- | ---------------------------------------------------- | -------------------------------------- | ------------------------------- | --------------------------------------------------------------------- |
 | 💎  | Gap buffer O(1) insert/delete                        | ✅ Notepad (rope-based in modern; gap  | ✅ gedit / Kate (GtkTextBuffer) | ⬜ §1 -- `pmm_alloc_contiguous`, grow-by-doubling                     |
 | 💎  | TTF text rendering + blinking I-beam                 | ✅ Notepad (DirectWrite)               | ✅ gedit (Pango/Cairo)          | ⬜ §2 -- `ttf_draw_string()` per visible line                         |
@@ -296,7 +296,7 @@ Notepad is developed in its own repository and proved on Windows. This section b
 | 💎  | Find + Replace                                       | ✅ Notepad (with regex in Win11)       | ✅ gedit                        | ⬜ §4 -- + `§11`                                                      |
 | ⭐  | `.txt`, `.log`, `.ini`, `.conf`, `.md` all → Notepad | ✅ Notepad (`.txt`); `.ini` → Notepad; | ⚠️ `xdg-open` varies by distro  | ⬜ §5 -- 5× `file_assoc_set` calls, "Open with                        |
 
-Universe OS Notepad handles every plain-text file type the OS produces out-of-the-box -- including `.ini` config files and `.log` system logs -- with one consistent editor, no third-party plugin or format association needed.
+Universe-OS Notepad handles every plain-text file type the OS produces out-of-the-box -- including `.ini` config files and `.log` system logs -- with one consistent editor, no third-party plugin or format association needed.
 
 ---
 

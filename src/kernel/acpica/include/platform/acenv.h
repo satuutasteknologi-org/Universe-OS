@@ -361,7 +361,7 @@
 #elif defined(__ZEPHYR__)
 #include "aczephyr.h"
 
-/* LOCAL MODIFICATION (Universe OS) -- see src/libs/PROVENANCE.md.
+/* LOCAL MODIFICATION (Universe-OS) -- see src/libs/PROVENANCE.md.
  * Upstream has no branch for this kernel; one elif is the whole delta. */
 #elif defined(__UNIVERSE_OS__)
 #include "acuniverse.h"

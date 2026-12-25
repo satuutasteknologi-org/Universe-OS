@@ -1,4 +1,4 @@
-# run-qemu.ps1 - Launch Universe OS in QEMU on Windows
+# run-qemu.ps1 - Launch Universe-OS in QEMU on Windows
 #
 # Parameters:
 #   -Xres   Horizontal resolution (default: 1280)
@@ -130,7 +130,7 @@ if ($Smp -eq 0) {
     $Smp = if ($Accel -eq 'tcg') { 1 } else { 2 }
 }
 
-Write-Host "Launching Universe OS at ${Xres}x${Yres} (HiDPI scale=${Scale}x)..." -ForegroundColor Green
+Write-Host "Launching Universe-OS at ${Xres}x${Yres} (HiDPI scale=${Scale}x)..." -ForegroundColor Green
 Write-Host "  Accel:  $Accel" -ForegroundColor DarkGray
 Write-Host "  CPUs:   $Smp" -ForegroundColor DarkGray
 Write-Host "  Timer:  $TimerExpected" -ForegroundColor DarkGray

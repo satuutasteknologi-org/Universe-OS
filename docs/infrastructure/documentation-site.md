@@ -168,7 +168,7 @@ The roadmap for the site is [TODO-10](../../todo/00-infrastructure/TODO-10-docum
 
 ## How does this compare with Windows and Linux?
 
-The Linux kernel builds its documentation with Sphinx from `Documentation/` in the source tree, and dead references there are warnings rather than failures. Microsoft publishes Windows documentation on Microsoft Learn from separate repositories. Universe OS keeps docs beside the code like Linux, and additionally fails the build on dead links and stale facts.
+The Linux kernel builds its documentation with Sphinx from `Documentation/` in the source tree, and dead references there are warnings rather than failures. Microsoft publishes Windows documentation on Microsoft Learn from separate repositories. Universe-OS keeps docs beside the code like Linux, and additionally fails the build on dead links and stale facts.
 
 ## Privacy page
 

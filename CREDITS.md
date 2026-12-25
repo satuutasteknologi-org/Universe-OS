@@ -1,8 +1,8 @@
 # Credits and Third-Party Attribution
 
-Universe OS is licensed under the **GNU General Public License version 3 only** (GPL-3.0-only). See [LICENSE](LICENSE) for the full text.
+Universe-OS is licensed under the **GNU General Public License version 3 only** (GPL-3.0-only). See [LICENSE](LICENSE) for the full text.
 
-This file lists every third-party work redistributed in this repository or in a built Universe OS image, with its copyright holder, license, and upstream source. It exists to satisfy the attribution obligations of the permissive licenses below, which follow the **binary** as well as the source: a shipped disk image, ISO, or USB artifact must carry these notices, not just the source tree.
+This file lists every third-party work redistributed in this repository or in a built Universe-OS image, with its copyright holder, license, and upstream source. It exists to satisfy the attribution obligations of the permissive licenses below, which follow the **binary** as well as the source: a shipped disk image, ISO, or USB artifact must carry these notices, not just the source tree.
 
 Machine-readable provenance for the vendored code libraries (upstream commit, embedded version macro, vendoring commit) lives in [src/libs/PROVENANCE.md](src/libs/PROVENANCE.md). This file is the human-facing and redistribution-facing companion to it.
 
@@ -56,7 +56,7 @@ Redistributed under `resources/cursors/` (Xcursor files). The set is GNOME's Adw
 
 ## Original artwork
 
-The colour icon set (`resources/icons/src/`, rendered into `resources/icons/color/<size>/`) and the Universe OS logo (`resources/brand/logo.svg`) are original work, licensed under GPL-3.0-only with the rest of the repository. Until 2026-09-27 the colour icons were Icons8 assets under a paid license that forbids redistributing them as standalone files; those files are no longer used and are no longer present on `main`.
+The colour icon set (`resources/icons/src/`, rendered into `resources/icons/color/<size>/`) and the Universe-OS logo (`resources/brand/logo.svg`) are original work, licensed under GPL-3.0-only with the rest of the repository. Until 2026-09-27 the colour icons were Icons8 assets under a paid license that forbids redistributing them as standalone files; those files are no longer used and are no longer present on `main`.
 
 ## Ported source files (per-file inventory)
 
@@ -93,15 +93,15 @@ No EDK2 source is copied into this tree, so no attribution obligation attaches t
 
 ## Specifications and reference documents
 
-Universe OS implements behavior defined by external specifications. Implementing a published specification creates no license obligation, and no specification text is copied into this tree, but the specifications are acknowledged as the normative sources for the code that follows them: UEFI, ACPI, Intel SDM, PE/COFF, ELF, TCG TPM 2.0, PCIe, NVMe, AHCI, xHCI, SMBIOS, FAT32, and the relevant IETF RFCs.
+Universe-OS implements behavior defined by external specifications. Implementing a published specification creates no license obligation, and no specification text is copied into this tree, but the specifications are acknowledged as the normative sources for the code that follows them: UEFI, ACPI, Intel SDM, PE/COFF, ELF, TCG TPM 2.0, PCIe, NVMe, AHCI, xHCI, SMBIOS, FAT32, and the relevant IETF RFCs.
 
 ## Development tools
 
-Tools used to build or validate Universe OS are not redistributed with it and impose no attribution obligation on the shipped artifacts. They are acknowledged here as a matter of record: clang, ld.lld and llvm-addr2line (Apache-2.0 WITH LLVM-exception), NASM (BSD-2-Clause), QEMU (GPL-2.0), swtpm and libtpms (used only as a TPM test emulator, never linked or vendored), OVMF/EDK2 firmware used for testing (BSD-2-Clause-Patent), and axe-core 4.13.0 (MPL-2.0) with playwright-core 1.63.0 (Apache-2.0), which audit the docs site's accessibility in CI and are pinned by `scripts/site/a11y/package-lock.json`.
+Tools used to build or validate Universe-OS are not redistributed with it and impose no attribution obligation on the shipped artifacts. They are acknowledged here as a matter of record: clang, ld.lld and llvm-addr2line (Apache-2.0 WITH LLVM-exception), NASM (BSD-2-Clause), QEMU (GPL-2.0), swtpm and libtpms (used only as a TPM test emulator, never linked or vendored), OVMF/EDK2 firmware used for testing (BSD-2-Clause-Patent), and axe-core 4.13.0 (MPL-2.0) with playwright-core 1.63.0 (Apache-2.0), which audit the docs site's accessibility in CI and are pinned by `scripts/site/a11y/package-lock.json`.
 
 ### Vendored host tools
 
-Vendored under `tools/vendor/` and used only on the build host: to generate the website and documentation site (`scripts/site/build.py`), and to dispatch code reviews (`scripts/codex-dispatch.sh`). They are never linked into or shipped with an Universe OS image. Each directory keeps its upstream license file verbatim.
+Vendored under `tools/vendor/` and used only on the build host: to generate the website and documentation site (`scripts/site/build.py`), and to dispatch code reviews (`scripts/codex-dispatch.sh`). They are never linked into or shipped with an Universe-OS image. Each directory keeps its upstream license file verbatim.
 
 | Library | Copyright | License | Upstream |
 | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ Vendored under `tools/vendor/` and used only on the build host: to generate the 
 
 ### Reference VM capture runtime
 
-Downloaded on the build host, checked against the SHA-256 pinned in `scripts/inventory/runtime.json`, and installed only into the Windows 11 reference VM that the parity inventory is captured from (`scripts/inventory/ref-vm.ps1`). Neither is in the repository or shipped with an Universe OS image.
+Downloaded on the build host, checked against the SHA-256 pinned in `scripts/inventory/runtime.json`, and installed only into the Windows 11 reference VM that the parity inventory is captured from (`scripts/inventory/ref-vm.ps1`). Neither is in the repository or shipped with an Universe-OS image.
 
 | Library | Copyright | License | Upstream |
 | --- | --- | --- | --- |

@@ -87,8 +87,8 @@ _Static_assert(MBR_ENTRY_OFFSET + MBR_MAX_PARTITIONS * MBR_ENTRY_SIZE == MBR_SIG
 #define MBR_TYPE_HFS_PLUS     0xAF  /* macOS HFS+ */
 #define MBR_TYPE_SOLARIS      0xBF  /* Solaris / illumos */
 
-/* Universe OS */
-#define MBR_TYPE_IXFS         0xDA  /* IXFS (Universe OS native) */
+/* Universe-OS */
+#define MBR_TYPE_IXFS         0xDA  /* IXFS (Universe-OS native) */
 
 /* Exotic / special */
 #define MBR_TYPE_BEOS         0xEB  /* BeOS / Haiku */

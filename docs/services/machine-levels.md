@@ -3,7 +3,7 @@
 
 ## What is it?
 
-This is the plan for one system that suits a 1 GB board, an old PC, a virtual machine and a new desktop. Universe OS measures the machine and picks one of three levels: Light, Balanced or Full. A level changes what things cost, such as blur, animations, caches and background work. It never removes a program, a setting or a file type.
+This is the plan for one system that suits a 1 GB board, an old PC, a virtual machine and a new desktop. Universe-OS measures the machine and picks one of three levels: Light, Balanced or Full. A level changes what things cost, such as blur, animations, caches and background work. It never removes a program, a setting or a file type.
 
 ## How does it work?
 

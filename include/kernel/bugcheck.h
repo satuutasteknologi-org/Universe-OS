@@ -32,7 +32,7 @@ typedef uint32_t BUGCHECK_CODE;
 #define BUGCHECK_DRIVER_IRQL_NOT_LESS_OR_EQUAL   ((BUGCHECK_CODE)0x000000D1)
 #define BUGCHECK_MANUALLY_INITIATED_CRASH        ((BUGCHECK_CODE)0x000000E2)
 
-/* ---- Universe OS exclusive STOP codes (0xE0000000 range) -------------- */
+/* ---- Universe-OS exclusive STOP codes (0xE0000000 range) -------------- */
 
 #define BUGCHECK_IOS_BOOT_INIT_FAILED            ((BUGCHECK_CODE)0xE0000001)
 #define BUGCHECK_IOS_HEAP_CORRUPTION             ((BUGCHECK_CODE)0xE0000002)

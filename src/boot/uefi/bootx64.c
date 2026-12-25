@@ -1,5 +1,5 @@
 /* ============================================================================
- * bootx64.c -- Custom UEFI Boot Application for Universe OS
+ * bootx64.c -- Custom UEFI Boot Application for Universe-OS
  *
  * Entry point: efi_main(EFI_HANDLE, EFI_SYSTEM_TABLE*)
  * Compiled as a PE/COFF binary, placed at \EFI\BOOT\BOOTX64.EFI
@@ -193,7 +193,7 @@ static UINT8 *g_uki_modules_ptr;
 static UINTN  g_uki_modules_size;
 static UINT64 g_uki_modules_phys;
 
-/* Universe OS vendor GUID: {6F35D3A4-C0E6-4A82-B5D8-7C9D2E4F8A13}
+/* Universe-OS vendor GUID: {6F35D3A4-C0E6-4A82-B5D8-7C9D2E4F8A13}
  * Must match UNIVERSE_OS_VENDOR_GUID_INIT in include/kernel/uefi_vars.h. */
 EFI_GUID g_universe_os_guid = {
     0x6f35d3a4, 0xc0e6, 0x4a82,
@@ -1461,7 +1461,7 @@ static void nvram_write_boot_error(UINT32 code)
 
 /* BootError values must be a known BOOT_ERR_* code from efi.h.  Reject
  * anything else as untrusted input (a pre-OS UEFI app can write under
- * the public Universe OS GUID).  Keep this in sync with the registry
+ * the public Universe-OS GUID).  Keep this in sync with the registry
  * in efi.h: highest currently-defined code is BOOT_ERR_AB_METADATA (0x001C). */
 #define BOOT_ERR_REGISTRY_MAX 0x001C  /* highest BOOT_ERR_* in efi.h (BOOT_ERR_AB_METADATA) */
 /* Pin the duplicate to the actual highest efi.h code so a new BOOT_ERR_* that
@@ -2716,7 +2716,7 @@ static void boot_fatal_render_screen(UINT32 err_code, const char *title,
          * family rather than two unrelated failures. reserve_qr = 1: this
          * path DOES paint a QR immediately below. */
         truncated = bsod_render_compact(0x00, 0x33, 0x99, 1,
-                            "Universe OS could not start",
+                            "Universe-OS could not start",
                             code_line,
                             detail ? detail : "No further detail is available.",
                             action);
@@ -2901,7 +2901,7 @@ static __attribute__((noreturn)) void boot_fatal(UINT32 err_code,
         if (con->ClearScreen)
             con->ClearScreen(con);
 
-        efi_print(u"\r\n  Universe OS -- Boot Error\r\n\r\n");
+        efi_print(u"\r\n  Universe-OS -- Boot Error\r\n\r\n");
 
         /* Error code line -- 8 hex digits (UINT32 width matches the
          * boot_fatal/nvram/boot_info contract). */
@@ -5348,7 +5348,7 @@ static int bootloader_secureboot_active(void)
  * truncated Description (no NUL within max_desc_bytes) leaves
  * *out_known = 0 without dereferencing past the buffer. Same for an
  * over-long FilePathList. */
-/* The entry id an Universe OS Boot#### option carries in its OptionalData
+/* The entry id an Universe-OS Boot#### option carries in its OptionalData
  * ("IPOS" 0x01 then a kebab-case id), from `od_len` bytes at `od`. The same
  * bytes reach this image two ways: from the Boot#### variable BootCurrent
  * names, and as the loaded image's LoadOptions, which firmware sets to the
@@ -6917,7 +6917,7 @@ static void boot_menu_conout_list(const boot_entries_parse_result_t *parse,
                                   const boot_policy_decision_t *decision, int sb_active)
 {
     unsigned int visible = cand_count < BOOT_MENU_MAX_VISIBLE ? cand_count : BOOT_MENU_MAX_VISIBLE;
-    gST->ConOut->OutputString(gST->ConOut, u"\r\n=== Universe OS Boot Menu ===\r\n");
+    gST->ConOut->OutputString(gST->ConOut, u"\r\n=== Universe-OS Boot Menu ===\r\n");
     for (unsigned int i = 0; i < visible; i++) {
         const boot_entry_envelope_t *e = &parse->entries[cand_idx[i]];
         char ind[40];
@@ -6989,7 +6989,7 @@ static void boot_menu_render(const boot_entries_parse_result_t *parse,
             UINT32 ty = boot_menu_text_py(bsod_aa_TITLE, BSOD_AA_TITLE_ASCENT, BOOT_MENU_TITLE_Y,
                                           BOOT_MENU_LIST_Y0 - BOOT_MENU_TITLE_Y);
             if (ty != 0u)
-                bsod_aa_string(BOOT_MENU_COL_X, ty, "Universe OS Boot Menu",
+                bsod_aa_string(BOOT_MENU_COL_X, ty, "Universe-OS Boot Menu",
                                bsod_aa_TITLE, bsod_aa_TITLE_data, BSOD_AA_TITLE_ASCENT,
                                0xE0, 0xE0, 0xE0, 0x0A, 0x0A, 0x0A);
         }
@@ -8222,7 +8222,7 @@ static int smbios_format_uuid(const UINT8 src[16], char out[37]);
  * systemd-boot defines a set of UEFI variables under vendor GUID
  * 4a67b082-0a4c-41cf-b6c7-440b29bb8c4f that Linux user-mode tools
  * (bootctl, systemctl reboot --boot-loader-entry) read to query boot
- * loader state and write to override the next boot. Universe OS
+ * loader state and write to override the next boot. Universe-OS
  * publishes the same surface so those tools work unmodified.
  *
  * Reported by the loader (volatile BS+RT, set or cleared every boot; the
@@ -8243,7 +8243,7 @@ static int smbios_format_uuid(const UINT8 src[16], char out[37]);
  * LoaderFeatures bit positions follow the upstream
  * https://systemd.io/BOOT_LOADER_INTERFACE/ spec verbatim. Advertising
  * a bit means we implement the documented semantic; not advertising
- * means the capability is absent. Universe OS-specific extensions
+ * means the capability is absent. Universe-OS-specific extensions
  * (entry kinds, audit JSONL, health gate) live in a SEPARATE variable
  * `UniverseOSLoaderFeaturesExt` under our own vendor GUID so we
  * never lie about systemd-boot capability bits.
@@ -9943,7 +9943,7 @@ static __attribute__((noreturn)) void bpp_render_and_reset(
         /* The first console operation carries the heading and the cause
          * together, with no clear before it: if the console then stalls,
          * the watchdog's reset comes after the cause is on screen. */
-        static const char head[] = "\r\n  Universe OS -- Boot Protocol Mismatch: ";
+        static const char head[] = "\r\n  Universe-OS -- Boot Protocol Mismatch: ";
         CHAR16 first[sizeof head + sizeof why];
         UINTN i = 0, j = 0;
 
@@ -10124,7 +10124,7 @@ static __attribute__((noreturn)) void bpp_render_rollback_and_halt(
     if (!g_ebs_in_progress && gST && gST->ConOut) {
         efi_clear_screen();
         efi_print(u"\r\n");
-        efi_print(u"  Universe OS -- Anti-Rollback Refusal\r\n");
+        efi_print(u"  Universe-OS -- Anti-Rollback Refusal\r\n");
         efi_print(u"\r\n");
         efi_print(u"  Security-version downgrade refused:\r\n");
         efi_print(u"    image    = ");
@@ -17693,7 +17693,7 @@ static void esp_check_required_files(EFI_HANDLE part_handle)
  * answer.
  *
  * Same-disk BlackBox identity: a label-only "BLACKBOX" lookup is unsafe --
- * on a host with both an internal Universe OS disk and an installer USB,
+ * on a host with both an internal Universe-OS disk and an installer USB,
  * label-only lookup might hit the internal disk's stale role marker. Same-
  * disk binding pins BlackBox to the partition that shares a parent BlockIO
  * handle with the ESP. */

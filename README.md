@@ -6,7 +6,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/brand/wordmark-dark-bg.png">
     <source media="(prefers-color-scheme: light)" srcset="resources/brand/wordmark-light-bg.png">
-    <img alt="Universe OS" src="resources/brand/wordmark-light-bg.png" width="420">
+    <img alt="Universe-OS" src="resources/brand/wordmark-light-bg.png" width="420">
   </picture>
 </a>
 
@@ -34,7 +34,7 @@
 
 <br>
 
-<img src="resources/brand/desktop-preview.png" alt="The Universe OS desktop: a frosted-glass taskbar centred along the bottom edge, an open Start menu with pinned apps, and desktop icons for This PC and the Recycle Bin" width="860">
+<img src="resources/brand/desktop-preview.png" alt="The Universe-OS desktop: a frosted-glass taskbar centred along the bottom edge, an open Start menu with pinned apps, and desktop icons for This PC and the Recycle Bin" width="860">
 
 </div>
 
@@ -45,8 +45,9 @@
 
 ## Contents
 
-- [Why Universe OS](#why-universe-os)
+- [Why Universe-OS](#why-universe-os)
 - [Features](#features)
+- [Cross-platform support](#cross-platform-support)
 - [Quick start](#quick-start)
 - [Architecture](#architecture)
 - [Programs and SDK](#programs-and-sdk)
@@ -58,16 +59,17 @@
 - [Acknowledgements](#acknowledgements)
 - [License](#license)
 
-## Why Universe OS
+## Why Universe-OS
 
 *"It always seems impossible until it's done."* Nelson Mandela
 
 **The goal: one operating system that is better than Windows and Linux combined, and measured to prove it.** The [manifesto](docs/manifesto.md) says what that means.
 
-Everything is written from the ground up: a custom UEFI bootloader, a 64-bit SMP kernel, a compositing desktop, and everything in between. **Universe OS is a fork of [Impossible OS](https://github.com/rizonesoft/impossible-os) by Rizonesoft** (GPL-3.0-only); the Rust no_std network stack rewrite and the rebrand to Universe OS are ours, and the full history before the fork is preserved in the git log.
+Everything is written from the ground up: a custom UEFI bootloader, a 64-bit SMP kernel, a compositing desktop, and everything in between. **Universe-OS is a fork of [Impossible OS](https://github.com/rizonesoft/impossible-os) by Rizonesoft** (GPL-3.0-only); the Rust no_std network stack rewrite and the rebrand to Universe-OS are ours, and the full history before the fork is preserved in the git log.
 
 - **Windows 11 where it matters.** Win32 is the native API, paths look like `C:\Universe\System32\`, and the desktop follows Windows 11 closely, with a slightly frostier glass.
 - **Linux where it widens reach.** Linux binaries are planned through a compatibility layer, not a renamed POSIX API.
+- **macOS scoped honestly.** The machine path is the same x86-64 UEFI one (Intel Macs; Apple Silicon is ARM and out of scope), and macOS applications are out of scope: no Darwin compatibility layer exists or is planned.
 - **Bare metal first.** Virtual machines are for fast iteration. A feature is done when it works on real hardware.
 - **SMP from day one.** Per-CPU data, real locking and atomics everywhere, with no big kernel lock to remove later.
 
@@ -91,6 +93,22 @@ Legend: ✅ shipped · 🚧 in progress · 📋 planned
 | Win32 API surface | 🚧 | Native API through the SSDT, with `ntdll` and the Win32 subsystem on top. |
 | Windows 11 shell | 🚧 | Centered taskbar, Start menu and system icons redesigned in the [design system](docs/design/index.md). |
 | NTFS, TCP, USB | 📋 | Planned; each has its own roadmap file under [`todo/`](todo/TODO-00-INDEX.md). |
+
+## Cross-platform support
+
+Universe-OS is an operating system, not a layer on top of one, so "supporting Windows, macOS and Linux" means two separate things: which machines it boots on, and which applications it runs. Both are tracked here without inflation.
+
+| Surface | Status | Notes |
+| --- | :---: | --- |
+| x86-64 PCs that today run Windows or Linux | ✅ | One UEFI + GPT path on every such machine; verified in QEMU/OVMF and on real hardware. |
+| Intel Macs (x86-64 UEFI firmware) | 🚧 | Same boot path in principle; not yet verified on Apple hardware. Apple Silicon (ARM) has no x86-64 firmware path and is out of scope. |
+| Windows applications (Win32) | ✅ / 🚧 | Win32 is the native API (SSDT, `ntdll`, Win32 subsystem); see the Features table for the shipped surface. |
+| Linux applications | 📋 planned | A compatibility layer for Linux binaries, not a renamed POSIX API. |
+| macOS applications | ❌ not planned | No Darwin or Apple-framework compatibility layer exists or is on the roadmap. |
+| Build hosts: Linux and WSL2 | ✅ | Ubuntu/Debian, GitHub Actions and the committed `.devcontainer`; see the table under Quick start. |
+| Build hosts: macOS and native Windows | ❌ | Unsupported today; on Windows use WSL2. The toolchain contract lives in the [host bootstrap contract](docs/infrastructure/development-tooling.md#host-bootstrap-contract). |
+
+The distinction matters. Replacing Windows, macOS or Linux as the machine's operating system is the product itself; running each platform's applications is a per-surface engineering effort that the [roadmap](todo/TODO-00-INDEX.md) sequences in the open -- Win32 first because it is the native API, Linux binaries next through a compatibility layer, and macOS applications never, because faking them would be a claim the system cannot keep.
 
 ## Quick start
 
@@ -195,7 +213,7 @@ Memory flows from the physical page allocator through the page tables to `kmallo
   </picture>
 </a>
 
-Many of the programs of Universe OS are built beside it with [Universe SDK](https://github.com/rizonesoft/ImpossibleSDK), a small MIT-licensed C kit. They run on Windows first, and are imported here at a pinned commit when the OS can run them. The controls of Windows 11 come from the kit; the engines, drivers and every Windows function are built here. What a program needs of the OS becomes a section of the [roadmap](todo/10-platform-services/TODO-13-program-needs.md) by itself, and a change made to an imported program goes back to its repository as a pull request.
+Many of the programs of Universe-OS are built beside it with [Universe SDK](https://github.com/rizonesoft/ImpossibleSDK), a small MIT-licensed C kit. They run on Windows first, and are imported here at a pinned commit when the OS can run them. The controls of Windows 11 come from the kit; the engines, drivers and every Windows function are built here. What a program needs of the OS becomes a section of the [roadmap](todo/10-platform-services/TODO-13-program-needs.md) by itself, and a change made to an imported program goes back to its repository as a pull request.
 
 | Repository | What it is |
 | --- | --- |
@@ -206,7 +224,7 @@ Many of the programs of Universe OS are built beside it with [Universe SDK](http
 | [Impossible Wallpapers](https://github.com/rizonesoft/ImpossibleWallpapers) | Desktop backgrounds in pairs, for the day and for the night, to see at [satuutasteknologi-org.github.io/universe-os/wallpapers/](https://satuutasteknologi-org.github.io/universe-os/wallpapers/) |
 | [Impossible Sounds](https://github.com/rizonesoft/ImpossibleSounds) | Three sets of system sounds, to hear and to download at [satuutasteknologi-org.github.io/universe-os/sounds/](https://satuutasteknologi-org.github.io/universe-os/sounds/) |
 | [Impossible Fonts](https://github.com/rizonesoft/ImpossibleFonts) | The system fonts, with the widths that documents expect, to see at [satuutasteknologi-org.github.io/universe-os/fonts/](https://satuutasteknologi-org.github.io/universe-os/fonts/) |
-| [Impossible Iodine](https://github.com/rizonesoft/Iodine) | Every interface symbol of Universe OS, to search and to export at [satuutasteknologi-org.github.io/universe-os/iodine/](https://satuutasteknologi-org.github.io/universe-os/iodine/) |
+| [Impossible Iodine](https://github.com/rizonesoft/Iodine) | Every interface symbol of Universe-OS, to search and to export at [satuutasteknologi-org.github.io/universe-os/iodine/](https://satuutasteknologi-org.github.io/universe-os/iodine/) |
 | [Command](https://github.com/rizonesoft/Command) | Command line tools |
 | [Heliograph](https://github.com/rizonesoft/Heliograph) | Messages between the sessions that build all of this |
 
@@ -275,11 +293,11 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately 
 
 ## Acknowledgements
 
-Universe OS stands on excellent open source work, including [ACPICA](https://github.com/acpica/acpica), [Mbed TLS](https://github.com/Mbed-TLS/mbedtls), [LZ4](https://github.com/lz4/lz4), [miniz](https://github.com/richgel999/miniz), [cJSON](https://github.com/DaveGamble/cJSON), [Monocypher](https://monocypher.org), [stb](https://github.com/nothings/stb), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [Inter](https://rsms.me/inter/), [Selawik](https://github.com/microsoft/Selawik), [OVMF/EDK2](https://github.com/tianocore/edk2) and the [OSDev Wiki](https://wiki.osdev.org/). The full list with licenses is in [CREDITS.md](CREDITS.md).
+Universe-OS stands on excellent open source work, including [ACPICA](https://github.com/acpica/acpica), [Mbed TLS](https://github.com/Mbed-TLS/mbedtls), [LZ4](https://github.com/lz4/lz4), [miniz](https://github.com/richgel999/miniz), [cJSON](https://github.com/DaveGamble/cJSON), [Monocypher](https://monocypher.org), [stb](https://github.com/nothings/stb), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [Inter](https://rsms.me/inter/), [Selawik](https://github.com/microsoft/Selawik), [OVMF/EDK2](https://github.com/tianocore/edk2) and the [OSDev Wiki](https://wiki.osdev.org/). The full list with licenses is in [CREDITS.md](CREDITS.md).
 
 ## License
 
-Universe OS is licensed under **GPL-3.0-only**. See [LICENSE](LICENSE).
+Universe-OS is licensed under **GPL-3.0-only**. See [LICENSE](LICENSE).
 
 <div align="center">
 <sub>Made in the open by <a href="https://rizonetech.com">Rizonetech (Pty) Ltd</a> · <a href="https://satuutasteknologi-org.github.io/universe-os/">satuutasteknologi-org.github.io/universe-os</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=YKAQFQPPNJEZQ">Donate</a> · <a href="https://github.com/sponsors/rizonesoft">Sponsor</a></sub>

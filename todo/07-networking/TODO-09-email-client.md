@@ -266,7 +266,7 @@ Full-text search over local message cache (grep headers + body). `SEARCH <term>`
 ## OS Comparison
 
 
-| ⭐  | Feature                                   | 🪟 Win11                                                 | 🐧 Linux                                              | 🚀 Universe OS                                                     |
+| ⭐  | Feature                                   | 🪟 Win11                                                 | 🐧 Linux                                              | 🚀 Universe-OS                                                     |
 | --- | ----------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------ |
 | 💎  | Message parser                            | ✅ Windows Mail / Outlook: full                          | ✅ Thunderbird/Evolution: full MIME; `libmime` /      | ⬜ §1 -- hand-written MIME parser; `base64_decode` reused          |
 | 💎  | SMTP client                               | ✅ `System.Net.Mail.SmtpClient`; Outlook SMTP; full AUTH | ✅ `sendmail`/`postfix` + `libesmtp`; Thunderbird     | ⬜ §2 -- STARTTLS via Mbed TLS; QP                                 |
@@ -279,7 +279,7 @@ Full-text search over local message cache (grep headers + body). `SEARCH <term>`
 | 💎  | Contacts integration                      | ✅ Outlook/People app; Exchange GAL; vCard               | ✅ GNOME Contacts + Evolution integration;            | ⬜ §9 -- `contacts.json`; count-sorted autocomplete; batch harvest |
 | 💎  | Full-text search                          | ✅ Windows Search indexes mail; Outlook                  | ✅ Thunderbird search; `notmuch` / `mu`               | ⬜ §10 -- local header+body grep; IMAP `SEARCH`                    |
 
-> **After §1–§10:** Universe OS has a kernel-native email client rivalling Windows 11 Mail and Linux Thunderbird -- SMTP/POP3/IMAP with TLS, three-panel GUI, compose with attachments, IMAP IDLE push, contacts autocomplete, and full-text search. All built on the Mbed TLS and DNS infrastructure already in place, with zero external email library dependencies.
+> **After §1–§10:** Universe-OS has a kernel-native email client rivalling Windows 11 Mail and Linux Thunderbird -- SMTP/POP3/IMAP with TLS, three-panel GUI, compose with attachments, IMAP IDLE push, contacts autocomplete, and full-text search. All built on the Mbed TLS and DNS infrastructure already in place, with zero external email library dependencies.
 
 ## Verification
 

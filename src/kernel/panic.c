@@ -53,7 +53,7 @@
 
 /* --- Constants --- */
 
-/* Universe OS blue (same hue as Windows BSOD but richer) */
+/* Universe-OS blue (same hue as Windows BSOD but richer) */
 #define PANIC_BG_COLOR    0x00003380
 #define PANIC_FG_COLOR    0x00FFFFFF
 #define PANIC_DIM_COLOR   0x00A0B0D0
@@ -2818,7 +2818,7 @@ void panic_evidence_write_blackbox(void)
     const uint32_t cap = pages * 4096u;
     uint32_t pos = 0u;
 
-    pos = pe_put(b, pos, cap, "Universe OS -- Previous Crash Evidence\n");
+    pos = pe_put(b, pos, cap, "Universe-OS -- Previous Crash Evidence\n");
     pos = pe_put(b, pos, cap, "========================================\n");
     pos = pe_put(b, pos, cap, "stop:    0x");
     pos = pe_hex(b, pos, cap, e->bugcheck_code, 8);
@@ -3642,7 +3642,7 @@ static void panic_screen_impl(struct interrupt_frame *frame, uint64_t error_code
     }
 
     /* Title */
-    printk("    Your Universe OS ran into a problem and needs to restart.\n");
+    printk("    Your Universe-OS ran into a problem and needs to restart.\n");
     printk("    We're just collecting some error info, and then we'll restart for you.\n\n");
 
     /* Stop code */
@@ -3735,7 +3735,7 @@ static void panic_screen_impl(struct interrupt_frame *frame, uint64_t error_code
     /* === Version footer === */
     printk("\n");
     fb_set_color(PANIC_DIM_COLOR, PANIC_BG_COLOR);
-    printk("    Universe OS v%s (build %u, %s@%s)\n",
+    printk("    Universe-OS v%s (build %u, %s@%s)\n",
            (uint64_t)(uintptr_t)version_short(),
            (uint64_t)version_build_number(),
            (uint64_t)(uintptr_t)version_branch(),

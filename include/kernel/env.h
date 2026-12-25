@@ -82,7 +82,7 @@ struct task;
  * (env_searchpath.c) derives its trusted system/Windows search legs from these
  * compile-time constants -- NEVER from the caller-mutable %SYSTEMROOT% env var,
  * which NtSetEnvironmentVariable lets a process rewrite (a DLL-hijack vector if
- * it steered a trusted search leg). Universe OS roots at C:\Universe, not
+ * it steered a trusted search leg). Universe-OS roots at C:\Universe, not
  * C:\Windows (deliberate branding divergence). */
 #define ENV_SYSTEMROOT_DIR  "C:\\Universe"
 #define ENV_SYSTEM32_DIR    ENV_SYSTEMROOT_DIR "\\System32"

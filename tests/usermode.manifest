@@ -1,4 +1,4 @@
-# Universe OS user-mode test manifest
+# Universe-OS user-mode test manifest
 # =====================================
 #
 # Deployed by `make userland` to C:\tests\usermode.manifest.

@@ -481,14 +481,14 @@ Windows has BootStatusPolicy but error codes are opaque hex values without conte
 > **Regression risk:** LOW -- NVRAM writes are non-destructive (single variable). If NVRAM is full or read-only, write silently fails and boot continues.
 
 - [x] Define `BOOT_ERR_*` codes as `#define` constants in `efi.h` (20 codes 0x0000-0x0013 today: §1-§12 base failures plus §11 UKI/rollback and §15 ESP integrity adds; ceiling tracked by `BOOT_ERR_REGISTRY_MAX` in `bootx64.c`)
-- [x] On fatal error: `boot_fatal()` writes error code to UEFI NVRAM variable `BootError` (Universe OS vendor GUID, non-volatile + boot-service-access + runtime-access) via `nvram_write_boot_error()` helper -- serial `[CRIT]` line emitted FIRST so a slow / wedged firmware `SetVariable` cannot block the operator's diagnostic
+- [x] On fatal error: `boot_fatal()` writes error code to UEFI NVRAM variable `BootError` (Universe-OS vendor GUID, non-volatile + boot-service-access + runtime-access) via `nvram_write_boot_error()` helper -- serial `[CRIT]` line emitted FIRST so a slow / wedged firmware `SetVariable` cannot block the operator's diagnostic
 - [x] On successful boot: kernel clears `BootError` NVRAM variable in `boot_phase0()` after `uefi_vars_init()` succeeds -- clearing in the kernel (not bootloader) ensures a crash between EBS and Phase 0 preserves the error evidence
 - [x] At boot entry: `nvram_read_boot_error()` reads NVRAM -- if non-zero, logs `"[BOOT] Previous boot failed: code=0x"` + 8 hex on serial; reader validates attrs == NV|BS|RT, value <= `BOOT_ERR_REGISTRY_MAX`, and size == 4, repairing any malformed (oversized / undersized / wrong-attrs / out-of-registry) record via UEFI 2.10 7.2.1 delete-then-create so a pre-OS UEFI app cannot poison the channel
 - [x] Pass `boot_info.last_boot_error` to kernel -- field added to both bootloader struct (bootx64.c) and kernel header (boot_info.h) after `serial_baud`; kernel logs `"Previous boot failed: code=0x"` + 8 hex via klog in `boot_hw.c` (UINT32 contract uniform across serial / ConOut / klog / BSOD / QR URL)
 - [x] `boot_fatal()` includes the error code in on-screen display: 8-hex `"Error code: 0xNNNNNNNN"` line on the ConOut text fallback AND on the graphical BSOD subtitle AND in the QR-encoded recovery URL (`satuutasteknologi-org.github.io/universe-os/err/<8hex>`) -- all surfaces match the persisted UINT32
 - [x] Commit: `"review: TODO-03 §13 NVRAM persist -- serial-first ordering, BootError attr/registry repair, UINT32 width across all surfaces"` (d0a6c045)
 
-**Test checkpoint:** Delete `\boot\kernel.exe`, boot (gets error screen). Reboot normally with kernel restored. Serial shows `"Previous boot failed: code=0x00000003"`. Verify NVRAM variable is cleared on successful boot. Negative path: write a 1-byte BootError under the Universe OS GUID with non-canonical attrs from a UEFI shell, reboot -- bootloader logs `[WARN] NVRAM: BootError untrusted ... repairing`, deletes, recreates canonical zero record; kernel-side clear path then sees a well-formed record.
+**Test checkpoint:** Delete `\boot\kernel.exe`, boot (gets error screen). Reboot normally with kernel restored. Serial shows `"Previous boot failed: code=0x00000003"`. Verify NVRAM variable is cleared on successful boot. Negative path: write a 1-byte BootError under the Universe-OS GUID with non-canonical attrs from a UEFI shell, reboot -- bootloader logs `[WARN] NVRAM: BootError untrusted ... repairing`, deletes, recreates canonical zero record; kernel-side clear path then sees a well-formed record.
 
 > **Test runner:** `scripts\debug\kernel\run-boot-tests.bat` (SUITE=boot) | test_boot_info NVRAM error-code persist/clear assertions + manual reboot-after-failure fixture
 
@@ -651,12 +651,12 @@ The kernel must reject invalid `mbi` before copying `struct boot_info`. Validati
 The pre-§18 error screen used UEFI text console (`ConOut`) with white-on-blue text plus a QR code rendered directly to the framebuffer. §18 adds a full pixel-rendered graphical BSOD drawn to the GOP framebuffer: solid blue fill, large sad face icon, title text, error code, description, QR code, and URL text -- all independent of Boot Services. The ConOut text path remains the fallback when the framebuffer is headless, too small, or uses a BitMask pixel format.
 
 > [!TIP]
-> **Competitive advantage:** ChromeOS and Windows both render graphical error screens, but only at the OS level -- their UEFI-stage errors are plain text or invisible. Rendering a polished graphical error screen at the UEFI bootloader stage (before the OS loads) puts Universe OS ahead of both competitors for pre-kernel diagnostics.
+> **Competitive advantage:** ChromeOS and Windows both render graphical error screens, but only at the OS level -- their UEFI-stage errors are plain text or invisible. Rendering a polished graphical error screen at the UEFI bootloader stage (before the OS loads) puts Universe-OS ahead of both competitors for pre-kernel diagnostics.
 > **Regression risk:** LOW -- the text error screen via ConOut remains as fallback when GOP is unavailable. The graphical screen is additive.
 
 - [x] `bsod_render_graphical()` fills the entire GOP framebuffer with Windows 10 BSOD blue (`fb_pack_rgb(0x20, 0x67, 0xB2)`) via `bsod_fill_rect()`, then layers icon/text/QR/URL directly with `gFramebuffer[y * gFbPitch + x] = color` pixel writes -- no ConOut, no Boot Services. Lives in [src/boot/uefi/bootx64.c](../../src/boot/uefi/bootx64.c).
 - [x] `bsod_sad_face[16]` is a 16x16 pixel-art face (UINT16 per row, MSB-left) rendered at scale 4 (64x64) via `bsod_blit_sad_face()`. Centered at (fb_w/2 - 32, 60).
-- [x] Title "Universe OS could not start" rendered at scale 3 (24px tall) centered via `bsod_string_width()` + `bsod_blit_string()`. Uses an inline 8x8 bitmap font (`bsod_font[128][8]`) ported verbatim from `src/kernel/main/boot_halt.c` so the kernel halt screen and bootloader BSOD share the same typeface.
+- [x] Title "Universe-OS could not start" rendered at scale 3 (24px tall) centered via `bsod_string_width()` + `bsod_blit_string()`. Uses an inline 8x8 bitmap font (`bsod_font[128][8]`) ported verbatim from `src/kernel/main/boot_halt.c` so the kernel halt screen and bootloader BSOD share the same typeface.
 - [x] Error code line "Error 0xXXXX: <title>" rendered at scale 2 (16px tall), left-aligned at (80, 230). Hex nibbles computed inline from `err_code` via an `hex[]` table.
 - [x] Description text rendered via `bsod_blit_wrapped()` with word-wrap at space boundaries (max 80 chars per line, up to 3 lines). Followed by static recovery hint lines at scale 1: "What to try:", "- Check boot media is inserted", "- Verify \boot\kernel.exe exists", "- Scan the QR code for recovery help", "- Press any key to reboot".
 - [x] QR code in bottom-right: §18 inlines the S14 encoder (`qr_encode_data` + `qr_reed_solomon` + `qr_place_patterns` + `qr_place_data` + `qr_apply_mask_and_format` + `qr_render_to_fb`) so the QR position can reserve vertical space (`caption_reserve = BSOD_FONT_H + 6`) below it for the URL caption. This is a deliberate departure from calling `qr_render_error_url()` (which uses the old fixed 12-pixel bottom margin suitable for the QR-only path).
@@ -1074,7 +1074,7 @@ Section 25's review reached IXFS, the NT file path and the PMM through the batch
 
 ## OS Comparison
 
-| ⭐  | Feature                | 🪟 Win11                                        | 🐧 Linux                                 | 🚀 Universe OS                           |
+| ⭐  | Feature                | 🪟 Win11                                        | 🐧 Linux                                 | 🚀 Universe-OS                           |
 | --- | ---------------------- | ----------------------------------------------- | ---------------------------------------- | ---------------------------------------- |
 | 💎  | ELF bounds             | ✅ PE header + SizeOfImage check                | ✅ GRUB ELF phdr bounds                  | ✅ §1 phdr+seg+overlap+32M cap           |
 | 💎  | EBS retry              | ✅ bootmgr bounded retry loop                   | ✅ efi-stub retry on map stale           | ✅ §2 N=4 bounded + map refresh          |

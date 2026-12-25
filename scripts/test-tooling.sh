@@ -6928,7 +6928,7 @@ STUB
     # Case 17: a self-built MOK-dev shim carries no MS CA. Default ms-ca mode
     # must reject it, and SHIM_TRUST_MODE=mok-dev must verify it against MOK.cer
     # -- otherwise the one restoration path available today cannot pass.
-    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe OS Secure Boot Key")"
+    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe-OS Secure Boot Key")"
     if grep -q "shim/shimx64.efi present but no recognized MS UEFI CA generation" <<<"$SBS_OUT" \
        && grep -q "SHIM_TRUST_MODE=mok-dev" <<<"$SBS_OUT" \
        && grep -q "shim chain NOT COVERED" <<<"$SBS_OUT" \
@@ -6938,7 +6938,7 @@ STUB
         t_fail "secureboot_smoke: mokdev-in-msca-mode" "out: $(echo "$SBS_OUT" | tail -8)"
     fi
 
-    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev)"
+    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe-OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev)"
     if grep -q "MOK-dev shim/shimx64.efi verifies against keys/MOK.cer" <<<"$SBS_OUT" \
        && grep -q "MOK-dev shim/mmx64.efi verifies against keys/MOK.cer" <<<"$SBS_OUT" \
        && grep -q "shim chain COVERED" <<<"$SBS_OUT" \
@@ -6949,7 +6949,7 @@ STUB
     fi
 
     # Case 18: mok-dev mode where the shim does NOT verify against MOK.cer.
-    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev \
+    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe-OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev \
                         SBVERIFY_CERT_OK="BOOTX64.signed.efi BOOTX64.UKI.signed.efi")"
     if grep -q "MOK-dev shim/shimx64.efi carries no signature" <<<"$SBS_OUT" \
        && grep -q "build-shim.sh does not sign its output" <<<"$SBS_OUT" \
@@ -7021,7 +7021,7 @@ sec_no_notes = (
 )
 os_table_shipped = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Universe OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe-OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | done {SECT}1 (sample)     |\n"
 )
@@ -7070,7 +7070,7 @@ sec_full = (
 )
 os_table = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Universe OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe-OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | {chr(0x2705)} {SECT}1 (sample)     |\n"
 )
@@ -7115,7 +7115,7 @@ sec = (
 )
 os_table = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Universe OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe-OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | {chr(0x2705)} {SECT}1 (sample)     |\n"
 )
@@ -7161,7 +7161,7 @@ sec_full = (
 # Not-shipped marker (U+2B1C white square).
 os_table = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Universe OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe-OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | {chr(0x2B1C)} {SECT}1 (planned)    |\n"
 )

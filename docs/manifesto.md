@@ -1,4 +1,4 @@
-# The Universe OS manifesto
+# The Universe-OS manifesto
 
 **We are building one operating system that is better than Windows and Linux combined.** It should have the programs and ease of one, the openness and control of the other, and the faults of neither.
 
@@ -25,6 +25,6 @@ We measure it. Each claim is tested on the same machine against Windows 11 and L
 
 That comparison has not been run yet. It is planned as [the scoreboard](../todo/15-installer-release/TODO-04-release-qa.md#10-the-scoreboard-measured-beside-windows-11-and-linux), and its numbers will be linked from here.
 
-Published by the Universe OS project. Last reviewed: 23 December 2026.
+Published by the Universe-OS project. Last reviewed: 23 December 2026.
 
 *"It always seems impossible until it's done."*

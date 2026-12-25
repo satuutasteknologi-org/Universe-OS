@@ -15,7 +15,7 @@
  *   OS LAYER -- once a Boot#### is selected by firmware, this module picks
  *     the internal entry id from the parsed store. Win11's BCD merge and
  *     Linux's per-loader rules conflate these layers; documenting the
- *     split is where Universe OS earns its star.
+ *     split is where Universe-OS earns its star.
  *
  * The ladder priority (highest first):
  *   1. hotkey         -- operator pressed F8/F9 at the menu (input wiring

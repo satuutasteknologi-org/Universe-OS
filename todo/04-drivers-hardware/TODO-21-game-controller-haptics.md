@@ -123,7 +123,7 @@ title: "TODO-21 -- Game Controllers, HID Force Feedback & Haptics"
 
 ## OS Comparison
 
-| Priority  | Feature             | Windows         | Linux           | Universe OS |
+| Priority  | Feature             | Windows         | Linux           | Universe-OS |
 | --------- | ------------------- | --------------- | --------------- | ----------- |
 | Parity    | Gamepad HID         | HIDClass/XInput | hid/input/evdev | TODO-21     |
 | Parity    | Rumble              | XInput FF       | ff-memless      | TODO-21 §5  |

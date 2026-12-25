@@ -37,7 +37,7 @@
 #define Memory64ListStream          9
 #define UnloadedModuleListStream   14
 #define MiscInfoStream             15
-/* Universe OS extension stream (vendor range 0x8000+) */
+/* Universe-OS extension stream (vendor range 0x8000+) */
 #define UniverseOSInfoStream     0x8001
 
 /* ---- Processor architecture --------------------------------------------- */

@@ -1,4 +1,4 @@
-# Universe OS -- Implementation Plan
+# Universe-OS -- Implementation Plan
 
 The order to build every roadmap section in, from today to the release. Every numbered section of every TODO file appears in exactly one row.
 
@@ -2585,7 +2585,7 @@ GDI, the compositor, fonts, text and the controls sit on the desktop foundation 
 | [ ]  | `D08 T15 §24` | USER Multi-Monitor and Display                                          | none     |     6 |
 | [ ]  | `D08 T15 §25` | USER Shell Integration                                                  | none     |     7 |
 | [ ]  | `D08 T15 §26` | GDI/USER DirectX and DXGI Kernel Integration                            | none     |    11 |
-| [ ]  | `D08 T15 §27` | Universe OS Exclusive Graphics Extensions                               | none     |    14 |
+| [ ]  | `D08 T15 §27` | Universe-OS Exclusive Graphics Extensions                               | none     |    14 |
 | [ ]  | `D08 T16 §1`  | Dispatch split and guard rails                                          | none     |     3 |
 | [ ]  | `D08 T16 §2`  | NTSTATUS and user-buffer rules                                          | none     |     2 |
 | [ ]  | `D08 T16 §3`  | Static asserts, headers, and audits                                     | none     |     2 |
@@ -2762,7 +2762,7 @@ Audio, updates and packages, restore, accessibility, the Win32 PE loader and API
 | [ ]  | `D10 T09 §1`  | SDK C Headers                                                                                                          | none  |    15 |
 | [ ]  | `D10 T09 §2`  | SDK GUI Headers                                                                                                        | none  |    11 |
 | [ ]  | `D10 T09 §3`  | SDK Import Libraries                                                                                                   | none  |     9 |
-| [ ]  | `D10 T09 §4`  | Cross-Compile TCC for Universe OS                                                                                      | none  |    11 |
+| [ ]  | `D10 T09 §4`  | Cross-Compile TCC for Universe-OS                                                                                      | none  |    11 |
 | [ ]  | `D10 T09 §5`  | Install TCC on OS Disk Image                                                                                           | none  |    10 |
 | [ ]  | `D10 T09 §6`  | TCC Self-Hosting Tests                                                                                                 | none  |     9 |
 | [ ]  | `D10 T09 §7`  | TCC IxUI Integration                                                                                                   | none  |     7 |
@@ -2886,14 +2886,14 @@ The bundled applications are the proof that the platform beneath them is complet
 | [ ]  | `D11 T05 §10` | Recto Source Import and Provenance                 | none        |     6 |
 | [ ]  | `D11 T05 §11` | C++23 User-Mode Runtime                            | none        |     7 |
 | [ ]  | `D11 T05 §12` | Recto Platform Seam                                | third-party |     5 |
-| [ ]  | `D11 T05 §13` | Recto PDF Engine on Universe OS                    | third-party |     6 |
-| [ ]  | `D11 T05 §14` | Recto UI Backend on Universe OS Engines            | third-party |     7 |
-| [ ]  | `D11 T05 §15` | Recto App on Universe OS                           | third-party |     7 |
+| [ ]  | `D11 T05 §13` | Recto PDF Engine on Universe-OS                    | third-party |     6 |
+| [ ]  | `D11 T05 §14` | Recto UI Backend on Universe-OS Engines            | third-party |     7 |
+| [ ]  | `D11 T05 §15` | Recto App on Universe-OS                           | third-party |     7 |
 | [ ]  | `D11 T05 §16` | OCR Provider                                       | third-party |     5 |
 | [ ]  | `D11 T05 §17` | Convert and Organize Features                      | third-party |     5 |
 | [ ]  | `D11 T05 §18` | System Integration                                 | none        |     6 |
 | [ ]  | `D11 T05 §19` | Packaging and Updates                              | none        |     5 |
-| [ ]  | `D11 T05 §20` | Recto Conformance on Universe OS                   | none        |     4 |
+| [ ]  | `D11 T05 §20` | Recto Conformance on Universe-OS                   | none        |     4 |
 | [ ]  | `D11 T06 §9`  | Import Media Player                                | none        |     5 |
 | [ ]  | `D11 T06 §1`  | pl_mpeg Integration                                | none        |     2 |
 | [ ]  | `D11 T06 §2`  | YCbCr → RGB Conversion                             | none        |     2 |
@@ -3009,12 +3009,12 @@ The bundled applications are the proof that the platform beneath them is complet
 | [ ]  | `D11 T16 §1`  | Office Source Import and Provenance                | none        |     7 |
 | [ ]  | `D11 T16 §2`  | Office Boundary Check on Import                    | none        |     5 |
 | [ ]  | `D11 T16 §3`  | Office Build with the SDK Toolchain                | third-party |     5 |
-| [ ]  | `D11 T16 §4`  | Office App on Universe OS                          | third-party |     6 |
+| [ ]  | `D11 T16 §4`  | Office App on Universe-OS                          | third-party |     6 |
 | [ ]  | `D11 T16 §5`  | Office Conformance and Performance                 | none        |     4 |
 | [ ]  | `D11 T17 §1`  | Isotone Source Import and Provenance               | none        |     7 |
 | [ ]  | `D11 T17 §2`  | Isotone Boundary Check on Import                   | none        |     5 |
 | [ ]  | `D11 T17 §3`  | Isotone Build with the SDK Toolchain               | third-party |     5 |
-| [ ]  | `D11 T17 §4`  | Isotone App on Universe OS                         | third-party |     6 |
+| [ ]  | `D11 T17 §4`  | Isotone App on Universe-OS                         | third-party |     6 |
 | [ ]  | `D11 T17 §5`  | Isotone Canvas on the GPU Tier                     | third-party |     4 |
 | [ ]  | `D11 T17 §6`  | Isotone Conformance and Performance                | none        |     5 |
 
@@ -3092,8 +3092,8 @@ The kernel libraries, the process ABI, ntdll, the Win32 subsystem in user mode, 
 | [ ]  | `D12 T07 §13` | Tier 9 -- WinRT + DirectX + WinUI 3 / Windows App SDK Apps                  | none        |     5 |
 | [ ]  | `D11 T14 §2`  | Inkeys API Inventory                                                        | none        |     5 |
 | [ ]  | `D11 T14 §3`  | Inkeys Compatibility Probes                                                 | none        |     7 |
-| [ ]  | `D11 T14 §4`  | Inkeys Build for Universe OS                                                | third-party |     5 |
-| [ ]  | `D11 T14 §5`  | Inkeys App on Universe OS                                                   | none        |     7 |
+| [ ]  | `D11 T14 §4`  | Inkeys Build for Universe-OS                                                | third-party |     5 |
+| [ ]  | `D11 T14 §5`  | Inkeys App on Universe-OS                                                   | none        |     7 |
 | [ ]  | `D11 T14 §6`  | Inkeys Conformance and Performance                                          | none        |     4 |
 
 ### Phase 13 -- Tools and accessories

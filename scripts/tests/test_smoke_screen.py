@@ -68,7 +68,7 @@ def expect(name: str, data: bytes, ok: bool, needles: list[str] = NEEDLES) -> No
 
 
 stop = frame()
-draw(stop, 4, 14, "Your Universe OS ran into a problem and needs to restart.", FG)
+draw(stop, 4, 14, "Your Universe-OS ran into a problem and needs to restart.", FG)
 draw(stop, 4, 17, "Stop code:  KERNEL_PANIC", DIM)
 draw(stop, 4, 18, NEEDLES[0], FG)
 draw(stop, 4, 19, NEEDLES[1], DIM)

@@ -48,7 +48,7 @@ title: "TODO-04 -- Security Hardware & DMA Safety"
 | ⭐  |   7   | §7 Boot-time kernel integrity check -- SHA-256 + TPM PCR_Extend        | §6 (TPM command driver)                                             |  [ ]   |
 | ⭐  |   8   | §8 Intel CET shadow stacks -- `CR4.CET`, `MSR_IA32_U_CET`, syscall SSP | §4 (CR4 baseline set), §6 (entropy for canary)                      |  [ ]   |
 
-> §7 kernel integrity check and §8 CET are `⭐` exclusive: Windows 11 requires VBS + HVCI for kernel integrity; Linux requires CONFIG_CFI_CLANG or CONFIG_SHADOW_CALL_STACK. Universe OS implements both as first-class features in the base kernel -- no hypervisor required for integrity measurement, no compiler plugin required for CET.
+> §7 kernel integrity check and §8 CET are `⭐` exclusive: Windows 11 requires VBS + HVCI for kernel integrity; Linux requires CONFIG_CFI_CLANG or CONFIG_SHADOW_CALL_STACK. Universe-OS implements both as first-class features in the base kernel -- no hypervisor required for integrity measurement, no compiler plugin required for CET.
 
 ---
 
@@ -227,7 +227,7 @@ Enable Intel Control-flow Enforcement Technology for user mode. Set `CR4.CET` an
 ## OS Comparison
 
 
-| ⭐  | Feature                                                   | 🪟 Win11                                                    | 🐧 Linux                                                       | 🚀 Universe OS                                                                |
+| ⭐  | Feature                                                   | 🪟 Win11                                                    | 🐧 Linux                                                       | 🚀 Universe-OS                                                                |
 | --- | --------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | 💎  | Hardware RNG (`RDRAND`/`RDSEED`) + CSPRNG fallback        | ✅ `BCryptGenRandom`; CNG uses RDRAND; SP800-90A            | ✅ `arch_get_random_{long,seed}`; ChaCha20 DRNG in kernel      | ⬜ §2 -- `hwrng_read()`, 10× retry, ChaCha20 fallback,                        |
 | 💎  | IOMMU/VT-d DMA isolation -- default-deny policy           | ✅ VBS + IOMMU; Kernel DMA                                  | ✅ `intel_iommu=on`; 4-level page tables; default-deny         | ⬜ §4 -- DMAR/IVRS parse, 4-level IOMMU PT,                                   |
@@ -238,7 +238,7 @@ Enable Intel Control-flow Enforcement Technology for user mode. Set `CR4.CET` an
 | 💎  | SMEP + SMAP on all CPUs                                   | ✅ Enabled by Windows HAL on                                | ✅ `native_write_cr4`; enabled on all CPUs                     | ⬜ §1 -- `CR4` bit 20+21 on BSP                                               |
 | ⭐  | Kernel integrity via TPM PCR extend + baseline comparison | ✅ VBS/HVCI + Measured Boot; PCR                            | ✅ IMA (`ima_measure_file`); PCR[10] extend; `ima-policy`      | ⬜ §7 -- SHA-256 `.text`/`.rodata`, PCR[10] extend, UEFI                      |
 
-> **After §1–8:** Universe OS matches or exceeds Windows 11 and Linux on all hardware security primitives. Two features stand out as `⭐` exclusive: **CET** (§8) works without VBS -- Windows requires Virtualization Based Security for kernel-mode CET, Universe OS enables it natively in the base kernel; **kernel integrity** (§7) extends TPM PCR[10] directly from the kernel without a hypervisor measurement layer, matching Linux IMA but integrating the baseline comparison into the boot flow with a UEFI variable golden record rather than a separate `ima-policy` daemon.
+> **After §1–8:** Universe-OS matches or exceeds Windows 11 and Linux on all hardware security primitives. Two features stand out as `⭐` exclusive: **CET** (§8) works without VBS -- Windows requires Virtualization Based Security for kernel-mode CET, Universe-OS enables it natively in the base kernel; **kernel integrity** (§7) extends TPM PCR[10] directly from the kernel without a hypervisor measurement layer, matching Linux IMA but integrating the baseline comparison into the boot flow with a UEFI variable golden record rather than a separate `ima-policy` daemon.
 
 ## Verification
 

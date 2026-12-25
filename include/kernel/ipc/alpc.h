@@ -8,16 +8,16 @@
  *     Field names and constant values follow the Windows ALPC convention
  *     (winternl.h PORT_MESSAGE, MSDN ALPC reference) so code written
  *     against that naming reads naturally here. Binary wire layout is
- *     Universe OS native and matches the canonical Windows x64 widths
+ *     Universe-OS native and matches the canonical Windows x64 widths
  *     for the structurally shared types:
- *       - CLIENT_ID is the canonical 16-byte Universe OS type from
+ *       - CLIENT_ID is the canonical 16-byte Universe-OS type from
  *         `kernel/ob/teb.h` (two uint64_t: UniqueProcess, UniqueThread).
  *         Do NOT redefine it here.
  *       - SECURITY_IMPERSONATION_LEVEL is the canonical enum from
  *         `kernel/security/token.h`. Do NOT redefine it here.
  *       - PORT_MESSAGE is 40 bytes. Windows x64 PORT_MESSAGE is 48 bytes
  *         and uses unions at offsets 32..47 for ClientViewSize /
- *         section transfer metadata; Universe OS defers those 8
+ *         section transfer metadata; Universe-OS defers those 8
  *         bytes until the ALPC view-transfer work wires view transfers,
  *         at which point PORT_MESSAGE may grow or gain a trailing union.
  *     Consumers compile against THIS header, not Windows headers. A
@@ -150,7 +150,7 @@ _Static_assert(sizeof(SECURITY_QUALITY_OF_SERVICE) == 12,
 /* ---- ALPC_PORT_ATTRIBUTES ---------------------------------------------- */
 /*
  * Field names match MSDN ALPC_PORT_ATTRIBUTES. This is NOT a Windows x64
- * binary-compatible layout: the Universe OS CLIENT_ID width (see file
+ * binary-compatible layout: the Universe-OS CLIENT_ID width (see file
  * header) propagates here via the Flags/SecurityQos prefix. sizeof and
  * per-field offsets are locked below; any future extension must be
  * reflected in the asserts so consumers cannot silently disagree.
@@ -229,7 +229,7 @@ _Static_assert((ALPC_MSGFLG_REPLY_MESSAGE
  * Lock-free single-producer / multi-consumer ring buffer for async
  * message notifications. Windows maps this structure into the server's
  * address space so the consumer can check for incoming messages without
- * a syscall. Universe OS defines the on-the-wire layout now; the
+ * a syscall. Universe-OS defines the on-the-wire layout now; the
  * full shared-VA mapping path lives in (port sections), and's
  * IOCP bridge (io_completion_post) implements the kernel-side wake
  * while leaving actual message bodies on MessageQueue.

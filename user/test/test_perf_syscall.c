@@ -15,7 +15,7 @@
  *     Finer drift detection belongs to the baseline JSON.
  *
  * TSC -> ns conversion:
- *   - Ring 3 can read TSC directly (Universe OS leaves CR4.TSD=0).
+ *   - Ring 3 can read TSC directly (Universe-OS leaves CR4.TSD=0).
  *   - User mode has only `sys_uptime()` (1-second granularity) for
  *     wall-clock time. Calibrating TSC against sys_uptime would cost
  *     up to a full second of boot time -- disproportionate for a

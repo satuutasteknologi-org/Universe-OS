@@ -69,7 +69,7 @@ if [ ! -f "$KERNEL" ]; then
 fi
 
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}  Universe OS -- Size Report${NC}"
+echo -e "${CYAN}  Universe-OS -- Size Report${NC}"
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
 echo ""
 

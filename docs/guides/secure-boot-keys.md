@@ -1,7 +1,7 @@
 <!-- docs: covers=todo/01-boot-platform/TODO-02-uefi-hardening-secureboot.md sources=scripts/sign-efi.sh,scripts/secure-boot/build-shim.sh,scripts/test-secureboot-smoke.sh,src/boot/uefi/sbat.csv,src/boot/uefi/sbat.asm,include/boot/uki_cmdline_check.h,scripts/uki-pack.sh,include/boot/uki_payload_limits.h reviewed=2026-11-08 -->
 # Secure Boot Key Management
 
-This guide covers the Universe OS MOK (Machine Owner Key) pair used to sign
+This guide covers the Universe-OS MOK (Machine Owner Key) pair used to sign
 `BOOTX64.EFI` and the shim chain-load path for hardware Secure Boot compatibility.
 
 ---
@@ -86,7 +86,7 @@ unpinned. Both are described in the box above.
 # Generate RSA-2048 key + self-signed X.509 certificate (10-year validity)
 openssl req -new -x509 -newkey rsa:2048 -keyout keys/MOK.key \
   -out keys/MOK.cer -days 3650 -nodes \
-  -subj "/CN=Universe OS Secure Boot Key/"
+  -subj "/CN=Universe-OS Secure Boot Key/"
 
 # Convert to DER for UEFI enrollment tools
 openssl x509 -in keys/MOK.cer -out keys/MOK.der -outform DER
@@ -287,7 +287,7 @@ inventory, support diagnostics):
 
 ## Unified Kernel Image (UKI)
 
-Universe OS produces two installable artifacts in parallel: the
+Universe-OS produces two installable artifacts in parallel: the
 classic split path (`BOOTX64.EFI` + `\\kernel.exe` + `\\boot.conf`)
 and a Unified Kernel Image (`BOOTX64.UKI.efi`) per the
 [UAPI Group UKI specification](https://uapi-group.org/specifications/specs/unified_kernel_image/).

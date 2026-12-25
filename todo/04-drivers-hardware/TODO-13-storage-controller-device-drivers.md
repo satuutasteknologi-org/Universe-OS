@@ -220,7 +220,7 @@ Section 47 of `02-kernel-core/TODO-12` had five performance findings in a row on
 
 ## OS Comparison
 
-| Priority  | Feature               | Windows              | Linux          | Universe OS |
+| Priority  | Feature               | Windows              | Linux          | Universe-OS |
 | --------- | --------------------- | -------------------- | -------------- | ----------- |
 | Parity    | AHCI/SATA             | storahci             | libata/ahci    | TODO-13 §2  |
 | Parity    | SD/eMMC               | sdstor               | sdhci/mmc      | TODO-13 §5  |

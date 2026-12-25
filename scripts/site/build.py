@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and drift-check the Universe OS website and documentation site.
+"""Build and drift-check the Universe-OS website and documentation site.
 
 One generator owns every published surface, so no fact is maintained in two
 places by hand:

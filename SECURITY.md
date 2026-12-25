@@ -8,7 +8,7 @@
 | Older releases | ❌ No -- please upgrade to latest |
 
 > [!NOTE]
-> Universe OS is in active pre-release development. Only the latest `main`
+> Universe-OS is in active pre-release development. Only the latest `main`
 > branch is supported with security fixes.
 
 ---
@@ -29,7 +29,7 @@ Include as much detail as possible:
 
 ### What Counts as a Security Issue?
 
-Since Universe OS is a bare-metal operating system, security vulnerabilities include
+Since Universe-OS is a bare-metal operating system, security vulnerabilities include
 (but are not limited to):
 
 - **Bootloader bypass** -- circumventing Secure Boot or loading unsigned code

@@ -3,7 +3,7 @@
 
 ## What is it?
 
-IXFS is Universe OS's own filesystem and the one `C:` runs on. It uses 4 KiB blocks, extents, a redo journal for all metadata, a CRC32C checksum on every block and a copy-on-write block path (snapshots themselves are switched off until blocks carry an ownership model). This roadmap first makes the volume safe against a power cut, then grows the inode from 128 to 256 bytes (format version 4) so IXFS can carry what Windows programs expect from NTFS: alternate data streams, security descriptors, hard links, symbolic links, extended attributes and object IDs. The shipped format is version 3: the journal and the checksums.
+IXFS is Universe-OS's own filesystem and the one `C:` runs on. It uses 4 KiB blocks, extents, a redo journal for all metadata, a CRC32C checksum on every block and a copy-on-write block path (snapshots themselves are switched off until blocks carry an ownership model). This roadmap first makes the volume safe against a power cut, then grows the inode from 128 to 256 bytes (format version 4) so IXFS can carry what Windows programs expect from NTFS: alternate data streams, security descriptors, hard links, symbolic links, extended attributes and object IDs. The shipped format is version 3: the journal and the checksums.
 
 ## How does it work?
 

@@ -401,7 +401,7 @@ Modern Windows 11 apps (WinUI 3, Windows App SDK, and the .NET / C++ apps built 
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                                            | 🐧 Linux                                     | 🚀 Universe OS                                                                  |
+| ⭐  | Feature                                        | 🪟 Win11                                            | 🐧 Linux                                     | 🚀 Universe-OS                                                                  |
 | --- | ---------------------------------------------- | --------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
 | ⭐  | Win32 API coverage tracker                     | ✅ MSDN + Windows App Compat                        | ✅ Wine AppDB; ReactOS compat table          | ⬜ §1 -- per-function status in `win32-compat.md`; `compat-scan.sh`             |
 | ⭐  | `compat_stub` shmem counter + live report tool | ✅ ETW provider; `win32u!NtUser*` logging; AppVerif | ✅ Wine `WINEDEBUG=+relay`; strace           | ⬜ §1 -- shmem counter map; `win32compat report`                                |
@@ -413,7 +413,7 @@ Modern Windows 11 apps (WinUI 3, Windows App SDK, and the .NET / C++ apps built 
 | ⭐  | CI compat gate with % score in sysinfo         | ❌ Not applicable                                   | ✅ ReactOS TestBot; Wine CI                  | ⬜ §12 -- `make compat-check`; score in `HKLM\SYSTEM\Win32Compat\Score`         |
 | 💎  | Runs WinUI 3 / Windows App SDK apps            | ✅ Native                                           | ❌ Wine: no WinRT / DComp                    | ⬜ §13 -- Tier 9; four platform prerequisites inventoried with owner candidates |
 
-Universe OS's `⭐` advantage over Wine/ReactOS: the compat tracking is **kernel-native** (stub counters in shmem, score in Registry, visible in System Information), the bring-up ladder is **prescriptive** (explicit gate conditions tied to TODO numbers), and the stub log analysis **automatically updates the compat matrix** -- closing the loop between running a binary and knowing exactly what to implement next.
+Universe-OS's `⭐` advantage over Wine/ReactOS: the compat tracking is **kernel-native** (stub counters in shmem, score in Registry, visible in System Information), the bring-up ladder is **prescriptive** (explicit gate conditions tied to TODO numbers), and the stub log analysis **automatically updates the compat matrix** -- closing the loop between running a binary and knowing exactly what to implement next.
 
 ---
 

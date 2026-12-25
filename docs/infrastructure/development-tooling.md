@@ -1,7 +1,7 @@
 <!-- docs: covers=todo/00-infrastructure/TODO-01-developer-tooling-stack.md sources=scripts/build.sh,scripts/hooks/heavy.sh,scripts/setup.sh,scripts/ci/check-compile-cache.py,scripts/ci/check-pinned-image.py,scripts/ci/toolchain.sh,scripts/ci/toolchain-packages.txt,scripts/ci/image/Dockerfile,scripts/ci-container.sh,tools/fuzz/run.sh,ruff.toml,scripts/release-flavor-check.py,scripts/static-analysis.sh,scripts/gen-compile-db.py,scripts/hooks/static-analysis-gate.sh,scripts/test.sh,scripts/lint.sh,scripts/debug.sh,scripts/run-qemu.sh reviewed=2026-11-27 -->
 # Development Tooling & Automation
 
-> Complete build system, test framework, asset pipeline, and development utilities for Universe OS.
+> Complete build system, test framework, asset pipeline, and development utilities for Universe-OS.
 
 This page is the canonical reference for the repo-local developer tooling contract. `README.md` and `CLAUDE.md` link here instead of restating setup commands. Roadmap ownership for this contract lives in the [Developer Tooling Stack TODO](../../todo/00-infrastructure/TODO-01-developer-tooling-stack.md) (file-path link; section anchors inside that TODO may renumber as the plan evolves).
 
@@ -298,7 +298,7 @@ scripts/debug/
 
 ## Overview
 
-Universe OS uses a single-script build system (`bash scripts/build.sh`) that wraps a Makefile-based pipeline. The toolchain is Clang-19/LLD-19 targeting `x86_64-elf` in freestanding mode. The development environment includes incremental builds with parallel compilation, automated QEMU testing, a kernel unit test framework, an asset pipeline with validation, and code intelligence via clangd (LSP).
+Universe-OS uses a single-script build system (`bash scripts/build.sh`) that wraps a Makefile-based pipeline. The toolchain is Clang-19/LLD-19 targeting `x86_64-elf` in freestanding mode. The development environment includes incremental builds with parallel compilation, automated QEMU testing, a kernel unit test framework, an asset pipeline with validation, and code intelligence via clangd (LSP).
 
 ```mermaid
 graph TD
@@ -561,7 +561,7 @@ Version is auto-generated using CalVer: `YY.M.D` (e.g., `26.3.17`).
 | `BUILD_VERSION`   | CalVer from build date            | `26.3.17`              |
 
 **Where version appears:**
-- Boot log first line: `Universe OS v26.3.17 (build 809, main@d1016ab, ...)`
+- Boot log first line: `Universe-OS v26.3.17 (build 809, main@d1016ab, ...)`
 - Shell `ver` command: same format
 - BSOD crash screen: version footer in dim color
 
@@ -1376,7 +1376,7 @@ The MCP SDK is OPTIONAL per [`scripts/setup-deps.sh`](../../scripts/setup-deps.s
 
 ## OS Comparison
 
-| Feature                        | 🪟 Windows 11 (WDK/VS)       | 🐧 Linux Kernel                 | 🚀 Universe OS                                           |
+| Feature                        | 🪟 Windows 11 (WDK/VS)       | 🐧 Linux Kernel                 | 🚀 Universe-OS                                           |
 | ------------------------------ | --------------------------- | ------------------------------- | ---------------------------------------------------------- |
 | Build system                   | ✅ MSBuild / WDK            | ✅ Kbuild (make)                 | ✅ Make + `scripts/build.sh` wrapper                        |
 | Incremental builds             | ✅ MSBuild deps             | ✅ `.d` dependency files          | ✅ `-MMD -MP` + `.d` includes                               |

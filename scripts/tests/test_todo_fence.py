@@ -108,7 +108,7 @@ FIXTURE = "\n".join([
     "",
     "## OS Comparison",
     "",
-    "| S | Feature | Win11 | Linux | Universe OS |",
+    "| S | Feature | Win11 | Linux | Universe-OS |",
     "| - | - | - | - | - |",
     "| x | " + S + "1 real section | n/a | n/a | done |",
     "",
@@ -538,7 +538,7 @@ def test_orphan_check():
         # `is_h2` boundary test, so every line of every TODO file paid a full
         # `exec_module` of the 413-line tracker: this check took 133.7s over
         # the 281-file corpus, `scripts/lint.sh` went 22s -> 148s, and CI's
-        # 25-minute `Build Universe OS` job was cancelled on 16 of 30 runs
+        # 25-minute `Build Universe-OS` job was cancelled on 16 of 30 runs
         # with no green build for ~18h. The assertion is STRUCTURAL, not a
         # wall-clock bound -- a timing threshold on a shared runner measures
         # the box, this measures the defect.

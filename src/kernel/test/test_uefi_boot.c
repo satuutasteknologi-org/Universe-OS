@@ -57,7 +57,7 @@ static void test_uefi_var_get_secureboot(void)
 
 static void test_uefi_var_u32_roundtrip(void)
 {
-    /* Use the Universe OS vendor GUID to avoid touching firmware variables */
+    /* Use the Universe-OS vendor GUID to avoid touching firmware variables */
     static const uint16_t test_name[] = {
         'T','e','s','t','V','a','r','3','2', 0
     };
@@ -1695,7 +1695,7 @@ static void test_loader_readback_selected_classify(void)
 
 static void test_loader_readback_info_classify(void)
 {
-    static const uint16_t info[] = u"Universe OS bootloader 1.0";
+    static const uint16_t info[] = u"Universe-OS bootloader 1.0";
     static const uint16_t empty[] = { 0 };
     unsigned int ok = 0;
 

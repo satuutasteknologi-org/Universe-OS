@@ -49,7 +49,7 @@ It cannot be used yet.
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 includes the OpenSSH client (`ssh`, `scp`, `sftp`, `ssh-agent`) and a built-in SMB client with network discovery; its built-in `ftp.exe` has no TLS support. Linux distributions use OpenSSH, `lftp` or `curl` for FTP, and Samba or the kernel's CIFS client for shares. Universe OS plans a smaller SSH that supports only one modern algorithm set, which covers current OpenSSH servers and keeps the security-critical code small, on crypto the kernel already ships.
+Windows 11 includes the OpenSSH client (`ssh`, `scp`, `sftp`, `ssh-agent`) and a built-in SMB client with network discovery; its built-in `ftp.exe` has no TLS support. Linux distributions use OpenSSH, `lftp` or `curl` for FTP, and Samba or the kernel's CIFS client for shares. Universe-OS plans a smaller SSH that supports only one modern algorithm set, which covers current OpenSSH servers and keeps the security-critical code small, on crypto the kernel already ships.
 
 ## See also
 

@@ -5,7 +5,7 @@
  * how to apply them via the VENDOR's update path (Lenovo Vantage, Dell
  * Command Update, fwupd from a Linux live USB, BIOS Setup, etc.).
  *
- * Universe OS does NOT call UpdateCapsule(), does NOT write the
+ * Universe-OS does NOT call UpdateCapsule(), does NOT write the
  * OsIndications capsule bit, does NOT stage capsule images on the ESP, and
  * does NOT trigger reboot-and-flash.  This is a deliberate "advisory only"
  * scope decision: write enforcement (compile-time _Static_assert sentinel

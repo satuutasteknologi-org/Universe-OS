@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# lint.sh -- Code style linter for Universe OS
+# lint.sh -- Code style linter for Universe-OS
 #
 # Checks all C source and header files against the project's coding standards.
 # Uses grep and awk for pattern matching (no external dependencies).
@@ -174,7 +174,7 @@ for line in sys.stdin:
 case "${1:-}" in
     -h|--help)
         cat <<'EOF'
-Universe OS -- code style linter
+Universe-OS -- code style linter
 
 Usage:
   bash scripts/lint.sh                    Lint full repo (default scope)
@@ -278,7 +278,7 @@ if [ ${#FILES[@]} -eq 0 ]; then
 fi
 
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}  Universe OS -- Code Style Linter${NC}"
+echo -e "${CYAN}  Universe-OS -- Code Style Linter${NC}"
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
 echo -e "  ${DIM}Checking ${#FILES[@]} files...${NC}"
 echo ""
@@ -2616,7 +2616,7 @@ fi
 # ============================================================================
 # Check 27: OS Comparison last-column cells stay claims, not paragraphs
 # ============================================================================
-# The `Universe OS` column had grown to 219 display columns in its worst cell,
+# The `Universe-OS` column had grown to 219 display columns in its worst cell,
 # dragging whole rows past 400 -- unreadable in the raw source these files are
 # actually read in. All 223 tables were repaired to <= 80 on 2026-08-08.
 #
@@ -2655,7 +2655,7 @@ for rel in files:
         continue
     for s0, e0 in m._find_tables(lines):
         rows = [m._split_row(l) for l in lines[s0:e0]]
-        if "Universe OS" not in " ".join(rows[0]):
+        if "Universe-OS" not in " ".join(rows[0]):
             continue
         n = len(rows[0])
         for i, row in enumerate(rows):

@@ -8,7 +8,7 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 # TODO-13 -- What Programs Need of This OS
 
-> **Goal:** Whatever a program built beside this repository needs of Universe OS, a Windows function, an engine or a service, is a section here or in the file that owns it, from the day it is declared.
+> **Goal:** Whatever a program built beside this repository needs of Universe-OS, a Windows function, an engine or a service, is a section here or in the file that owns it, from the day it is declared.
 
 > [!NOTE]
 > **Grows by itself.** `python3 scripts/imports.py --needs` names what no section answers, and `--file-needs` writes a section here for it: its items, its row below, its place in the plan and its row in `todo/imports.json`. Lint Check 42 warns on unanswered needs without blocking commits, while the scheduled `scripts/imports_needs_job.py` timer (`universe-os-needs.timer`) automatically files SDK needs under the push lock (run `--file-needs` manually for application needs). The program never waits for it. A section may be answered in the file that owns the subject instead: the line `**Need:** <id>` and the ledger row then point there.
@@ -181,7 +181,7 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-Universe SDK gets a GPU tier after Desktop (the approved design `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`). Its `abi/tiers.json` lists the Direct3D 11 and DXGI functions, the names looked up at run time (`resolved`) and the COM methods by interface (`methods`) that a program may use. `abi/tiers.json` does not list the tier yet; its number and exact lists are set by two workloads, Recto's page tiles and a layered canvas sample shaped like Isotone's, and they are shared with what Inkeys needs (`11-apps/TODO-14-inkeys.md` §3 and §5, `12-user-platform-sdk/TODO-07-win32-compat-matrix.md` §13). Programs never touch `d3d11.dll` or `dxgi.dll` directly: the SDK's `gpu` part loads them at run time with `LoadLibraryW` and `GetProcAddress`, so a program still starts on a system that lacks them. This section makes Universe OS provide the listed functions and names, and nothing the list does not hold. Universe OS implements the listed calls and never edits the list.
+Universe SDK gets a GPU tier after Desktop (the approved design `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`). Its `abi/tiers.json` lists the Direct3D 11 and DXGI functions, the names looked up at run time (`resolved`) and the COM methods by interface (`methods`) that a program may use. `abi/tiers.json` does not list the tier yet; its number and exact lists are set by two workloads, Recto's page tiles and a layered canvas sample shaped like Isotone's, and they are shared with what Inkeys needs (`11-apps/TODO-14-inkeys.md` §3 and §5, `12-user-platform-sdk/TODO-07-win32-compat-matrix.md` §13). Programs never touch `d3d11.dll` or `dxgi.dll` directly: the SDK's `gpu` part loads them at run time with `LoadLibraryW` and `GetProcAddress`, so a program still starts on a system that lacks them. This section makes Universe-OS provide the listed functions and names, and nothing the list does not hold. Universe-OS implements the listed calls and never edits the list.
 
 - [ ] Name what each stands on (the software rasterizer below, the window surface of `08-graphics-ui/TODO-14`, a GPU driver once one exists), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] Each listed function of `d3d11.dll` and `dxgi.dll` acts as on Windows, whichever section builds it, so `LoadLibraryW` finds both and `GetProcAddress` resolves every name of the tier's `resolved` record
@@ -203,7 +203,7 @@ Universe SDK gets a GPU tier after Desktop (the approved design `universe-sdk` `
 
 **Design:** n/a -- COM methods, they draw nothing
 
-The `methods` record of the GPU tier lists COM interface methods by interface: device and device context, swap chain, buffers, textures, views, compiled shaders and the draw calls. A COM method is an indirect call that names nothing in an import table, so the list is the only place Universe OS can learn what to implement. The SDK's `gpu` part reaches Direct3D only through a generated header that declares the listed methods and no others.
+The `methods` record of the GPU tier lists COM interface methods by interface: device and device context, swap chain, buffers, textures, views, compiled shaders and the draw calls. A COM method is an indirect call that names nothing in an import table, so the list is the only place Universe-OS can learn what to implement. The SDK's `gpu` part reaches Direct3D only through a generated header that declares the listed methods and no others.
 
 - [ ] Each listed method of each listed interface acts as on Windows through its COM virtual table, whichever section builds it; an interface method that is not listed is not built for this tier
 - [ ] Shaders arrive compiled at build time in the bytecode format the tier fixes; the software rasterizer of §7 runs that bytecode, and a program never needs a shader compiler on this OS
@@ -536,7 +536,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 ## OS Comparison
 
-| ⭐  | Feature                      | 🪟 Win11  | 🐧 Linux | 🚀 Universe OS      |
+| ⭐  | Feature                      | 🪟 Win11  | 🐧 Linux | 🚀 Universe-OS      |
 | --- | ---------------------------- | --------- | -------- | ------------------- |
 | 💎  | Win32 functions for programs | ✅ Native | ⚠️ Wine  | ⬜ Planned -- §1-§9 |
 | ⭐  | Every program's needs listed | ❌        | ❌       | ⬜ Planned -- §1-§9 |

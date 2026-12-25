@@ -4,7 +4,7 @@
   "entries": [
     {
       "id": "slot-a-normal",
-      "title": "Universe OS (Slot A)",
+      "title": "Universe-OS (Slot A)",
       "kind": "split",
       "flags": [
         "active"
@@ -20,7 +20,7 @@
     },
     {
       "id": "slot-b-normal",
-      "title": "Universe OS (Slot B)",
+      "title": "Universe-OS (Slot B)",
       "kind": "split",
       "flags": [
         "active"

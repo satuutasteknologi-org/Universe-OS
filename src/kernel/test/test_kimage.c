@@ -65,7 +65,7 @@ static void test_kimage_lifetime_gate(void)
 static void test_kimage_field_roundtrip(void)
 {
     /* full_path = "C:\Universe\System32\kernel.exe" (33 chars, NUL-terminated
-     * by the literal); name = "kernel.exe" (10); signer = "Universe OS" (13). */
+     * by the literal); name = "kernel.exe" (10); signer = "Universe-OS" (13). */
     kimage_entry_t e = {
         .base = 0x1000,
         .size = 0x2000,
@@ -93,7 +93,7 @@ static void test_kimage_field_roundtrip(void)
         .full_path_len = 33,
         .name = "kernel.exe",
         .name_len = 10,
-        .signer = "Universe OS",
+        .signer = "Universe-OS",
     };
 
     /* Runtime confirmation of the pinned ABI (the _Static_assert is compile

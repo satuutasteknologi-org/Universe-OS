@@ -59,7 +59,7 @@ title: "TODO-01 -- Developer Tooling Stack"
 - GitHub Actions workflows aligned with the local script contract instead of duplicating behavior ad hoc.
 - Legacy docs and runner surfaces stop advertising obsolete `make test`, `run-tests.sh`, or ISO-only flows once the canonical contract is enforced.
 - Host-side tooling regression checks catch broken wrapper behavior before a developer or reviewer trips over it.
-- An operator-facing "tooling doctor" flow gives Universe OS a cleaner bootstrap and diagnostics story than typical OS hobby repos.
+- An operator-facing "tooling doctor" flow gives Universe-OS a cleaner bootstrap and diagnostics story than typical OS hobby repos.
 
 ## Implementation Order
 
@@ -86,7 +86,7 @@ title: "TODO-01 -- Developer Tooling Stack"
 | 💎  |  19   | Raw `make all` builds the whole graph                    | §3, §13        |  [x]   |
 
 > 💎 = parity work: Windows and Linux projects both rely on stable setup/build/test/CI contracts.
-> ⭐ = exclusive work: Universe OS can provide a single operator-facing developer workflow with self-diagnosis instead of scattered scripts and tribal knowledge.
+> ⭐ = exclusive work: Universe-OS can provide a single operator-facing developer workflow with self-diagnosis instead of scattered scripts and tribal knowledge.
 
 ---
 
@@ -659,7 +659,7 @@ One libFuzzer target and a checked-in seed corpus per parser, built from the ker
 
 ## OS Comparison
 
-| ⭐  | Feature                       | 🪟 Win11 projects         | 🐧 Linux projects           | 🚀 Universe OS                                                                   |
+| ⭐  | Feature                       | 🪟 Win11 projects         | 🐧 Linux projects           | 🚀 Universe-OS                                                                   |
 | --- | ----------------------------- | ------------------------- | --------------------------- | -------------------------------------------------------------------------------- |
 | 💎  | Bootstrap script              | ⚠️ WDK/HLK heavy setup    | ⚠️ Distro docs + scripts    | ✅ §1 -- setup.sh + --verify sentinel                                            |
 | 💎  | Reproducible host profiles    | ⚠️ EWDK/Dev Box or VMs    | ✅ Devcontainers common     | ✅ §2 matrix + .devcontainer + shim procedure                                    |
@@ -675,7 +675,7 @@ One libFuzzer target and a checked-in seed corpus per parser, built from the ker
 | 💎  | Min tool-version floors       | ⚠️ Build-time checks      | ✅ changes.rst + build gate | ✅ §12 -- --verify fails closed on below-floor required tools; drift-guarded     |
 | ⭐  | Defect-finding tools in-tree  | ⚠️ Driver Verifier, SDV   | ✅ KASAN, UBSAN, syzkaller  | ⚠️ §14/§16 -- 8 host fuzzers, trap UBSan, clang-tidy, ruff; no KASAN-class yet   |
 
-> **After §1-§6:** Universe OS reaches the same baseline as well-run Windows and Linux projects for setup, reproducible environments, wrappers, hooks, and CI policy.
+> **After §1-§6:** Universe-OS reaches the same baseline as well-run Windows and Linux projects for setup, reproducible environments, wrappers, hooks, and CI policy.
 > **After §7-§12:** the repo pulls ahead of either baseline with a first-class operator doctor, drift-guarded cross-references and section-refs, boot assertions that cannot silently regress when a contributor edits a printf, and a hard required-tool version-floor gate that fails closed before the build.
 
 ## Unit Tests

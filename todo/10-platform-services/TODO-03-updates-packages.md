@@ -8,7 +8,7 @@ title: "TODO-03 -- System Updates & IPKG Package Manager"
 
 # TODO-03 -- System Updates & IPKG Package Manager
 
-> **Goal:** Make Universe OS self-maintaining -- deliver the update check/download/verify/apply pipeline and the IPKG package format with installer, uninstaller, and `appwiz.cpl` list. After this TODO the OS can update itself and users can install third-party apps without manual file copying.
+> **Goal:** Make Universe-OS self-maintaining -- deliver the update check/download/verify/apply pipeline and the IPKG package format with installer, uninstaller, and `appwiz.cpl` list. After this TODO the OS can update itself and users can install third-party apps without manual file copying.
 
 > [!IMPORTANT]
 > **Already exists**: `zip_open/extract/list/add_file()` from TODO-04-recycle-zip-scheduler (forward dep). `cng_sha256(data, len, out)` from TODO-07-cng-crypto (forward dep). `http_get(url, buf, size)` + HTTPS from `07-networking/TODO-03` (forward dep). `registry_set/get/delete()` + `HKLM\SOFTWARE\*`, `HKLM\SYSTEM\Version`. `shortcut_create()` from TODO-02-file-associations (forward dep). `file_assoc_set()` from TODO-02 (forward dep). `notify_send()` from TODO-09. `privilege_request()` UAC from TODO-06-security-accounts (install requires admin elevation). `CTRL_LISTVIEW`, `CTRL_PROGRESSBAR`, `dialog_confirm()` from TODO-05 controls. **Missing**: entire update pipeline, IPKG format, installer/uninstaller wizards. **No new syscalls needed** -- all I/O goes through existing VFS + network + ZIP + crypto APIs.
@@ -322,7 +322,7 @@ Found while planning §10: each slot is a whole `C:`, and no section says what h
 ## OS Comparison
 
 
-| ⭐  | Feature                                             | 🪟 Win11                                         | 🐧 Linux                                             | 🚀 Universe OS                                                        |
+| ⭐  | Feature                                             | 🪟 Win11                                         | 🐧 Linux                                             | 🚀 Universe-OS                                                        |
 | --- | --------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------------------------- |
 | 💎  | Update check                                        | ✅ Windows Update: HTTPS WSUS/WU endpoint;       | ✅ `apt check`; `dnf check-update`; `pacman          | ⬜ §1 -- `http_get()` INI endpoint; Registry version                  |
 | 💎  | Update download + SHA-256 verification before apply | ✅ Windows Update: SHA-256 + code-signed         | ✅ `apt/dnf`: GPG-signed package files +             | ⬜ §2 -- `cng_sha256()` + `crypto_verify32()` constant-time compare   |
@@ -333,7 +333,7 @@ Found while planning §10: each slot is a whole `C:`, and no section says what h
 | 💎  | Programs & Features (`appwiz.cpl`)                  | ✅ Settings → Apps: list +                       | ✅ GNOME Software; Pamac; Muon; `dpkg                | ⬜ §8 -- `CTRL_LISTVIEW` from `HKLM\SOFTWARE\*`; search filter        |
 | ⭐  | `ipkg_create` host build tool                       | ✅ WiX Toolset / NSIS /                          | ✅ `dpkg-deb`, `rpmbuild`, `makepkg`: complex spec   | ⬜ §9 -- `⭐` single `gcc`-compiled tool; 6                           |
 
-> **After §1–§9:** Universe OS has a complete self-update + app ecosystem. The `⭐` advantages: IPKG uses human-readable INI manifests inside a plain ZIP (trivially inspectable with any archive tool, unlike MSI's COM database or `.deb`'s binary control); the update pipeline requires an explicit restore point before every file replacement (rollback is always possible); and `ipkg_create` is a single-source host tool vs the hundreds-of-lines spec files required by `rpmbuild` or WiX.
+> **After §1–§9:** Universe-OS has a complete self-update + app ecosystem. The `⭐` advantages: IPKG uses human-readable INI manifests inside a plain ZIP (trivially inspectable with any archive tool, unlike MSI's COM database or `.deb`'s binary control); the update pipeline requires an explicit restore point before every file replacement (rollback is always possible); and `ipkg_create` is a single-source host tool vs the hundreds-of-lines spec files required by `rpmbuild` or WiX.
 
 ## Verification
 

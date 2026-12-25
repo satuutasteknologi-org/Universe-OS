@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shortcut.sh: create the "Universe OS - Watcher" and "Universe OS - Stop watcher" desktop shortcuts (Windows
+# shortcut.sh: create the "Universe-OS - Watcher" and "Universe-OS - Stop watcher" desktop shortcuts (Windows
 # Terminal -> WSL -> watcher.sh start, or stop --ask). Same shape and icon source as the run's shortcuts in scripts/run-desktop.sh.
 set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
@@ -41,5 +41,5 @@ shortcut() {   # NAME TIP ICON ARGS...
       $s.Save()' || { echo "could not create: $name" >&2; return 1; }
   echo "created: $desktop\\$name.lnk"
 }
-shortcut "Universe OS - Watcher" "Start or attach the run watcher (steers the runner; detach: Ctrl-b d)" "$start_icon" start \
-  && shortcut "Universe OS - Stop watcher" "Stop the run watcher (asks first); the run keeps running" "$stop_icon" stop --ask
+shortcut "Universe-OS - Watcher" "Start or attach the run watcher (steers the runner; detach: Ctrl-b d)" "$start_icon" start \
+  && shortcut "Universe-OS - Stop watcher" "Stop the run watcher (asks first); the run keeps running" "$stop_icon" stop --ask

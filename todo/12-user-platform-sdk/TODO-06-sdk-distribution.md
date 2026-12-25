@@ -11,7 +11,7 @@ title: "TODO-06 -- SDK Distribution & Developer Experience"
 > **Goal:** Package the SDK into a distributable ZIP, build developer tooling (sampling
 > profiler, unit test runner, debugger enhancements), generate API documentation, ship
 > code samples and IxUI starter templates, and automate the release pipeline -- everything
-> a third-party developer needs to build apps for Universe OS.
+> a third-party developer needs to build apps for Universe-OS.
 
 > [!IMPORTANT]
 > **Prerequisites before starting:**
@@ -114,7 +114,7 @@ title: "TODO-06 -- SDK Distribution & Developer Experience"
 - [ ] **Hand-authored docs** (not generated -- create as static Markdown):
   - `UniverseSDK/docs/getting-started.md`: prerequisites (QEMU or real hardware), install steps, "Hello World" console + window in 5 min
   - `UniverseSDK/docs/ixui-guide.md`: window lifecycle, layout model, all built-in controls, theming with `theme_set()`, event handling patterns
-  - `UniverseSDK/docs/porting-guide.md`: extends `D10T09 §10`; adds PE vs ELF differences, Win32 gotchas, `#include <windows.h>` on Universe OS
+  - `UniverseSDK/docs/porting-guide.md`: extends `D10T09 §10`; adds PE vs ELF differences, Win32 gotchas, `#include <windows.h>` on Universe-OS
   - `UniverseSDK/docs/faq.md`: 20 common questions (compile errors, missing symbols, DLL stubs, etc.)
 - [ ] **`api-reference/` structure**:
   - `kernel32.md`, `user32.md`, `gdi32.md`, `ntdll.md`, `shell32.md`, `msvcrt.md`, `ixui.md`
@@ -130,7 +130,7 @@ title: "TODO-06 -- SDK Distribution & Developer Experience"
 
 **Directory:** `UniverseSDK/samples/`; each has a `Makefile` using `universe-cc`, a `README.md`, and expected output comment
 
-- [ ] **`hello-console/`**: `main.c` -- `printf("Hello, Universe OS!\n"); return 0;`; README shows compile + run; expected output: `Hello, Universe OS!`
+- [ ] **`hello-console/`**: `main.c` -- `printf("Hello, Universe-OS!\n"); return 0;`; README shows compile + run; expected output: `Hello, Universe-OS!`
 - [ ] **`hello-window/`**: `main.c` -- `RegisterClassEx` + `CreateWindowEx` + message loop + `WM_PAINT` `TextOut("Hello, Window!")` + `WM_DESTROY → PostQuitMessage`; expected: window appears with centered text
 - [ ] **`file-ops/`**: `main.c` -- `CreateFile` write + `ReadFile` verify + `FindFirstFile` dir list of `C:\Temp\`; expected: prints file listing
 - [ ] **`registry/`**: `main.c` -- `RegOpenKey(HKCU, "Software\\MyApp")` + `RegSetValue` + `RegQueryValue` + `RegDeleteKey`; expected: prints read-back value
@@ -154,7 +154,7 @@ title: "TODO-06 -- SDK Distribution & Developer Experience"
 **Release:** later
 
 > Novel: PIT interrupt at 1000 Hz samples RIP per thread; maps samples to symbol names
-> from ELF `.symtab` or PE export directory. No prior Universe OS profiler exists.
+> from ELF `.symtab` or PE export directory. No prior Universe-OS profiler exists.
 
 **Source:** `src/tools/profiler/profiler.c`; kernel hook in `src/kernel/sched/profiler_hook.c`
 
@@ -315,7 +315,7 @@ title: "TODO-06 -- SDK Distribution & Developer Experience"
   5. Read version: join `VERSION_MAJOR`, `VERSION_MINOR` and `VERSION_PATCH` from `include/kernel/version.h`, as §1 does
   6. Tag: `git tag sdk/v${VERSION} -m "SDK release ${VERSION}"`
   7. Push: `git push origin sdk/v${VERSION}`
-  8. GitHub Release: `gh release create sdk/v${VERSION} build/universe-os-sdk-${VERSION}.zip build/universe-os-sdk-${VERSION}.zip.sha256 --title "Universe OS SDK v${VERSION}" --notes-file UniverseSDK/docs/CHANGELOG.md`
+  8. GitHub Release: `gh release create sdk/v${VERSION} build/universe-os-sdk-${VERSION}.zip build/universe-os-sdk-${VERSION}.zip.sha256 --title "Universe-OS SDK v${VERSION}" --notes-file UniverseSDK/docs/CHANGELOG.md`
   9. Print: `SDK v${VERSION} released → https://github.com/satuutasteknologi-org/universe-os/releases/tag/sdk/v${VERSION}`
 - [ ] The pushed `sdk/v${VERSION}` tag triggers the versioned docs snapshot owned by D00 T10 §30; verify `satuutasteknologi-org.github.io/universe-os/docs/sdk/v${VERSION}/` serves the reference for that tag -> XREF: `D00 T10 §30`
 - [ ] **`sdk-update` shell command** (on-OS):
@@ -346,7 +346,7 @@ Filed 2026-11-21 from GitHub issue #5 (satuutasteknologi-org/universe-os#5). The
 ## OS Comparison
 
 
-| ⭐  | Feature                                    | 🪟 Win11                                   | 🐧 Linux                                          | 🚀 Universe OS                                                               |
+| ⭐  | Feature                                    | 🪟 Win11                                   | 🐧 Linux                                          | 🚀 Universe-OS                                                               |
 | --- | ------------------------------------------ | ------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------- |
 | 💎  | SDK distribution                           | ✅ Windows SDK installer (GB-size); WinGet | ✅ `apt install build-essential`; distro packages | ⬜ §1 -- single-ZIP `universe-os-sdk-{ver}.zip` with SHA-256; `make          |
 | ⭐  | Doc-comment → Markdown API reference       | ✅ MSDN auto-generated; WinRT metadata     | ✅ Doxygen; kernel-doc                            | ⬜ §2 -- `tools/gendoc.c` extracts `/ */` from                               |
@@ -357,7 +357,7 @@ Filed 2026-11-21 from GitHub issue #5 (satuutasteknologi-org/universe-os#5). The
 | ⭐  | IxUI skeleton generator                    | ✅ VS project wizard; `dotnet new`         | ✅ `gnome-builder` templates; `cookiecutter`      | ⬜ §7 -- 3 template types; post-generation TCC                               |
 | ⭐  | Automated SDK release pipeline             | ✅ Azure DevOps; GitHub Actions; WiX       | ✅ Launchpad PPA; Copr; GitHub Actions            | ⬜ §8 -- `git tag` → `gh release                                             |
 
-Universe OS's `⭐` advantage: the **entire SDK is a single well-known ZIP** (not a GB installer), the **profiler is kernel-native** at 1000 Hz with zero user-space overhead, and `ixui-new` does a **live compile check** immediately after template generation -- shortening the "zero to working app" time to under 2 minutes on-OS.
+Universe-OS's `⭐` advantage: the **entire SDK is a single well-known ZIP** (not a GB installer), the **profiler is kernel-native** at 1000 Hz with zero user-space overhead, and `ixui-new` does a **live compile check** immediately after template generation -- shortening the "zero to working app" time to under 2 minutes on-OS.
 
 ---
 
@@ -367,7 +367,7 @@ Run `bash scripts/build.sh` then the specific step for each item.
 
 - [ ] **SDK packaging**: `make sdk` succeeds; `build/universe-os-sdk-*.zip` exists; `unzip -l` shows `include/`, `lib/`, `bin/`, `docs/`, `samples/` directories; `sha256sum -c *.sha256` passes
 - [ ] **gendoc**: `make docs` runs without error; `UniverseSDK/docs/api-reference/kernel32.md` exists and contains at least one function with signature + description
-- [ ] **Samples compile**: `cd UniverseSDK/samples/hello-console && make` → `hello.exe` produced; run on-OS → prints `Hello, Universe OS!`; `hello-window` → window appears; all 7 samples compile without error
+- [ ] **Samples compile**: `cd UniverseSDK/samples/hello-console && make` → `hello.exe` produced; run on-OS → prints `Hello, Universe-OS!`; `hello-window` → window appears; all 7 samples compile without error
 - [ ] **Profiler**: `profile hello.exe` runs and exits; prints flat profile with at least 5 symbols; `pmm_alloc_frame` or kernel functions appear in top 20 for a compute-heavy test; `C:\Temp\profile-*.prf` created
 - [ ] **itest.h**: compile `UniverseSDK/samples/itest-demo/` (string + math tests); run on-OS `itest itest-demo.exe` → `Passed: N / Total: N`; introduce a deliberate failure → `FAIL` output + exit code 1
   - `make test` on host passes for all lib tests

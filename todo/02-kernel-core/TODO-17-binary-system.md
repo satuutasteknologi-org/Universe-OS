@@ -12,7 +12,7 @@ title: "TODO-17 -- Binary Format System (exec_load / ELF / PE32+ / EIF)"
 >
 > **Gap-audited:** 2026-07-06 | Win11/PE + Linux/ELF loader parity (parity-research-analyst todo-plan + Codex gap-audit red-team). Filed: §20 new (IFUNC/IRELATIVE, DT_INIT/FINI_ARRAY, DT_VERSYM/VERNEED versioning, RUNPATH/RPATH search order, DT_FLAGS_1); §6 ELF .eh_frame unwind; §18 ELF TLS ABI (TCB/DTV/FS-base); §19 PE export-forwarder chains. Reciprocal: TODO-21 §14 module-deregister + fini-array on exit. Rejected Codex ownership-split claim (TODO-03 §5/§6 are crypto/JSON, TODO-10 §11 is heap-hardening -- none own ELF dynamic linking). Deferred: SEC_IMAGE COW -> TODO-05 Section objects (blocked on per-process PML4 §8); PE Authenticode -> TODO-05 driver signing; page-in code-sign = refinement.
 
-> **Goal:** Build the multi-format executable loader that every user-mode program depends on. Three formats must work: ELF (existing basic loader upgraded), PE32+ (Windows-compatible, imports wired to Win32 API), and EIF (Universe OS native -- 64-byte header, syscall-ID import table, <10 µs load time). A single `exec_load()` dispatcher auto-detects format by magic bytes and routes to the correct loader. ASLR and EIF code signing close out the security story.
+> **Goal:** Build the multi-format executable loader that every user-mode program depends on. Three formats must work: ELF (existing basic loader upgraded), PE32+ (Windows-compatible, imports wired to Win32 API), and EIF (Universe-OS native -- 64-byte header, syscall-ID import table, <10 µs load time). A single `exec_load()` dispatcher auto-detects format by magic bytes and routes to the correct loader. ASLR and EIF code signing close out the security story.
 
 > [!IMPORTANT]
 > **Current state:** A basic ELF loader exists in `src/kernel/elf.c`. It loads `PT_LOAD` segments via identity mapping and is called directly from `task_exec()` in `src/kernel/sched/task.c`. No format dispatcher, no PE32+ support, no EIF format, no proper VMM-backed user-space mapping.
@@ -89,7 +89,7 @@ title: "TODO-17 -- Binary Format System (exec_load / ELF / PE32+ / EIF)"
 | 💎  |  20   | ELF dynamic linker advanced (IFUNC, init/fini) | §14             |  [/]   |
 
 > 💎 = parity -- Windows NT (PE32+) and Linux (ELF) both provide these capabilities.
-> ⭐ = exclusive -- triple-format support, EIF native format, syscall-ID imports, shebang dispatch, and mandatory code signing are Universe OS only.
+> ⭐ = exclusive -- triple-format support, EIF native format, syscall-ID imports, shebang dispatch, and mandatory code signing are Universe-OS only.
 
 ---
 
@@ -238,7 +238,7 @@ Design the Executable Impossible Format -- minimal parsing, native OS metadata, 
 
 ## 6. Module List Registration (LDR_DATA_TABLE_ENTRY)
 
-Every loaded executable and shared library must be registered in the per-process module list so that the debugger (TODO-29), crash dump generator (TODO-27), SEH unwind logic (TODO-23), and `PEB->Ldr` module walks all work. Win11 maintains three linked lists (`InLoadOrder`, `InMemoryOrder`, `InInitializationOrder`) in `PEB_LDR_DATA`. Linux maintains `struct link_map` for `dl_iterate_phdr()`. Universe OS must populate both for dual-format compat.
+Every loaded executable and shared library must be registered in the per-process module list so that the debugger (TODO-29), crash dump generator (TODO-27), SEH unwind logic (TODO-23), and `PEB->Ldr` module walks all work. Win11 maintains three linked lists (`InLoadOrder`, `InMemoryOrder`, `InInitializationOrder`) in `PEB_LDR_DATA`. Linux maintains `struct link_map` for `dl_iterate_phdr()`. Universe-OS must populate both for dual-format compat.
 
 - [x] Define `loaded_module_t` in `include/kernel/exec.h`: `{ base_address, size_of_image, entry_point, full_path, name, format (ELF/PE/EIF), pdata_base, pdata_size }` -- 368 bytes, static assert, spinlock-protected global registry (max 64), sorted by base_address
 - [x] `exec_register_module(process_t *proc, loaded_module_t *mod)` -- inserts into per-process module list and global `LOADED_MODULE` crash registry (→ XREF TODO-27 §3) -- SMP-safe via irqsave spinlock, sorted insertion, duplicate detection
@@ -313,7 +313,7 @@ Every loaded executable and shared library must be registered in the per-process
 
 **Release:** 1
 
-This bridges PE executables to the Universe OS Win32 API -- every `CreateFile`, `ReadFile`, and `WriteFile` call in a PE binary flows through here.
+This bridges PE executables to the Universe-OS Win32 API -- every `CreateFile`, `ReadFile`, and `WriteFile` call in a PE binary flows through here.
 
 > [!IMPORTANT]
 > **Soft dependency on TODO-12 §6** (Nt/Zw naming + syscall migration, now marked `[x]`). §9 is still not fully blocked by remaining API coverage: implement the import-resolution machinery and export-table structure now. Keep stub thunks that return `STATUS_NOT_IMPLEMENTED` for unmigrated SSDT entries so PE binaries load and run while missing APIs fail cleanly instead of crashing.
@@ -456,10 +456,10 @@ Shared library support for the Linux compatibility layer and future ELF apps.
 
 ## 16. Script/Shebang Interpreter Support
 
-Auto-detect `#!` (shebang) lines in text files and dispatch to the named interpreter. Linux has `binfmt_script` in the kernel; Windows has file-extension associations only. Universe OS handles both -- magic-based shebang dispatch works even without a file extension, and the exec dispatcher routes it transparently.
+Auto-detect `#!` (shebang) lines in text files and dispatch to the named interpreter. Linux has `binfmt_script` in the kernel; Windows has file-extension associations only. Universe-OS handles both -- magic-based shebang dispatch works even without a file extension, and the exec dispatcher routes it transparently.
 
 > [!TIP]
-> Neither Windows nor Linux handles this at the kernel binary-loader level with format-agnostic dispatch. Windows relies on `cmd.exe` file associations; Linux has `binfmt_script` but it's a separate module from `binfmt_elf`. Universe OS unifies all formats -- ELF, PE32+, EIF, and scripts -- in a single `exec_load()` dispatcher.
+> Neither Windows nor Linux handles this at the kernel binary-loader level with format-agnostic dispatch. Windows relies on `cmd.exe` file associations; Linux has `binfmt_script` but it's a separate module from `binfmt_elf`. Universe-OS unifies all formats -- ELF, PE32+, EIF, and scripts -- in a single `exec_load()` dispatcher.
 
 - [/] Register `#!` (`0x23 0x21`) as a format in the exec dispatcher (§1) + parse the shebang line (interpreter path + optional arg, max 256 bytes, stop at `\n`)
 - [/] Validate interpreter via VFS; reject circular shebangs (interpreter itself has `#!`)
@@ -553,7 +553,7 @@ Modern Windows binaries frequently import `api-ms-win-*` / `ext-ms-*` contract D
 
 ## OS Comparison
 
-| ⭐  | Feature                     | 🪟 Win11                 | 🐧 Linux            | 🚀 Universe OS                   |
+| ⭐  | Feature                     | 🪟 Win11                 | 🐧 Linux            | 🚀 Universe-OS                   |
 | --- | --------------------------- | ------------------------ | ------------------- | -------------------------------- |
 | 💎  | Native binary format        | ✅ PE32+                 | ✅ ELF              | 🔄 §4 spec + §5 loader done      |
 | 💎  | ELF loading                 | ⚠️ WSL only              | ✅ Native           | ⚠️ §2 basic loader               |
@@ -581,7 +581,7 @@ Modern Windows binaries frequently import `api-ms-win-*` / `ext-ms-*` contract D
 | ⭐  | Shebang dispatch            | ❌ File extension        | ⚠️ Separate module  | ⬜ §16 unified                   |
 | ⭐  | Mandatory code signing      | ⚠️ Optional Authenticode | ❌ None built-in    | ⬜ §17 mandatory EIF             |
 
-> **After §1–§6:** Universe OS has a triple-format dispatcher, module list infrastructure, and the world's fastest native loader (EIF).
+> **After §1–§6:** Universe-OS has a triple-format dispatcher, module list infrastructure, and the world's fastest native loader (EIF).
 > **After §7–§12:** Full kernel-level PE32+ loading with TLS, CFG, and .pdata unwind tables -- run Windows-compiled executables natively without a compatibility layer.
 > **§3** brings ELF security to Linux parity: NX stack, RELRO, and CET property flags.
 > **§18** closes Linux parity for ELF thread-local storage (`PT_TLS`) in multi-threaded user binaries.

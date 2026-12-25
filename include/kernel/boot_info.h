@@ -93,7 +93,7 @@
  * (kernel TUs, bootloader mirror, manifest dumpers) read these
  * macros at compile time, so the override flows transparently. */
 #ifndef BOOT_INFO_MAGIC
-#define BOOT_INFO_MAGIC    0x49504F53  /* "IPOS" (Universe OS) */
+#define BOOT_INFO_MAGIC    0x49504F53  /* "IPOS" (Universe-OS) */
 #endif
 /* Bootloader build identity (v13). 64-byte struct populated by the
  * UEFI bootloader from compile-time constants emitted by
@@ -485,7 +485,7 @@ int boot_payload_budget_admits(uint64_t reserved_total, uint64_t length);
 /* Anti-rollback and security-version binding (v9).
  *
  * Windows 11 ships `OsLoaderSecurityVersion` in its Loader Parameter
- * Block; Linux uses shim+SBAT revocation vectors. Universe OS binds
+ * Block; Linux uses shim+SBAT revocation vectors. Universe-OS binds
  * a monotonic counter in UEFI NVRAM: the bootloader reads
  * `IPOSRequiredSecVersion` early, the kernel ships with a build-time
  * `os_loader_security_version`, and the bootloader refuses to jump

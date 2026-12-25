@@ -41,7 +41,7 @@ cp "$REPO_ROOT/shim-review/README-submission.md" README.md
 git config user.name "rizonesoft"
 git config user.email "derick@rizonetech.com"
 git add shimx64.efi MOK.cer Dockerfile README.md
-git commit -m "rizonesoft: Universe OS shim submission (x86_64, 2026-03-14)" --allow-empty
+git commit -m "rizonesoft: Universe-OS shim submission (x86_64, 2026-03-14)" --allow-empty
 
 # Push
 echo "[SHIM-REVIEW] Pushing to $REMOTE ..."

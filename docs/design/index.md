@@ -1,7 +1,7 @@
 <!-- docs: covers=todo/08-graphics-ui/TODO-03-theme-system.md order=1 sources=include/desktop/theme_tokens.h,resources/backgrounds/src,resources/brand,scripts/site/render-brand.sh,scripts/site/gen_theme_header.py,scripts/site/gen_wallpapers.py reviewed=2026-09-30 -->
 # Design System
 
-The Universe OS desktop follows Windows 11 as closely as a clean-room implementation can: the same layout, spacing, type ramp, corner radii and control shapes, so that anyone who uses Windows 11 is at home immediately. It departs in one deliberate place. The glass is a little frostier: shell surfaces blur the wallpaper a little wider and tint it a little less, with a faint grain, so colour reads through as soft light rather than shapes.
+The Universe-OS desktop follows Windows 11 as closely as a clean-room implementation can: the same layout, spacing, type ramp, corner radii and control shapes, so that anyone who uses Windows 11 is at home immediately. It departs in one deliberate place. The glass is a little frostier: shell surfaces blur the wallpaper a little wider and tint it a little less, with a faint grain, so colour reads through as soft light rather than shapes.
 
 **See it live:** the [interactive desktop mockup](https://satuutasteknologi-org.github.io/universe-os/design/) renders the taskbar, Start menu, quick settings, calendar, context menu and a File Explorer window from the same tokens the C code uses. Switch between light and dark in the top-right corner.
 
@@ -48,4 +48,4 @@ Every published surface is derived from one source, and a check fails the commit
 
 ## How does this relate to the theme system?
 
-The [theme system roadmap](../../todo/08-graphics-ui/TODO-03-theme-system.md) owns the runtime side: the `theme_t` structure, `theme_get()`, Registry-driven light and dark switching, and hot reload. `tokens.json` is its design input. Its planned Fluent token corpus generator will write the `color.themes` block of `tokens.json` from Microsoft's WinUI resource dictionaries, so the colours match Windows 11 byte for byte, while the materials, shell sizes, elevation and motion stay hand-authored here because they are Universe OS design decisions.
+The [theme system roadmap](../../todo/08-graphics-ui/TODO-03-theme-system.md) owns the runtime side: the `theme_t` structure, `theme_get()`, Registry-driven light and dark switching, and hot reload. `tokens.json` is its design input. Its planned Fluent token corpus generator will write the `color.themes` block of `tokens.json` from Microsoft's WinUI resource dictionaries, so the colours match Windows 11 byte for byte, while the materials, shell sizes, elevation and motion stay hand-authored here because they are Universe-OS design decisions.

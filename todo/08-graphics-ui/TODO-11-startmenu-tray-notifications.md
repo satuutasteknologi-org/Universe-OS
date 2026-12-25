@@ -327,7 +327,7 @@ What a card does in the center of §6, measured in `docs/design/inventory/flyout
 ## OS Comparison
 
 
-| ⭐  | Feature                 | 🪟 Win11                                                          | 🐧 Linux                                               | 🚀 Universe OS                                                                |
+| ⭐  | Feature                 | 🪟 Win11                                                          | 🐧 Linux                                               | 🚀 Universe-OS                                                                |
 | --- | ----------------------- | ----------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | 💎  | Start Menu data loading | ✅ Start Menu from Start layout                                   | ✅ GNOME App Grid from `.desktop`                      | ⬜ §1 -- VFS scan of `C:\Universe\Bin\` +                                     |
 | 💎  | Start Menu interaction  | ✅ Win key toggle; click launch;                                  | ✅ GNOME Activities overlay; KDE Kickoff;              | ⬜ §2 -- `task_exec()` launch; dual `anim_mgr` tween                          |
@@ -337,7 +337,7 @@ What a card does in the center of §6, measured in `docs/design/inventory/flyout
 | 💎  | Notification center     | ✅ Win+N notification center; grouped by                          | ✅ GNOME notification list (since 3.18);               | ⬜ §6 -- 100-entry Registry ring; "N min                                      |
 | 💎  | Notification settings   | ✅ Settings → System → Notifications;                             | ✅ GNOME per-app notification settings; KDE            | ⬜ §7 `Notifications\{app_name}\Enabled+Sound`; `CTRL_LISTVIEW` settings page |
 
-> **After §1–§7:** Universe OS delivers the full Start Menu + tray + notification stack. The `⭐` differentiator is the toast notification system: a kernel-native ring-buffer queue with no separate daemon process, where both kernel subsystems and user-mode apps use the same code path via the `SYS_NOTIFY_SEND=54` syscall -- simpler, lower-latency, and zero IPC overhead compared to DBus-mediated Linux notification daemons.
+> **After §1–§7:** Universe-OS delivers the full Start Menu + tray + notification stack. The `⭐` differentiator is the toast notification system: a kernel-native ring-buffer queue with no separate daemon process, where both kernel subsystems and user-mode apps use the same code path via the `SYS_NOTIFY_SEND=54` syscall -- simpler, lower-latency, and zero IPC overhead compared to DBus-mediated Linux notification daemons.
 
 ## Verification
 

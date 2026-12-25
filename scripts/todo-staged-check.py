@@ -407,7 +407,7 @@ def wrapped_block(added):
 
 
 
-# OS COMPARISON LAST-COLUMN CAP (2026-08-08). The `Universe OS` column is a
+# OS COMPARISON LAST-COLUMN CAP (2026-08-08). The `Universe-OS` column is a
 # CLAIM column, and it had grown paragraphs: cells reached 219 display columns
 # and dragged whole rows past 400, which is unreadable in the raw source these
 # files are read in. All 223 tables were repaired to <= 80 in one pass; this
@@ -448,7 +448,7 @@ def _oscomp_over_cap(lines, added):
     out = []
     for start, end in fmt._find_tables(lines):
         rows = [fmt._split_row(l) for l in lines[start:end]]
-        if "Universe OS" not in " ".join(rows[0]):
+        if "Universe-OS" not in " ".join(rows[0]):
             continue
         ncols = len(rows[0])
         for i, row in enumerate(rows):
@@ -459,7 +459,7 @@ def _oscomp_over_cap(lines, added):
                 continue
             # EVERY claim column, not just the last (2026-08-09). The commit
             # gate mirrored lint Check 27, which scanned `row[-1]` only -- so
-            # prose that would be refused in the Universe OS column landed in
+            # prose that would be refused in the Universe-OS column landed in
             # the Win11 or Linux one instead, and one such row pads every column
             # in its table (TODO-25 held at 358 columns for content needing 217).
             for col, cell in enumerate(row):

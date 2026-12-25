@@ -1,5 +1,5 @@
 /* ============================================================================
- * irespack.c -- IRES (Icon Resource) packer for Universe OS
+ * irespack.c -- IRES (Icon Resource) packer for Universe-OS
  *
  * Host-side build tool. Reads PNG files from resources/icons/color/{size}/
  * directories and packs them into a single icons.ires binary.

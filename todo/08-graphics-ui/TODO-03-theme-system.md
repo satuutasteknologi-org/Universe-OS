@@ -278,7 +278,7 @@ Two things make the desktop read as Windows 11 rather than merely Fluent-shaped:
   - The shell draws its symbols from Universe SDK, not from an atlas made here; the FluentSystemIcons files stay until the SDK import retires their code point table
 - [ ] Log: `[theme] fluent corpus <sha> mode=%s accent=#%06X source=win11-keys`
 - [ ] Reconcile the corpus generator with `docs/design/tokens.json` (the shell design contract, 2026-09-27)
-  - `gen-tokens.py` writes the `color.themes` block of `tokens.json`; materials, sizes, elevation and motion stay hand-authored there as Universe OS design decisions
+  - `gen-tokens.py` writes the `color.themes` block of `tokens.json`; materials, sizes, elevation and motion stay hand-authored there as Universe-OS design decisions
   - `include/desktop/theme_tokens.h` is already generated from `tokens.json` by `scripts/site/gen_theme_header.py` and drift-checked by lint Check 30; `THEME_DARK`/`THEME_LIGHT` (§3) read those constants
 - [ ] Theme switch swaps the default wallpaper: `silk-dark.jpg` in dark mode, `silk-light.jpg` in light mode, unless the user set `HKCU\Control Panel\Desktop\WallPaper`
   - Both ship under `resources/backgrounds/` (sources in `resources/backgrounds/src/`); only `background.jpg` (the dark silk) reaches the sysroot today
@@ -359,7 +359,7 @@ The current reader rejects malformed values. The §2 review found that tests sti
 ## OS Comparison
 
 
-| ⭐  | Feature                                                         | 🪟 Win11                                                               | 🐧 Linux                                          | 🚀 Universe OS                                                               |
+| ⭐  | Feature                                                         | 🪟 Win11                                                               | 🐧 Linux                                          | 🚀 Universe-OS                                                               |
 | --- | --------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------- |
 | 💎  | Semantic color token struct                                     | ✅ `COLORREF` + `GetSysColor()` + WinUI3                               | ✅ GTK `GtkStyleContext`; CSS custom properties   | ✅ §1 `theme_t` holds 74 colours and five materials. Accessor in §2.         |
 | 💎  | Dark + Light built-in presets                                   | ✅ Dark/Light system theme; auto-switches at                           | ✅ GTK prefers-color-scheme; GNOME night mode     | ⬜ §3 -- `THEME_DARK` + `THEME_LIGHT` `const theme_t`                        |
@@ -370,7 +370,7 @@ The current reader rejects malformed values. The §2 review found that tests sti
 | ⭐  | Hot-reload with zero app restart                                | ✅ Windows redraws all windows live                                    | ⚠️ GTK/Qt apps reload themes live;                | ⬜ §8 -- `⭐` kernel-level broadcast: `wm_post_message_all()` dirty-marks    |
 | 💎  | Fluent tokens from Microsoft's corpus + Win11 Registry contract | ✅ WinUI3 resource dictionaries; `Themes\Personalize` + `DWM` keys     | ⚠️ libadwaita named colors; no cross-toolkit key  | ⬜ §9 -- generated `theme_fluent.h`; Microsoft keys; Selawik + icons         |
 
-> **After §1–§8:** Universe OS has a fully kernel-native theme system with zero external dependencies. The `⭐` hot-reload advantage over Linux is that `wm_post_message_all()` operates at the kernel compositor level -- every window is dirty-marked in a single pass before the next frame, so the entire desktop repaints atomically in one compositor tick regardless of how many windows are open. GTK and Qt apps on Linux each maintain their own theming subscriptions and redraw at different times.
+> **After §1–§8:** Universe-OS has a fully kernel-native theme system with zero external dependencies. The `⭐` hot-reload advantage over Linux is that `wm_post_message_all()` operates at the kernel compositor level -- every window is dirty-marked in a single pass before the next frame, so the entire desktop repaints atomically in one compositor tick regardless of how many windows are open. GTK and Qt apps on Linux each maintain their own theming subscriptions and redraw at different times.
 
 ## Verification
 

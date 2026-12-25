@@ -8,7 +8,7 @@ title: "TODO-04 -- Raspberry Pi 3, 4 and 5"
 
 # TODO-04 -- Raspberry Pi 3, 4 and 5
 
-> **Goal:** One image on a card turns a Raspberry Pi 4 or 5 into a full Universe OS computer, with desktop, storage, network, sound and updates, and a Pi 3 into a basic one, with a table that says plainly what each board can do.
+> **Goal:** One image on a card turns a Raspberry Pi 4 or 5 into a full Universe-OS computer, with desktop, storage, network, sound and updates, and a Pi 3 into a basic one, with a table that says plainly what each board can do.
 
 > [!NOTE]
 > Asked for in [issue 13](https://github.com/satuutasteknologi-org/universe-os/issues/13) and planned on the operator's word of 2026-12-22. It stands on the [abstraction layer](TODO-01-arch-abstraction-layer.md) and the [AArch64 port](TODO-02-aarch64-kernel-port.md): what every ARM machine needs is built there, and only what a Pi adds is built here.
@@ -640,7 +640,7 @@ Everything that only a Pi 3 needs, last of all. "Basic" is a start, a screen, st
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11                     | 🐧 Linux                      | 🚀 Universe OS            |
+| ⭐  | Feature                              | 🪟 Win11                     | 🐧 Linux                      | 🚀 Universe-OS            |
 | --- | ------------------------------------ | ---------------------------- | ----------------------------- | ------------------------- |
 | 💎  | Runs on Raspberry Pi 3, 4 and 5      | ❌ Community installers only | ✅ Raspberry Pi OS and others | ⬜ Planned -- §1-§23, §29 |
 | 💎  | ARM64 Windows programs               | ✅ Native                    | ⚠️ Through Wine               | ⬜ Planned -- §25         |

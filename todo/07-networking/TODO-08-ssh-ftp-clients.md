@@ -8,7 +8,7 @@ title: "TODO-08 -- SSH & FTP Clients"
 
 # TODO-08 -- SSH & FTP Clients
 
-> **Goal:** Implement the two most-used remote access protocols: FTP (plain, FTPS/FTPES, interactive shell, `wget ftp://`, File Manager `ftp://` URL), and SSH2 (transport with Curve25519/ChaCha20-Poly1305 via **monocypher**, password + Ed25519 public-key auth, interactive channel + PTY relay, `ssh`/`scp`/`ssh-keygen` shell commands, SSH agent, and SFTP subsystem with `sftp://` URL). Together these make Universe OS viable for system administration and remote file management.
+> **Goal:** Implement the two most-used remote access protocols: FTP (plain, FTPS/FTPES, interactive shell, `wget ftp://`, File Manager `ftp://` URL), and SSH2 (transport with Curve25519/ChaCha20-Poly1305 via **monocypher**, password + Ed25519 public-key auth, interactive channel + PTY relay, `ssh`/`scp`/`ssh-keygen` shell commands, SSH agent, and SFTP subsystem with `sftp://` URL). Together these make Universe-OS viable for system administration and remote file management.
 
 > [!IMPORTANT]
 > TCP + TLS (Mbed TLS from TODO-03) must be complete before any work here begins. SSH uses **Monocypher** (BSD-2-Clause OR CC0-1.0, already vendored and compiled at `src/libs/monocypher/`, see `src/libs/PROVENANCE.md`) for Curve25519 ECDH, the ChaCha20 and Poly1305 primitives, and Ed25519 signing -- link against it, do not re-vendor. FTP plain-text builds first (§1 and §2) as it has no crypto dependency; FTPS/FTPES (§3) adds Mbed TLS after FTP is proven. SSH builds on Monocypher and the TCP sockets of TODO-02 §5. The `terminal_open()`/`terminal_puts()`/`terminal_trygetchar()` API from `include/desktop/terminal.h` is the PTY relay bridge for the SSH interactive session. SFTP (§9) requires SSH channels (§6) to be complete -- do not start §9 until §6 passes the verification test.
@@ -268,7 +268,7 @@ The Network location in File Explorer has nothing to show: there is no discovery
 ## OS Comparison
 
 
-| ⭐  | Feature                                     | 🪟 Win11                                             | 🐧 Linux                                            | 🚀 Universe OS                                                          |
+| ⭐  | Feature                                     | 🪟 Win11                                             | 🐧 Linux                                            | 🚀 Universe-OS                                                          |
 | --- | ------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
 | 💎  | FTP client                                  | ✅ `ftp.exe` CLI; File Explorer `ftp://`;            | ✅ `ftp`/`lftp`; File Manager `ftp://` via          | ⬜ §1 -- `ftp_session_t` API; PASV mode; binary/ASCII                   |
 | 💎  | FTP shell + GUI                             | ✅ `ftp.exe` interactive; Windows Explorer drag-drop | ✅ `ftp`/`lftp` interactive; GNOME/KDE file manager | ⬜ §2 -- glob matching; `wget ftp://` anonymous                         |
@@ -280,7 +280,7 @@ The Network location in File Explorer has nothing to show: there is no discovery
 | 💎  | SSH agent -- key store, `ssh-add`, auto-use | ✅ `ssh-agent` service; `ssh-add`; Pageant (PuTTY)   | ✅ `ssh-agent`; `ssh-add`; gnome-keyring            | ⬜ §8 -- in-process key store (8 keys)                                  |
 | 💎  | SFTP subsystem                              | ✅ OpenSSH `sftp.exe`; WinSCP SFTP; no               | ✅ OpenSSH `sftp`; GNOME Files `sftp://`            | ⬜ §9 -- SFTP over SSH channel; `sftp`                                  |
 
-> **After §1–§9:** Universe OS can act as a full remote administration client -- FTP (plain + TLS), SSH interactive sessions, SCP/SFTP file transfer, and key-based authentication. All implemented as kernel-native code using monocypher (analogous to the Mbed TLS approach), with no userspace daemon boundary. The monocypher port brings Curve25519 + Ed25519 + ChaCha20-Poly1305 at ~2K lines, dramatically smaller than OpenSSH's ~100K lines.
+> **After §1–§9:** Universe-OS can act as a full remote administration client -- FTP (plain + TLS), SSH interactive sessions, SCP/SFTP file transfer, and key-based authentication. All implemented as kernel-native code using monocypher (analogous to the Mbed TLS approach), with no userspace daemon boundary. The monocypher port brings Curve25519 + Ed25519 + ChaCha20-Poly1305 at ~2K lines, dramatically smaller than OpenSSH's ~100K lines.
 
 ## Verification
 

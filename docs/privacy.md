@@ -4,7 +4,7 @@ This page says what satuutasteknologi-org.github.io/universe-os collects when yo
 
 ## Who runs this site?
 
-Universe OS is published by Rizonetech (Pty) Ltd. Questions about this page go to the [project's issue tracker](https://github.com/satuutasteknologi-org/universe-os/issues).
+Universe-OS is published by Rizonetech (Pty) Ltd. Questions about this page go to the [project's issue tracker](https://github.com/satuutasteknologi-org/universe-os/issues).
 
 ## Which services see my visit?
 

@@ -1,5 +1,5 @@
 /* ============================================================================
- * ico.c -- ICO file loader for Universe OS
+ * ico.c -- ICO file loader for Universe-OS
  *
  * Parses Windows .ico containers. Each entry can hold either:
  *   - PNG data (detected by 0x89504E47 magic) → decoded via image_load_mem()

@@ -206,7 +206,7 @@ FTP is developed in its own repository and proved on Windows. This section bring
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                           | 🐧 Linux                   | 🚀 Universe OS                          |
+| ⭐  | Feature                                        | 🪟 Win11                           | 🐧 Linux                   | 🚀 Universe-OS                          |
 | --- | ---------------------------------------------- | ---------------------------------- | -------------------------- | --------------------------------------- |
 | 💎  | FTP client                                     | ✅ `ftp.exe` built-in              | ✅ `ftp`/`lftp`            | ⬜ `ftp` shell command + PASV/RETR/STOR |
 | 💎  | `wget` file downloader                         | ❌ Not built-in (requires install) | ✅ Built-in                | ⬜ built-in with `-O/-q/-c/-r` flags    |
@@ -218,7 +218,7 @@ FTP is developed in its own repository and proved on Windows. This section bring
 | ⭐  | Progress bar shared across `ftp`/`wget`/`curl` | ❌ Inconsistent per tool           | ❌ Inconsistent per tool   | ⬜ `progress_bar_print()` shared helper |
 | ⭐  | FTP GUI file manager with native IxUI          | ❌ Requires FileZilla              | ❌ Requires FileZilla/gFTP | ⬜ `ftpgui.exe` built in                |
 
-**Universe OS advantage:** `wget` and `curl` ship out-of-the-box on first boot -- no installation needed. A consistent `progress_bar_print()` helper gives every download tool the same KB/s + ETA display. The FTP GUI is a native IxUI dual-pane app with no third-party dependency.
+**Universe-OS advantage:** `wget` and `curl` ship out-of-the-box on first boot -- no installation needed. A consistent `progress_bar_print()` helper gives every download tool the same KB/s + ETA display. The FTP GUI is a native IxUI dual-pane app with no third-party dependency.
 
 ---
 

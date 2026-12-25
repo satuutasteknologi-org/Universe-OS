@@ -747,7 +747,7 @@ def records(shots, build, taken=None):
               behaviour="The recovery environment's first page, in the same tile layout as the boot manager; this walk reaches it through the boot manager's options page.")
     tile_page("recovery-troubleshoot", "Troubleshoot", "recovery-troubleshoot",
               (("restore", "Point-in-time restore", None, None), ("reset", "Reset this PC", None, None),
-               ("cloud", "Cloud rebuild", "excluded", "It reinstalls Windows from Microsoft's cloud; Universe OS reinstalls from its own recovery image (Reset this PC)."),
+               ("cloud", "Cloud rebuild", "excluded", "It reinstalls Windows from Microsoft's cloud; Universe-OS reinstalls from its own recovery image (Reset this PC)."),
                ("advanced", "Advanced options", None, None)),
               "recovery", back=True, opened="Troubleshoot",
               behaviour="Tiles for restoring, resetting and the advanced tools.")
@@ -885,7 +885,7 @@ def records(shots, build, taken=None):
         behaviour="Enter opens More recovery options; the instruction also names a click, which the walk does not try.")
     tile_page("recovery-more", "More recovery options", "recovery-more",
               (("continue", "Continue", None, None),
-               ("quick", "Quick machine recovery", "excluded", "It looks for a fix on Microsoft's servers; Universe OS has no such service and recovers from its own image."),
+               ("quick", "Quick machine recovery", "excluded", "It looks for a fix on Microsoft's servers; Universe-OS has no such service and recovers from its own image."),
                ("troubleshoot", "Troubleshoot", None, None), ("off", "Turn off your PC", None, None)),
               "automatic-repair", back=True, opened="Enter on the repair failed screen",
               behaviour="The recovery environment's first page after a failed repair: a cloud recovery tile replaces Use a device and Use another operating system, and Turn off sits beside Continue.")

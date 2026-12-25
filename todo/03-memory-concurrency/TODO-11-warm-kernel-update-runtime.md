@@ -140,13 +140,13 @@ Syscall interface (`nt_live_update`) with an SSDT entry that user-space privileg
 
 ## OS Comparison
 
-| ⭐  | Feature                      | 🪟 Win11                   | 🐧 Linux                    | 🚀 Universe OS                  |
+| ⭐  | Feature                      | 🪟 Win11                   | 🐧 Linux                    | 🚀 Universe-OS                  |
 | --- | ---------------------------- | -------------------------- | --------------------------- | ------------------------------- |
 | 💎  | Live kernel replacement      | ⚠️ Hot Patch (closed)      | ✅ KHO (6.16) + LUO (later) | ⬜ runtime machinery (ABI done) |
 | 💎  | User-process preservation    | ⚠️ Hot Patch scope limited | ✅ KHO preserves VMs        | ⬜ §1 folio preservation        |
 | 💎  | Subsystem-state continuation | ❌                         | ✅ LUO continuation         | ⬜ §2 quiesce callback registry |
 
-> Universe OS starts with the ABI contract already in place (TODO-01 §14); this TODO builds the runtime that uses it.
+> Universe-OS starts with the ABI contract already in place (TODO-01 §14); this TODO builds the runtime that uses it.
 
 ## Unit Tests
 

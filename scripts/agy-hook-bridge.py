@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Antigravity CLI hook bridge for Universe OS.
+"""Antigravity CLI hook bridge for Universe-OS.
 
 Translates Antigravity lifecycle payloads (camelCase stdin/stdout contracts
 from `.agents/hooks.json`) into Claude Code hook payloads so Antigravity CLI

@@ -387,7 +387,7 @@ IXFS_PART_BYTES=$(( (IXFS_LBA_LAST - IXFS_LBA_FIRST + 1) * SECTOR ))
 "$IXFS_TOOL" \
     -o "$OUT_IMG" \
     -s "$IXFS_PART_BYTES" \
-    -l "Universe OS" \
+    -l "Universe-OS" \
     --offset $(( IXFS_LBA_FIRST * SECTOR )) \
     --populate "$SYSROOT_STAGE" >/dev/null
 

@@ -72,10 +72,10 @@ done
 OSREL="$(mktemp "${TMPDIR:-/tmp}/uki-osrel.XXXXXX")"
 trap 'rm -f "$OSREL"' EXIT
 cat > "$OSREL" <<'OSEOF'
-NAME="Universe OS"
+NAME="Universe-OS"
 ID=universe-os
 VERSION_ID="0.1"
-PRETTY_NAME="Universe OS (UKI)"
+PRETTY_NAME="Universe-OS (UKI)"
 OSEOF
 
 ARGS=(

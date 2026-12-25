@@ -1,6 +1,6 @@
 {
-  "name": "Universe OS",
-  "tagline": "Universe OS: a 64-bit operating system built from scratch for modern x86-64 hardware: UEFI boot, a compositing desktop, and a native Win32 API. Fork of Impossible OS by Rizonesoft (GPL-3.0-only), rebranded with a Rust no_std network stack.",
+  "name": "Universe-OS",
+  "tagline": "Universe-OS is a 64-bit operating system built from scratch for modern x86-64 hardware: UEFI boot, an SMP kernel, a compositing desktop, and a native Win32 API. Fork of Impossible OS by Rizonesoft (GPL-3.0-only), rebranded with a Rust no_std network stack.",
   "owner": "satuutasteknologi-org",
   "repo": "universe-os",
   "repo_url": "https://github.com/satuutasteknologi-org/universe-os",
@@ -30,7 +30,10 @@
     "windows-compatibility",
     "linux-compatibility",
     "rust",
-    "universe-os"
+    "universe-os",
+    "cross-platform",
+    "desktop-environment",
+    "uefi"
   ],
   "historical_owners": [
     "rizonetech"

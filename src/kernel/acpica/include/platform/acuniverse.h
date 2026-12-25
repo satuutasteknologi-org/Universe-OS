@@ -1,6 +1,6 @@
 /******************************************************************************
  *
- * Module Name: acuniverse.h - OS specific defines for Universe OS
+ * Module Name: acuniverse.h - OS specific defines for Universe-OS
  *
  * LOCAL ADDITION -- not part of upstream ACPICA. See src/libs/PROVENANCE.md.
  *

@@ -1,6 +1,6 @@
 # Claude Code skills (source of truth)
 
-Skills in this directory are for **Claude Code**: implementation, review, Codex dispatch, domain checklists. Universe OS is Claude Code-only; Cursor was removed 2026-04-18 because maintaining a parallel skill set under `.cursor/` created clutter without a corresponding productivity win.
+Skills in this directory are for **Claude Code**: implementation, review, Codex dispatch, domain checklists. Universe-OS is Claude Code-only; Cursor was removed 2026-04-18 because maintaining a parallel skill set under `.cursor/` created clutter without a corresponding productivity win.
 
 - **Ownership map:** [`../../docs/infrastructure/ai-system.md`](../../docs/infrastructure/ai-system.md) (Authority Hierarchy, Claude Code-Only Stance, edit-here-not-there rules).
 - **Adding/editing/retiring a skill:** [`../../docs/infrastructure/skill-authoring.md`](../../docs/infrastructure/skill-authoring.md) (lifecycle, template, catalog hygiene).

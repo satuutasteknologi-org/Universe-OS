@@ -8,7 +8,7 @@ title: "TODO-05 -- GitHub Releases & Community Launch"
 
 # TODO-05 -- GitHub Releases & Community Launch
 
-> **Goal:** Transform Universe OS from an internal project into a public open-source
+> **Goal:** Transform Universe-OS from an internal project into a public open-source
 > product -- GitHub release workflow, changelog discipline, contribution guide overhaul,
 > issue and PR template redesign, README rewrite, project website, community channels
 > (GitHub Discussions + Discord), and a public-facing roadmap with GitHub Milestones
@@ -84,9 +84,9 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
   - It already handles `v*` CalVer tags, pre-release cleanup and `scripts/generate-changelog.sh`; `15-installer-release/TODO-03` §2 also specs `upload-release.yml` on the same tag.
 - [ ] **`scripts/create-release.sh <version> <channel>`**:
   1. Preflight: verify `release-checklist.md` PR was merged (check git log for `release: {version}` commit); verify `build/universe-os-{version}.img.zst.sha256` exists (artifacts built + signed by `TODO-01 §5`)
-  2. Create annotated tag: `git tag -a "v{version}" -m "Universe OS {version}"` + `git push origin "v{version}"`
+  2. Create annotated tag: `git tag -a "v{version}" -m "Universe-OS {version}"` + `git push origin "v{version}"`
   3. Determine release flags: `channel=beta` → `--prerelease`; `channel=stable` → full release
-  4. `gh release create "v{version}" --title "Universe OS {version}" --notes-file docs/changelog/{version}.md [--prerelease if beta] --draft`
+  4. `gh release create "v{version}" --title "Universe-OS {version}" --notes-file docs/changelog/{version}.md [--prerelease if beta] --draft`
   5. Upload OS artifacts (delegate to `scripts/upload-release.sh {version}` from `TODO-03 §2`)
   6. Upload SDK ZIP (delegate to `scripts/release-sdk.sh` from `TODO-06 §8`, pass `--upload-only` flag)
   7. Publish draft: `gh release edit "v{version}" --draft=false`
@@ -107,7 +107,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
   ```markdown
   # Changelog
 
-  All notable changes to Universe OS are documented here.
+  All notable changes to Universe-OS are documented here.
   Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
   ## [Unreleased]
@@ -163,7 +163,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
 - [ ] **`.github/ISSUE_TEMPLATE/bug_report.yml`** (structured form):
   ```yaml
   name: Bug Report
-  description: Report a defect in Universe OS
+  description: Report a defect in Universe-OS
   labels: ["bug", "triage"]
   body:
     - type: input
@@ -223,7 +223,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
 
 - [ ] **README structure**:
   ````markdown
-  # Universe OS
+  # Universe-OS
 
   > A production-quality 64-bit OS built from scratch.
   > Custom UEFI bootloader, kernel, and compositing desktop -- no Linux, no Windows.
@@ -293,7 +293,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
 - [ ] **Home page content**: hero section ("A production-quality OS. Built from scratch."), animated terminal showing `bash scripts/build.sh run`, feature grid (6 highlight cards: UEFI bootloader, 64-bit kernel, compositing desktop, networking, Win32 API, native installer), latest release screenshot, download CTA button (dynamically fetches latest version from `https://universe-os.dev/api/version?channel=stable` and shows version + download link), footer with GitHub + Discord links
 - [ ] **Docs page**: links to `docs/guides/` (getting started, enterprise deployment, API reference, porting guide)
 - [ ] **Changelog page**: fetches `CHANGELOG.md` from GitHub raw URL and renders Markdown via `marked.js`
-- [ ] **Blog**: Markdown posts in `docs/website/blog/`; rendered via `marked.js`; first post: "Announcing Universe OS v1.0" release post written by maintainer
+- [ ] **Blog**: Markdown posts in `docs/website/blog/`; rendered via `marked.js`; first post: "Announcing Universe-OS v1.0" release post written by maintainer
 - [ ] **GitHub Actions deploy workflow** (`.github/workflows/website.yml`): trigger on push to `main` and on tag `v*`; copy `docs/website/` to `gh-pages` branch via `peaceiris/actions-gh-pages`; custom domain `universe-os.dev` via `CNAME` file; Cloudflare DNS proxies the domain
 
 ---
@@ -307,7 +307,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
 - [ ] **GitHub Discussions**: enable in repo settings; configure categories:
   - `Q&A` -- how-to questions; maintainers answer; resolved threads auto-lock after 30 days
   - `Ideas` -- feature proposals; labelled `good-idea` by maintainer if accepted → converts to issue
-  - `Show and Tell` -- screenshots, videos, apps built for Universe OS
+  - `Show and Tell` -- screenshots, videos, apps built for Universe-OS
   - `General` -- anything else; contribution discussions
 - [ ] **Discord server**:
   - Channels: `#announcements` (read-only), `#releases` (webhook-only), `#general`, `#kernel-dev`, `#userland`, `#hardware`, `#help`, `#good-first-issues` (bot auto-posts new `good-first-issue` GitHub issues)
@@ -315,7 +315,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
   - Roles: `@Contributor` (anyone with merged PR), `@Maintainer`, `@Community`
 - [ ] **Discord release webhook**: `DISCORD_RELEASES_WEBHOOK` secret; `create-release.sh §1` POSTs on each release:
   ```
-  🚀 **Universe OS v{version}** is out!
+  🚀 **Universe-OS v{version}** is out!
   {type} release -- {N} new changes
   Download: https://github.com/satuutasteknologi-org/universe-os/releases/tag/v{version}
   Changelog: https://universe-os.dev/changelog#{version}
@@ -356,7 +356,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
 ## OS Comparison
 
 
-| ⭐  | Feature                                                             | 🪟 Win11                                          | 🐧 Linux                                                    | 🚀 Universe OS                                                        |
+| ⭐  | Feature                                                             | 🪟 Win11                                          | 🐧 Linux                                                    | 🚀 Universe-OS                                                        |
 | --- | ------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
 | 💎  | Automated release workflow                                          | ✅ Internal pipeline; not public                  | ✅ `make release` + distro infra;                           | ⬜ §1 -- `create-release.sh`; GHA on `v*` tag                         |
 | 💎  | Keep-a-Changelog + changelog lint in CI                             | ✅ Windows Blog; no structured changelog          | ✅ kernel.org `CHANGES`; distro changelogs                  | ⬜ §2 -- `CHANGELOG.md` Keep-a-Changelog; lint-changelog.py in CI     |
@@ -367,7 +367,7 @@ Visiting `https://github.com/satuutasteknologi-org/universe-os` shows a polished
 | 💎  | Discord + GitHub Discussions community                              | ✅ Windows Insider Hub; not Discord               | ✅ Kernel mailing list; many distros                        | ⬜ §7 -- Discussions categories; Discord server +                     |
 | ⭐  | Public roadmap with auto-sync from TODO system to GitHub Milestones | ✅ Windows Roadmap on Learn.microsoft.com; no     | ✅ kernel.org merge window schedule; no                     | ⬜ §8 -- `docs/roadmap.md`; `sync-milestones.sh`; compat progress bar |
 
-Universe OS's `⭐` advantage: the release workflow, changelog, README, and roadmap are all connected -- `create-release.sh` updates the README download table, posts to Discord, and the public roadmap shows live Win32 compat progress as a percentage bar sourced directly from CI. A new contributor can go from `git clone` to a running OS in 3 commands, and the `#good-first-issues` Discord bot means help-wanted items surface immediately to community members without polling GitHub.
+Universe-OS's `⭐` advantage: the release workflow, changelog, README, and roadmap are all connected -- `create-release.sh` updates the README download table, posts to Discord, and the public roadmap shows live Win32 compat progress as a percentage bar sourced directly from CI. A new contributor can go from `git clone` to a running OS in 3 commands, and the `#good-first-issues` Discord bot means help-wanted items surface immediately to community members without polling GitHub.
 
 ---
 

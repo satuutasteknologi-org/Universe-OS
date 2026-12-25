@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 # Kernel network stack (ethernet/arp/ipv4/icmp/udp/dhcp), linked into
 # kernel.exe as a static library. Freestanding: no std, no alloc.
-description = "Universe OS kernel network stack (no_std)"
+description = "Universe-OS kernel network stack (no_std)"
 
 [lib]
 name = "rust_net"

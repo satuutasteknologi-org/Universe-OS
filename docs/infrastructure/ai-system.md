@@ -1,7 +1,7 @@
 <!-- docs: covers=todo/00-infrastructure/TODO-02-ai-development-system.md sources=.claude/agents,.claude/hooks/MANIFEST.md,scripts/codex-dispatch.sh,scripts/audit-ai-system.sh reviewed=2026-12-04 -->
 # AI Development System -- Ownership Map
 
-> Canonical reference for who-owns-what across the Universe OS AI surface. `CLAUDE.md` links here from its "Skills" section; [`docs/infrastructure/index.md`](index.md) lists this doc so it is discoverable from the Infrastructure landing page. Roadmap ownership lives in the [AI Development System roadmap](../../todo/00-infrastructure/TODO-02-ai-development-system.md).
+> Canonical reference for who-owns-what across the Universe-OS AI surface. `CLAUDE.md` links here from its "Skills" section; [`docs/infrastructure/index.md`](index.md) lists this doc so it is discoverable from the Infrastructure landing page. Roadmap ownership lives in the [AI Development System roadmap](../../todo/00-infrastructure/TODO-02-ai-development-system.md).
 
 ## Authority Hierarchy (read this first)
 
@@ -431,7 +431,7 @@ Read-only MCP servers (filesystem read, git read, GitHub read, docs search, Micr
 
 ### Stance-change condition
 
-If Universe OS ever opts in to autonomous-agent support, adoption ships as a **new top-level TODO** with:
+If Universe-OS ever opts in to autonomous-agent support, adoption ships as a **new top-level TODO** with:
 
 - Its own review pipeline (equivalent to `/implement-todo-section` steps 13-18 running inside the autonomous-agent sandbox before a PR is opened).
 - A `.github/workflows/copilot-setup-steps.yml` (or equivalent) that wires the agent to the domain code-quality gates and mandatory Codex dispatches.

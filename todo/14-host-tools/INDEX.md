@@ -1,13 +1,13 @@
 # 14 Host Tools
 
-This domain covers tools that run on the **host OS** (Windows, Linux) -- both for Universe OS development and for third-party developers working with Universe OS formats.
+This domain covers tools that run on the **host OS** (Windows, Linux) -- both for Universe-OS development and for third-party developers working with Universe-OS formats.
 
 ## Belongs Here
 
 - Filesystem tools for reading/writing IXFS, NTFS, FAT32 disk images
 - Debug utilities that attach to QEMU or parse serial/crash logs
 - Host utilities that ship alongside the OS for developers
-- Any standalone binary that interacts with Universe OS formats from the host
+- Any standalone binary that interacts with Universe-OS formats from the host
 
 ## Does Not Belong Here
 

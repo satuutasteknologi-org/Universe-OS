@@ -1,7 +1,7 @@
 /* ============================================================================
  * ixfs.h -- Impossible X FileSystem (IXFS) On-Disk Layout
  *
- * Custom filesystem for Universe OS root partition (C:\).
+ * Custom filesystem for Universe-OS root partition (C:\).
  *
  * Disk layout (4 KiB blocks):
  *   Block 0:        Superblock

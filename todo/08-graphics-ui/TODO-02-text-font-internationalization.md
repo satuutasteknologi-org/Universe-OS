@@ -39,7 +39,7 @@ title: "TODO-02 -- Text, Font, and Internationalization Foundation"
 - Missing glyphs, emoji, and mixed-script text resolve through explicit fallback chains with predictable metrics.
 - Paragraph layout, shaping, bidi, hit-testing, caret movement, and selection metrics become reusable services rather than app-specific math.
 - Text input controls, terminal, Notepad, and Win32 `DrawText` consume one text foundation.
-- Universe OS text rendering becomes ready for international and accessibility-heavy workloads instead of remaining ASCII-first.
+- Universe-OS text rendering becomes ready for international and accessibility-heavy workloads instead of remaining ASCII-first.
 
 ## Implementation Order
 
@@ -65,7 +65,7 @@ title: "TODO-02 -- Text, Font, and Internationalization Foundation"
 | 💎  |  18   | §18 A new pack leaves the user's fonts and choices alone                                               | §17                            |  [ ]   |
 
 > 💎 = parity work -- matches the text stacks used by Windows 11 and Linux desktops.
-> ⭐ = exclusive work -- Universe OS gets a cleaner and more predictable text engine.
+> ⭐ = exclusive work -- Universe-OS gets a cleaner and more predictable text engine.
 
 ---
 
@@ -170,7 +170,7 @@ Make the text stack the only legitimate owner for system font enumeration and te
 Make text rendering more predictable than both old GDI and many Linux toolkit hot paths by caching shaped runs and minimizing runtime floating-point churn.
 
 > [!TIP]
-> Windows and Linux both provide strong text stacks, but their hot paths still depend heavily on framework-specific caches. Universe OS can be cleaner by making shaped-run reuse and no-FPU steady-state drawing an explicit contract.
+> Windows and Linux both provide strong text stacks, but their hot paths still depend heavily on framework-specific caches. Universe-OS can be cleaner by making shaped-run reuse and no-FPU steady-state drawing an explicit contract.
 
 - [ ] Add persistent run-cache entries keyed by `(font stack, size, dpi, text hash, layout flags)` so repeated chrome and shell strings reuse shaping work
 - [ ] Extend atlas management so steady-state shell drawing uses cached run metrics and glyph spans without new FPU work on every frame
@@ -443,7 +443,7 @@ A later pack adds, renames or retires families. The slot it arrives in is the up
 
 ## OS Comparison
 
-| ⭐  | Feature                           | 🪟 Win11                | 🐧 Linux                 | 🚀 Universe OS       |
+| ⭐  | Feature                           | 🪟 Win11                | 🐧 Linux                 | 🚀 Universe-OS       |
 | --- | --------------------------------- | ----------------------- | ------------------------ | -------------------- |
 | 💎  | Font catalog + enumeration        | ✅ DirectWrite catalog  | ✅ Fontconfig + toolkit  | ⬜ Planned - §1      |
 | 💎  | Fallback + emoji/color fonts      | ✅ DirectWrite fallback | ✅ HarfBuzz/Pango stacks | ⬜ Planned - §2      |
@@ -455,7 +455,7 @@ A later pack adds, renames or retires families. The slot it arrives in is the up
 | 💎  | Install, remove, hide, restore    | ✅ Fonts folder         | ⚠️ Varies by desktop     | ⬜ Planned - §14-§17 |
 | 💎  | User fonts outside the kernel     | ✅ `fontdrvhost.exe`    | ✅ User space            | ⬜ Planned - §13     |
 
-After §1-§5, Universe OS reaches parity with the text and font capabilities expected from modern Windows and Linux desktop stacks. After §6, it adds a more explicit and deterministic text-cache contract that should keep shell and Win32 redraw paths cleaner and cheaper.
+After §1-§5, Universe-OS reaches parity with the text and font capabilities expected from modern Windows and Linux desktop stacks. After §6, it adds a more explicit and deterministic text-cache contract that should keep shell and Win32 redraw paths cleaner and cheaper.
 
 ## Unit Tests
 

@@ -169,7 +169,7 @@ static void test_boot_menu_glyph_overhang_in_bar(void)
 static void test_boot_menu_fit_text(void)
 {
     char out[80];
-    TEST_ASSERT_EQ(boot_menu_fit_text(bsod_aa_SUB, "Universe OS", 800u, out, sizeof(out)), 0,
+    TEST_ASSERT_EQ(boot_menu_fit_text(bsod_aa_SUB, "Universe-OS", 800u, out, sizeof(out)), 0,
                    "a short label is kept");
     TEST_ASSERT(out[0] == 'I' && out[12] == 'S' && out[13] == 0, "kept whole");
 
@@ -617,7 +617,7 @@ static void test_real_diagnosis_fits_at_the_compact_floor(void)
     TEST_ASSERT_EQ(budget, 280u, "the 480x256 floor leaves a 280px text budget");
     unsigned int head_d = 0, code_d = 0, action_d = 0, cap, needed, drawn = 0;
 
-    (void)bsod_aa_wrap_plan("Universe OS could not start", bsod_aa_BODY,
+    (void)bsod_aa_wrap_plan("Universe-OS could not start", bsod_aa_BODY,
                             budget, WRAP_TEST_MAX_BYTES,
                             BSOD_COMPACT_HEAD_LINES, &head_d);
     (void)bsod_aa_wrap_plan("Error code: 0x0000000D", bsod_aa_BODY, budget,

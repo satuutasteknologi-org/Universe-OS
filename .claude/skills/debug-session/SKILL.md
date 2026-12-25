@@ -94,7 +94,7 @@ For the top hypothesis:
 Build the review prompt with:
 
 ```
-I am debugging a kernel bug in Universe OS (x86-64, freestanding, UEFI bootloader, clang-19, NASM, APIC, no stdlib).
+I am debugging a kernel bug in Universe-OS (x86-64, freestanding, UEFI bootloader, clang-19, NASM, APIC, no stdlib).
 
 SYMPTOM:
 <exact error or behavior>
@@ -195,7 +195,7 @@ fix: <subsystem> -- <one-line description of what was wrong>
 <optional body: what the bug was, why it happened, what platforms it affected>
 ```
 
-(Per CLAUDE.md "Commits -- zero AI-attribution trailers": no `Co-Authored-By` / `Assisted-by` lines on Universe OS commits, including from Codex review.)
+(Per CLAUDE.md "Commits -- zero AI-attribution trailers": no `Co-Authored-By` / `Assisted-by` lines on Universe-OS commits, including from Codex review.)
 
 ---
 
@@ -218,7 +218,7 @@ fix: <subsystem> -- <one-line description of what was wrong>
 ## Rubber-Duck Prompt Template (copy-paste into a Codex dispatch or any external reviewer chat)
 
 ```
-I am debugging a kernel bug in Universe OS (x86-64, freestanding, UEFI bootloader, clang-19, NASM, APIC, no stdlib).
+I am debugging a kernel bug in Universe-OS (x86-64, freestanding, UEFI bootloader, clang-19, NASM, APIC, no stdlib).
 
 SYMPTOM:
 

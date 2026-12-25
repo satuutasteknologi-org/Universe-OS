@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# run-qemu.sh -- Launch Universe OS in QEMU (UEFI boot via OVMF + AHCI)
+# run-qemu.sh -- Launch Universe-OS in QEMU (UEFI boot via OVMF + AHCI)
 #
 # Usage:
 #   bash scripts/run-qemu.sh                # Default boot (2 CPUs, normal mode)
@@ -32,7 +32,7 @@ OVMF_VARS_CP="${PROJECT_DIR}/build/OVMF_VARS_4M.fd"
 
 print_help() {
     cat <<'EOF'
-Universe OS -- QEMU launcher
+Universe-OS -- QEMU launcher
 
 Usage:
   bash scripts/run-qemu.sh                Default boot (2 CPUs)

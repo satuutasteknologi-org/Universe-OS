@@ -188,7 +188,7 @@ No `hooks/hooks.json` shipped under this plugin's installPath. Plugin contribute
 
 ### `chromemcp@rizonetech` 0.1.2
 
-No `hooks/hooks.json` shipped. Plugin contributes the ChromeMCP browser-automation skills + MCP server wiring only. (Note: ChromeMCP is forbidden in overnight runs -- Universe OS uses its own smoke-test infrastructure.)
+No `hooks/hooks.json` shipped. Plugin contributes the ChromeMCP browser-automation skills + MCP server wiring only. (Note: ChromeMCP is forbidden in overnight runs -- Universe-OS uses its own smoke-test infrastructure.)
 
 ### `overnight-runner@rizonetech` 0.1.3
 

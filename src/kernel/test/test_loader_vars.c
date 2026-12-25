@@ -318,7 +318,7 @@ static void test_loader_vars_all_known_are_volatile(void)
         { "LoaderDevicePartUUID", MV_GPT_TEXT }, { "LoaderEntrySelected", "slot-b" },
         { "LoaderTimeInitUSec", "1234" }, { "LoaderTimeExecUSec", "5678" },
         { "LoaderFirmwareInfo", "EDK II 1.00" }, { "LoaderFirmwareType", "UEFI 2.70" },
-        { "LoaderInfo", "Universe OS bootloader 1.0" },
+        { "LoaderInfo", "Universe-OS bootloader 1.0" },
         { "LoaderImageIdentifier", "\\EFI\\BOOT\\BOOTX64.EFI" } };
     struct mv_var *e;
     int ok = 1;
@@ -339,7 +339,7 @@ static void test_loader_vars_all_known_are_volatile(void)
     TEST_ASSERT(mv_u64_is(mv, "LoaderFeatures", MV_SYSTEMD, 0x1Aull),
                 "LoaderFeatures: 8 bytes under the systemd GUID");
     TEST_ASSERT(mv_u64_is(mv, "UniverseOSLoaderFeaturesExt", MV_IMPOSSIBLE, 0x0Full),
-                "the extension bitmap is under the Universe OS GUID");
+                "the extension bitmap is under the Universe-OS GUID");
     TEST_ASSERT_NULL(mv_lookup(mv, "UniverseOSLoaderFeaturesExt", MV_SYSTEMD),
                      "and not under the systemd GUID");
     e = mv_find(mv, "LoaderEntries");
@@ -467,7 +467,7 @@ static void test_loader_vars_migrates_persistent_copies(void)
     TEST_ASSERT(mv_text_is(mv, "LoaderDevicePartUUID", MV_GPT_TEXT), "old UUID replaced");
     TEST_ASSERT(v && v->attrs == BOOT_LOADER_VAR_ATTR_VOLATILE, "and the copy is now volatile");
     TEST_ASSERT_NULL(mv_find(mv, "LoaderEntrySelected"), "old selection deleted, nothing selected");
-    TEST_ASSERT(mv_text_is(mv, "LoaderInfo", "Universe OS bootloader 1.0"), "LoaderInfo rewritten");
+    TEST_ASSERT(mv_text_is(mv, "LoaderInfo", "Universe-OS bootloader 1.0"), "LoaderInfo rewritten");
     TEST_ASSERT(mv_u64_is(mv, "UniverseOSLoaderFeaturesExt", MV_IMPOSSIBLE, 0x0Full),
                 "the extension's old copy is replaced under its own GUID");
     mv_reset(mv);

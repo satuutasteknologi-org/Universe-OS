@@ -6,7 +6,7 @@ Why this exists
 CI was checked at exactly two points: once at PREFLIGHT (run start) and once per
 TODO FILE at close-out. Sections are pushed individually, so a section that
 broke CI stayed undetected until its file closed or the next night's preflight.
-That is how a fork+exec panic sat in a red `Build Universe OS` job.
+That is how a fork+exec panic sat in a red `Build Universe-OS` job.
 
 Why it does not wait
 --------------------

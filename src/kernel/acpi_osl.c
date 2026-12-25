@@ -1,5 +1,5 @@
 /* ============================================================================
- * acpi_osl.c -- ACPICA OS Services Layer for Universe OS
+ * acpi_osl.c -- ACPICA OS Services Layer for Universe-OS
  *
  * The AcpiOs* interface ACPICA calls out through (acpiosxf.h). This is the
  * ONLY file that knows both ACPICA's types and the kernel's; the platform

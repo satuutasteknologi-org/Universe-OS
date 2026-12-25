@@ -449,7 +449,7 @@ When a user application executes a `write()` system call, the OS must **not** im
 
 ---
 
-## 10. Strategic Implementation Roadmap for Universe OS
+## 10. Strategic Implementation Roadmap for Universe-OS
 
 ### Phase 1: Minimal Read-Only Architecture
 

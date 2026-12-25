@@ -330,7 +330,7 @@ Deterministic JSON, no model tokens, and it NEVER waits. Sections are pushed
 individually but CI used to be read only at PREFLIGHT and at file close-out, so
 a section that broke CI stayed invisible until its file closed or the next
 night's preflight -- which is how a fork+exec panic sat in a red
-`Build Universe OS` job. Checking here moves detection from per-file to
+`Build Universe-OS` job. Checking here moves detection from per-file to
 per-section for one JSON query.
 
 This check does not wait, and since 2026-11-11 it is the second net, not the

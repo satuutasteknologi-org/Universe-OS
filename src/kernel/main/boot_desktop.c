@@ -932,7 +932,7 @@ void boot_phase3(void)
                 fnt = ttf_get(FONT_UI_BOLD, 20);
                 if (fnt)
                     ttf_draw_string(&ws, fnt, 20, 56,
-                                    "Welcome to Universe OS!",
+                                    "Welcome to Universe-OS!",
                                     0xFF60CDFF);
 
                 fnt = ttf_get(FONT_UI, 14);

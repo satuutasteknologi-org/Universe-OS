@@ -1,6 +1,6 @@
-# Universe OS Documentation
+# Universe-OS Documentation
 
-Welcome to the Universe OS documentation -- a 64-bit operating system built from scratch for modern x86-64 hardware. Its goal is in the [manifesto](manifesto.md): better than Windows and Linux combined, and measured to prove it.
+Welcome to the Universe-OS documentation -- a 64-bit operating system built from scratch for modern x86-64 hardware. Its goal is in the [manifesto](manifesto.md): better than Windows and Linux combined, and measured to prove it.
 
 ## 📖 Categories
 

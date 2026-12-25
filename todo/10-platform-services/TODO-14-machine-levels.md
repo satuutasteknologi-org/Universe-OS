@@ -8,7 +8,7 @@ title: "TODO-14 -- The System Fits the Machine"
 
 # TODO-14 -- The System Fits the Machine
 
-> **Goal:** Universe OS measures the machine it runs on and spends accordingly, so a 1 GB board, a ten-year-old PC, a virtual machine and a new desktop each feel as quick as they can be, with the same programs, settings and files on all of them.
+> **Goal:** Universe-OS measures the machine it runs on and spends accordingly, so a 1 GB board, a ten-year-old PC, a virtual machine and a new desktop each feel as quick as they can be, with the same programs, settings and files on all of them.
 
 > [!NOTE]
 > The operator's decision of 2026-12-23: three levels, Light, Balanced and Full, chosen from measurements and never from the name of a board. A level changes what things cost and never what a person can do. It is planned here and in Universe SDK; the programs hear of it when the SDK has it ready.
@@ -183,7 +183,7 @@ The Light level needs no Raspberry Pi to be proved: an x86-64 machine with 1 GB 
 
 ## OS Comparison
 
-| ⭐  | Feature                                     | 🪟 Win11                                   | 🐧 Linux                         | 🚀 Universe OS   |
+| ⭐  | Feature                                     | 🪟 Win11                                   | 🐧 Linux                         | 🚀 Universe-OS   |
 | --- | ------------------------------------------- | ------------------------------------------ | -------------------------------- | ---------------- |
 | 💎  | Chooses its own costs from what it measures | ⚠️ Some effects, by memory and graphics    | ❌ The person picks a desktop    | ⬜ Planned -- §1 |
 | 💎  | Tells programs, and tells them of a change  | ⚠️ Memory and power signals, one at a time | ⚠️ Pressure files, no one answer | ⬜ Planned -- §2 |

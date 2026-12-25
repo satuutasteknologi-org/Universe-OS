@@ -417,7 +417,7 @@ FAT32 has a "dirty" bit (byte 0x41 in BPB, bit 0 of the word). If the OS crashed
 
 **Release:** later
 
-Windows Error Reporting (WER) stages error reports in `C:\ProgramData\Microsoft\Windows\WER\` before upload. Universe OS can stage structured error reports for crashed processes in `X:\Crash\WER\` -- enabling post-mortem analysis without a network connection.
+Windows Error Reporting (WER) stages error reports in `C:\ProgramData\Microsoft\Windows\WER\` before upload. Universe-OS can stage structured error reports for crashed processes in `X:\Crash\WER\` -- enabling post-mortem analysis without a network connection.
 
 > [!TIP]
 > Neither Win11 WER nor Linux apport stages crash reports on a separate cross-platform-readable partition. BlackBox WER reports are FAT32-readable by any OS -- plug the disk into any machine and read the crash context.
@@ -455,7 +455,7 @@ TODO-21 (A/B dual-slot boot) defines: EFI + Slot A IXFS + Slot B IXFS. With Blac
 - [x] Default (no flag): 3-partition layout (EFI + BlackBox + IXFS)
 - [x] BlackBox 128 MiB in both layouts; IXFS slots split remaining space evenly (1 MiB aligned)
 - [x] Kernel mounts BlackBox as X:\ by GPT name -- works regardless of partition count
-- [x] GPT names: "Universe OS A" / "Universe OS B" in A/B mode
+- [x] GPT names: "Universe-OS A" / "Universe-OS B" in A/B mode
 - [x] Commit: `"tools: make-system-disk A/B layout with BlackBox partition"`
 
 **Test checkpoint:** `make-system-disk --ab` produces the A/B image; `fdisk -l` shows EFI + BlackBox + ABMeta + IXFS A + IXFS B + Recovery. Default (no `--ab`) shows EFI + BlackBox + IXFS. Kernel boots and mounts X:\ from either layout. Verify on QEMU WHPX.
@@ -551,7 +551,7 @@ A kernel crash followed by a power-off leaves nothing about it on BlackBox. Meas
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe OS                      |
+| ⭐  | Feature                    | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe-OS                      |
 | --- | -------------------------- | -------------------------- | ------------------------ | ----------------------------------- |
 | 💎  | Separate log partition     | ✅ Recovery + WinRE        | ⚠️ /var/log on root      | ✅ §1 -- 3-part GPT + X:\           |
 | 💎  | Cross-platform readable    | ✅ NTFS (with drivers)     | ✅ ext4 (with drivers)   | ✅ §1 -- FAT32 universal            |
@@ -569,7 +569,7 @@ A kernel crash followed by a power-off leaves nothing about it on BlackBox. Meas
 | ⭐  | Cross-platform WER staging | ⚠️ WER on NTFS only        | ⚠️ apport on ext4 only   | ✅ §13 -- FAT32 WER JSON reports    |
 | 💎  | A/B + diagnostic coexist   | ❌ Recovery only           | ⚠️ A/B without diag part | ✅ §14 -- 4-partition --ab layout   |
 
-> After S1-S9, Universe OS has a dedicated diagnostic partition more organized than both Windows (scattered C:\Windows files) and Linux (everything in /var/log). FAT32 universality means any OS can read the flight recorder.
+> After S1-S9, Universe-OS has a dedicated diagnostic partition more organized than both Windows (scattered C:\Windows files) and Linux (everything in /var/log). FAT32 universality means any OS can read the flight recorder.
 > S10-S12 add production-grade space management and partition health -- matching Win11 chkdsk and Linux logrotate.
 > S13 (WER staging on FAT32) is a competitive edge -- neither Win11 nor Linux stages crash reports on a universally readable partition.
 

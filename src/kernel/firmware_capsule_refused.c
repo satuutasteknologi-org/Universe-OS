@@ -1,7 +1,7 @@
 /* ============================================================================
  * firmware_capsule_refused.c -- compile-time + linker-time refusal sentinel
  *
- * Universe OS does NOT implement firmware capsule delivery.  No
+ * Universe-OS does NOT implement firmware capsule delivery.  No
  * UpdateCapsule(), no OsIndications capsule bit, no ESP staging, no
  * reboot-and-flash.  See firmware_advisor.h for the policy rationale.
  *
@@ -41,7 +41,7 @@
  * fail must fire only for people trying to disable it. */
 #ifdef CAPSULE_REFUSAL_ENABLED
 _Static_assert(0,
-    "Universe OS does not implement firmware capsule delivery. "
+    "Universe-OS does not implement firmware capsule delivery. "
     "Removing this assert requires explicit policy review -- see "
     "include/kernel/firmware_advisor.h for the rationale and the "
     "stance-change conditions.");

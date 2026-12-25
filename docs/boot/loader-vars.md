@@ -4,14 +4,14 @@
 > **Owner:** [OS-Visible Loader UEFI Variables](../../todo/01-boot-platform/TODO-07-boot-entry-store-menu-policy.md#15-os-visible-loader-uefi-variables).
 > Mirrors the upstream Linux systemd-boot Boot Loader Interface so user-mode
 > tools (`bootctl`, `systemctl reboot --boot-loader-entry`, custom UEFI
-> introspection) Just Work against an Universe OS-booted system.
+> introspection) Just Work against an Universe-OS-booted system.
 
 ## Why this exists
 
 Without an OS-visible loader interface, dynamic entries (A/B-generated,
 recovery-generated, network-discovered, chainload) are invisible to
 userspace until the on-disk `bootentries.json` is regenerated. Linux
-ports of `bootctl` need a stable UEFI-variable surface; Universe OS
+ports of `bootctl` need a stable UEFI-variable surface; Universe-OS
 publishes that surface using systemd-boot's canonical vendor GUID so
 those tools work unmodified.
 
@@ -24,7 +24,7 @@ systemd-boot's canonical vendor GUID:
 ```
 
 ALL read-only `Loader*` variables and both one-shot vars listed below
-live under this GUID. Universe OS-specific extension capabilities
+live under this GUID. Universe-OS-specific extension capabilities
 live under our own vendor GUID (`6f35d3a4-c0e6-4a82-b5d8-7c9d2e4f8a13`)
 in a separate variable named `UniverseOSLoaderFeaturesExt` so we
 never lie about systemd-boot capability bits.
@@ -43,7 +43,7 @@ Every string variable is NUL-terminated UCS-2, as the Boot Loader Interface spec
 
 | Variable | Format | Set when | Cleared when |
 |---|---|---|---|
-| `LoaderInfo` | UCS-2 string | Always: `"Universe OS bootloader 1.0"`. | Never. |
+| `LoaderInfo` | UCS-2 string | Always: `"Universe-OS bootloader 1.0"`. | Never. |
 | `LoaderFirmwareInfo` | UCS-2 string | `<gST->FirmwareVendor> <major>.<minor>` from `gST->FirmwareRevision`, the minor padded to two digits as systemd-boot prints it (`EDK II 1.00`). | No system table, an empty vendor, or a vendor over 256 characters (never truncated). |
 | `LoaderFirmwareType` | UCS-2 string | `"UEFI <major>.<minor>"` from `gST->Hdr.Revision`, minor padded the same way (`UEFI 2.70`, `UEFI 2.00`). | No system table. |
 | `LoaderImageIdentifier` | UCS-2 string | The loader's own ESP path as firmware reports it in LoadedImage FilePath (for example `\EFI\BOOT\BOOTX64.EFI`), as systemd-boot does. | The device path cannot be measured with GetDevicePathSize or is not a plain file path. |
@@ -87,7 +87,7 @@ semantic; not advertising means the capability is absent. Lying about
 capability bits would break `bootctl status` reports and one-shot /
 boot-counting behavior.
 
-| Bit | Upstream semantic                                 |   Universe OS    | Notes                                                                                                                                                                                                                                    |
+| Bit | Upstream semantic                                 |   Universe-OS    | Notes                                                                                                                                                                                                                                    |
 | --: | ------------------------------------------------- | :----------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |   0 | `LoaderConfigTimeout` writable from OS            |   **advertised**   | Read every boot, ranked below the one-shot and above the entry's `timeout_override`; the menu's `t`/`T` keys write it. Decimal seconds, `menu-force`, `menu-hidden` and `menu-disabled` are all honoured; a countdown is capped at 60 s. |
 |   1 | `LoaderConfigTimeoutOneShot` honored              |   **advertised**   | Bootloader reads + deletes per-boot.                                                                                                                                                                                                     |
@@ -100,11 +100,11 @@ boot-counting behavior.
 
 The published bitmap is exactly `(1<<0) | (1<<1) | (1<<2) | (1<<3) | (1<<4) | (1<<8) | (1<<13) = 0x211F`. Bit 13 tells `bootctl set-timeout` it may write `menu-force`, `menu-hidden` and `menu-disabled` as words; the loader also reads `4294967295` as `menu-force`, the number an older `bootctl` writes.
 
-## Universe OS extension features
+## Universe-OS extension features
 
 The variable `UniverseOSLoaderFeaturesExt` (under
 `UNIVERSE_OS_VENDOR_GUID`) advertises capabilities specific to
-Universe OS that are not part of the systemd-boot surface. Linux
+Universe-OS that are not part of the systemd-boot surface. Linux
 tools never read this; Universe-OS-aware userspace (sysinfo CLI,
 future bootcfg native binary) does.
 
@@ -124,7 +124,7 @@ The kernel boot tests (`src/kernel/test/test_loader_vars.c`) run the same publis
 ## systemd-boot compatibility statement
 
 A Linux user-mode tool that reads the systemd-boot Boot Loader
-Interface against an Universe OS-booted system observes:
+Interface against an Universe-OS-booted system observes:
 
 - The variables in the table above, each present when this boot knows its value and absent when it does not; none carries a value from an earlier boot.
 - `LoaderEntries` parseable as a NUL-separated list.
@@ -143,7 +143,7 @@ surface without modification.
   **not** block user-mode writes to `Loader*` vars under the
   systemd-boot vendor GUID: that would break the one-shot interface
   Linux tools depend on. The read-only variables are volatile, and the bootloader deletes and rewrites each one every boot, so a value written from user mode does not survive into the next boot's report.
-- Universe OS-owned NV vars (`UniverseOS-MarkGood`,
+- Universe-OS-owned NV vars (`UniverseOS-MarkGood`,
   `UniverseOS-CurBootCtr`, `UniverseOS-HealthSubset`,
   `UniverseOS-BootSticky`) remain guarded by the syscall-level
   reserved-name check.

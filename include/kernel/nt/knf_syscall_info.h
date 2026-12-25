@@ -4,7 +4,7 @@
  * Read-only diagnostics for the Kernel Notification Facility, exposed through
  * NtQuerySystemInformation(SystemNotificationInformation). Both the kernel
  * marshaller (nt_syscall.c) and the unit tests consume this single definition
- * so the on-the-wire layout cannot drift. Universe OS extension class value
+ * so the on-the-wire layout cannot drift. Universe-OS extension class value
  * 0x1002 sits above the Windows SYSTEM_INFORMATION_CLASS range (0x1000 kernel
  * config, 0x1001 NLS).
  *

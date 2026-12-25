@@ -1263,14 +1263,14 @@ int desktop_handle_click(int32_t mx, int32_t my, uint8_t buttons)
                         if (terminal_launch_from_desktop() != 0)
                             klog(LOG_WARN, "DESKTOP", "Terminal shell launch failed");
                     } else if (item->label[0] == 'A' && item->label[1] == 'b') { /* About */
-                        int h = wm_create_window("About Universe OS",
+                        int h = wm_create_window("About Universe-OS",
                                                  200, 150, 350, 180,
                                                  WM_DEFAULT_FLAGS);
                         if (h >= 0) {
                             uint32_t *fb = wm_get_framebuffer(h);
                             if (fb) {
                                 const char *lines[] = {
-                                    "  Universe OS v0.1.0",
+                                    "  Universe-OS v0.1.0",
                                     "",
                                     "  Architecture: x86-64",
                                     "  Boot: UEFI + GRUB",

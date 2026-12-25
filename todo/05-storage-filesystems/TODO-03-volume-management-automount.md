@@ -50,7 +50,7 @@ title: "TODO-03 -- Volume Management & Auto-mount"
 | 💎  |   8   | §8 Volume control ioctls -- `FSCTL_IS_VOLUME_DIRTY`, `LOCK`, `UNLOCK`, `DISMOUNT`          | §1 (mounted volumes), §4 (unmount path)        |  [ ]   |
 | 💎  |   9   | §9 Boot-disk volume identity -- BlackBox X:, GPT read-only attribute, misplaced headers    | §1 (probe chain)                               |  [ ]   |
 
-> §1 (probe chain + drive-letter assignment) and §3 (USB hot-plug with toast + sidebar) are `⭐` exclusive: Windows uses a static partition table enumeration with `mountmgr.sys`; Linux uses `udev` rules in user space. Universe OS performs dynamic probe + assignment + Registry write + toast + sidebar update entirely inside the kernel on a single hot-plug event -- no user-space daemon required.
+> §1 (probe chain + drive-letter assignment) and §3 (USB hot-plug with toast + sidebar) are `⭐` exclusive: Windows uses a static partition table enumeration with `mountmgr.sys`; Linux uses `udev` rules in user space. Universe-OS performs dynamic probe + assignment + Registry write + toast + sidebar update entirely inside the kernel on a single hot-plug event -- no user-space daemon required.
 
 ---
 
@@ -246,7 +246,7 @@ Shipped on 2026-12-03: X: is the single partition named BlackBox on the disk the
 ## OS Comparison
 
 
-| ⭐  | Feature                                                                      | 🪟 Win11                                                     | 🐧 Linux                                                     | 🚀 Universe OS                                                               |
+| ⭐  | Feature                                                                      | 🪟 Win11                                                     | 🐧 Linux                                                     | 🚀 Universe-OS                                                               |
 | --- | ---------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | ⭐  | In-kernel probe chain + dynamic drive-letter assignment + Registry write     | ⚠️ `mountmgr.sys` assigns letters; probe in                  | ⚠️ `udev` rules in user space;                               | ⬜ §1 -- priority probe: IXFS→NTFS→FAT32→exFAT→ext4→Btrfs→ISO; auto-assign + |
 | 💎  | Boot-time partition scan + auto-mount of all filesystems                     | ✅ `IoInitSystem`, `mountmgr.sys`; all partitions enumerated | ✅ `init` + `udev` + `/etc/fstab`;                           | ⚠️ §2 -- Partial -- ; replaces hardcoded                                     |
@@ -257,7 +257,7 @@ Shipped on 2026-12-03: X: is the single partition named BlackBox on the disk the
 | 💎  | Optical drive                                                                | ✅ `cdfs.sys` ISO 9660 + Joliet;                             | ✅ `isofs.ko`; ISO 9660/Joliet/Rock Ridge; `eject`           | ⬜ §7 -- `iso9660.c`, Joliet, ATAPI eject command,                           |
 | 💎  | `FSCTL_IS_VOLUME_DIRTY` / `LOCK` / `UNLOCK` / `DISMOUNT` ioctls              | ✅ `NtFsControlFile`; all codes; used by                     | ✅ `ioctl(BLKFLSBUF)`, `FITRIM`, etc.; `LOCK`/`DISMOUNT` via | ⬜ §8 -- `vfs_ioctl()` dispatcher, four FSCTL codes,                         |
 
-> **After §1–8:** Universe OS has the most unified volume management of the three platforms. The `⭐` architectural differentiator is the in-kernel probe chain (§1) and the hot-plug handler (§3): Windows delegates mount decisions to `mountmgr.sys` + AutoPlay service (user space); Linux delegates to `udev` + `udisks2` (both user space). Universe OS handles the entire flow -- identify filesystem, assign letter, write Registry, mount, notify desktop -- inside a single kernel path with no user-space daemon in the critical path.
+> **After §1–8:** Universe-OS has the most unified volume management of the three platforms. The `⭐` architectural differentiator is the in-kernel probe chain (§1) and the hot-plug handler (§3): Windows delegates mount decisions to `mountmgr.sys` + AutoPlay service (user space); Linux delegates to `udev` + `udisks2` (both user space). Universe-OS handles the entire flow -- identify filesystem, assign letter, write Registry, mount, notify desktop -- inside a single kernel path with no user-space daemon in the critical path.
 
 ## Verification
 

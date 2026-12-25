@@ -9,7 +9,7 @@ title: "TODO-08 -- Win32 API Surface Completion"
 # TODO-08 -- Win32 API Surface Completion
 
 **Domain:** `10-platform-services`
-**Goal:** Complete the Win32 API surface so unmodified Win32 programs compiled with MinGW run on Universe OS -- console apps, GUI apps, process/memory/sync APIs, DLL loading, the IxUI toolkit, and the developer SDK.
+**Goal:** Complete the Win32 API surface so unmodified Win32 programs compiled with MinGW run on Universe-OS -- console apps, GUI apps, process/memory/sync APIs, DLL loading, the IxUI toolkit, and the developer SDK.
 
 > [!IMPORTANT]
 > **Depends on:** `TODO-07 §1–9` -- ring-3 execution, `SYSCALL`/`SYSRET`, and the PE loader must be working before this TODO begins.
@@ -27,10 +27,10 @@ title: "TODO-08 -- Win32 API Surface Completion"
 - Kernel already has `mutex_t` (`include/kernel/sched/mutex.h`), `semaphore_t` (`include/kernel/sched/semaphore.h`), `event_t` (`include/kernel/sched/event.h`) -- Win32 sync primitives wrap these directly.
 - `wm_create_window()` and `wm_destroy_window()` exist in `include/desktop/wm.h`; `CTRL_BUTTON`, `CTRL_LABEL`, `CTRL_TEXTBOX`, `CTRL_SCROLLBAR` exist in `include/desktop/controls.h`. Win32 window/control classes map to these.
 - `kmalloc`/`kfree` in `include/kernel/mm/heap.h` are the backing store for `HeapAlloc`/`HeapFree`. User-mode `VirtualAlloc` maps to `vmm_alloc_user()` (defined in `TODO-07`).
-- File I/O exports (`CreateFile`, `ReadFile`, `WriteFile`, `CloseHandle`, etc.) are **native** Universe OS API -- `kernel32.dll` simply re-exports the same function pointers.
+- File I/O exports (`CreateFile`, `ReadFile`, `WriteFile`, `CloseHandle`, etc.) are **native** Universe-OS API -- `kernel32.dll` simply re-exports the same function pointers.
 - `GetLastError`/`SetLastError` store the error code in `TEB.LastErrorValue` (per-thread, set up in `TODO-07 §7`).
 - `CTRL_LISTVIEW`, `CTRL_TREEVIEW`, `CTRL_TABSTRIP`, `CTRL_CHECKBOX`, `CTRL_RADIO` widgets are defined in `TODO-04` (08-graphics-ui domain); this TODO may reference but not implement them.
-- The IxUI toolkit (`UniverseSDK/include/ixui.h`) is the **native** Universe OS GUI framework -- it wraps `wm_create_window()` and the compositor directly, not a Win32 emulation layer.
+- The IxUI toolkit (`UniverseSDK/include/ixui.h`) is the **native** Universe-OS GUI framework -- it wraps `wm_create_window()` and the compositor directly, not a Win32 emulation layer.
 
 ---
 
@@ -91,7 +91,7 @@ title: "TODO-08 -- Win32 API Surface Completion"
 
 **Release:** 1
 
-Create `include/win32/types.h` (included by `include/win32.h`). All Windows types map to Universe OS primitives -- no stdlib required.
+Create `include/win32/types.h` (included by `include/win32.h`). All Windows types map to Universe-OS primitives -- no stdlib required.
 
 - [ ] Create `include/win32/types.h`:
   - `HANDLE = void*`, `DWORD = uint32_t`, `BOOL = int`, `WORD = uint16_t`, `BYTE = uint8_t`
@@ -172,7 +172,7 @@ Create `src/win32/ntdll.c`. These are minimal stubs that satisfy the import reso
 - [ ] `RtlInitUnicodeString(dest, src)` → populate `Length` and `Buffer` fields; no-op if `src == NULL`
 - [ ] `RtlFreeUnicodeString(str)` → `HeapFree` the Buffer if non-NULL
 - [ ] `NtCurrentTeb()` → return `FS_BASE` MSR value (current thread's TEB pointer)
-- [ ] `RtlGetVersion(lpVersionInfo)` → populate `OSVERSIONINFOEXW` with Universe OS version info
+- [ ] `RtlGetVersion(lpVersionInfo)` → populate `OSVERSIONINFOEXW` with Universe-OS version info
 - [ ] `RtlAllocateHeap(heap, flags, size)` / `RtlFreeHeap(heap, flags, ptr)` → forward to `HeapAlloc`/`HeapFree`
 - [ ] `NtAllocateVirtualMemory` / `NtFreeVirtualMemory` → thin wrappers over `vmm_alloc_user`/`vmm_free_user`
 - [ ] `NtQuerySystemInformation(class, buf, len, retlen)` → partial: `SystemBasicInformation`, `SystemProcessorInformation`
@@ -254,7 +254,7 @@ Add to `src/win32/kernel32.c` and extend `src/win32/pe_loader.c`. Enables loadin
 
 **Release:** 1
 
-Prevents crashes when a PE calls a function not yet implemented. Maps to Universe OS's superior diagnostics story.
+Prevents crashes when a PE calls a function not yet implemented. Maps to Universe-OS's superior diagnostics story.
 
 - [ ] Create `src/win32/unimpl.c`: `win32_unimpl_stub(const char *dll, const char *fn)` → `klog_warn("UNIMPL: %s!%s", dll, fn)`; increment call count in a static table (max 256 entries: `dll!fn` → count)
 - [ ] All stub entries in export tables (Section 2, Sections 10 through 12) route to `win32_unimpl_stub(dll, fn)` when the real implementation is missing
@@ -308,7 +308,7 @@ Create `src/win32/shell32.c`.
 
 **Release:** 1
 
-IxUI is Universe OS's **native** Win32-compatible GUI framework. Unlike Wine's user32 emulation, IxUI is a first-class, kernel-backed GUI toolkit for native app development. Apps link `UniverseSDK/lib/libixui.a` or use Win32 `#include <windows.h>`.
+IxUI is Universe-OS's **native** Win32-compatible GUI framework. Unlike Wine's user32 emulation, IxUI is a first-class, kernel-backed GUI toolkit for native app development. Apps link `UniverseSDK/lib/libixui.a` or use Win32 `#include <windows.h>`.
 
 - [ ] Create `UniverseSDK/include/ixui.h`:
   - `IxCreateWindow(className, title, style, x, y, w, h, parent)` → `SYS_CREATEWINDOW` → `wm_create()`
@@ -356,29 +356,29 @@ Add to `src/win32/shell32.c`. Enables `ShellExecute` and file-association-aware 
 
 **Release:** 1
 
-Provides the cross-compilation toolchain for targeting Universe OS from a host Linux system.
+Provides the cross-compilation toolchain for targeting Universe-OS from a host Linux system.
 
 - [ ] Create `UniverseSDK/include/windows.h` -- aggregates all Win32 headers:
   - File I/O, process, memory, sync, console, registry declarations
   - GUI: `CreateWindowEx`, `RegisterClassEx`, `GetMessage`, `DispatchMessage`, `MessageBox`
   - Wraps IxUI: `#include "ixui.h"` for native `IxCreate*` extensions
-- [ ] Create `UniverseSDK/include/universe.h` -- Universe OS extensions: `GetUniverseVersion()`, `IxUI types`, `IRES icon handles`, OS feature flags
+- [ ] Create `UniverseSDK/include/universe.h` -- Universe-OS extensions: `GetUniverseVersion()`, `IxUI types`, `IRES icon handles`, OS feature flags
 - [ ] Create `UniverseSDK/lib/kernel32.lib` -- import library (`__imp__*` symbols) for PE linker
 - [ ] Create `UniverseSDK/lib/user32.lib`, `UniverseSDK/lib/gdi32.lib`, `UniverseSDK/lib/shell32.lib`, `UniverseSDK/lib/msvcrt.lib` -- import libraries
 - [ ] Create `UniverseSDK/lib/libixui.a` -- static IxUI library (from §13)
 - [ ] Create `tools/universe-cc` wrapper script:
   - `x86_64-w64-mingw32-gcc -I$SDK/include -L$SDK/lib -lkernel32 -luser32 "$@"`
   - Auto-selects CRT (`-lmsvcrt`) and sets correct subsystem (`-Wl,--subsystem,console` or `windows`)
-- [ ] Test: `universe-cc hello.c -o hello.exe` → produces valid PE; runs on Universe OS and prints "Hello, Win32!"
+- [ ] Test: `universe-cc hello.c -o hello.exe` → produces valid PE; runs on Universe-OS and prints "Hello, Win32!"
 - [ ] Test: `universe-cc gui_app.c -o app.exe -Wl,--subsystem,windows` → window app runs on desktop
-- [ ] Commit: `"sdk: Universe OS developer SDK"`
+- [ ] Commit: `"sdk: Universe-OS developer SDK"`
 
 ---
 
 ## OS Comparison
 
 
-| ⭐  | Feature                                                 | 🪟 Win11                 | 🐧 Linux                      | 🚀 Universe OS                                 |
+| ⭐  | Feature                                                 | 🪟 Win11                 | 🐧 Linux                      | 🚀 Universe-OS                                 |
 | --- | ------------------------------------------------------- | ------------------------ | ----------------------------- | ---------------------------------------------- |
 | 💎  | Console API                                             | ✅ Win32                 | ✅ POSIX tty                  | ⬜ routes to terminal emulator                 |
 | 💎  | Process management                                      | ✅ Win32                 | ✅ `fork`/`waitpid`           | ⬜ wraps native task scheduler                 |
@@ -395,7 +395,7 @@ Provides the cross-compilation toolchain for targeting Universe OS from a host L
 | ⭐  | Unimplemented function logger with call-count telemetry | ❌ Crashes or silent     | ❌ Crashes                    | ⬜ safe stubs + serial diagnostics             |
 | ⭐  | Developer SDK                                           | ❌ Windows only          | ❌ No Win32 SDK               | ⬜ MinGW cross-compiler + native headers       |
 
-**Universe OS advantage:** Win32 is implemented natively in the kernel -- no translation layer, no Wine, no DLL emulation. IxUI is a first-class toolkit that gives Win32 programs a native compositor-backed window system with zero overhead. The unimplemented-function logger gives a unique observability story not available on any other platform.
+**Universe-OS advantage:** Win32 is implemented natively in the kernel -- no translation layer, no Wine, no DLL emulation. IxUI is a first-class toolkit that gives Win32 programs a native compositor-backed window system with zero overhead. The unimplemented-function logger gives a unique observability story not available on any other platform.
 
 
 ## History
@@ -436,4 +436,4 @@ Provides the cross-compilation toolchain for targeting Universe OS from a host L
 
 **§15: SDK Round-Trip**
 - `universe-cc hello.c -o hello.exe` completes without errors
-- Resulting PE runs on Universe OS and on Windows (dual compatibility test)
+- Resulting PE runs on Universe-OS and on Windows (dual compatibility test)

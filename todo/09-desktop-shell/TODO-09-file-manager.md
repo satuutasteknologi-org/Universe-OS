@@ -305,7 +305,7 @@ The ways in that need the general menus (§5) and drag and drop (§7). Until the
 ## OS Comparison
 
 
-| ⭐  | Feature         | 🪟 Win11                                                       | 🐧 Linux                                                                   | 🚀 Universe OS                                                                 |
+| ⭐  | Feature         | 🪟 Win11                                                       | 🐧 Linux                                                                   | 🚀 Universe-OS                                                                 |
 | --- | --------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 💎  | Core layout     | ✅ File Explorer: Ribbon (simplified in                        | ✅ Nautilus/Dolphin: toolbar; sidebar; main area;                          | ⬜ §1 -- 4-zone layout; 16-entry history stack                                 |
 | 💎  | Sidebar         | ✅ File Explorer nav pane: Quick                               | ✅ Nautilus bookmarks + Drives (GIO                                        | ⬜ §2 -- nav pane: folders + drives hardcoded + `auth_get_userprofile()`       |
@@ -316,7 +316,7 @@ The ways in that need the general menus (§5) and drag and drop (§7). Until the
 | 💎  | Drag and drop   | ✅ Full OLE drag-drop; ghost thumbnail                         | ✅ Nautilus/Dolphin: drag to sidebar/desktop/other windows;                | ⬜ §7 -- PMM ghost surface stack of                                            |
 | 💎  | Advanced        | ✅ Preview pane; Details pane; tabbed                          | ✅ Dolphin: preview pane; tabs (Ctrl+T);                                   | ⬜ §8 -- preview pane text+image via `stb_image`                               |
 
-> **After §1–§8:** Universe OS has a full-featured File Manager. The `⭐` differentiator: file search is instant at any depth of the current directory tree because it routes through the kernel PMM index from TODO-05 -- no waiting for an indexer to catch up, no full VFS walk on demand.
+> **After §1–§8:** Universe-OS has a full-featured File Manager. The `⭐` differentiator: file search is instant at any depth of the current directory tree because it routes through the kernel PMM index from TODO-05 -- no waiting for an indexer to catch up, no full VFS walk on demand.
 
 ## Verification
 

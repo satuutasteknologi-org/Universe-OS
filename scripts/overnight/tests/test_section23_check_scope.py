@@ -53,7 +53,7 @@ def _init_git_repo(tmp_path: Path) -> Path:
     (repo / "src" / "a.c").write_text("int a(void) { return 1; }\n", encoding="utf-8")
     (repo / "COUNT.md").write_text("# Count\nLines: 100\n", encoding="utf-8")
     (repo / "README.md").write_text(
-        "# Universe OS\n"
+        "# Universe-OS\n"
         "<!-- COUNT-BADGE:START -->\n![Lines](https://example.com/100)\n<!-- COUNT-BADGE:END -->\n"
         "<!-- project:lines -->100<!-- /project -->\n"
         "Real prose line.\n",
@@ -381,7 +381,7 @@ def test_review_candidate_classifies_generated_only_dirt_and_rejects_manual_read
     (repo / "COUNT.md").write_text("# Count\nLines: 200\n", encoding="utf-8")
     (repo / "docs" / "test-coverage" / "coverage.json").write_text('{"n": 2}\n', encoding="utf-8")
     (repo / "README.md").write_text(
-        "# Universe OS\n"
+        "# Universe-OS\n"
         "<!-- COUNT-BADGE:START -->\n![Lines](https://example.com/200)\n<!-- COUNT-BADGE:END -->\n"
         "<!-- project:lines -->200<!-- /project -->\n"
         "Real prose line.\n",
@@ -395,7 +395,7 @@ def test_review_candidate_classifies_generated_only_dirt_and_rejects_manual_read
 
     # 2) Unstaged MANUAL edit to README.md (index unchanged!) -> generated_only_dirty=False.
     (repo / "README.md").write_text(
-        "# Universe OS\n"
+        "# Universe-OS\n"
         "<!-- COUNT-BADGE:START -->\n![Lines](https://example.com/200)\n<!-- COUNT-BADGE:END -->\n"
         "<!-- project:lines -->200<!-- /project -->\n"
         "HAND EDITED PROSE.\n",

@@ -47,7 +47,7 @@ title: "TODO-02 -- Unattended Installation & Deployment"
 
 ## Outcome
 
-A machine booted from the release ISO with an `answer.ini` on the same media installs Universe OS fully unattended -- partitions, formats, copies files, creates user, sets hostname, reboots -- without a single keypress. `sysprep /generalize` creates a clean deployment image. OEM partners place `$OEM$\` content on the media and it flows into the install. `pxesrv start` serves netboot images over TFTP to diskless clients.
+A machine booted from the release ISO with an `answer.ini` on the same media installs Universe-OS fully unattended -- partitions, formats, copies files, creates user, sets hostname, reboots -- without a single keypress. `sysprep /generalize` creates a clean deployment image. OEM partners place `$OEM$\` content on the media and it flows into the install. `pxesrv start` serves netboot images over TFTP to diskless clients.
 
 ---
 
@@ -206,7 +206,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 
 **Release:** later
 
-> Novel: WIM single-instancing (SHA-1 hash deduplication). No prior Universe OS file
+> Novel: WIM single-instancing (SHA-1 hash deduplication). No prior Universe-OS file
 > archive with per-file identity-based deduplication. Custom `.iim` format if full WIM
 > compatibility is not feasible.
 
@@ -217,7 +217,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
   - Directory tree stored separately (metadata only); file data in deduplicated blob pool
   - Header: magic `"IIMF"` (4 bytes), version, image count, metadata offset, blob pool offset
   - Metadata: recursive directory tree (dir entries with file hash + size + attributes)
-  - Blob pool: SHA-1 (via `cng_sha256` fallback using BLAKE2b truncated -- note: true SHA-1 needs adding to `TODO-07 §2` if WIM compatibility required; use BLAKE2b-160 as Universe OS native)
+  - Blob pool: SHA-1 (via `cng_sha256` fallback using BLAKE2b truncated -- note: true SHA-1 needs adding to `TODO-07 §2` if WIM compatibility required; use BLAKE2b-160 as Universe-OS native)
 - [ ] **`imagex.exe /capture <src> <dst.iim> <name> [/compress fast|max|none]`**:
   1. Walk `src` directory tree via `vfs_readdir_entry` recursively; build in-memory dir tree
   2. For each file: read content; compute BLAKE2b-160 hash; check blob pool map for existing entry
@@ -239,7 +239,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 
 **Release:** later
 
-> Novel: DHCP proxy + TFTP server. No prior Universe OS network boot infrastructure.
+> Novel: DHCP proxy + TFTP server. No prior Universe-OS network boot infrastructure.
 > Requires UDP raw sockets and correct DHCP option parsing.
 
 **Source:** `src/apps/pxeserver/pxeserver.c`
@@ -320,7 +320,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 ## OS Comparison
 
 
-| ⭐  | Feature                                  | 🪟 Win11                                            | 🐧 Linux                                          | 🚀 Universe OS                                                                 |
+| ⭐  | Feature                                  | 🪟 Win11                                            | 🐧 Linux                                          | 🚀 Universe-OS                                                                 |
 | --- | ---------------------------------------- | --------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 💎  | Unattended install via answer file       | ✅ `unattend.xml`; Windows SIM; WDS                 | ✅ Kickstart (RHEL); `preseed` (Debian); AutoYaST | ⬜ §1 -- §2; `answer.ini` INI format; auto-proceed                             |
 | 💎  | `sysprep /generalize`                    | ✅ `sysprep.exe /generalize`; full SID regeneration | ✅ `virt-sysprep`; cloud-init; `cloud-utils`      | ⬜ §3 -- CSPRNG 96-bit SID; hostname/GUID/credential/log clear                 |
@@ -330,7 +330,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 | ⭐  | VM provisioning scripts                  | ✅ Hyper-V PowerShell; Azure ARM templates          | ✅ `virt-install`; Vagrant; Packer                | ⬜ §7 `provision-qemu.sh` + `provision-hyperv.ps1`; CI-ready `ci-provision.sh` |
 | 💎  | Enterprise deployment documentation      | ✅ MSDN WDS/MDT/SCCM docs                           | ✅ Anaconda/Kickstart/AutoYaST docs               | ⬜ §8 -- `docs/guides/enterprise-deployment.md`; full answer file reference    |
 
-Universe OS's `⭐` advantage: the entire deployment pipeline -- answer file, sysprep, OEM customization, PXE, and VM provisioning -- is built into the OS itself with no external tools (no MDT, no WDS, no Packer). The `$OEM$` layout directly mirrors Windows OEM conventions so hardware partners need zero re-training, and BLAKE2b-160 single-instancing in `.iim` is faster than SHA-1 WIM while using the same monocypher library already in the kernel.
+Universe-OS's `⭐` advantage: the entire deployment pipeline -- answer file, sysprep, OEM customization, PXE, and VM provisioning -- is built into the OS itself with no external tools (no MDT, no WDS, no Packer). The `$OEM$` layout directly mirrors Windows OEM conventions so hardware partners need zero re-training, and BLAKE2b-160 single-instancing in `.iim` is faster than SHA-1 WIM while using the same monocypher library already in the kernel.
 
 ---
 

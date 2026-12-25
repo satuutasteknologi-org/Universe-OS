@@ -141,16 +141,16 @@ install_shortcuts() {
   [ -n "$desktop" ] || { echo "could not find the Windows desktop folder" >&2; return 1; }
   if ! icons="$(install_icons)"; then
     icons=""
-    echo "the Universe OS icons could not be made (needs rsvg-convert and python3): using the WSL icon" >&2
+    echo "the Universe-OS icons could not be made (needs rsvg-convert and python3): using the WSL icon" >&2
   fi
   local verb name tip args
   for verb in watch start stop "${TERMINAL_ENGINES[@]/#/terminal-}"; do
     args="$verb"
     case "$verb" in
-      watch) name="Universe OS - Watch run"; tip="Attach to the Universe OS run (detach: Ctrl-b d)" ;;
-      start) name="Universe OS - Start run"; tip="Start or resume the Universe OS run, then attach" ;;
-      stop)  name="Universe OS - Stop run";  tip="Stop the Universe OS run (asks first)" ;;
-      terminal-*) args="terminal ${verb#terminal-}"; name="Universe OS Terminal ($(terminal_label "${verb#terminal-}"))"
+      watch) name="Universe-OS - Watch run"; tip="Attach to the Universe-OS run (detach: Ctrl-b d)" ;;
+      start) name="Universe-OS - Start run"; tip="Start or resume the Universe-OS run, then attach" ;;
+      stop)  name="Universe-OS - Stop run";  tip="Stop the Universe-OS run (asks first)" ;;
+      terminal-*) args="terminal ${verb#terminal-}"; name="Universe-OS Terminal ($(terminal_label "${verb#terminal-}"))"
                   tip="Open or attach to your own session beside the run (detach: Ctrl-b d)" ;;
     esac
     if [ -n "$icons" ]; then icon="$icons\\universe-os-$verb.ico,0"; else icon='%SystemRoot%\System32\wsl.exe,0'; fi

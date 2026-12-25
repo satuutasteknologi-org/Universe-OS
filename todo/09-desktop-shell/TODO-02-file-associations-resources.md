@@ -232,7 +232,7 @@ The shell and the Win32 icon APIs need one path that returns an application's ic
 ## OS Comparison
 
 
-| ⭐  | Feature                         | 🪟 Win11                                         | 🐧 Linux                                                          | 🚀 Universe OS                                                          |
+| ⭐  | Feature                         | 🪟 Win11                                         | 🐧 Linux                                                          | 🚀 Universe-OS                                                          |
 | --- | ------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | 💎  | Extension-to-app mapping        | ✅ Win32 HKCR; Shell `ShellExecuteEx`; prog_id   | ✅ XDG MIME types (`xdg-open`, `mimeapps.list`);                  | ⬜ §1 -- `RegGetValue(HKCR, ...)` prog_id chain; `icon_for_extension()` |
 | 💎  | First-boot default associations | ✅ Windows ships with all default                | ✅ Distro ships `mimeapps.list`; `update-mime-database` on        | ⬜ §2 -- `FileAssocsInit` guard flag; 12-entry static                   |
@@ -242,7 +242,7 @@ The shell and the Win32 icon APIs need one path that returns an application's ic
 | 💎  | System sounds                   | ✅ Sound schemes; WinMM `PlaySound`; per-event   | ✅ PulseAudio/PipeWire; sound themes; `gsettings` per-event;      | ⬜ §7 -- three original sets, chosen in Settings                        |
 | 💎  | Font manager                    | ✅ Settings → Personalization → Fonts;           | ✅ GNOME Font Viewer; KDE Font                                    | ⬜ §8 -- 640×480 px app; 4-size preview                                 |
 
-> **After §1–§8:** Universe OS has a complete file association and resource stack. The `⭐` differentiator is the human-readable INI `.lnk` shortcut format -- unlike Windows' binary COM Shell Link structure or Linux's XDG `.desktop` (which is similar but XDG-namespaced), Universe OS `.lnk` files can be created and edited in any text editor, lowering the barrier for system administration and making the format durable across versions.
+> **After §1–§8:** Universe-OS has a complete file association and resource stack. The `⭐` differentiator is the human-readable INI `.lnk` shortcut format -- unlike Windows' binary COM Shell Link structure or Linux's XDG `.desktop` (which is similar but XDG-namespaced), Universe-OS `.lnk` files can be created and edited in any text editor, lowering the barrier for system administration and making the format durable across versions.
 
 ## Verification
 

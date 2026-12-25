@@ -1190,11 +1190,11 @@ Windows allows 255 UTF-16 units, which is up to 765 bytes of UTF-8. Every name i
 
 A: (run decision, 2026-12-16) 255 bytes of UTF-8, for now. That is 255 letters, about 127 Cyrillic or 85 Chinese characters. A longer name is refused before anything is written, and one another system wrote is listed and opened by its 8.3 name, so nothing is hidden or cut. Tripling the arrays would add about the size of two names to every listed file and overrun 8 KiB stacks in rename, so the longer names need storage sized for the name, which is section 27. Reversal: raise `FAT32_MAX_NAME` once the VFS entry holds more; nothing on the disk changes.
 
-## Q163 (02-kernel-core/TODO-20, the SDK's native build): which binary format do Universe OS's own programs use?
+## Q163 (02-kernel-core/TODO-20, the SDK's native build): which binary format do Universe-OS's own programs use?
 
 EIF validates more strictly than PE or ELF and carries metadata, LZ4 segments and integer service imports, but it has no enforced segment protection, no ASLR, no signing, no shared libraries and no resources, and every one of those is already specified in PE32+, with its tools (clang and lld-link, PDB, Authenticode). Win32 is the native API.
 
-A: (operator, 2026-12-17) PE32+ (.exe and .dll) is the native program format. EIF is frozen: no new EIF features, and its strengths move to the PE loader (strict canonical range and overlap validation before any byte is copied, an API version gate, metadata and optional compression in a custom section, and a caller that runs on after any refused exec). The kernel image stays ELF (CLAUDE.md, pinned). An SDK app builds one .exe for Windows and Universe OS. Reversing it costs the PE loader hardening and the SDK's build-target change, more for every app shipped as PE.
+A: (operator, 2026-12-17) PE32+ (.exe and .dll) is the native program format. EIF is frozen: no new EIF features, and its strengths move to the PE loader (strict canonical range and overlap validation before any byte is copied, an API version gate, metadata and optional compression in a custom section, and a caller that runs on after any refused exec). The kernel image stays ELF (CLAUDE.md, pinned). An SDK app builds one .exe for Windows and Universe-OS. Reversing it costs the PE loader hardening and the SDK's build-target change, more for every app shipped as PE.
 
 ## Q164 (05-storage-filesystems/TODO-02, TODO-06): IXFS or NTFS on the system disk?
 
@@ -1206,7 +1206,7 @@ A: (operator, 2026-12-17) IXFS stays the native system file system, crash safety
 
 Q163 makes PE32+ the native program format, so EIF's own signature block (02-kernel-core/TODO-20 section 11) will not ship. A signed PE carries an Authenticode `WIN_CERTIFICATE` (PKCS#7 SignedData over the image digest with the checksum, certificate-table entry and certificate table excluded), which Windows tools and signtool already produce. The TODO-19 section 4 item asked whether to invent a simplified `wCertificateType` instead.
 
-A: (run decision, 2026-12-18) Real Authenticode, `WIN_CERT_TYPE_PKCS_SIGNED_DATA` only, parsed with the vendored Mbed TLS PKCS#7 and X.509 code; the signer certificate's key must chain to a code-integrity trust anchor, and Ed25519 anchors stay valid for Universe OS's own signer. No custom certificate type. Reversal: drop the PKCS#7 path and define a custom one, which every Windows signing tool would then not produce.
+A: (run decision, 2026-12-18) Real Authenticode, `WIN_CERT_TYPE_PKCS_SIGNED_DATA` only, parsed with the vendored Mbed TLS PKCS#7 and X.509 code; the signer certificate's key must chain to a code-integrity trust anchor, and Ed25519 anchors stay valid for Universe-OS's own signer. No custom certificate type. Reversal: drop the PKCS#7 path and define a custom one, which every Windows signing tool would then not produce.
 
 
 ## Q166 (02-kernel-core/TODO-12 section 51): what does an IXFS mount do with a volume a crash or damage left inconsistent?

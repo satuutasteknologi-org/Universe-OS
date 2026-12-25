@@ -54,7 +54,7 @@
 #ifndef MONOCYPHER_H
 #define MONOCYPHER_H
 
-/* Universe OS freestanding build (-nostdinc): kernel/types.h provides
+/* Universe-OS freestanding build (-nostdinc): kernel/types.h provides
  * the exact <stddef.h>/<stdint.h> subset Monocypher consumes (fixed-width
  * integer types, size_t, NULL). This include swap is the ONLY modification
  * to the vendored 4.0.2 sources. */

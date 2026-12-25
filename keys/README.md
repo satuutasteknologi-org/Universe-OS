@@ -1,8 +1,8 @@
-# keys/ -- Universe OS Secure Boot Keys
+# keys/ -- Universe-OS Secure Boot Keys
 
 > ⚠️ **NEVER commit `MOK.key` to any repository.** It is gitignored.
 > If the private key is ever compromised, an attacker can sign malware
-> that the Universe OS shim will accept on any enrolled machine.
+> that the Universe-OS shim will accept on any enrolled machine.
 
 ---
 
@@ -17,7 +17,7 @@
 **Key details:**
 - Algorithm: RSA-2048
 - Validity: 10 years (2026-03-14 → 2036-03-11)
-- CN: `Universe OS Secure Boot Key`
+- CN: `Universe-OS Secure Boot Key`
 - SHA-256 fingerprint: `D3:6B:BA:F0:FD:56:D8:5D:B9:F6:9E:3F:29:73:C4:51:47:7A:C3:B3:40:A4:AD:13:7E:8E:67:A1:69:BC:03:D7`
 
 ---
@@ -48,7 +48,7 @@ If the private key is compromised or expires, regenerate with:
 # Generate new key pair
 openssl req -new -x509 -newkey rsa:2048 -keyout keys/MOK.key \
   -out keys/MOK.cer -days 3650 -nodes \
-  -subj "/CN=Universe OS Secure Boot Key/"
+  -subj "/CN=Universe-OS Secure Boot Key/"
 
 # Convert to DER for UEFI enrollment
 openssl x509 -in keys/MOK.cer -out keys/MOK.der -outform DER

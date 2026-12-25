@@ -74,7 +74,7 @@ The repository setup page, [GitHub Repository Setup](../infrastructure/github-se
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows releases are announced on the Windows blog and built internally, with no public contribution process. Linux publishes releases on kernel.org with release notes compiled from the merge window, and takes contributions by mailing list with a DCO sign-off. Universe OS releases from a tag through a public workflow, generates its changelog from commit history, and publishes its roadmap in the repository; it takes contributions as GitHub pull requests.
+Windows releases are announced on the Windows blog and built internally, with no public contribution process. Linux publishes releases on kernel.org with release notes compiled from the merge window, and takes contributions by mailing list with a DCO sign-off. Universe-OS releases from a tag through a public workflow, generates its changelog from commit history, and publishes its roadmap in the repository; it takes contributions as GitHub pull requests.
 
 ## See also
 

@@ -8,7 +8,7 @@ title: "TODO-14 -- Disk Benchmark & I/O Diagnostics"
 
 # TODO-14 -- Disk Benchmark & I/O Diagnostics
 
-> **Goal:** Build the benchmark tool and diagnostic APIs that give Universe OS native hardware-visibility: `diskbench` CLI (sequential/random/mixed with TSC-delta latency percentiles and queue-depth sweep), a real-time Disk Benchmark GUI, SMART extended diagnostics with health scoring, a generic `blkdev_stats_t` I/O metrics layer (generalizing VirtIO-only telemetry to all drivers), a per-device 64-bucket latency histogram, a VFS hot-path profiler, and a background storage health monitor daemon. Neither Windows nor Linux ships a built-in disk benchmark in their default install -- this is a first-class hardware-visibility exclusive.
+> **Goal:** Build the benchmark tool and diagnostic APIs that give Universe-OS native hardware-visibility: `diskbench` CLI (sequential/random/mixed with TSC-delta latency percentiles and queue-depth sweep), a real-time Disk Benchmark GUI, SMART extended diagnostics with health scoring, a generic `blkdev_stats_t` I/O metrics layer (generalizing VirtIO-only telemetry to all drivers), a per-device 64-bucket latency histogram, a VFS hot-path profiler, and a background storage health monitor daemon. Neither Windows nor Linux ships a built-in disk benchmark in their default install -- this is a first-class hardware-visibility exclusive.
 
 > [!IMPORTANT]
 > VirtIO already has a latency histogram engine in `src/kernel/drivers/virtio/blk_telemetry.c` (`latency_record()`, `latency_percentile()`, `virtio_blk_get_latency_stats()`). TSC frequency calibration exists in `src/kernel/boot_timing.c` (`s_tsc_freq`). `rdtsc_read()` is defined in `include/kernel/drivers/virtio/blk_internal.h`. §4 and §5 **generalize** these VirtIO-local primitives into a kernel-wide `blkdev_stats_t` and `latency_hist_t` API reused by AHCI, NVMe, and all other drivers. §1–§3 are the user-visible tools. §6–§7 are always-on background telemetry layers. Wire §4's `blkdev_stats` into `blkdev.h` before implementing §1.
@@ -45,7 +45,7 @@ title: "TODO-14 -- Disk Benchmark & I/O Diagnostics"
 | ⭐  |   6   |   §7    | Storage health monitor daemon -- SCHED_IDLE, SMART poll 60s, notification             | §3 (SMART attribute read); SCHED_IDLE thread; desktop notification API  |  [ ]   |
 | ⭐  |   7   |   §2    | Disk Benchmark GUI -- bar chart, latency histogram, history, export                   | §1 CLI (benchmark engine reused); §5 (histogram data); GUI widget layer |  [ ]   |
 
-> All sections are `⭐` exclusive -- Windows 11 has no built-in disk benchmark (requires `CrystalDiskMark`), no VFS hot-path profiler, no per-filesystem op-timing dashboard, and SMART is only accessible via WMI or `smartmontools`. Linux has `/proc/diskstats` and `hdparm` but no GUI benchmark or in-kernel VFS profiler in the default install. Universe OS makes all of this first-class and built-in.
+> All sections are `⭐` exclusive -- Windows 11 has no built-in disk benchmark (requires `CrystalDiskMark`), no VFS hot-path profiler, no per-filesystem op-timing dashboard, and SMART is only accessible via WMI or `smartmontools`. Linux has `/proc/diskstats` and `hdparm` but no GUI benchmark or in-kernel VFS profiler in the default install. Universe-OS makes all of this first-class and built-in.
 
 ---
 
@@ -202,7 +202,7 @@ SCHED_IDLE background thread. Polls SMART every 60 seconds. Compares attribute d
 ## OS Comparison
 
 
-| ⭐  | Feature                                                    | 🪟 Win11                                                    | 🐧 Linux                                                 | 🚀 Universe OS                                                      |
+| ⭐  | Feature                                                    | 🪟 Win11                                                    | 🐧 Linux                                                 | 🚀 Universe-OS                                                      |
 | --- | ---------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------- |
 | ⭐  | Built-in disk benchmark                                    | ❌ No built-in benchmark; requires `CrystalDiskMark`        | ❌ `hdparm -tT` (read only, no                           | ⬜ §1 -- TSC-delta latency percentiles; QD=1/4/16/32 sweep          |
 | ⭐  | Disk Benchmark GUI                                         | ❌ No built-in GUI benchmark                                | ❌ No built-in GUI; `gnome-disks` has                    | ⬜ §2 -- animated fill bars; 64-bucket histogram                    |
@@ -212,7 +212,7 @@ SCHED_IDLE background thread. Polls SMART every 60 seconds. Compares attribute d
 | ⭐  | VFS hot-path profiler                                      | ❌ No VFS profiler; ETW traces                              | ❌ `blktrace` + `perf` are available                     | ⬜ §6 -- zero-overhead when disabled; per-fs EMA                    |
 | ⭐  | Storage health monitor                                     | ✅ `smartd` equivalent via `Windows Health                  | ✅ `smartd` (third-party daemon); no built-in            | ⬜ §7 -- in-kernel SCHED_IDLE thread; attr-delta detection          |
 
-> **After §1–§7:** Universe OS becomes the only OS with a built-in disk benchmark GUI, in-kernel per-filesystem VFS profiler, and a unified `blkdev_stats_t` API covering all storage drivers from one place. The `diskbench` CLI with TSC-delta latency percentiles and queue-depth sweep exceeds what `CrystalDiskMark` delivers on Windows -- and it ships in the default OS install without any third-party tools.
+> **After §1–§7:** Universe-OS becomes the only OS with a built-in disk benchmark GUI, in-kernel per-filesystem VFS profiler, and a unified `blkdev_stats_t` API covering all storage drivers from one place. The `diskbench` CLI with TSC-delta latency percentiles and queue-depth sweep exceeds what `CrystalDiskMark` delivers on Windows -- and it ships in the default OS install without any third-party tools.
 
 ## Verification
 

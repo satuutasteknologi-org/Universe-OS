@@ -9,7 +9,7 @@ title: "TODO-12 -- Long-Term Features"
 # TODO-12 -- Long-Term Features
 
 **Domain:** `10-platform-services`
-**Goal:** Track the advanced features that elevate Universe OS to a mature production platform -- developer tools, kernel/user-mode debugger, touch/gamepad input, print, TTS, software OpenGL, multi-user sessions, telemetry, and parental controls.
+**Goal:** Track the advanced features that elevate Universe-OS to a mature production platform -- developer tools, kernel/user-mode debugger, touch/gamepad input, print, TTS, software OpenGL, multi-user sessions, telemetry, and parental controls.
 
 > [!IMPORTANT]
 > **Depends on:** Core OS complete -- ring-3 PE execution (`TODO-07`), Win32 API surface (`TODO-08`), audio system (`10-platform-services/TODO-01`), user accounts (`09-desktop-shell/TODO-06-security-accounts.md`), IxUI (`TODO-08 §13`). No section here is a prerequisite for any other active TODO.
@@ -265,7 +265,7 @@ Port SAM (Software Automatic Mouth, public domain, ~2 K lines) as the initial TT
 
 **Release:** later
 
-Port TinyGL (~5 K lines, zlib license) to render to the Universe OS framebuffer. Enables 3D apps and games.
+Port TinyGL (~5 K lines, zlib license) to render to the Universe-OS framebuffer. Enables 3D apps and games.
 
 - [ ] Obtain TinyGL source (`github.com/C-Chads/tinygl` or similar zlib-licensed fork)
 - [ ] Replace platform I/O: `malloc`/`free` → `kmalloc`/`kfree`; `memcpy`/`memset` → kernel versions
@@ -361,7 +361,7 @@ Per-user time limits, app blocking, and activity logging. Admin password require
 ## OS Comparison
 
 
-| ⭐  | Feature                                    | 🪟 Win11             | 🐧 Linux               | 🚀 Universe OS                               |
+| ⭐  | Feature                                    | 🪟 Win11             | 🐧 Linux               | 🚀 Universe-OS                               |
 | --- | ------------------------------------------ | -------------------- | ---------------------- | -------------------------------------------- |
 | 💎  | Kernel debugger                            | ✅ WinDbg KD         | ✅ KGDB (GDB RSP)      | ⬜ GDB RSP on COM1                           |
 | 💎  | User-mode debugger with Win32 debug API    | ✅ WinDbg user       | ✅ GDB/ptrace          | ⬜ `debugger.exe` + INT3/DR*                 |
@@ -377,7 +377,7 @@ Per-user time limits, app blocking, and activity logging. Admin password require
 | ⭐  | F12 in-kernel debug console                | ❌ DevTools are apps | ❌ External tools      | ⬜ composited overlay, zero process overhead |
 | ⭐  | Kernel GDB stub + user debugger in same OS | ❌ Separate KD + VS  | ❌ KGDB + GDB separate | ⬜ unified debug story                       |
 
-**Universe OS advantage:** The F12 debug console is implemented in-kernel with zero process overhead -- it reads live kernel state without IPC, making it faster than any userland tool. The GDB stub and user-mode debugger share the same OS, giving a unified debugging story from kernel panic to user-mode INT3 that no other OS provides out of the box.
+**Universe-OS advantage:** The F12 debug console is implemented in-kernel with zero process overhead -- it reads live kernel state without IPC, making it faster than any userland tool. The GDB stub and user-mode debugger share the same OS, giving a unified debugging story from kernel panic to user-mode INT3 that no other OS provides out of the box.
 
 ---
 
@@ -397,7 +397,7 @@ Per-user time limits, app blocking, and activity logging. Admin password require
 - `ShowFPS=1` in registry → FPS counter appears in top-right corner
 
 **§7: TTS**
-- `tts_speak("Hello from Universe OS")` → audible speech via speakers in QEMU (requires `-soundhw hda`)
+- `tts_speak("Hello from Universe-OS")` → audible speech via speakers in QEMU (requires `-soundhw hda`)
 - `SYS_TTS_SPEAK` from a PE process → same output
 
 **§8: OpenGL**

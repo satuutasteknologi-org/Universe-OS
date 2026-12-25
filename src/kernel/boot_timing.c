@@ -363,7 +363,7 @@ void boot_timing_write_report(void)
     uint64_t base = s_steps[0].tsc;
 
     /* Header */
-    static const char hdr[] = "# Universe OS Boot Profile\n"
+    static const char hdr[] = "# Universe-OS Boot Profile\n"
                                "# +NNNms [PHASEx] 0xNNNN step\n";
     vfs_write(file, offset, sizeof(hdr) - 1, (const uint8_t *)hdr);
     offset += sizeof(hdr) - 1;
@@ -467,7 +467,7 @@ void boot_postcode_write_log(void)
 
 /* ---- Boot performance regression detection ------------------------------- */
 
-/* GUID: same namespace as UniversePOST -- all Universe OS boot vars share it */
+/* GUID: same namespace as UniversePOST -- all Universe-OS boot vars share it */
 static const struct boot_uefi_guid s_perf_guid = {
     0x494D504F, 0x5354, 0x4F53,
     { 0x50, 0x4F, 0x53, 0x54, 0x47, 0x55, 0x49, 0x44 }

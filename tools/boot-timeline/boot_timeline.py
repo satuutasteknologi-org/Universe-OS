@@ -329,7 +329,7 @@ def to_svg(records):
         'viewBox="0 0 %d %d" font-family="monospace" font-size="11">'
         % (width, height, width, height),
         '<rect width="%d" height="%d" fill="#ffffff"/>' % (width, height),
-        '<text x="%d" y="%d" font-size="13" fill="#111111">Universe OS boot '
+        '<text x="%d" y="%d" font-size="13" fill="#111111">Universe-OS boot '
         'timeline -- %d stages, %d ms total%s</text>'
         % (PAD, PAD + 10, len(records), span,
            (" (%d off-scale)" % len(off_scale)) if off_scale else ""),
@@ -415,7 +415,7 @@ def to_trace(records):
     span, off_scale = _display_span(records)
     events = [{
         "name": "process_name", "ph": "M", "pid": 1, "tid": 0,
-        "args": {"name": "Universe OS boot"},
+        "args": {"name": "Universe-OS boot"},
     }]
     seen = set()
     for i, r in enumerate(records):

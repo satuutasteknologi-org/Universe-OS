@@ -225,7 +225,7 @@ Pool of 8 connections per host (`host:port` key). Reuse existing TCP (or TLS) co
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                                                             | 🐧 Linux                                                             | 🚀 Universe OS                                                 |
+| ⭐  | Feature                                        | 🪟 Win11                                                             | 🐧 Linux                                                             | 🚀 Universe-OS                                                 |
 | --- | ---------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------- |
 | 💎  | URL parser                                     | ✅ `wininet.dll` `InternetCrackUrl()`; heap-based                    | ✅ glibc `getaddrinfo()`; various userspace URL                      | ✅ §1 HTTP and HTTPS in caller storage, IPv6 literals, no heap |
 | 💎  | HTTP GET                                       | ✅ `winhttp.dll` `WinHttpSendRequest()`; full redirect follow        | ✅ `libcurl`/`wget`/glibc; kernel HTTP via eBPF                      | ⬜ §2 -- kernel-native `http_get()`; no userspace DLL          |
@@ -236,7 +236,7 @@ Pool of 8 connections per host (`host:port` key). Reuse existing TCP (or TLS) co
 | 💎  | HTTPS GET/POST                                 | ✅ `WinHttpSendRequest()` with TLS via SChannel;                     | ✅ `libcurl`/`wget` with OpenSSL; TLS 1.3                            | ⬜ §7 -- Mbed TLS handshake; SNI; CN/SAN                       |
 | 💎  | HTTP/1.1 keep-alive pool                       | ✅ `WinHTTP` session-level connection pooling; transparent           | ✅ `libcurl` multi-handle persistent connections; kernel             | ⬜ §8 -- kernel-native pool shared by `http_get`+`https_get`   |
 
-> **After §1–§8:** Universe OS has a fully self-contained, kernel-native HTTP/HTTPS client with zero userspace library dependencies. The combination of `wget` + `curl` built into the base OS (`⭐`), Mbed TLS as a freestanding kernel library (`⭐`), and the in-kernel connection pool positions the networking stack to directly support a browser, package manager, and OS update service without any additional runtime libraries.
+> **After §1–§8:** Universe-OS has a fully self-contained, kernel-native HTTP/HTTPS client with zero userspace library dependencies. The combination of `wget` + `curl` built into the base OS (`⭐`), Mbed TLS as a freestanding kernel library (`⭐`), and the in-kernel connection pool positions the networking stack to directly support a browser, package manager, and OS update service without any additional runtime libraries.
 
 ## Verification
 

@@ -87,7 +87,7 @@ file_patterns:
 | 💎  |  34   | §34 Links to SDK, Brand and Fonts on the site and in the README          | --                          |  [ ]   |
 
 > 💎 = parity work -- matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work -- Universe OS is superior or first.
+> ⭐ = exclusive work -- Universe-OS is superior or first.
 
 ---
 
@@ -1548,7 +1548,7 @@ The site and `README.md` link Universe SDK. Impossible Brand and Impossible Font
 
 ## OS Comparison
 
-| ⭐  | Feature                          | 🪟 Win11                 | 🐧 Linux                   | 🚀 Universe OS            |
+| ⭐  | Feature                          | 🪟 Win11                 | 🐧 Linux                   | 🚀 Universe-OS            |
 | --- | -------------------------------- | ------------------------ | -------------------------- | ------------------------- |
 | 💎  | Docs generated from in-tree text | ⚠️ Learn, separate repos | ✅ Sphinx `Documentation/` | ✅ §1 `docs/` to site     |
 | ⭐  | Build fails on dead doc links    | ❌ Not enforced          | ⚠️ Warnings only           | ✅ §1 Check 30 error      |

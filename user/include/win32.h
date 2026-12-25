@@ -88,14 +88,14 @@ typedef char           *LPSTR;
 #define OPEN_ALWAYS             4  /* open or create -- NT FILE_OPEN_IF */
 #define TRUNCATE_EXISTING       5  /* must exist, truncate -- NT FILE_OVERWRITE */
 
-/* FlagsAndAttributes (Win32 layer -- largely cosmetic on Universe OS
+/* FlagsAndAttributes (Win32 layer -- largely cosmetic on Universe-OS
  * today; reproduced for API-shape completeness). */
 #define FILE_ATTRIBUTE_NORMAL           0x00000080u
 #define FILE_ATTRIBUTE_READONLY         0x00000001u
 
 /* ---- OVERLAPPED -------------------------------------------------------- *
  *
- * ReadFile takes an LPOVERLAPPED for async I/O. Universe OS today is
+ * ReadFile takes an LPOVERLAPPED for async I/O. Universe-OS today is
  * synchronous-only, so passing NULL is the expected usage and this type
  * is a forward declaration for ABI-shape parity. When async ReadFile
  * ships, OVERLAPPED will grow its event/completion-port fields. */

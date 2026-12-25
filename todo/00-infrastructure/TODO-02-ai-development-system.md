@@ -49,7 +49,7 @@ title: "TODO-02 -- AI Development System"
 - -> XREF: [`00-infrastructure/TODO-01 §5`](TODO-01-developer-tooling-stack.md#5-git-hooks-and-local-automation-lifecycle) -- git hook lifecycle and CI/tooling contract (distinct from Claude Code harness hooks in `.claude/settings.json`)
 - -> XREF: [`00-infrastructure/TODO-03`](TODO-03-kernel-test-harness.md) -- kernel test harness (separate from the AI workflow regression pack owned here)
 - -> XREF: [`00-infrastructure/TODO-07 §7, §9`](TODO-07-lsp-mcp-bridge.md#7-six-mcp-tools-hover-definition-references-diagnostics-workspacedocument-symbol) -- new read-only MCP server (`lsp-bridge`); its repo-tracked `.claude/mcp.json` manifest and grep-audit boundary are the concrete compliance case for §5's MCP server boundary and §8's autonomous-agent read-only allowance. §7 defines the six read-only tools; §9 wires the manifest + boundary audit.
-- External reference: [Linux kernel Documentation/process/coding-assistants.rst](https://docs.kernel.org/process/coding-assistants.html) -- 2025-12 precedent for `Assisted-by:` trailers; §7 documents Universe OS's deliberate divergence.
+- External reference: [Linux kernel Documentation/process/coding-assistants.rst](https://docs.kernel.org/process/coding-assistants.html) -- 2025-12 precedent for `Assisted-by:` trailers; §7 documents Universe-OS's deliberate divergence.
 - External reference: [AGENTS.md open standard](https://agents.md/) -- Linux Foundation-stewarded cross-tool instruction file; §6 adopts the convention.
 
 ## Outcome
@@ -79,7 +79,7 @@ title: "TODO-02 -- AI Development System"
 | ⭐  |  10   | CLAUDE.md under 50 KB: rules stay, history moves | --         |  [ ]   |
 
 > 💎 = parity work: mature engineering repos document ownership, automation rules, and policy boundaries.
-> ⭐ = exclusive work: Universe OS can treat its AI workflow as a first-class subsystem with regression checks, not as untracked prompt folklore.
+> ⭐ = exclusive work: Universe-OS can treat its AI workflow as a first-class subsystem with regression checks, not as untracked prompt folklore.
 
 ---
 
@@ -230,11 +230,11 @@ Permissions and extensions are part of the architecture. They need clear boundar
 
 ## 6. `AGENTS.md` Cross-Tool Pointer File
 
-The `AGENTS.md` convention emerged 2025 and was stewarded by the Agentic AI Foundation under the Linux Foundation (Aug 2025). It is tool-neutral and read by Codex, Copilot, Aider, Continue, Gemini-CLI, Zed, and others. Universe OS uses `CLAUDE.md` as authoritative doctrine (Authority Hierarchy row 2), so `AGENTS.md` exists as a thin stub that (a) tells cross-tool readers where to find the real doctrine, (b) surfaces the subordinate-reviewer contract so tools used as reviewers see our rules, and (c) keeps the Claude-primary boundary discoverable from the cross-tool entry point. `AGENTS.md` NEVER redefines doctrine; it points at `CLAUDE.md`.
+The `AGENTS.md` convention emerged 2025 and was stewarded by the Agentic AI Foundation under the Linux Foundation (Aug 2025). It is tool-neutral and read by Codex, Copilot, Aider, Continue, Gemini-CLI, Zed, and others. Universe-OS uses `CLAUDE.md` as authoritative doctrine (Authority Hierarchy row 2), so `AGENTS.md` exists as a thin stub that (a) tells cross-tool readers where to find the real doctrine, (b) surfaces the subordinate-reviewer contract so tools used as reviewers see our rules, and (c) keeps the Claude-primary boundary discoverable from the cross-tool entry point. `AGENTS.md` NEVER redefines doctrine; it points at `CLAUDE.md`.
 
 - [x] Created [`AGENTS.md`](../../AGENTS.md) at repo root. First paragraph names Claude Code as master/orchestrator, points at `CLAUDE.md` as the doctrine source-of-truth, and frames the file as a pointer for non-Claude tools (Codex, Copilot, Aider, Continue, Gemini-CLI, Zed) in subordinate reviewer or reader roles.
 - [x] "Authority (3-bullet summary of the 5 invariants)" section in `AGENTS.md`: carries the verbatim master statement + a compact 3-bullet summary (doctrine in `CLAUDE.md` only + on conflict wins; external reviewers return findings, never edits, with `receiving-code-review` discipline; no parallel skill trees). Full table pointed at [Authority Hierarchy in ai-system.md](../../docs/infrastructure/ai-system.md#authority-hierarchy-read-this-first) and the AI Development System roadmap; `AGENTS.md` references both instead of duplicating.
-- [x] "Autonomous-agent stop sign" section: states Universe OS does not accept autonomous-agent PRs (Copilot coding-agent, Devin, Cognition), that commits are authored by a human operator plus Claude Code only, and links forward to the [Autonomous-Agent Boundary Policy](#8-autonomous-agent-boundary-policy) for the full reasoning. Distinguishes autonomous agents (stop) from reviewer-mode use (proceed under `receiving-code-review`).
+- [x] "Autonomous-agent stop sign" section: states Universe-OS does not accept autonomous-agent PRs (Copilot coding-agent, Devin, Cognition), that commits are authored by a human operator plus Claude Code only, and links forward to the [Autonomous-Agent Boundary Policy](#8-autonomous-agent-boundary-policy) for the full reasoning. Distinguishes autonomous agents (stop) from reviewer-mode use (proceed under `receiving-code-review`).
   - Superseded 2026-11-20 by TODO-11 section 1: `AGENTS.md` now says commits come only from the lanes the operator starts and the one attended repair session (CLAUDE.md "Two engines, one gate set"); the human-plus-Claude-Code wording above is the original text.
 - [x] "Where the roadmap lives" section: named anchor links to the [AI Development System roadmap](../../todo/00-infrastructure/TODO-02-ai-development-system.md), `CLAUDE.md`, and `docs/infrastructure/ai-system.md`. Zero numeric-shorthand refs (the new PreToolUse hook 3 would have blocked them -- it actually did block my first draft and caught two offending link-text shorthands before the file was written).
 - [x] `AGENTS.md` is 35 lines long (well under the ~60-line cap). A final "What NOT to put in this file" section names the cap invariant and points at the regression-pack check.
@@ -259,13 +259,13 @@ The `AGENTS.md` convention emerged 2025 and was stewarded by the Agentic AI Foun
 
 ## 7. AI-Assist Commit Disclosure Policy
 
-The Linux kernel merged `Documentation/process/coding-assistants.rst` on 2025-12-23 (Sasha Levin, approved by Corbet) requiring AI-assisted patches to carry an `Assisted-by: AGENT_NAME:MODEL_VERSION [TOOL]` trailer alongside the human `Signed-off-by:`. Fedora adopted a similar policy October 2025. Universe OS is a kernel project and operates in the same space but has an explicit `feedback_no_coauthor` user preference: commits do NOT carry `Co-Authored-By: Claude` or equivalent attribution. This section documents the project's stance explicitly so it is neither accidental nor ambiguous, and names the condition under which the stance would change.
+The Linux kernel merged `Documentation/process/coding-assistants.rst` on 2025-12-23 (Sasha Levin, approved by Corbet) requiring AI-assisted patches to carry an `Assisted-by: AGENT_NAME:MODEL_VERSION [TOOL]` trailer alongside the human `Signed-off-by:`. Fedora adopted a similar policy October 2025. Universe-OS is a kernel project and operates in the same space but has an explicit `feedback_no_coauthor` user preference: commits do NOT carry `Co-Authored-By: Claude` or equivalent attribution. This section documents the project's stance explicitly so it is neither accidental nor ambiguous, and names the condition under which the stance would change.
 
 - [x] Added "AI-Assisted Commit Policy (zero trailer)" block to [`CONTRIBUTING.md`](../../CONTRIBUTING.md) Commit Messages section. States the current stance (a-d): Claude Code-orchestrated by design, no `Co-Authored-By:` / `Assisted-by:` / similar AI-attribution trailers, deliberate divergence from the Linux-kernel 2025-12 convention, authored-by-decision not by oversight.
 - [x] Stance-change condition stated in `CONTRIBUTING.md` (original wording, superseded 2026-11-20 by TODO-11 section 1).
-  - Original wording: the zero-trailer stance stands as long as Universe OS only accepts contributions from project members working interactively with Claude Code. If the project opens to external AI-assisted contributions (community PRs from Codex CLI, Aider, Copilot coding-agent, Cursor, etc.), it adopts the Linux kernel `Assisted-by: TOOL:MODEL [AGENT_NAME]` trailer grammar.
+  - Original wording: the zero-trailer stance stands as long as Universe-OS only accepts contributions from project members working interactively with Claude Code. If the project opens to external AI-assisted contributions (community PRs from Codex CLI, Aider, Copilot coding-agent, Cursor, etc.), it adopts the Linux kernel `Assisted-by: TOOL:MODEL [AGENT_NAME]` trailer grammar.
   - Superseded 2026-11-20 by TODO-11 section 1: the condition now reads contributions from project members through the lanes they start and the attended repair route (CLAUDE.md "Two engines, one gate set").
-- [x] Documented the AI-slop screening bar as the existing review workflow: step 13-18 of `/implement-todo-section` (Codex adversarial + quality + domain code-quality + scope-gap protocol + `receiving-code-review` discipline) catches phantom helpers, pointless refactors "for consistency", and stub-behind-stamp patterns before `main`. Named as Universe OS's equivalent of the Linux "AI slop" screening.
+- [x] Documented the AI-slop screening bar as the existing review workflow: step 13-18 of `/implement-todo-section` (Codex adversarial + quality + domain code-quality + scope-gap protocol + `receiving-code-review` discipline) catches phantom helpers, pointless refactors "for consistency", and stub-behind-stamp patterns before `main`. Named as Universe-OS's equivalent of the Linux "AI slop" screening.
 - [x] Cross-reference to [Linux kernel `Documentation/process/coding-assistants.rst`](https://docs.kernel.org/process/coding-assistants.html) (Sasha Levin / Jonathan Corbet, 2025-12) + Fedora October 2025 adoption noted as the precedent this divergence is against.
 - [x] Added a short "Commits -- zero AI-attribution trailers" pointer block to `CLAUDE.md` (between Doc Sync and Git Hooks) so contributors reading the doctrine file land on the policy without needing to click through to `CONTRIBUTING.md`.
 - [x] Regression-pack assertions for §9: already filed at the AI Workflow Regression Suite section -- `CLAUDE.md` or `CONTRIBUTING.md` contains the zero-trailer statement AND the stance-change condition; a scan of recent commit bodies flags `Co-Authored-By:` / `Assisted-by:` / `AI-Author:` as policy violations. Scan window anchor: this commit (§7 adoption point) or any later HEAD; nine historical Copilot-authored commits in `HEAD~100..HEAD` predate the policy and are pre-policy baseline (they would have triggered the stance-change condition if it had existed; documented in the Notes below, not retroactively treated as violations).
@@ -278,7 +278,7 @@ The Linux kernel merged `Documentation/process/coding-assistants.rst` on 2025-12
 > **Notes:**
 > - Shipped "AI-Assisted Commit Policy (zero trailer)" block in [`CONTRIBUTING.md`](../../CONTRIBUTING.md) Commit Messages section. Covers four claims: (a) Claude Code-orchestrated by design -- attribution is implicit; (b) no `Co-Authored-By:` / `Assisted-by:` trailers; (c) deliberate divergence from Linux-kernel 2025-12 convention + Fedora October 2025 adoption; (d) AI-slop screening bar is the existing review workflow (implement + review pipelines), not a trailer check.
 > - Short "Commits -- zero AI-attribution trailers" pointer block added to [`CLAUDE.md`](../../CLAUDE.md) between Doc Sync and Git Hooks so the policy is discoverable from the doctrine file without clicking through.
-> - Stance-change condition pinned: if Universe OS ever accepts external AI-assisted contributions from non-project-members, it adopts `Assisted-by: TOOL:MODEL [AGENT_NAME]` per the Linux kernel grammar. Until then, any trailer in a commit body is the policy bug; amend or rebase before merge.
+> - Stance-change condition pinned: if Universe-OS ever accepts external AI-assisted contributions from non-project-members, it adopts `Assisted-by: TOOL:MODEL [AGENT_NAME]` per the Linux kernel grammar. Until then, any trailer in a commit body is the policy bug; amend or rebase before merge.
 > - **Historical baseline:** 9 commits in `HEAD~100..HEAD` carry legacy `Co-authored-by: Copilot <...>` trailers from pre-policy Copilot-authored PRs (oldest in the window: `7b6c8570`, `9c6d0a48`, `d4e80fb1`, plus 6 more). These would have triggered the stance-change condition if it had existed. Not retroactively rewritten (git-history-destructive); §9 regression scan window starts from the §7 adoption commit forward.
 > - Canonical doc: [`CONTRIBUTING.md` -- AI-Assisted Commit Policy](../../CONTRIBUTING.md#ai-assisted-commit-policy-zero-trailer); `CLAUDE.md` pointer at [Commits -- zero AI-attribution trailers](../../CLAUDE.md#commits----zero-ai-attribution-trailers).
 > - Scope boundary: commit-disclosure policy + stance-change condition + screening-bar pointer. Autonomous-agent refusal lives in §8; regression enforcement of these invariants lives in §9.
@@ -364,7 +364,7 @@ This is the refinement step: test the workflow itself.
 
 > **Spawned-by:** root
 
-> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
+> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe-OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
 
 `CLAUDE.md` is 120 KB. Every session reads it, and so do the seven agents whose verdicts rest on it. Much of it is history: measurements, dates and incidents that explain a rule.
 
@@ -380,7 +380,7 @@ This is the refinement step: test the workflow itself.
 
 ## OS Comparison
 
-| ⭐  | Feature                        | 🪟 Win11                              | 🐧 Linux                                   | 🚀 Universe OS                                        |
+| ⭐  | Feature                        | 🪟 Win11                              | 🐧 Linux                                   | 🚀 Universe-OS                                        |
 | --- | ------------------------------ | ------------------------------------- | ------------------------------------------ | ----------------------------------------------------- |
 | 💎  | Repo-codified AI instructions  | ✅ `.github/copilot-instructions.md`  | ⚠️ AGENTS.md emerging                      | ✅ §1 ownership map + `CLAUDE.md` authority           |
 | 💎  | Skill/catalog ownership        | ⚠️ `.github/chatmodes/` + `/prompts/` | ❌ Ad hoc                                  | ✅ §2 skill lifecycle; no parallel trees              |
@@ -392,7 +392,7 @@ This is the refinement step: test the workflow itself.
 | ⭐  | Autonomous-agent boundary      | ⚠️ coding-agent + firewall allowlist  | ❌ No formal policy                        | ✅ §8 operator lanes; no Devin / setup-steps          |
 | ⭐  | AI workflow regression suite   | ❌ Rare                               | ❌ Rare (Promptfoo/Guardrails; AI apps)    | ✅ §9 catalog + hierarchy + trailer + boundary checks |
 
-> **After §1-§5:** Universe OS documents its AI workflow as first-class infrastructure: explicit ownership, documented hooks, and a clear external-reviewer contract.
+> **After §1-§5:** Universe-OS documents its AI workflow as first-class infrastructure: explicit ownership, documented hooks, and a clear external-reviewer contract.
 > **After §6-§7:** reaches parity with the 2025-2026 Linux Foundation `AGENTS.md` standard and the Linux kernel's AI-assist commit policy, while preserving its zero-trailer stance explicitly.
 > **After §8-§9:** the repo surpasses typical public practice by stating its autonomous-agent boundary (what it refuses to ship as a consequence of the Authority Hierarchy) and by testing the AI workflow itself as maintained infrastructure.
 

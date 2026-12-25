@@ -170,8 +170,8 @@ int boot_entries_parse(
 
 /* Synthesize the in-firmware fallback entry per the file format fallback contract
  * (boot entry file format TODO):
- *   - uki_mode != 0:   kind=uki, id="fallback", title="Universe OS (fallback)"
- *   - uki_mode == 0:   kind=split, id="fallback", title="Universe OS (fallback)"
+ *   - uki_mode != 0:   kind=uki, id="fallback", title="Universe-OS (fallback)"
+ *   - uki_mode == 0:   kind=split, id="fallback", title="Universe-OS (fallback)"
  * Caller fills payload_offset/length to 0; payload_present=0 (the bootloader
  * synthesizes the payload at handoff time, not from this struct). Used when
  * boot_entries_parse() rejects.

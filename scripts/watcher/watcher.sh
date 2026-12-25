@@ -7,7 +7,7 @@
 #   bash scripts/watcher/watcher.sh stop       # stop the watcher session (the recorder stays up)
 #   bash scripts/watcher/watcher.sh stop --ask # the same from the desktop shortcut: asks first, and waits at the end
 #   bash scripts/watcher/watcher.sh status
-#   bash scripts/watcher/watcher.sh install    # the recorder service + the two "Universe OS - ..." watcher shortcuts
+#   bash scripts/watcher/watcher.sh install    # the recorder service + the two "Universe-OS - ..." watcher shortcuts
 #
 # The session reads from the primary checkout and never edits it: a machinery fix is made in a
 # throwaway worktree that is removed once the fix is on main. Data: .claude/overnight/watcher/
@@ -31,7 +31,7 @@ install_recorder() {
   mkdir -p "$dir"
   cat > "$dir/$UNIT" <<UNITEOF
 [Unit]
-Description=Universe OS recorder (watcher snapshots every 10 minutes)
+Description=Universe-OS recorder (watcher snapshots every 10 minutes)
 
 [Service]
 ExecStart=/bin/bash $HERE/loop.sh $D

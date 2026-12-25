@@ -1,6 +1,6 @@
 ---
 name: overnight-todo-runner
-description: Run an Universe OS TODO file to completion overnight. One slice = one section ship through /implement-todo-section + /review-todo-section. Use when the user says "run overnight", "carry on with todo/...", "overnight implement TODO-XX", or otherwise asks to keep working a TODO file end-to-end without stopping between sections. Stop ONLY on file exhaustion, explicit pause, or blocked-with-XREF.
+description: Run an Universe-OS TODO file to completion overnight. One slice = one section ship through /implement-todo-section + /review-todo-section. Use when the user says "run overnight", "carry on with todo/...", "overnight implement TODO-XX", or otherwise asks to keep working a TODO file end-to-end without stopping between sections. Stop ONLY on file exhaustion, explicit pause, or blocked-with-XREF.
 ---
 
 # Overnight TODO Runner

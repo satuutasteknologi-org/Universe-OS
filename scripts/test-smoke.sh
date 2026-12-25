@@ -291,7 +291,7 @@ BOOT_ABSENT_PATTERNS=(
 )
 
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}  Universe OS -- Smoke Test${NC}"
+echo -e "${CYAN}  Universe-OS -- Smoke Test${NC}"
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
 echo ""
 

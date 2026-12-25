@@ -70,7 +70,7 @@ title: "TODO-01 -- Advanced 2D Graphics and Visual Asset Foundation"
 | 💎  |  23   | §23 The sound sets in the image                                                          | §13, §14     |  [ ]   |
 
 > 💎 = parity work -- matches the reusable graphics and asset layers that Windows 11 and Linux already have.
-> ⭐ = exclusive work -- Universe OS goes beyond both with a simpler and more deterministic foundation.
+> ⭐ = exclusive work -- Universe-OS goes beyond both with a simpler and more deterministic foundation.
 
 ---
 
@@ -255,10 +255,10 @@ Move preview generation and thumbnail reuse into one shared service so File Mana
 
 **Release:** later
 
-Add a retained "record once, replay many" graphics layer that lets Universe OS outperform the ad hoc immediate-mode redraw patterns common in legacy stacks.
+Add a retained "record once, replay many" graphics layer that lets Universe-OS outperform the ad hoc immediate-mode redraw patterns common in legacy stacks.
 
 > [!TIP]
-> Windows GDI and most Linux UI toolkits expose rich immediate-mode drawing, but they still leave a lot of invalidation and replay policy to each framework. Universe OS can do better by making deterministic scene recording a first-class primitive for shell and Win32k consumers.
+> Windows GDI and most Linux UI toolkits expose rich immediate-mode drawing, but they still leave a lot of invalidation and replay policy to each framework. Universe-OS can do better by making deterministic scene recording a first-class primitive for shell and Win32k consumers.
 
 - [ ] Add `gfx_cmd_buf_t` / `gfx_scene_t` with record/replay for rect, rounded rect, path, text-run, icon, image, and layer operations
 - [ ] Store dirty-region ownership at the command or layer level so scene replay can skip unaffected subtrees instead of repainting entire overlays
@@ -279,7 +279,7 @@ Add a retained "record once, replay many" graphics layer that lets Universe OS o
 
 **Design:** [`icons.md#system-icons`](../../docs/design/icons.md#system-icons)
 
-Universe OS is SVG-first: icons, cursors and shell glyphs are drawn from SVG at whatever size and DPI they are needed. Vendor-first evaluation (2026-09-28) chose plutovg (the general 2D vector canvas) plus plutosvg (the SVG parser and renderer on top of it): pure C, no C++ runtime, active upstreams, licences MIT plus FreeType FTL and stb public-domain/MIT for bundled files, all GPL-3.0 compatible. Rejected: ThorVG (the widest SVG coverage, but about 28,000 lines of C++ to port freestanding), lunasvg (C++ with the STL), nanosvg (unmaintained by its own README, no `use` or `clipPath`).
+Universe-OS is SVG-first: icons, cursors and shell glyphs are drawn from SVG at whatever size and DPI they are needed. Vendor-first evaluation (2026-09-28) chose plutovg (the general 2D vector canvas) plus plutosvg (the SVG parser and renderer on top of it): pure C, no C++ runtime, active upstreams, licences MIT plus FreeType FTL and stb public-domain/MIT for bundled files, all GPL-3.0 compatible. Rejected: ThorVG (the widest SVG coverage, but about 28,000 lines of C++ to port freestanding), lunasvg (C++ with the STL), nanosvg (unmaintained by its own README, no `use` or `clipPath`).
 
 - [ ] Vendor plutovg and plutosvg under `src/libs/`, pinned to a release; read each LICENSE file (and plutovg's `FTL.TXT`) before committing; add rows to `src/libs/PROVENANCE.md` and `CREDITS.md` in the same commit
 - [ ] Freestanding port: `malloc`/`realloc`/`free` onto `kmalloc` (with `pmm_alloc_contiguous` for large surfaces), `math.h` onto the kernel's float math, atomics for reference counts; no stdio; build with the kernel's flags
@@ -802,7 +802,7 @@ Impossible Sounds is pinned by §12: three sets of six sounds (startup, shutdown
 
 ## OS Comparison
 
-| ⭐  | Feature                            | 🪟 Win11                    | 🐧 Linux                     | 🚀 Universe OS                      |
+| ⭐  | Feature                            | 🪟 Win11                    | 🐧 Linux                     | 🚀 Universe-OS                      |
 | --- | ---------------------------------- | --------------------------- | ---------------------------- | ----------------------------------- |
 | 💎  | PMM-safe render targets            | ✅ DComp/D2D surfaces       | ✅ Cairo/Skia surfaces       | ✅ Views, PMM and glass caches (§1) |
 | 💎  | Clip + transform state             | ✅ GDI/D2D state            | ✅ Cairo/Qt painter          | ✅ Clip and Q16 stack (§2)          |
@@ -813,7 +813,7 @@ Impossible Sounds is pinned by §12: three sets of six sounds (startup, shutdown
 | ⭐  | SVG-first system icons and cursors | ⚠️ ICO bitmaps, fixed sizes | ⚠️ SVG themes, bitmap caches | ⬜ Planned - §7                     |
 | ⭐  | Icon engine with polish guarantees | ❌ Hand-made per size       | ❌ Hand-made per theme       | ⬜ Planned - §8                     |
 
-After §1-§5, Universe OS reaches parity with the reusable graphics and asset layers that modern Windows and Linux desktop stacks already depend on. After §6, it gains a cleaner replay model that keeps shell and Win32k code fast without spreading invalidation policy across every consumer.
+After §1-§5, Universe-OS reaches parity with the reusable graphics and asset layers that modern Windows and Linux desktop stacks already depend on. After §6, it gains a cleaner replay model that keeps shell and Win32k code fast without spreading invalidation policy across every consumer.
 
 ## Unit Tests
 

@@ -243,7 +243,7 @@ Right-click pinned or window button → jump list popup above context menu showi
 
 **Design:** [`shell.md#taskbar`](../../docs/design/shell.md#taskbar)
 
-The taskbar is always `THEME_SIZE_TASKBAR_HEIGHT` (48) tall and docked to the bottom (`docs/design/shell.md#taskbar`); Windows 11 has no top/left/right positions or size presets, and neither does Universe OS. Customization covers what Windows 11 offers: alignment of the centre group (Centre, the default, or Left), auto-hide (§7), which of search / Task view show, and the pin manager. `DPI_SCALE()` applied to all sizing. Settings "Personalization > Taskbar" page.
+The taskbar is always `THEME_SIZE_TASKBAR_HEIGHT` (48) tall and docked to the bottom (`docs/design/shell.md#taskbar`); Windows 11 has no top/left/right positions or size presets, and neither does Universe-OS. Customization covers what Windows 11 offers: alignment of the centre group (Centre, the default, or Left), auto-hide (§7), which of search / Task view show, and the pin manager. `DPI_SCALE()` applied to all sizing. Settings "Personalization > Taskbar" page.
 
 **Files:** `src/desktop/taskbar_config.c` (new), `include/desktop/taskbar.h` (extend)
 
@@ -285,7 +285,7 @@ Every display gets its own taskbar, as in Windows 11 (filed when the parity inve
 ## OS Comparison
 
 
-| ⭐  | Feature             | 🪟 Win11                                                                | 🐧 Linux                                                | 🚀 Universe OS                                              |
+| ⭐  | Feature             | 🪟 Win11                                                                | 🐧 Linux                                                | 🚀 Universe-OS                                              |
 | --- | ------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------- |
 | 💎  | Window list         | ✅ Centred icon buttons, running indicator pills,                       | ✅ GNOME dash-to-panel, KDE task manager;               | ⬜ §1 -- `taskbar_entry_t` 64-slot array; indicator pill    |
 | 💎  | Button context menu | ✅ Right-click taskbar button → window                                  | ✅ KDE right-click task; GNOME extension;               | ⬜ §2 -- uses `context_menu_show()` (TODO-09 §1); virtual   |
@@ -296,7 +296,7 @@ Every display gets its own taskbar, as in Windows 11 (filed when the parity inve
 | 💎  | Auto-hide           | ✅ Taskbar settings → Auto-hide; DWM                                    | ✅ GNOME auto-hide dock; KDE auto-hide                  | ⬜ §7 -- `gfx_tween_t` via `anim_mgr`; motion tokens        |
 | 💎  | Customization       | ✅ Alignment left/centre; bottom only (Win11)                           | ✅ GNOME extension position; KDE panel                  | ⬜ §8 -- alignment, visibility, pins; fixed 48 px bottom    |
 
-> **After §1–§8:** Universe OS taskbar matches the Windows 11 taskbar (`docs/design/shell.md#taskbar`): centred icon buttons with running pills, fixed 48 px bottom dock, left/centre alignment, plus software Aero Peek (via `gfx_blit_alpha` per-window alpha pass) without any GPU dependency. Jump list integration with the `SYS_JUMPLIST_NOTIFY` syscall gives user-mode apps a clean path to register recent files from day one.
+> **After §1–§8:** Universe-OS taskbar matches the Windows 11 taskbar (`docs/design/shell.md#taskbar`): centred icon buttons with running pills, fixed 48 px bottom dock, left/centre alignment, plus software Aero Peek (via `gfx_blit_alpha` per-window alpha pass) without any GPU dependency. Jump list integration with the `SYS_JUMPLIST_NOTIFY` syscall gives user-mode apps a clean path to register recent files from day one.
 
 ## Verification
 

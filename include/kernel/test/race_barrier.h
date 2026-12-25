@@ -27,7 +27,7 @@
  *
  * The intermediate thread_yield() drops the driver thread off the current
  * CPU so the just-woken worker can actually RUN (not just sit on the run
- * queue) before the second worker is unblocked. On Universe OS's
+ * queue) before the second worker is unblocked. On Universe-OS's
  * flat-cyclic round-robin scheduler, the yield reliably lets the woken
  * worker advance past its checkpoint first; the unit tests in test_sched.c
  * repeat the rendezvous 100x per direction to catch scheduler drift.

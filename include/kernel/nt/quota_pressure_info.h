@@ -4,7 +4,7 @@
  * Read-only PSI-shaped stall telemetry, exposed through
  * NtQuerySystemInformation(SystemResourcePressureInformation). Both the kernel
  * marshaller (nt_syscall.c) and the unit tests consume this single definition so
- * the on-the-wire layout cannot drift. Universe OS extension class value
+ * the on-the-wire layout cannot drift. Universe-OS extension class value
  * 0x1003 sits above the Windows SYSTEM_INFORMATION_CLASS range (0x1000 kernel
  * config, 0x1001 NLS, 0x1002 notification).
  *

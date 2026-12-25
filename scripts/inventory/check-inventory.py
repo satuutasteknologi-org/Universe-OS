@@ -28,7 +28,7 @@ and the row was not).
 Facts only (section 4): a label longer than 80 characters is a sentence, not a
 name; no string anywhere in a record or observation holds an http link; a
 behaviour is our own description, so it never repeats the label. names.json,
-the trade mark names Universe OS replaces, must list each reference name once
+the trade mark names Universe-OS replaces, must list each reference name once
 with our name and the reason.
 
 Decisions (section 6): every record whose kind is not a catalogue kind carries
@@ -862,7 +862,7 @@ def check(root, surface=None, allow_undecided=False, design_root=None, complete=
     def disposition(rid):
         return records[rid][2].get("disposition")
 
-    # Where a record ends up in Universe OS: follow placedUnder where a record
+    # Where a record ends up in Universe-OS: follow placedUnder where a record
     # has one and its captured parent otherwise. "gone" when that chain meets a
     # replaced or excluded record (nothing built holds it), "cycle" when it never
     # ends (a place under itself, or under what sits under it), "missing" when it

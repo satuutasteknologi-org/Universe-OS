@@ -79,7 +79,7 @@ title: "TODO-27 -- Crash Dump Generation"
 | ⭐  |  10   | Dump policy, WinDbg interop, confidentiality   | §4, §6, T04 §6                           |  [ ]   |
 
 > 💎 = parity work: matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work: Universe OS is superior or first.
+> ⭐ = exclusive work: Universe-OS is superior or first.
 
 ---
 
@@ -89,7 +89,7 @@ title: "TODO-27 -- Crash Dump Generation"
 
 Define Windows-compatible STOP code taxonomy and the `KeBugCheckEx` entry point that every kernel panic flows through.
 
-- [x] Define `BUGCHECK_CODE` typedef and STOP code constants in `include/kernel/bugcheck.h` -- 11 Windows-compatible codes (0x0A, 0x1E, 0x50, 0x3B, 0x77, 0x7A, 0x139, 0xEF, 0xC5, 0xD1, 0xE2) plus 4 Universe OS exclusive codes (0xE0000001--0xE0000004)
+- [x] Define `BUGCHECK_CODE` typedef and STOP code constants in `include/kernel/bugcheck.h` -- 11 Windows-compatible codes (0x0A, 0x1E, 0x50, 0x3B, 0x77, 0x7A, 0x139, 0xEF, 0xC5, 0xD1, 0xE2) plus 4 Universe-OS exclusive codes (0xE0000001--0xE0000004)
 - [x] `const char *bugcheck_name(BUGCHECK_CODE code)` -- lookup table in `panic.c`, 15 entries, returns `"UNKNOWN"` for unrecognized codes
 - [x] `KeBugCheckEx(code, p1, p2, p3, p4)` in `src/kernel/panic.c` -- stores params in `g_last_bugcheck`, builds STOP description string, routes to `panic_screen()`, `POST16(0xDE40)` on entry
 - [x] Update `KPANIC(msg)` macro to call `KeBugCheckEx(BUGCHECK_MANUALLY_INITIATED_CRASH, ...)` internally; `KPANIC_FRAME` unchanged (frame-aware)
@@ -340,7 +340,7 @@ This partition is for the kernel and full dumps of §6, which are too large for 
     ...
 
   SYSTEM INFO:
-    OS: Universe OS build 1024
+    OS: Universe-OS build 1024
     CPU: Intel(R) Core(TM) i7-1165G7 x 8
     RAM: 16384 MiB
   ```
@@ -368,7 +368,7 @@ Windows 11 exposes multiple crash-dump settings (small, kernel, complete, automa
 
 - [ ] Author `docs/kernel/crashdump-policy-interop.md`: map Microsoft Learn kernel dump varieties (complete, kernel, small, automatic, active) to planned `crashdump_type` in §6 and paging-file or raw-partition sizing notes
 - [ ] Same doc: WinDbg Linux KDUMP rules (WinDbg 1.2402+; ZLIB KDUMP supported; LZO or Snappy unsupported per Microsoft Learn); record primary workflow as "ship native `.dmp` for WinDbg" and optional deflate second path if Linux KDUMP interop is required
-- [ ] Same doc: map Linux `makedumpfile` dump_level filter bits to Universe OS `PAGE_CLASS_*` in §6 for active-dump style subsets
+- [ ] Same doc: map Linux `makedumpfile` dump_level filter bits to Universe-OS `PAGE_CLASS_*` in §6 for active-dump style subsets
 - [ ] Registry design stub in the doc: `HKLM\SYSTEM\CrashControl\CrashDumpEncryption` (DWORD `0` = off, future `1` = encrypt-at-rest on raw sink); gate any implementation on `→ XREF: TODO-10-kernel-security-hardening.md` review
 - [ ] When object ACL or SDDL APIs exist: `dump_set_default_sd()` contract for `X:\Crash\` (SYSTEM + Administrators read); until then §8 recovery path emits one `klog(LOG_WARN, "CrashDumps: ACL not enforced")` on first archive write
 - [ ] Mirror JSON field names into `TODO-04-system-logging.md §8` when TODO-27 §7 first sets `DUMP_PARTITION_HEADER` (`dump_encryption_state`, `dump_present_on_raw`; see T04 for the unchecked follow-up)
@@ -382,7 +382,7 @@ Windows 11 exposes multiple crash-dump settings (small, kernel, complete, automa
 
 ## OS Comparison
 
-| ⭐  | Feature                 | 🪟 Win11        | 🐧 Linux         | 🚀 Universe OS   |
+| ⭐  | Feature                 | 🪟 Win11        | 🐧 Linux         | 🚀 Universe-OS   |
 | --- | ----------------------- | --------------- | ---------------- | ---------------- |
 | 💎  | Text panic log          | ✅ Event log    | ✅ dmesg journal | ✅ crashdump.log |
 | 💎  | STOP bugcheck codes     | ✅ Full codes   | ❌ OOPS differs  | ✅ Done §1       |
@@ -406,7 +406,7 @@ Windows 11 exposes multiple crash-dump settings (small, kernel, complete, automa
 | ⭐  | Ctrl ScrollLock crash   | ✅ Registry     | ❌ None          | ✅ Done §1       |
 | ⭐  | On device dmpanalyze    | ❌ WinDbg       | ❌ crash tool    | ⬜ §9            |
 
-After §1 through §4, Universe OS matches Windows-style STOP codes, `CONTEXT`, module plumbing, and MDMP struct layout. §5 through §9 add writers, raw sink, recovery UI, and `dmpanalyze.exe`. §10 documents Windows dump-type parity, WinDbg versus Linux KDUMP compression limits, ACL or encryption stubs, and `makedumpfile` filter mapping before those knobs ship in code. Linux stays on ELF or KDUMP; Universe OS keeps native `.dmp` plus `UniverseOSInfoStream` and on-device `/compare`.
+After §1 through §4, Universe-OS matches Windows-style STOP codes, `CONTEXT`, module plumbing, and MDMP struct layout. §5 through §9 add writers, raw sink, recovery UI, and `dmpanalyze.exe`. §10 documents Windows dump-type parity, WinDbg versus Linux KDUMP compression limits, ACL or encryption stubs, and `makedumpfile` filter mapping before those knobs ship in code. Linux stays on ELF or KDUMP; Universe-OS keeps native `.dmp` plus `UniverseOSInfoStream` and on-device `/compare`.
 
 ---
 

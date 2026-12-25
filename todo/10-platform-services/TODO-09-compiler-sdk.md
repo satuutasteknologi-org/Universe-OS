@@ -9,7 +9,7 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 # TODO-09 -- C/C++ Compiler & SDK
 
 **Domain:** `10-platform-services`
-**Goal:** Port TCC to run natively on Universe OS so developers can compile and run native PE apps on the OS itself, and publish a complete developer SDK -- the moment the OS can develop its own software.
+**Goal:** Port TCC to run natively on Universe-OS so developers can compile and run native PE apps on the OS itself, and publish a complete developer SDK -- the moment the OS can develop its own software.
 
 > [!IMPORTANT]
 > **Depends on:** `TODO-07 §1–9` -- ring-3 PE execution; `TODO-08 §5–15` -- Win32 API surface (console, process, memory, file I/O, IxUI) must be working before TCC can run natively.
@@ -47,7 +47,7 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 
 ## Outcome
 
-- TCC runs natively on Universe OS: `tcc hello.c -o hello.exe && hello.exe` prints output.
+- TCC runs natively on Universe-OS: `tcc hello.c -o hello.exe && hello.exe` prints output.
 - `tcc -run hello.c` JIT-compiles and runs without an intermediate file.
 - TCC is self-hosting: `tcc tcc.c -o tcc2.exe` succeeds.
 - `#include <universe.h>` and `#include <windows.h>` resolve from `C:\Universe\Include\`.
@@ -66,7 +66,7 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 | 1   | SDK C headers (`universe.h` + subsystem headers)          | `[Sonnet]` | TODO-08 §5        | ⭐   |
 | 2   | SDK GUI headers (`window.h`, `gdi.h`, `controls.h`, etc.) | `[Sonnet]` | TODO-08 §10–11,13 | 💎   |
 | 3   | SDK import libraries (`kernel32.lib`, `user32.lib`, etc.) | `[Sonnet]` | §1–2              | 💎   |
-| 4   | Cross-compile TCC for Universe OS                         | `[Opus]`   | §1–3, TODO-08 §4  | 💎   |
+| 4   | Cross-compile TCC for Universe-OS                         | `[Opus]`   | §1–3, TODO-08 §4  | 💎   |
 | 5   | Install TCC on OS disk image                              | `[Sonnet]` | §4                | 💎   |
 | 6   | TCC self-hosting tests                                    | `[Sonnet]` | §5                | 💎   |
 | 7   | TCC IxUI integration                                      | `[Sonnet]` | §6, TODO-08 §13   | ⭐   |
@@ -140,7 +140,7 @@ GUI-facing headers for Win32 window/GDI programs and IxUI native apps. These com
 
 **Release:** 1
 
-Build COFF `.lib` import stub libraries for the PE linker. These let MinGW-compiled and TCC-compiled programs link against Universe OS DLL stubs.
+Build COFF `.lib` import stub libraries for the PE linker. These let MinGW-compiled and TCC-compiled programs link against Universe-OS DLL stubs.
 
 - [ ] Create `tools/mkimportlib.c` -- host tool that generates a COFF `.lib` from a symbol list file (`dll_name: symbol1 symbol2 ...`); emits `__imp__*` indirection stubs compatible with `ld.lld` and TCC's linker
 - [ ] Generate `UniverseSDK/lib/kernel32.lib` from `kernel32` symbol list (all exports from `TODO-08 §4,5,6,8`)
@@ -154,11 +154,11 @@ Build COFF `.lib` import stub libraries for the PE linker. These let MinGW-compi
 
 ---
 
-## 4. Cross-Compile TCC for Universe OS
+## 4. Cross-Compile TCC for Universe-OS
 
 **Release:** 1
 
-TCC already supports PE/x86-64 output (`-m64`). Patch and configure for Universe OS paths. This section requires careful integration of TCC's allocator and I/O routines against the SDK.
+TCC already supports PE/x86-64 output (`-m64`). Patch and configure for Universe-OS paths. This section requires careful integration of TCC's allocator and I/O routines against the SDK.
 
 - [ ] Download TCC source: `repo.or.cz/tinycc.git` (latest stable)
 - [ ] Configure for x86-64 target with PE output:
@@ -175,7 +175,7 @@ TCC already supports PE/x86-64 output (`-m64`). Patch and configure for Universe
 - [ ] Link TCC statically against `UniverseSDK/lib/kernel32.lib` (no POSIX libc)
 - [ ] Build `tcc.exe` as static PE binary: `x86_64-w64-mingw32-gcc -static -o build/devtools/tcc.exe tcc.c -I"$IMPOSSIBLE_SDK_DIR/include" -L"$IMPOSSIBLE_SDK_DIR/lib" -lkernel32`
 - [ ] Verify: `tcc.exe` passes PE validation (correct DOS header, PE signature, x86-64 machine type)
-- [ ] Commit: `"userland: cross-compile TCC for Universe OS"`
+- [ ] Commit: `"userland: cross-compile TCC for Universe-OS"`
 
 ---
 
@@ -203,7 +203,7 @@ TCC already supports PE/x86-64 output (`-m64`). Patch and configure for Universe
 Run all TCC tests natively inside QEMU after §5. Each test validates a different compiler capability.
 
 - [ ] `tcc hello.c -o hello.exe` → compiles `printf("Hello from TCC!\n")` to PE; serial shows compile success
-- [ ] `hello.exe` → prints "Hello from TCC on Universe OS!" to console (via `WriteConsoleA`)
+- [ ] `hello.exe` → prints "Hello from TCC on Universe-OS!" to console (via `WriteConsoleA`)
 - [ ] `tcc -run hello.c` → JIT-compile and execute without writing a file
 - [ ] Separate compilation: `tcc -c math.c -o math.o && tcc main.c math.o -o app.exe` → links .o files
 - [ ] `#include <universe.h>` resolves from `C:\Universe\Include\` -- no path error
@@ -234,7 +234,7 @@ Enables on-OS GUI app development with TCC and the IxUI toolkit.
 
 **Release:** 1
 
-Integrates TCC into `cmd.exe` for a first-class developer experience on Universe OS.
+Integrates TCC into `cmd.exe` for a first-class developer experience on Universe-OS.
 
 - [ ] `cc` alias in `cmd.exe` built-in alias table → `C:\Universe\Bin\tcc.exe`
 - [ ] `run <file.c>` shell built-in → shortcut for `tcc -run <file.c>`; no intermediate file
@@ -273,7 +273,7 @@ Packages the SDK for host cross-compilation and pre-installs it on the OS disk i
 
 - [ ] Create `UniverseSDK/docs/api-reference.md` -- full API reference for all headers (§1–2): function signatures, parameter descriptions, return values, error codes
 - [ ] Create `UniverseSDK/docs/getting-started.md` -- "Hello World" tutorial: install SDK, cross-compile, copy to QEMU, run; covers both console and GUI app paths
-- [ ] Create `UniverseSDK/docs/porting-guide.md` -- how to port an existing Win32 program to Universe OS: include path changes, unsupported APIs, `WINAPI` ABI note
+- [ ] Create `UniverseSDK/docs/porting-guide.md` -- how to port an existing Win32 program to Universe-OS: include path changes, unsupported APIs, `WINAPI` ABI note
 - [ ] Update `UniverseSDK/README.md` -- quick-start snippet: three commands from zero to running `hello.exe`
 - [ ] Create `UniverseSDK/docs/contributing.md` -- guidelines for contributing to the public `universe-os-sdk` GitHub repo
 - [ ] Commit: `"docs: SDK documentation (getting started, API reference, porting guide)"`
@@ -301,19 +301,19 @@ Packages the SDK for host cross-compilation and pre-installs it on the OS disk i
 - [ ] Verify `pipe()` (IPC between parent/child) works for preprocessor → compiler pipeline
 - [ ] Cross-compile `libgmp`, `libmpfr`, `libmpc` for `x86_64-w64-mingw32` target
 - [ ] Cross-compile Stage 1 GCC on Linux targeting `x86_64-w64-mingw32` (`--enable-languages=c --disable-shared`)
-- [ ] Cross-compile binutils (`as.exe`, `ld.exe`) for Universe OS; install to `C:\Universe\Bin\`
-- [ ] Cross-compile Stage 2 GCC targeting Universe OS; link against SDK; install `gcc.exe` to `C:\Universe\Bin\`
-- [ ] Test: `gcc hello.c -o hello.exe` on Universe OS → compiles and runs
+- [ ] Cross-compile binutils (`as.exe`, `ld.exe`) for Universe-OS; install to `C:\Universe\Bin\`
+- [ ] Cross-compile Stage 2 GCC targeting Universe-OS; link against SDK; install `gcc.exe` to `C:\Universe\Bin\`
+- [ ] Test: `gcc hello.c -o hello.exe` on Universe-OS → compiles and runs
 - [ ] Add C++ support: `--enable-languages=c,c++`; cross-compile `libstdc++`
 - [ ] Test: `g++ hello.cpp -o hello.exe` with classes + templates → compiles and runs
-- [ ] Commit: `"userland: GCC/G++ natively on Universe OS"`
+- [ ] Commit: `"userland: GCC/G++ natively on Universe-OS"`
 
 ---
 
 ## OS Comparison
 
 
-| ⭐  | Feature                                              | 🪟 Win11                         | 🐧 Linux                    | 🚀 Universe OS                              |
+| ⭐  | Feature                                              | 🪟 Win11                         | 🐧 Linux                    | 🚀 Universe-OS                              |
 | --- | ---------------------------------------------------- | -------------------------------- | --------------------------- | ------------------------------------------- |
 | 💎  | Native C compiler on OS                              | ✅ MSVC                          | ✅ GCC/Clang                | ⬜ TCC natively, self-hosting               |
 | 💎  | GCC/Clang C++ compiler                               | ✅ MSVC C++                      | ✅ GCC/Clang                | ⬜ §11 -- (long-term, )                     |
@@ -326,7 +326,7 @@ Packages the SDK for host cross-compilation and pre-installs it on the OS disk i
 | ⭐  | `cc`/`run` shell built-ins for instant C compilation | ❌ No equivalent                 | ❌ No equivalent            | ⬜ `run hello.c` compiles and executes      |
 | ⭐  | IxUI GUI framework compilable natively with TCC      | ❌ Requires full Win32 SDK       | ❌ No native Win32          | ⬜ `tcc gui.c -lixui -o app.exe`            |
 
-**Universe OS advantage:** The SDK ships pre-installed on the OS -- a developer can boot Universe OS, type `run hello.c`, and their program runs, with zero additional setup. TCC self-hosting on a custom OS is a milestone that neither Windows nor Linux achieve with their native formats. The `run` shell built-in makes C feel like a scripting language.
+**Universe-OS advantage:** The SDK ships pre-installed on the OS -- a developer can boot Universe-OS, type `run hello.c`, and their program runs, with zero additional setup. TCC self-hosting on a custom OS is a milestone that neither Windows nor Linux achieve with their native formats. The `run` shell built-in makes C feel like a scripting language.
 
 ---
 
@@ -353,5 +353,5 @@ Packages the SDK for host cross-compilation and pre-installs it on the OS disk i
 - `make` in a directory with a Makefile → builds targets; re-run does nothing (up-to-date)
 
 **§11: GCC (long-term)**
-- `gcc hello.c -o hello.exe` on Universe OS → compiles and runs
+- `gcc hello.c -o hello.exe` on Universe-OS → compiles and runs
 - `g++ hello.cpp -o hello.exe` with `std::vector<int>` → compiles and runs

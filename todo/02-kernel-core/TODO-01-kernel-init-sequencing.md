@@ -69,7 +69,7 @@ title: "TODO-01 -- Kernel Init Sequencing"
 | ⭐  |  12   | Boot performance regression detection     | §10        |  [ ]   |
 | ⭐  |  13   | Async subsystem init (SMP parallel)       | §6, §11    |  [ ]   |
 
-> 💎 = parity -- Windows NT and Linux both have formal init phase models; Universe OS must match them.
+> 💎 = parity -- Windows NT and Linux both have formal init phase models; Universe-OS must match them.
 > ⭐ = exclusive -- degraded-boot recovery UI, UEFI NVRAM POST log, boot perf regression detection, and SMP parallel init.
 
 ---
@@ -519,10 +519,10 @@ Move non-critical subsystem init out of the blocking boot path so the desktop ap
 
 **Release:** 1
 
-Compare `boot_timing` data across reboots to detect init regressions. Win11 uses ETW boot traces with XPerf analysis; Linux uses `systemd-analyze blame` + `bootchart`. Universe OS stores structured timing per-boot and compares automatically.
+Compare `boot_timing` data across reboots to detect init regressions. Win11 uses ETW boot traces with XPerf analysis; Linux uses `systemd-analyze blame` + `bootchart`. Universe-OS stores structured timing per-boot and compares automatically.
 
 > [!TIP]
-> Neither Win11 nor Linux alerts automatically when a subsystem gets slower between boots. Universe OS detects regressions at boot time and logs a warning -- no external tooling needed.
+> Neither Win11 nor Linux alerts automatically when a subsystem gets slower between boots. Universe-OS detects regressions at boot time and logs a warning -- no external tooling needed.
 
 **Files:** `src/kernel/boot_timing.c`, `include/kernel/boot_timing.h`
 
@@ -564,10 +564,10 @@ Compare `boot_timing` data across reboots to detect init regressions. Win11 uses
 
 **Release:** 1
 
-Allow independent subsystems within a phase to initialize concurrently on different CPUs. Win11 uses parallel DLL loading (1--16 worker threads). Linux has `async_schedule()` for device probing. Universe OS can parallelize Phase 2, where many subsystems (storage, NIC, USB) have no mutual dependencies.
+Allow independent subsystems within a phase to initialize concurrently on different CPUs. Win11 uses parallel DLL loading (1--16 worker threads). Linux has `async_schedule()` for device probing. Universe-OS can parallelize Phase 2, where many subsystems (storage, NIC, USB) have no mutual dependencies.
 
 > [!TIP]
-> Win11 parallelizes DLL loading but not kernel init. Linux parallelizes device probing but not initcalls. Universe OS can parallelize subsystem init at the kernel level with correct dependency tracking -- designed for SMP from day one.
+> Win11 parallelizes DLL loading but not kernel init. Linux parallelizes device probing but not initcalls. Universe-OS can parallelize subsystem init at the kernel level with correct dependency tracking -- designed for SMP from day one.
 
 **Files:** `src/kernel/main/boot_init.c`, `include/kernel/boot_init.h`
 
@@ -609,7 +609,7 @@ The default `async_init=0` path (sequential, shipped + tested) is unaffected; al
 
 ## OS Comparison
 
-| ⭐  | Feature              | 🪟 Win11            | 🐧 Linux              | 🚀 Universe OS           |
+| ⭐  | Feature              | 🪟 Win11            | 🐧 Linux              | 🚀 Universe-OS           |
 | --- | -------------------- | ------------------- | --------------------- | ------------------------ |
 | 💎  | Formal phase model   | ✅ Phase 0/1        | ✅ initcall levels    | ✅ §2--§5 4 phases       |
 | 💎  | Interrupts-off phase | ✅ Phase 0          | ✅ early start_kernel | ✅ §2 boot_phase0        |
@@ -627,7 +627,7 @@ The default `async_init=0` path (sequential, shipped + tested) is unaffected; al
 | ⭐  | Boot perf regression | ❌ Manual ETW       | ❌ Manual bootchart   | ✅ §12 auto NVRAM diff   |
 | ⭐  | Parallel kernel init | ⚠️ DLL load only    | ⚠️ async_schedule     | ✅ §13 IPI async group   |
 
-> After parity items, Universe OS matches Windows NT and Linux on phased init.
+> After parity items, Universe-OS matches Windows NT and Linux on phased init.
 > Exclusive: graphical recovery UI, UEFI NVRAM POST codes, public readiness oracle, auto boot perf regression, SMP parallel init.
 
 ---

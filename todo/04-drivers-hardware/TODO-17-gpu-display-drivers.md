@@ -45,7 +45,7 @@ title: "TODO-17 -- GPU & Display Drivers"
 | 💎  |   8   | §8 AMD APU Vega/RDNA modesetting stub (P4)                          | §1                                      |  [ ]   |
 | 💎  |   9   | §9 QXL display module -- primary surface, dirty-rect update, cursor | §1, TODO-05 module loader               |  [ ]   |
 
-> §1 `display_device_t` is `⭐` exclusive: Windows uses WDDM kernel-mode drivers with a fixed DDI; Linux uses DRM/KMS. Universe OS defines a lean custom vtable that any module can register against -- simpler than DRM/KMS, more capable than a raw framebuffer pointer.
+> §1 `display_device_t` is `⭐` exclusive: Windows uses WDDM kernel-mode drivers with a fixed DDI; Linux uses DRM/KMS. Universe-OS defines a lean custom vtable that any module can register against -- simpler than DRM/KMS, more capable than a raw framebuffer pointer.
 
 ---
 
@@ -246,7 +246,7 @@ QEMU's QXL adapter (`-vga qxl`, the SPICE default) is what public testers pick w
 ## OS Comparison
 
 
-| ⭐  | Feature                                                | 🪟 Win11                                                            | 🐧 Linux                                             | 🚀 Universe OS                                                                   |
+| ⭐  | Feature                                                | 🪟 Win11                                                            | 🐧 Linux                                             | 🚀 Universe-OS                                                                   |
 | --- | ------------------------------------------------------ | ------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------- |
 | ⭐  | Unified `display_device_t` vtable for all GPU backends | ❌ WDDM DDI is ABI-stable but                                       | ❌ DRM/KMS has a similar role                        | ⬜ §1 -- lean 7-function vtable; modules register                                |
 | 💎  | VMware/VMSVGA 2D FIFO acceleration + hardware cursor   | ✅ `vmswitch.sys` / `vm3dmp.sys` SVGA driver                        | ✅ `vmwgfx` DRM driver; FIFO commands;               | ⬜ §5 `RECT_FILL`/`RECT_COPY`/`UPDATE` FIFO, `DEFINE_CURSOR`, VirtualBox display |
@@ -258,7 +258,7 @@ QEMU's QXL adapter (`-vga qxl`, the SPICE default) is what public testers pick w
 | 💎  | QEMU QXL primary surface + dirty-rect + cursor         | ✅ `qxldod.sys` display-only driver                                 | ✅ `qxl` DRM driver                                  | ⬜ §9 -- QXL primary surface, `QXL_IO_UPDATE_AREA` flush, device cursor          |
 | 💎  | Multi-head: compositor spans/mirrors monitors          | ✅ `NtQueryDisplayConfig` / `NtSetDisplayConfig`; multi-monitor DWM | ✅ `xrandr`; DRM connector enumeration; compositor   | ⬜ §6 `display_get_head[]`, compositor per-head buffer, `NtQueryDisplayConfig`   |
 
-> **After §1–9:** Universe OS has accelerated display across every development environment (VirtualBox VMSVGA, QEMU VirtIO-GPU, QEMU Bochs, QEMU QXL) and bare-metal fallback -- the same binary runs everywhere. The `display_device_t` vtable (`⭐`) is Universe OS's architectural advantage: it is smaller and simpler than Linux DRM/KMS while still supporting runtime backend selection, hardware cursor, page-flip, and multi-head -- all exposed through a 7-function interface any `.kmod` can satisfy in ~200 lines.
+> **After §1–9:** Universe-OS has accelerated display across every development environment (VirtualBox VMSVGA, QEMU VirtIO-GPU, QEMU Bochs, QEMU QXL) and bare-metal fallback -- the same binary runs everywhere. The `display_device_t` vtable (`⭐`) is Universe-OS's architectural advantage: it is smaller and simpler than Linux DRM/KMS while still supporting runtime backend selection, hardware cursor, page-flip, and multi-head -- all exposed through a 7-function interface any `.kmod` can satisfy in ~200 lines.
 
 ## Verification
 

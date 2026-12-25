@@ -35,7 +35,7 @@
 #define JobObjectBasicAndIoAccountingInformation 8
 #define JobObjectExtendedLimitInformation        9
 
-/* Universe OS extension class. Numbered at 0x1000 like the extension system-
+/* Universe-OS extension class. Numbered at 0x1000 like the extension system-
  * information classes, so it can never collide with a Windows JOBOBJECTINFO-
  * CLASS value this kernel has not implemented yet.
  *

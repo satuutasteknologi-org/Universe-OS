@@ -1,6 +1,6 @@
 {
     "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.base.schema.json",
-    "name": "Universe OS -- Ubuntu 24.04 host bootstrap",
+    "name": "Universe-OS -- Ubuntu 24.04 host bootstrap",
 
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
 

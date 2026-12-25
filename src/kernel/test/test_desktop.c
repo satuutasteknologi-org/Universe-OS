@@ -244,7 +244,7 @@ static void test_input_inject_keypress_enter(void)
 
     /* Enter maps to '\n' (LF, 10) via scancode_normal[0x1C] in
      * src/kernel/drivers/keyboard.c. Do NOT assume CR -- that was the
-     * DOS convention; Universe OS follows the Linux line-discipline
+     * DOS convention; Universe-OS follows the Linux line-discipline
      * convention of emitting LF from the keyboard layer. Shells that
      * echo "\r\n" produce the CR themselves. */
     TEST_ASSERT_EQ((uint64_t)(unsigned char)c, (uint64_t)'\n',

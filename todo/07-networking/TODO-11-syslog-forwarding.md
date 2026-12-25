@@ -8,7 +8,7 @@ title: "TODO-11 -- Remote Syslog Forwarding (RFC 5424)"
 
 # TODO-11 -- Remote Syslog Forwarding (RFC 5424)
 
-> **Goal:** Forward kernel log entries to a remote syslog server over UDP port 514 for enterprise monitoring and headless debug use. Enables centralized log collection from Universe OS machines without serial access.
+> **Goal:** Forward kernel log entries to a remote syslog server over UDP port 514 for enterprise monitoring and headless debug use. Enables centralized log collection from Universe-OS machines without serial access.
 
 > [!IMPORTANT]
 > **Current state:** `src/kernel/net/udp.c` exists with basic UDP send capability. `klog_disk_flush()` writes to local disk. No syslog packet formatting or remote forwarding. Registry key `HKLM\SYSTEM\Logs\SyslogServer` does not exist yet.
@@ -81,7 +81,7 @@ title: "TODO-11 -- Remote Syslog Forwarding (RFC 5424)"
 
 ## OS Comparison
 
-| ⭐  | Feature         | 🪟 Win11        | 🐧 Linux            | 🚀 Universe OS                  |
+| ⭐  | Feature         | 🪟 Win11        | 🐧 Linux            | 🚀 Universe-OS                  |
 | --- | --------------- | --------------- | ------------------- | ------------------------------- |
 | 💎  | Remote syslog   | ✅ WEF          | ✅ rsyslog/journald | ⬜ §1–§2                        |
 | 💎  | RFC 5424 format | ⚠️ Custom ETW   | ✅ rsyslog          | ⬜ §1                           |

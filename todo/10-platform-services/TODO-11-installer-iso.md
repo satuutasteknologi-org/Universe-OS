@@ -9,7 +9,7 @@ title: "TODO-11 -- OS Installer & ISO Build"
 # TODO-11 -- OS Installer & ISO Build
 
 **Domain:** `10-platform-services`
-**Goal:** Deliver a bootable ISO and graphical installer that make Universe OS distributable and installable on real hardware -- the capstone that transforms the OS from a QEMU-only raw disk image into a product that ships.
+**Goal:** Deliver a bootable ISO and graphical installer that make Universe-OS distributable and installable on real hardware -- the capstone that transforms the OS from a QEMU-only raw disk image into a product that ships.
 
 > [!IMPORTANT]
 > **Depends on:** `TODO-07 §7` (ring-3 PE execution) and `TODO-08 §10–13` (IxUI windows, user32, gdi32) for the installer GUI. GPT + FAT32 + IXFS format APIs must be available: `fat32_format()` (`include/kernel/fs/fat32.h`), `ixfs_format()` (`include/kernel/fs/ixfs.h`), `gpt_parse()` (`include/kernel/fs/gpt.h`), `blkdev_count()` (`include/kernel/drivers/blkdev.h`).
@@ -126,8 +126,8 @@ The installer runs as a user-mode PE process rather than a special kernel mode. 
 Seven IxUI wizard screens laid out per `docs/design/shell.md#first-run-setup`: full-screen dark silk wallpaper (`silk-dark.jpg`) under acrylic, a centred 800 x 600 card (radius 8, `window_bg`, `THEME_ELEV_START_*`) with an illustration or icon on the left third and the step on the right (title style 28/36, body style, controls per `docs/design/controls.md`). Navigation: accent `[Next]` / `[Install]` / `[Reboot]` bottom right, standard `[Back]` beside it.
 
 **Screen A -- Welcome:**
-- [ ] Title: "Install Universe OS v1.0" (large `ttf_draw_string`)
-- [ ] Subtitle: "This wizard will guide you through installing Universe OS on your computer."
+- [ ] Title: "Install Universe-OS v1.0" (large `ttf_draw_string`)
+- [ ] Subtitle: "This wizard will guide you through installing Universe-OS on your computer."
 - [ ] Language selector: `CTRL_LISTBOX` with "English (US)" only (future: add more); selection stored in `installer_state.lang`
 - [ ] `[Next →]` button advances to Screen B
 
@@ -236,13 +236,13 @@ Copy all OS files from the ISO's read-only VFS to the installed IXFS partition. 
 
 **Release:** 1
 
-Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware boots Universe OS first.
+Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware boots Universe-OS first.
 
 - [ ] Copy `BOOTX64.EFI` to ESP: `EFI\BOOT\BOOTX64.EFI` (fallback path -- all UEFI firmware boots this automatically, no NVRAM required for the fallback case)
 - [ ] Copy `BOOTX64.EFI` to ESP: `EFI\UniverseOS\BOOTX64.EFI` (named path for NVRAM entry)
 - [ ] Write UEFI NVRAM boot entry via `uefi_set_variable()`:
   - Scan existing `BootNNNN` variables to find a free slot (try `Boot0001` through `Boot00FF`)
-  - Construct `EFI_LOAD_OPTION` struct: `Attributes = LOAD_OPTION_ACTIVE (0x1)`, `FilePathList` = `MEDIA_FILEPATH_DP` pointing to `\EFI\UniverseOS\BOOTX64.EFI` on the ESP partition (identified by partition GUID from GPT), description = `"Universe OS"`
+  - Construct `EFI_LOAD_OPTION` struct: `Attributes = LOAD_OPTION_ACTIVE (0x1)`, `FilePathList` = `MEDIA_FILEPATH_DP` pointing to `\EFI\UniverseOS\BOOTX64.EFI` on the ESP partition (identified by partition GUID from GPT), description = `"Universe-OS"`
   - `uefi_set_variable(EFI_GLOBAL_GUID, "BootNNNN", EFI_VARIABLE_NV | EFI_VARIABLE_BS | EFI_VARIABLE_RT, entry_data, entry_size)`
   - Update `BootOrder` variable: prepend our `BootNNNN` number to existing order array
 - [ ] QEMU/VM fallback: if `uefi_set_variable()` returns error (firmware read-only in some VMs), log warning and rely on fallback path `EFI/BOOT/BOOTX64.EFI` -- this is sufficient for QEMU + Hyper-V + VirtualBox
@@ -308,7 +308,7 @@ Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware 
 ## OS Comparison
 
 
-| ⭐  | Feature                             | 🪟 Win11          | 🐧 Linux                | 🚀 Universe OS                        |
+| ⭐  | Feature                             | 🪟 Win11          | 🐧 Linux                | 🚀 Universe-OS                        |
 | --- | ----------------------------------- | ----------------- | ----------------------- | ------------------------------------- |
 | 💎  | Bootable ISO image                  | ✅ Windows ISO    | ✅ distro ISO           | ⬜ `xorriso` EFI El Torito            |
 | 💎  | Graphical installer wizard          | ✅ Windows Setup  | ✅ Anaconda/Calamares   | ⬜ IxUI wizard (A–G screens)          |
@@ -322,7 +322,7 @@ Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware 
 | ⭐  | Build-time install manifest         | ❌ Black-box WIM  | ❌ Varies per distro    | ⬜ transparent, diff-able file list   |
 | ⭐  | `InstallerMode` registry flag       | ❌ Separate WinPE | ❌ Separate initramfs   | ⬜ same kernel, flag-switched path    |
 
-**Universe OS advantage:** The installer uses the **exact same kernel** as the installed OS -- there is no separate WinPE or initramfs environment. A single registry flag (`InstallerMode=1`) switches the boot into installer mode. The bootloader is our own `BOOTX64.EFI` with no GRUB dependency, and the install manifest is a human-readable build artifact that makes the file copy process fully transparent.
+**Universe-OS advantage:** The installer uses the **exact same kernel** as the installed OS -- there is no separate WinPE or initramfs environment. A single registry flag (`InstallerMode=1`) switches the boot into installer mode. The bootloader is our own `BOOTX64.EFI` with no GRUB dependency, and the install manifest is a human-readable build artifact that makes the file copy process fully transparent.
 
 ---
 

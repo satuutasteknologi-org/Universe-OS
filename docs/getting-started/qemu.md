@@ -1,6 +1,6 @@
-# Running Universe OS in QEMU
+# Running Universe-OS in QEMU
 
-QEMU is the fastest way to run Universe OS. It supports UEFI boot via OVMF
+QEMU is the fastest way to run Universe-OS. It supports UEFI boot via OVMF
 firmware and AHCI storage out of the box.
 
 > [!IMPORTANT]
@@ -79,7 +79,7 @@ Older guides use `-bios /usr/share/OVMF/OVMF_CODE.fd`. Current Ubuntu releases n
 |---------|-------|-----|
 | RAM | `-m 2G` | The smallest size a boot was measured at is `-m 96M` (KVM and TCG, 2026-11-24). Builds from before that date halt at 1 GiB or less |
 | CPUs | `-smp 2` | Use `-smp 1` for the March 2026 demo |
-| Storage | AHCI (`-device ahci`) | Universe OS uses AHCI DMA -- no IDE/PIO |
+| Storage | AHCI (`-device ahci`) | Universe-OS uses AHCI DMA -- no IDE/PIO |
 | Firmware | OVMF CODE + VARS (`-drive if=pflash`) | UEFI required -- legacy BIOS will NOT boot |
 | Display | Default SDL or `-display gtk` | VGA framebuffer via GOP |
 | Serial | `-serial file:serial.log` | Captures boot log for debugging |

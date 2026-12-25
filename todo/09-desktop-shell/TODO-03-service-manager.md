@@ -87,7 +87,7 @@ Minimal `struct user_account` (uid, username, home_dir, privilege_level). Create
 **Files:** `src/kernel/svc.c` (new), `include/kernel/svc.h` (new)
 
 > [!NOTE]
-> This is `[Opus]` -- the service manager introduces a novel per-service lifecycle state machine that has no precedent in Universe OS. Key architectural decisions: (1) services can be kernel threads (`task_create`) or user-mode processes (`task_exec`); the `svc_start()` path must distinguish these. (2) `svc_stop()` sends `SIGTERM` then waits up to 5 s (`system_get_ticks()` polling) before `SIGKILL` -- this is a timed multi-step operation that must not block the calling context. (3) The 32-slot static table avoids dynamic allocation in the service monitor path. (4) Service state transitions must be atomic (spinlock-protected) because `svc_monitor_tick()` runs in PIT interrupt context while shell commands run in task context. **State machine**: `STOPPED → STARTING → RUNNING → (crash) → STOPPED/FAILED`; explicit stop: `RUNNING → STOPPING → STOPPED`. **Registry layout**: `HKLM\SYSTEM\Services\{name}\AutoStart` (DWORD), `ExePath` (SZ), `Critical` (DWORD), `RestartPolicy` (SZ: "always"|"on-failure"|"never"), `Description` (SZ).
+> This is `[Opus]` -- the service manager introduces a novel per-service lifecycle state machine that has no precedent in Universe-OS. Key architectural decisions: (1) services can be kernel threads (`task_create`) or user-mode processes (`task_exec`); the `svc_start()` path must distinguish these. (2) `svc_stop()` sends `SIGTERM` then waits up to 5 s (`system_get_ticks()` polling) before `SIGKILL` -- this is a timed multi-step operation that must not block the calling context. (3) The 32-slot static table avoids dynamic allocation in the service monitor path. (4) Service state transitions must be atomic (spinlock-protected) because `svc_monitor_tick()` runs in PIT interrupt context while shell commands run in task context. **State machine**: `STOPPED → STARTING → RUNNING → (crash) → STOPPED/FAILED`; explicit stop: `RUNNING → STOPPING → STOPPED`. **Registry layout**: `HKLM\SYSTEM\Services\{name}\AutoStart` (DWORD), `ExePath` (SZ), `Critical` (DWORD), `RestartPolicy` (SZ: "always"|"on-failure"|"never"), `Description` (SZ).
 
 - [ ] `typedef enum { SVC_STOPPED, SVC_STARTING, SVC_RUNNING, SVC_STOPPING, SVC_FAILED } svc_state_t;`
 - [ ] `typedef struct { char name[32]; char exe_path[256]; svc_state_t state; uint32_t pid; uint8_t auto_start; uint8_t critical; uint8_t restart_policy; uint8_t restart_count; uint64_t last_exit_ticks; uint64_t backoff_ticks; } service_t;`
@@ -223,12 +223,12 @@ Scan `C:\Users\Default\AppData\Startup\` for `.lnk` files after desktop fully in
 
 **Release:** 1
 
-`GetSystemInfo()` (CPU count, page size, architecture). `GetVersionExA()` (Win11 compat: 11.0 build 22000, "Universe OS 1.0"). `GetComputerNameA/GetUserNameA/GetTempPathA/GetSystemDirectoryA/GetWindowsDirectoryA`. All in `kernel32.dll` stub table.
+`GetSystemInfo()` (CPU count, page size, architecture). `GetVersionExA()` (Win11 compat: 11.0 build 22000, "Universe-OS 1.0"). `GetComputerNameA/GetUserNameA/GetTempPathA/GetSystemDirectoryA/GetWindowsDirectoryA`. All in `kernel32.dll` stub table.
 
 **Files:** `src/desktop/win32/kernel32_sysinfo.c` (new), `include/desktop/win32/kernel32.h` (new)
 
 > [!NOTE]
-> Win32 `SYSTEM_INFO` struct layout: `wProcessorArchitecture=9` (PROCESSOR_ARCHITECTURE_AMD64), `dwPageSize=4096`, `dwNumberOfProcessors = smp_cpu_count()`, `wProcessorLevel=6`, `wProcessorRevision=0`. `OSVERSIONINFOA` struct: `dwMajorVersion=11`, `dwMinorVersion=0`, `dwBuildNumber=22000`, `dwPlatformId=2` (VER_PLATFORM_WIN32_NT), `szCSDVersion="Universe OS 1.0"`. `GetComputerNameA`: `RegGetValue(HKLM, "SYSTEM\\Network\\Hostname", ...)` → copy into buffer; default "UniversePC" if key absent. `GetUserNameA`: `user_get_name()` from §9. `GetTempPathA`: return `"C:\\Temp\\"` (always). `GetSystemDirectoryA`: return `"C:\\Universe\\System32\\"`. `GetWindowsDirectoryA`: return `"C:\\Universe\\"`.
+> Win32 `SYSTEM_INFO` struct layout: `wProcessorArchitecture=9` (PROCESSOR_ARCHITECTURE_AMD64), `dwPageSize=4096`, `dwNumberOfProcessors = smp_cpu_count()`, `wProcessorLevel=6`, `wProcessorRevision=0`. `OSVERSIONINFOA` struct: `dwMajorVersion=11`, `dwMinorVersion=0`, `dwBuildNumber=22000`, `dwPlatformId=2` (VER_PLATFORM_WIN32_NT), `szCSDVersion="Universe-OS 1.0"`. `GetComputerNameA`: `RegGetValue(HKLM, "SYSTEM\\Network\\Hostname", ...)` → copy into buffer; default "UniversePC" if key absent. `GetUserNameA`: `user_get_name()` from §9. `GetTempPathA`: return `"C:\\Temp\\"` (always). `GetSystemDirectoryA`: return `"C:\\Universe\\System32\\"`. `GetWindowsDirectoryA`: return `"C:\\Universe\\"`.
 
 - [ ] `typedef struct { uint16_t wProcessorArch; uint16_t reserved; uint32_t dwPageSize; void *lpMinAppAddr; void *lpMaxAppAddr; uintptr_t dwActiveProcMask; uint32_t dwNumOfProcs; uint32_t dwProcType; uint32_t dwAllocGranularity; uint16_t wProcLevel; uint16_t wProcRevision; } SYSTEM_INFO;`
 - [ ] `void GetSystemInfo(SYSTEM_INFO *si)` -- fill from `smp_cpu_count()` + constants
@@ -247,7 +247,7 @@ Scan `C:\Users\Default\AppData\Startup\` for `.lnk` files after desktop fully in
 ## OS Comparison
 
 
-| ⭐  | Feature                               | 🪟 Win11                                                                     | 🐧 Linux                                                                   | 🚀 Universe OS                                                |
+| ⭐  | Feature                               | 🪟 Win11                                                                     | 🐧 Linux                                                                   | 🚀 Universe-OS                                                |
 | --- | ------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | ⭐  | Service manager                       | ✅ SCM (Services Control Manager); full                                      | ✅ systemd / OpenRC / runit;                                               | ⬜ §1 -- `⭐` zero-dependency static table; no                |
 | ⭐  | Auto-restart with exponential backoff | ✅ SCM restart policy (delay, max                                            | ✅ systemd `Restart=on-failure`; `RestartSec`; `StartLimitBurst`; journald | ⬜ §2 -- `⭐` PIT-ticked in-kernel monitor; no                |
@@ -258,7 +258,7 @@ Scan `C:\Users\Default\AppData\Startup\` for `.lnk` files after desktop fully in
 | 💎  | Win32 system info                     | ✅ Full Win32 APIs; accurate CPU                                             | ✅ `uname(2)`; `/proc/cpuinfo`; `getpwuid()`; Wine kernel32                | ⬜ §8 -- Win11 compat version (11.0.22000); `smp_cpu_count()` |
 | 💎  | User account stub                     | ✅ Full SAM; NTLM/Kerberos auth; per-user                                    | ✅ `/etc/passwd`; `PAM`; per-user `~/.config`; UID/GID                     | ⬜ §9 -- (single stub user); full multi-user                  |
 
-> **After §1–§9:** Universe OS has a production-grade service lifecycle layer with zero external dependencies -- no D-Bus, no XML unit files, no daemon processes managing daemons. The `⭐` differentiators are the PIT-ticked in-kernel crash monitor (backoff computed from a pre-built constant array, running in workqueue context) and the kernel notification queue (a simple lock-protected ring buffer drained by the compositor, eliminating any kernel-to-user IPC machinery).
+> **After §1–§9:** Universe-OS has a production-grade service lifecycle layer with zero external dependencies -- no D-Bus, no XML unit files, no daemon processes managing daemons. The `⭐` differentiators are the PIT-ticked in-kernel crash monitor (backoff computed from a pre-built constant array, running in workqueue context) and the kernel notification queue (a simple lock-protected ring buffer drained by the compositor, eliminating any kernel-to-user IPC machinery).
 
 ## Verification
 
@@ -272,7 +272,7 @@ Scan `C:\Users\Default\AppData\Startup\` for `.lnk` files after desktop fully in
 - [ ] `C:\Users\Default\AppData\Startup\` contains `test.lnk` → after `desktop_init()`: shortcut executes
 - [ ] `HKLM\SYSTEM\Boot\RunOnce\0001 = "notepad.exe"` → notepad launches on boot; key deleted after
 - [ ] `GetSystemInfo()` → `dwNumberOfProcessors == smp_cpu_count()`; `dwPageSize == 4096`
-- [ ] `GetVersionExA()` → `dwMajorVersion=11`, `dwBuildNumber=22000`, `szCSDVersion="Universe OS 1.0"`
+- [ ] `GetVersionExA()` → `dwMajorVersion=11`, `dwBuildNumber=22000`, `szCSDVersion="Universe-OS 1.0"`
 - [ ] `GetUserNameA(buf, &size)` → "Default"; `GetSystemDirectoryA()` → "C:\\Universe\\System32\\"
 - [ ] `user_get_home()` → "C:\\Users\\Default"; `vfs_finddir(root, "C:\\Users\\Default\\Documents\\")` → non-NULL
 - [ ] Commit: `"svc: service manager, daemons, knotify, autostart, Win32 sysinfo stubs -- complete"`

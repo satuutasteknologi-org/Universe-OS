@@ -1,7 +1,7 @@
 /* ============================================================================
  * blk_packed.c -- Packed Virtqueue Support
  *
- * 💎 Universe OS Exclusive
+ * 💎 Universe-OS Exclusive
  *
  * The packed virtqueue (VirtIO 1.1 §2.7) replaces the split layout's three
  * separate memory regions (descriptor table, available ring, used ring) with

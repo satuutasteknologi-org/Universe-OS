@@ -3,17 +3,17 @@
 
 ## What is it?
 
-Inkeys is a free, open-source screen annotation and whiteboard app by AlanCRL, licensed under the GPL-3.0. It puts a toolbar over the desktop so you can draw with a pen, a finger or the mouse over any window, or switch to a full-screen whiteboard. Inkeys is a permanent part of Universe OS: it will ship in the image as the system's annotation app.
+Inkeys is a free, open-source screen annotation and whiteboard app by AlanCRL, licensed under the GPL-3.0. It puts a toolbar over the desktop so you can draw with a pen, a finger or the mouse over any window, or switch to a full-screen whiteboard. Inkeys is a permanent part of Universe-OS: it will ship in the image as the system's annotation app.
 
 ## How does it work?
 
-**Today.** Nothing is built yet. Inkeys is a Windows app written mainly in C++: its toolbar uses Direct2D 1.1, its canvas uses Direct3D 11 with HLSL shaders, its settings window uses Dear ImGui and ImFluent, and it presents through DirectComposition with a layered-window fallback. Universe OS does not yet have a C++ runtime in user mode or the DirectX interfaces Inkeys calls.
+**Today.** Nothing is built yet. Inkeys is a Windows app written mainly in C++: its toolbar uses Direct2D 1.1, its canvas uses Direct3D 11 with HLSL shaders, its settings window uses Dear ImGui and ImFluent, and it presents through DirectComposition with a layered-window fallback. Universe-OS does not yet have a C++ runtime in user mode or the DirectX interfaces Inkeys calls.
 
-**Planned design.** Inkeys stays a Windows app first. Universe OS imports its source at a pinned commit, never edits it locally, and makes the operating system run it by implementing the Windows APIs Inkeys uses. Anything Inkeys itself has to change is made in the Inkeys repository and arrives through the next import.
+**Planned design.** Inkeys stays a Windows app first. Universe-OS imports its source at a pinned commit, never edits it locally, and makes the operating system run it by implementing the Windows APIs Inkeys uses. Anything Inkeys itself has to change is made in the Inkeys repository and arrives through the next import.
 
 1. **Import.** The source is copied in at a pinned commit, with a licence audit of every third-party component; anything that cannot be redistributed under the GPL-3.0 is left out.
 2. **API inventory.** A host tool lists every Windows API and COM object Inkeys uses and marks each as implemented, stubbed or missing, with the section that owns it.
-3. **Compatibility probes.** Small programs, each one step of what Inkeys does (a GDI drawing window, a transparent layered window, a Direct2D toolbar, a Direct3D 11 canvas, pen and touch input), pass on Windows 11 first and then on Universe OS.
+3. **Compatibility probes.** Small programs, each one step of what Inkeys does (a GDI drawing window, a transparent layered window, a Direct2D toolbar, a Direct3D 11 canvas, pen and touch input), pass on Windows 11 first and then on Universe-OS.
 4. **Build and ship.** Inkeys is built from the imported tree with the project toolchain and installed at `C:\Program Files\Inkeys\` with a Start menu entry.
 5. **Conformance.** A scripted drawing session measures frame times and input latency after every import and every OS change.
 
@@ -33,7 +33,7 @@ To update Inkeys later: bump the pinned commit, re-run the import script, rebuil
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 offers live drawing on screen only as the Quick markup step of the Snipping Tool, and its whiteboard is a separate app. Linux desktops ship no annotation tool by default; Gromit-MPX is a popular add-on. Universe OS will ship Inkeys in the image, with both live annotation and a whiteboard.
+Windows 11 offers live drawing on screen only as the Quick markup step of the Snipping Tool, and its whiteboard is a separate app. Linux desktops ship no annotation tool by default; Gromit-MPX is a popular add-on. Universe-OS will ship Inkeys in the image, with both live annotation and a whiteboard.
 
 ## See also
 

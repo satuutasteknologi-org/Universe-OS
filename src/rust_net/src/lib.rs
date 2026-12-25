@@ -1,5 +1,5 @@
 // ============================================================================
-// lib.rs -- Universe OS kernel network stack, rewritten in Rust (no_std)
+// lib.rs -- Universe-OS kernel network stack, rewritten in Rust (no_std)
 //
 // This crate replaces the C modules under src/kernel/net/ (ethernet.c,
 // arp.c, ip.c, icmp.c, udp.c, dhcp.c) with memory-safe equivalents that

@@ -1,11 +1,11 @@
 name: ✨ Feature Request
-description: Suggest a new feature or improvement for Universe OS
+description: Suggest a new feature or improvement for Universe-OS
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Have an idea for Universe OS? We'd love to hear it! Please check the [TODO roadmap](https://github.com/satuutasteknologi-org/universe-os/tree/main/todo) first to see if it's already planned.
+        Have an idea for Universe-OS? We'd love to hear it! Please check the [TODO roadmap](https://github.com/satuutasteknologi-org/universe-os/tree/main/todo) first to see if it's already planned.
 
   - type: textarea
     id: description

@@ -8,7 +8,7 @@ title: "TODO-03 -- Update Server Infrastructure"
 
 # TODO-03 -- Update Server Infrastructure
 
-> **Goal:** Build the server-side infrastructure that delivers updates to Universe OS
+> **Goal:** Build the server-side infrastructure that delivers updates to Universe-OS
 > systems -- version manifest JSON API, IPKG package repository, CDN hosting strategy,
 > release promotion pipeline, delta packages, telemetry aggregation backend, and public
 > status page. No kernel code lives here; this TODO is CI scripts, JSON schemas, GitHub
@@ -45,7 +45,7 @@ title: "TODO-03 -- Update Server Infrastructure"
 
 ## Outcome
 
-A released build of Universe OS calls `update_check()` → hits
+A released build of Universe-OS calls `update_check()` → hits
 `https://universe-os.dev/api/version?channel=stable` → receives a signed JSON
 manifest → downloads the delta or full update → verifies SHA-256 → applies. Package
 installation calls `ipkg install <name>` → hits the package index JSON → downloads and
@@ -112,7 +112,7 @@ and Cloudflare R2 -- no live server to maintain.
 
 - [ ] **`scripts/upload-release.sh <version>`**:
   1. Read `build/release-{version}.json` (artifact manifest from `TODO-01 §6`)
-  2. `gh release create "v{version}" --title "Universe OS {version}" --notes-file docs/changelog/{version}.md`
+  2. `gh release create "v{version}" --title "Universe-OS {version}" --notes-file docs/changelog/{version}.md`
   3. For each artifact in manifest: `gh release upload "v{version}" {artifact_path}` (uploads `.img.zst`, `.iso`, `.vmdk`, `.vhd`, `.vhdx`, `.ova`, SHA-256 sidecar files)
   4. Upload IPKG packages to Cloudflare R2: `rclone copy build/packages/ r2:universe-os-packages/{version}/` (config: `rclone.conf` with `CLOUDFLARE_ACCOUNT_ID` + `R2_ACCESS_KEY` + `R2_SECRET_KEY` from CI env)
   5. Update CDN URL index: write `https://cdn.universe-os.dev/{channel}/{artifact}` URLs into channel manifest JSON (§1)
@@ -200,7 +200,7 @@ and Cloudflare R2 -- no live server to maintain.
   1. **Signature check**: `ipkg-verify <package.ipkg>` -- fail PR if unsigned or signature mismatch
   2. **Manifest validation**: check required `manifest.ini` fields present (`Name`, `Version`, `Description`, `Category`, `EntryPoint`), version format matches `MAJOR.MINOR.PATCH`, no path traversal in `install.ini` file paths
   3. **Malware scan stub**: run `clamscan` (if installed) or print `"[warn] ClamAV not available -- manual review required"` and block auto-merge; maintainer must manually approve
-  4. **Install + uninstall test**: boot QEMU with base Universe OS image; `ipkg install <package.ipkg>`; check exit code 0; `ipkg remove <name>`; check Registry `HKLM\SOFTWARE\Installed\<name>` absent; print PASS/FAIL
+  4. **Install + uninstall test**: boot QEMU with base Universe-OS image; `ipkg install <package.ipkg>`; check exit code 0; `ipkg remove <name>`; check Registry `HKLM\SOFTWARE\Installed\<name>` absent; print PASS/FAIL
   5. On all PASS: auto-update `index.json`, upload `.ipkg` to R2, open "approved" label; maintainer merges
 - [ ] **Package categories enforced**: PR CI rejects unknown `Category` values; prints list of valid categories
 
@@ -290,7 +290,7 @@ and Cloudflare R2 -- no live server to maintain.
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                       | 🐧 Linux                                          | 🚀 Universe OS                                                           |
+| ⭐  | Feature                                            | 🪟 Win11                                       | 🐧 Linux                                          | 🚀 Universe-OS                                                           |
 | --- | -------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------ |
 | 💎  | Update manifest API with channels                  | ✅ Windows Update; WUfB; WSUS; channel         | ✅ APT/DNF repos; Flatpak remote; snap            | ⬜ §1 -- static JSON on GitHub Pages                                     |
 | 💎  | Package repository with install/search/upgrade     | ✅ MS Store; winget repo; Chocolatey           | ✅ APT/DNF/pacman/AUR; Flathub                    | ⬜ §4 -- `index.json` on R2; `ipkg search/install/update/upgrade`        |
@@ -300,7 +300,7 @@ and Cloudflare R2 -- no live server to maintain.
 | ⭐  | Transparent public status page with auto-incidents | ✅ `windowsupdate.microsoft.com/` -- minimal   | ✅ Varies (Canonical status.ubuntu.com, etc.)     | ⬜ §8 -- GitHub Actions every 5 min                                      |
 | 💎  | Release promotion pipeline                         | ✅ Windows Insider rings; WUfB rings           | ✅ Debian unstable→testing→stable; Fedora Rawhide | ⬜ §3 -- `promote-release.sh`; `rollback-release.sh`; sign-off checklist |
 
-Universe OS's `⭐` advantage: the entire update delivery chain -- manifest, CDN, package repo, delta generation, telemetry, and status page -- runs on free-tier GitHub Pages, GitHub Releases, and Cloudflare (R2 + Workers + D1) with zero server bills. The public Grafana telemetry dashboard (`stats.universe-os.dev`) gives the community real OS adoption numbers from day one, something Windows 11 has never offered publicly. Delta updates using the same BLAKE2b-160 hash already in the kernel keep minor updates under 15 MB in typical cases.
+Universe-OS's `⭐` advantage: the entire update delivery chain -- manifest, CDN, package repo, delta generation, telemetry, and status page -- runs on free-tier GitHub Pages, GitHub Releases, and Cloudflare (R2 + Workers + D1) with zero server bills. The public Grafana telemetry dashboard (`stats.universe-os.dev`) gives the community real OS adoption numbers from day one, something Windows 11 has never offered publicly. Delta updates using the same BLAKE2b-160 hash already in the kernel keep minor updates under 15 MB in typical cases.
 
 ---
 

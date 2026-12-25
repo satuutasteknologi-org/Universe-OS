@@ -181,7 +181,7 @@ Every stable release is gated on: automated regression tests all pass in QEMU he
   1. All `scripts/run-tests.sh` regression tests pass on VirtualBox instance
   2. VirtualBox guest detection: `HKLM\HARDWARE\VM\HypervisorVendor == "VBoxVBoxVBox"` or `"VBVBVBVBVBVB"`
   3. **VirtualBox Guest Additions detection** (→ XREF `04-drivers-hardware` guest additions): if guest additions driver loaded, confirm shared clipboard + shared folder mount visible at `Z:\`
-  4. Shared clipboard: copy text in host OS → paste in Universe OS terminal (via clipboard protocol); verify text matches
+  4. Shared clipboard: copy text in host OS → paste in Universe-OS terminal (via clipboard protocol); verify text matches
   5. Keyboard input: all keys register correctly (some VirtualBox USB HID emulation quirks)
   6. ACPI shutdown from VirtualBox Manager: VM powers off cleanly
 - [ ] **Known-issues document**: `docs/guides/virtualbox-known-issues.md`
@@ -354,16 +354,16 @@ Two public testers of the published image (2026-12-08) ran it under KVM at 7 vCP
 
 > **Spawned-by:** root
 
-> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
+> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe-OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
 
-The [manifesto](../../docs/manifesto.md) says better than Windows and Linux combined, and that every claim is measured. 1,447 comparison rows in the roadmap are planned claims today. §6 measures Universe OS against its own last version; this section measures it against the other two.
+The [manifesto](../../docs/manifesto.md) says better than Windows and Linux combined, and that every claim is measured. 1,447 comparison rows in the roadmap are planned claims today. §6 measures Universe-OS against its own last version; this section measures it against the other two.
 
-- [ ] One script runs the same tests on Universe OS, a Windows 11 and a Linux desktop on the same machine settings, each several times, and records versions, settings and the spread
+- [ ] One script runs the same tests on Universe-OS, a Windows 11 and a Linux desktop on the same machine settings, each several times, and records versions, settings and the spread
 - [ ] Time: to a usable desktop, a program's first window, input to picture, and an update with its restarts
 - [ ] Load: idle memory, and how quickly the window in use answers while the machine is busy
 - [ ] Files: one large copy, many small files, and what is left whole after a power cut
 - [ ] Battery life waits for a real notebook and is listed as not measured until then
-- [ ] Publish the table on the site from the recorded results, also where Universe OS loses; a value that was not measured says so
+- [ ] Publish the table on the site from the recorded results, also where Universe-OS loses; a value that was not measured says so
 - [ ] A claim of "faster", "smaller" or "safer" on the site or in the README links to its number or says planned; a check refuses one that does neither
 - [ ] Read the licence terms of each system on publishing benchmarks before the first table goes out
 - [ ] Commit: `"qa: the scoreboard beside Windows 11 and Linux"`
@@ -375,7 +375,7 @@ The [manifesto](../../docs/manifesto.md) says better than Windows and Linux comb
 ## OS Comparison
 
 
-| ⭐  | Feature                                         | 🪟 Win11                                     | 🐧 Linux                                              | 🚀 Universe OS                                                     |
+| ⭐  | Feature                                         | 🪟 Win11                                     | 🐧 Linux                                              | 🚀 Universe-OS                                                     |
 | --- | ----------------------------------------------- | -------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------ |
 | 💎  | Automated regression tests in CI                | ✅ Internal Windows Test Lab (WTL);          | ✅ `kselftest`, LTP, KUnit; open public               | ⬜ §1 -- `run-tests.sh` 11-test matrix; `TEST PASS/FAIL`           |
 | 💎  | Hyper-V certification run                       | ✅ Internal HCK/HLK; WinHEC compliance       | ✅ `kvm_unit_tests`; virt-io CI                       | ⬜ §3 -- `hyperv-test.ps1`; Gen2 VM; 8 required                    |
@@ -386,7 +386,7 @@ The [manifesto](../../docs/manifesto.md) says better than Windows and Linux comb
 | 💎  | Pre-release crash analytics + KASAN QA soak     | ✅ WER crash analysis; internal crash        | ✅ `kdump` + crash triage; KASAN                      | ⬜ §8 -- KASAN=1 + sentinel pages QA                               |
 | ⭐  | Scripted first-use gate on the shipped image    | ✅ Internal OOBE and shell automation        | ✅ openQA typed-input tests (openSUSE, Fedora)        | ⬜ §9 -- typed command + click pass on 4 machine configs           |
 
-Universe OS's `⭐` advantage: the benchmark JSON (`build/benchmark-{version}.json`) is committed to the repo and published with every release, giving the community verifiable, reproducible performance data -- something neither Windows nor Linux provides publicly in a machine-readable per-release format. The release checklist is enforced as a PR template so no stable release can be tagged without every item signed off, combining automated CI gates with human sign-off in a single auditable record.
+Universe-OS's `⭐` advantage: the benchmark JSON (`build/benchmark-{version}.json`) is committed to the repo and published with every release, giving the community verifiable, reproducible performance data -- something neither Windows nor Linux provides publicly in a machine-readable per-release format. The release checklist is enforced as a PR template so no stable release can be tagged without every item signed off, combining automated CI gates with human sign-off in a single auditable record.
 
 ---
 

@@ -20,7 +20,7 @@ calls a "mark successful" API. Failed boots leave the counter decremented;
 the rollback / demote logic in the bootloader takes over once `tries_left`
 hits zero.
 
-Universe OS implements the same model, with three differences:
+Universe-OS implements the same model, with three differences:
 
 1. **State-bound consume.** The mark-good record carries the exact
    `{entry_id, tries_left, tries_done}` triple the bootloader wrote
@@ -226,7 +226,7 @@ Userland entry is never blocked by a failure in this module.
   binding stops matching.
 - **Forgery via `NtSetSystemEnvironmentValueEx`.** The kernel-side
   reserved-name guard refuses user-mode writes to the four
-  Universe OS-owned variable names. Combined with the state-binding,
+  Universe-OS-owned variable names. Combined with the state-binding,
   an attacker would need to bypass the syscall guard AND guess the
   live counter triple to forge a successful mark-good.
 - **Var write failures.** Treated as "no opinion": kernel falls back

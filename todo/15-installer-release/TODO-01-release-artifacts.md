@@ -53,7 +53,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 
 ## Outcome
 
-`make release` produces a complete set of versioned, zstd-compressed, SHA-256-verified artifacts: `universe-os-1.0.22000.img.zst`, `.iso`, `.vmdk`, `.vhd`, `.vhdx`, and `release-1.0.22000.json`. `codesign_sign` is called on `kernel.exe` and `BOOTX64.EFI`. `make verify-reproducible` confirms byte-identical output from same source. `winver.exe` shows `Universe OS 1.0 (Build 22000)`.
+`make release` produces a complete set of versioned, zstd-compressed, SHA-256-verified artifacts: `universe-os-1.0.22000.img.zst`, `.iso`, `.vmdk`, `.vhd`, `.vhdx`, and `release-1.0.22000.json`. `codesign_sign` is called on `kernel.exe` and `BOOTX64.EFI`. `make verify-reproducible` confirms byte-identical output from same source. `winver.exe` shows `Universe-OS 1.0 (Build 22000)`.
 
 ---
 
@@ -83,14 +83,14 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 - [ ] **`OS_VERSION_STRING`** addition to `include/kernel/version.h`:
   ```c
   #define OS_VERSION_STRING \
-      "Universe OS " VER_STR(VERSION_MAJOR) "." VER_STR(VERSION_MINOR) \
+      "Universe-OS " VER_STR(VERSION_MAJOR) "." VER_STR(VERSION_MINOR) \
       " (Build " VER_STR(VERSION_BUILD) ")"
-  /* e.g. "Universe OS 1.0 (Build 22000)" */
+  /* e.g. "Universe-OS 1.0 (Build 22000)" */
   ```
 - [ ] **`scripts/set-version.sh <major> <minor> <patch>`**: write `#define VERSION_MAJOR`, `VERSION_MINOR`, `VERSION_PATCH` into `include/build_info.h`; leave `VERSION_BUILD` to be set by CI; commit `"build: bump version to {major}.{minor}.{patch}"` (no push; used by maintainer)
 - [ ] **`scripts/increment-build.sh`**: read `VERSION_BUILD` from `build_info.h`; increment by 1; write back; called by `scripts/build.sh` at the start of every build; commit-free (local update only)
 - [ ] **Registry baking at boot**: in `version_print()` (or kernel init, after Registry init): `reg_set_string(HKLM, "SOFTWARE\\Universe\\Version", OS_VERSION_STRING)` + `reg_set_dword(HKLM, "SOFTWARE\\Universe\\BuildNumber", VERSION_BUILD)`; sets the same key read by `winver.exe` and `sysinfo.exe`
-- [ ] **`winver.exe`** (`src/tools/winver.c`): small GUI app; `MessageBoxA(NULL, OS_VERSION_STRING "\n\nCopyright © 2026 Rizonetech (Pty) Ltd", "About Universe OS", MB_OK | MB_ICONINFORMATION)` style dialog (or IxUI window); reads `HKLM\SOFTWARE\Universe\Version` at runtime
+- [ ] **`winver.exe`** (`src/tools/winver.c`): small GUI app; `MessageBoxA(NULL, OS_VERSION_STRING "\n\nCopyright © 2026 Rizonetech (Pty) Ltd", "About Universe-OS", MB_OK | MB_ICONINFORMATION)` style dialog (or IxUI window); reads `HKLM\SOFTWARE\Universe\Version` at runtime
 - [ ] **Kernel boot log**: `version_print()` already prints version; confirm it outputs `OS_VERSION_STRING` format to serial; visible in `build/serial.log`
 
 ---
@@ -169,7 +169,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 - [ ] **Versioned output filename**: `build/universe-os-{MAJOR}.{MINOR}.{BUILD}.iso` (not `os-build.iso`); update `make iso` target in `Makefile`
 - [ ] **`README.txt`** at ISO root (`staging/README.txt`):
   ```
-  Universe OS {version}
+  Universe-OS {version}
   =======================
   To install: boot from this disc (UEFI mode required).
   Minimum requirements: x86-64 CPU, 512 MB RAM, 4 GB disk.
@@ -185,7 +185,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 **Release:** 1
 
 > Security-critical: bootloader-side kernel signature verification is novel (no prior
-> Universe OS bootloader verification path). Extends `09-desktop-shell/TODO-07 §7` code signing.
+> Universe-OS bootloader verification path). Extends `09-desktop-shell/TODO-07 §7` code signing.
 
 **Source:** `scripts/sign-release.sh`; modification to `src/boot/uefi/bootx64.c`
 
@@ -277,7 +277,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 - [ ] **`.ovf` descriptor** (`build/universe-os-${VER}.ovf`) for VirtualBox import:
   ```xml
   <VirtualSystem ovf:id="UniverseOS">
-    <Name>Universe OS 1.0</Name>
+    <Name>Universe-OS 1.0</Name>
     <VirtualHardwareSection>
       <Item><!-- 4 GB RAM --><rasd:VirtualQuantity>4096</rasd:VirtualQuantity></Item>
       <Item><!-- 2 vCPU --><rasd:VirtualQuantity>2</rasd:VirtualQuantity></Item>
@@ -366,7 +366,7 @@ The permissive licenses this project vendors under (BSD-2-Clause, MIT, CC0-1.0, 
 ## OS Comparison
 
 
-| ⭐  | Feature                                                 | 🪟 Win11                                                                        | 🐧 Linux                                                  | 🚀 Universe OS                                                            |
+| ⭐  | Feature                                                 | 🪟 Win11                                                                        | 🐧 Linux                                                  | 🚀 Universe-OS                                                            |
 | --- | ------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 💎  | `MAJOR.MINOR.BUILD` versioning baked into OS + registry | ✅ `10.0.22000`; `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion`            | ✅ `/etc/os-release`; kernel `uname -r`                   | ⬜ §1 `OS_VERSION_STRING`; `winver.exe`; in `HKLM\...\Impossible\Version` |
 | 💎  | Compressed disk image with SHA-256                      | ✅ Windows ISO (no zstd); WinGet                                                | ✅ `xz`/`zstd` compressed images (Fedora, Arch)           | ⬜ §2 -- `zstd -T0 -9` + SHA-256                                          |
@@ -378,7 +378,7 @@ The permissive licenses this project vendors under (BSD-2-Clause, MIT, CC0-1.0, 
 | 💎  | Third-party attribution shipped with artifacts          | ✅ Per-component licenses under `C:\Windows\System32\license.rtf` + OEM notices | ✅ `/usr/share/doc/*/copyright`; distro license manifests | ⬜ §9 `C:\Universe\License\`; `third_party` manifest array; drift gate    |
 | ⭐  | Byte-reproducible builds                                | ❌ Windows builds are not reproducible                                          | ✅ Debian/NixOS reproducible builds                       | ⬜ §8 -- `make verify-reproducible`; `llvm-ar rcsD`; documented           |
 
-Universe OS's `⭐` advantages: the **artifact manifest JSON** closes the loop to the on-OS update check (no separate update metadata infrastructure needed), **Ed25519 code signing** in the bootloader is faster and uses a smaller key than Windows Authenticode RSA, and **reproducible builds** from day one establish a trust baseline that most operating systems never achieve.
+Universe-OS's `⭐` advantages: the **artifact manifest JSON** closes the loop to the on-OS update check (no separate update metadata infrastructure needed), **Ed25519 code signing** in the bootloader is faster and uses a smaller key than Windows Authenticode RSA, and **reproducible builds** from day one establish a trust baseline that most operating systems never achieve.
 
 ---
 
@@ -386,7 +386,7 @@ Universe OS's `⭐` advantages: the **artifact manifest JSON** closes the loop t
 
 Run `bash scripts/build.sh` then each release step.
 
-- [ ] **Versioning**: `winver.exe` on-OS shows `Universe OS 1.0 (Build {N})`; `HKLM\SOFTWARE\Universe\Version` has matching string; serial log shows version on boot
+- [ ] **Versioning**: `winver.exe` on-OS shows `Universe-OS 1.0 (Build {N})`; `HKLM\SOFTWARE\Universe\Version` has matching string; serial log shows version on boot
 - [ ] **Release image**: `make release-image` → `build/universe-os-1.0.*.img.zst` exists; `zstd -d *.img.zst -o /tmp/test.img && sha256sum -c *.sha256` passes; integrity check confirms `BOOTX64.EFI` and `kernel.exe` present
 - [ ] **USB writer**: `scripts/make-usb.sh /dev/null` → aborts with "not a block device"; interactive test on a loop device confirms prompt + write + verify cycle
 - [ ] **ISO**: `make iso` produces `build/universe-os-1.0.*.iso`; `file *.iso` shows ISO 9660; `isoinfo -d -i *.iso` shows Joliet+Rock Ridge; boots in `qemu-system-x86_64 -cdrom *.iso -bios /usr/share/ovmf/OVMF.fd`

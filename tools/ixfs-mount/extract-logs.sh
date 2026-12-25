@@ -38,7 +38,7 @@ if [ ! -x "$IXFS_MOUNT" ]; then
 fi
 
 echo ""
-echo -e "${BOLD}  Extract Universe OS Logs${RESET}"
+echo -e "${BOLD}  Extract Universe-OS Logs${RESET}"
 echo "========================================"
 echo ""
 

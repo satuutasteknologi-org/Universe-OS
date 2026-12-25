@@ -381,7 +381,7 @@ VERIFIED 2026-08-19 while adding the same gate to the TPM headless-authorization
 
 ## OS Comparison
 
-| ⭐  | Feature                        | 🪟 Win11                                 | 🐧 Linux                        | 🚀 Universe OS                     |
+| ⭐  | Feature                        | 🪟 Win11                                 | 🐧 Linux                        | 🚀 Universe-OS                     |
 | --- | ------------------------------ | ---------------------------------------- | ------------------------------- | ---------------------------------- |
 | 💎  | Entropy quality/credit model   | ✅ internal pool credit                  | ✅ credit accounting            | ✅ §1 mask+class+policy            |
 | 💎  | Firmware RNG collection        | ✅ boot entropy via CNG                  | ✅ EFI RNG seeds random         | ✅ §2 + OEM0, framed seed          |

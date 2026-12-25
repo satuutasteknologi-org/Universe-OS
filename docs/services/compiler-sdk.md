@@ -3,7 +3,7 @@
 
 ## What is it?
 
-This roadmap gives Universe OS a developer kit and a compiler that runs on the OS itself: SDK headers installed at `C:\Universe\Include\`, import libraries, a port of the Tiny C Compiler (TCC) that produces PE programs, `cc`, `run` and `make` in the shell, an SDK installer and documentation, with GCC or Clang as a long-term goal. None of its eleven sections has shipped. Today every user program is cross-compiled on the host with clang-19, and the application SDK is a separate project, Universe SDK; paths here that start with `UniverseSDK/` are in that repository.
+This roadmap gives Universe-OS a developer kit and a compiler that runs on the OS itself: SDK headers installed at `C:\Universe\Include\`, import libraries, a port of the Tiny C Compiler (TCC) that produces PE programs, `cc`, `run` and `make` in the shell, an SDK installer and documentation, with GCC or Clang as a long-term goal. None of its eleven sections has shipped. Today every user program is cross-compiled on the host with clang-19, and the application SDK is a separate project, Universe SDK; paths here that start with `UniverseSDK/` are in that repository.
 
 ## How does it work?
 
@@ -14,7 +14,7 @@ This roadmap gives Universe OS a developer kit and a compiler that runs on the O
 - **Output.** Statically linked ELF at base `0x800000` through [`user.ld`](../../user/user.ld). The files are named `.exe` (for example `hello.exe` and `cmd.exe` on the system disk), but they are ELF inside.
 - **EIF.** The OS also has its own native executable format. Today the host script [`build-eif.py`](../../scripts/build-eif.py) only wraps a raw binary (from `nasm -f bin`) into a one-segment EIF for the loader test; see [EIF Executable Format](../kernel/eif-executable-format.md).
 
-**Today: no SDK in this repository.** The `sdk/` folder, which held one header of file API declarations, an example and an API reference with no library behind them, was removed on 2026-11-23 in favour of Universe SDK. Universe SDK is developed separately, has no public release yet, and its programs run on Windows but not yet on Universe OS.
+**Today: no SDK in this repository.** The `sdk/` folder, which held one header of file API declarations, an example and an API reference with no library behind them, was removed on 2026-11-23 in favour of Universe SDK. Universe SDK is developed separately, has no public release yet, and its programs run on Windows but not yet on Universe-OS.
 
 **Planned design.**
 
@@ -51,7 +51,7 @@ The host-side SDK packaging (the cross-compile wrapper and release bundle) is pl
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 has no compiler out of the box; developers install Visual Studio or MinGW and the Windows SDK. Linux distributions ship or package GCC and Clang with headers under `/usr/include` and `make`. The Universe OS plan is to ship a small C compiler and the SDK pre-installed, so `run hello.c` works on a fresh install with no setup. Today programs can only be built on the host.
+Windows 11 has no compiler out of the box; developers install Visual Studio or MinGW and the Windows SDK. Linux distributions ship or package GCC and Clang with headers under `/usr/include` and `make`. The Universe-OS plan is to ship a small C compiler and the SDK pre-installed, so `run hello.c` works on a fresh install with no setup. Today programs can only be built on the host.
 
 ## See also
 

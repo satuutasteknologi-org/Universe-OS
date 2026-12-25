@@ -1,4 +1,4 @@
-# Universe OS: CI image
+# Universe-OS: CI image
 #
 # Builds and publishes the pinned CI image (scripts/ci/image/Dockerfile) when its
 # inputs change. The other workflows run their jobs in it by digest; moving them to

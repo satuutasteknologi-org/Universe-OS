@@ -1,5 +1,5 @@
 # ============================================================================
-# Universe OS -- TODO Graph Validation
+# Universe-OS -- TODO Graph Validation
 #
 # Runs the todo-graph build + validator on every push / PR that touches
 # `todo/**/*.md`. Owned by the TODO metadata layer CI-gate section.

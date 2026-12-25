@@ -252,17 +252,26 @@ jobs:
               # Actions history began with infrastructure failures (this one:
               # run 1 died on an un-pullable CI image, so no run ever went
               # green) can never satisfy the walk, and every commit it walks
-              # past predates the gate's own jurisdiction. The workflow file's
-              # introduction on this branch is the oldest commit the gate
-              # COULD have adjudicated, so deriving the base there skips no
-              # adjudicated failure; the base..HEAD differential covers every
-              # commit after it, failed runs included. This branch arms exactly
-              # once: the first run through it goes green and becomes the next
-              # walk's base.
-              base="$(git log --first-parent --format=%H --diff-filter=A -1 -- .github/workflows/todo-graph.yml 2>/dev/null || true)"
+              # past predates the gate's own jurisdiction. The base must also
+              # be adjudicable BY the identity gate: its snapshot protocol
+              # (PROTOCOL_PATHS in identity-gate.sh) has to exist and be
+              # complete there, so derive it from the protocol's completion --
+              # the newest introduction among those paths -- not from this
+              # workflow file's own introduction (that one predates the
+              # protocol and the gate refuses it as BASE_PREDATES_PROTOCOL).
+              # Commits before the protocol's completion had no runnable gate,
+              # so nothing adjudicable is skipped; the base..HEAD differential
+              # covers every commit after it, failed runs included. This branch
+              # arms exactly once: the first run through it goes green and
+              # becomes the next walk's base.
+              base="$(git log --first-parent --format=%H --diff-filter=A -1 -- \
+                  scripts/todo-graph/snapshot_protocol.json \
+                  scripts/todo-graph/snapshot_protocol.py \
+                  scripts/todo-graph/ref_resolution.py \
+                  scripts/todo-graph/corpus_resolution_snapshot.py 2>/dev/null || true)"
               if [ -n "$base" ] && [ "$base" != "$(git rev-parse HEAD)" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then
                   echo "sha=$base" >>"$GITHUB_OUTPUT"
-                  echo "bootstrap: no green run among $walked walked commit(s); deriving base from the workflow's introduction: $base"
+                  echo "bootstrap: no green run among $walked walked commit(s); deriving base from the snapshot protocol's completion: $base"
               else
                   echo "::error::no successful run of this workflow in the last $walked commit(s) -- the gate cannot establish its range. Fix the oldest failure first."
                   exit 1

@@ -81,8 +81,11 @@ PROJECT="$(dirname "$SCRIPT_DIR")"
 BUILD_DIR="$PROJECT/build"
 DISK="$BUILD_DIR/system-disk.img"
 TEST_LOG="$BUILD_DIR/test.log"
-OVMF_CODE="/usr/share/OVMF/OVMF_CODE_4M.fd"
-OVMF_VARS="/usr/share/OVMF/OVMF_VARS_4M.fd"
+# OVMF firmware: the system package by default, with per-file overrides for
+# user-mode toolchains that keep the debs outside the system tree (the
+# scripts/setup-deps.sh apt path needs root; a ~/toolchain extract does not).
+OVMF_CODE="${OVMF_CODE:-/usr/share/OVMF/OVMF_CODE_4M.fd}"
+OVMF_VARS="${OVMF_VARS:-/usr/share/OVMF/OVMF_VARS_4M.fd}"
 OVMF_VARS_CP="$BUILD_DIR/OVMF_VARS_4M.fd"
 TIMEOUT="${TIMEOUT:-60}"
 

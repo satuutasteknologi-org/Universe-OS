@@ -39,9 +39,6 @@ extern uint16_t ipv4_checksum(const void *data, uint32_t len);
 extern void icmp_handle(uint32_t src_ip, const void *data, uint32_t len);
 extern void icmp_send_echo(uint32_t dst_ip, uint16_t id, uint16_t seq,
                            const void *payload, uint32_t payload_len);
-extern uint8_t  icmp_ping_got_reply(void);
-extern uint16_t icmp_ping_reply_seq(void);
-extern void    icmp_ping_clear_reply(void);
 
 extern void udp_handle(uint32_t src_ip, const void *data, uint32_t len);
 extern void udp_send(uint32_t dst_ip, uint16_t src_port, uint16_t dst_port,

@@ -184,6 +184,9 @@ uint16_t ipv4_checksum(const void *data, uint32_t len);
 void icmp_handle(uint32_t src_ip, const void *data, uint32_t len);
 void icmp_send_echo(uint32_t dst_ip, uint16_t id, uint16_t seq,
                     const void *payload, uint32_t payload_len);
+uint8_t icmp_ping_got_reply(void);
+uint16_t icmp_ping_reply_seq(void);
+void icmp_ping_clear_reply(void);
 
 /* UDP */
 void udp_handle(uint32_t src_ip, const void *data, uint32_t len);

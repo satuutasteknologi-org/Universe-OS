@@ -38,5 +38,26 @@ APT_DOWNLOAD_SECONDS=600 APT_INSTALL_SECONDS=900 bash "$HERE/apt-install.sh" "${
 PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install "ruff==$RUFF_VERSION"
 ruff --version | grep -q "$RUFF_VERSION"
 
+# Rust: the kernel network stack (src/rust_net, Makefile line 534) builds with
+# `cargo build --release --target x86_64-unknown-none`, and setup.sh's sentinel
+# demands cargo >= 1.90.0. Ubuntu's rustc is years behind, so the image installs
+# the pinned toolchain from static.rust-lang.org instead -- under the same
+# wall-clock bound as apt-install.sh, since that mirror can stall too. Installed
+# system-wide under /usr/local so every user (uid 1001 included) gets it on PATH
+# without sourcing an env file.
+RUST_VERSION=1.90.0
+RUSTUP_HOME=/opt/rust RUSTUP_INIT_ARGS="--profile minimal --default-toolchain $RUST_VERSION --no-modify-path" \
+  timeout -k 10 "${RUSTUP_INSTALL_SECONDS:-600}" curl -sSfL https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init \
+  | timeout -k 10 "${RUSTUP_INSTALL_SECONDS:-600}" sh -s -- --default-toolchain "$RUST_VERSION" --profile minimal --no-modify-path
+# rustc/cargo land in /opt/rust/bin; the toolchain itself is versioned under
+# /opt/rust/toolchains/$RUST_VERSION. Link the three binaries the build needs
+# into /usr/local/bin, present on the default PATH.
+ln -sf /opt/rust/bin/cargo /usr/local/bin/cargo
+ln -sf /opt/rust/bin/rustc /usr/local/bin/rustc
+ln -sf /opt/rust/bin/rustup /usr/local/bin/rustup
+RUSTUP_HOME=/opt/rust cargo --version | grep -q "$RUST_VERSION"
+# The kernel build needs the freestanding target's std; the image's one job.
+RUSTUP_HOME=/opt/rust rustup target add x86_64-unknown-none
+
 apt-get clean
 rm -rf /var/lib/apt/lists/*

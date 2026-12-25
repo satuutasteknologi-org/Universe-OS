@@ -60,7 +60,7 @@ jobs:
     name: Is main good enough for a demo
     runs-on: ubuntu-26.04
     container:
-      image: ghcr.io/rizonesoft/impossible-os-ci@sha256:d5d684cc6bc2740e127b72c56189f9a424c800041db489844d1939e39b019176
+      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:d5d684cc6bc2740e127b72c56189f9a424c800041db489844d1939e39b019176
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -104,7 +104,7 @@ jobs:
     # The pinned CI image holds the whole toolchain (scripts/ci/image/Dockerfile);
     # this job installs nothing, so a package-mirror outage cannot fail it.
     container:
-      image: ghcr.io/rizonesoft/impossible-os-ci@sha256:d5d684cc6bc2740e127b72c56189f9a424c800041db489844d1939e39b019176
+      image: ghcr.io/satuutasteknologi-org/universe-os-ci@sha256:d5d684cc6bc2740e127b72c56189f9a424c800041db489844d1939e39b019176
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

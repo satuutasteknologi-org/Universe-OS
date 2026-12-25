@@ -216,7 +216,8 @@ int main(void)
                          "a Key pointer that is not the caller's fails the read");
             st = (long long)nt_syscall(SSDT_NtReadFile, NT_ARG(fh), 0ULL, 0x1000ULL, 0ULL,
                                        NT_ARG(&blk[1]), NT_ARG(nb), 4ULL, NT_ARG(&off), 0ULL);
-            UTEST_ASSERT(((unsigned long long)st & 0xFFFFFFFFULL) == (unsigned long long)(unsigned int)STATUS_NOT_SUPPORTED,
+            UTEST_ASSERT(((unsigned long long)st & 0xFFFFFFFFULL) ==
+                         (unsigned long long)(unsigned int)STATUS_NOT_SUPPORTED,
                          "a completion APC is refused with STATUS_NOT_SUPPORTED");
         }
 

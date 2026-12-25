@@ -21,10 +21,20 @@ static inline uint64_t kimage_phys_start(void)
     return mm_image_virt_to_phys(__kernel_start);
 }
 
-/* One past the image's last byte, .bss included (page aligned by the script). */
+/* One past the image's last byte, .bss included, ROUNDED UP to the frame
+ * holding that byte. The PMM's keep range and the bootloader's HHDM
+ * exclusion envelope must cover exactly the same frames: the loader rounds
+ * the image extent up to whole frames when it refuses direct-map leaves
+ * (bl_hhdm_page_mapped / bl_hhdm_bucket_whole, W^X), so a byte-exact end
+ * left the image's last partial frame marked free by the PMM while still
+ * unaliased -- the first allocation that landed there page-faulted on
+ * write (2026-12-25: both the unit-test fx_open_sized memset and the
+ * desktop ires read died on HHDM 0xffff888002bf1000). */
 static inline uint64_t kimage_phys_end(void)
 {
-    return mm_image_virt_to_phys(__kernel_end - 1) + 1u;
+    const uint64_t last = mm_image_virt_to_phys(__kernel_end - 1) + 1u;
+
+    return (last + 0xFFFull) & ~0xFFFull;
 }
 
 /* The bus address a device must be given for a kernel buffer (the higher-half

@@ -52,6 +52,14 @@ static int32_t  s_radius;            /* outer radius (scaled) */
 static int32_t  s_stroke;            /* ring thickness (scaled) */
 static uint32_t s_color;             /* accent color (0x00RRGGBB) */
 
+/* Background painter hook -- see spinner.h. NULL = stock black-box clear. */
+static spinner_bg_painter_t s_bg_paint;
+
+void spinner_set_bg_painter(spinner_bg_painter_t paint)
+{
+    s_bg_paint = paint;
+}
+
 /* ---- Smoothstep easing ----
  *
  * f(x) = 3x² - 2x³  (Hermite interpolation)
@@ -145,7 +153,9 @@ static void spinner_render(uint8_t fade)
         color = ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
     }
 
-    /* Clear the spinner area first (black bg) */
+    /* Clear the spinner area first: restore the registered background
+     * scene when the splash installed a painter, else plain black. The
+     * painter is ISR-safe by contract (pure integer math, no locks). */
     int32_t bound = s_radius + 4;
     int32_t clear_x = s_cx - bound;
     int32_t clear_y = s_cy - bound;
@@ -160,10 +170,13 @@ static void spinner_render(uint8_t fade)
     if (clear_y + clear_h > (int32_t)buf_h)
         clear_h = (int32_t)buf_h - clear_y;
 
-    /* Fill clear area with black */
-    for (int32_t py = clear_y; py < clear_y + clear_h; py++) {
-        for (int32_t px = clear_x; px < clear_x + clear_sz; px++) {
-            buf[py * (int32_t)buf_w + px] = 0x00000000;
+    if (s_bg_paint) {
+        s_bg_paint(buf, buf_w, buf_h, clear_x, clear_y, clear_sz, clear_h);
+    } else {
+        for (int32_t py = clear_y; py < clear_y + clear_h; py++) {
+            for (int32_t px = clear_x; px < clear_x + clear_sz; px++) {
+                buf[py * (int32_t)buf_w + px] = 0x00000000;
+            }
         }
     }
 

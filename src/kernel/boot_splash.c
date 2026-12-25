@@ -1,15 +1,28 @@
 /* ============================================================================
- * boot_splash.c -- Persistent boot splash screen (Windows 11-style)
+ * boot_splash.c -- Persistent boot splash screen ("deep space" edition)
  *
- * Displays:
- *   1. Black background
- *   2. Centered icon at ~38% vertical
- *   3. Progressive arc spinner (Fluent 2 breathing ring)
- *   4. Status text below spinner
+ * Displays, back to front -- every layer procedural, no bitmap assets:
+ *   1. Vertical deep-navy gradient (one integer lerp per scanline)
+ *   2. Radial nebula glow centred behind the logo (integer dist^2 only)
+ *   3. Fixed-seed starfield: 130 stars, the six brightest cross-glinted
+ *   4. Two-pixel Fluent-blue accent line under the status area
+ *   5. The prebuilt OS logo, the Fluent 2 arc-ring spinner, TTF status text
  *
  * The splash owns the framebuffer from boot_splash_init() until
  * boot_splash_finish(). During this time, fb_putchar is locked so
  * printk output goes only to serial.
+ *
+ * ---- Why the background is a painter, not a snapshot ----
+ * splash_bg_paint() re-renders ANY rectangle of the same deterministic
+ * scene at any time, so nothing needs a full-screen 3.7 MiB shadow copy:
+ * the fade frames restore just their band, the status/diag text clears
+ * itself, and the spinner's timer ISR repaints its own bounding box
+ * (registered via spinner_set_bg_painter()).  The scene is drawn in
+ * straight uint32 stores -- the old code paid a fb_put_pixel() call per
+ * pixel for every full-screen fill, five times per fade.  The first frame
+ * is one full-screen pass; every later frame touches a small band only,
+ * and the fixed fade delays shrank with the frame cost (500 ms -> 240 ms
+ * in, 330 ms -> 200 ms out).
  *
  * Animation is driven by the unified timer tick callback (PIT backend on
  * TCG, LAPIC elsewhere) at divisor 10 (~10fps at 100Hz), registered by
@@ -35,14 +48,39 @@ extern int boot_font_init(int pixel_size);
 extern int boot_font_measure(const char *text);
 extern void boot_font_render(const char *text, int32_t x, int32_t y, uint32_t color);
 
-/* ---- Layout constants ----
+/* ---- Layout constants -----------------------------------------------
  * All pixel values are computed at runtime from the detected resolution. */
 #define ICON_Y_PCT      38      /* icon center at 38% vertical height */
 
 /* Default spinner accent color: Fluent Blue (#0078D4) */
 #define SPINNER_ACCENT_COLOR  0x000078D4
 
-/* ---- State ---- */
+/* ---- "Deep space" palette -------------------------------------------
+ * All values 0xRRGGBB. The gradient runs deep navy (top) to near-black
+ * (bottom); the glow is a dim Fluent-blue nebula behind the logo. */
+#define SPLASH_GRAD_TOP_R  10u
+#define SPLASH_GRAD_TOP_G  20u
+#define SPLASH_GRAD_TOP_B  44u
+#define SPLASH_GRAD_BOT_R   2u
+#define SPLASH_GRAD_BOT_G   4u
+#define SPLASH_GRAD_BOT_B  10u
+
+#define SPLASH_GLOW_R     16u
+#define SPLASH_GLOW_G     60u
+#define SPLASH_GLOW_B    116u
+#define SPLASH_GLOW_AMAX  110u    /* peak glow alpha (0-255) */
+#define SPLASH_GLOW_SPAN  3u      /* glow radius = icon_size * 3/2 */
+
+#define SPLASH_STAR_COUNT   130u  /* fixed-seed stars over the whole screen */
+#define SPLASH_STAR_GLINTS    6u  /* of those, drawn with a cross flare */
+#define SPLASH_STAR_BR_MIN  0x38u /* brightness range, 0x38..0xE8 */
+#define SPLASH_STAR_BR_SPAN 0xB1u
+
+#define SPLASH_ACCENT_R      0u   /* the accent line under the status area */
+#define SPLASH_ACCENT_G    120u
+#define SPLASH_ACCENT_B    212u
+
+/* ---- State ----------------------------------------------------------- */
 static volatile uint8_t  splash_on;
 static volatile uint8_t  debug_mode; /* 1 when splash aborted by DEBUG flag */
 static uint8_t  ttf_ready;         /* 1 once boot_font_init succeeds */
@@ -63,17 +101,197 @@ static uint32_t g_text_y_offset;   /* text below spinner center */
 static uint32_t g_text_area_w;     /* width of status text clear area */
 static uint32_t g_font_size;       /* TTF pixel size */
 
-/* ---- Framebuffer helpers (direct to back buffer) ---- */
+/* Painter state (init-time constants; read-only afterwards, so the
+ * spinner ISR may call splash_bg_paint() concurrently with any thread
+ * context that repaints a different rectangle). */
+static int32_t  g_glow_cx, g_glow_cy;   /* glow centre = logo centre */
+static int32_t  g_glow_r;               /* glow radius in pixels */
+static uint32_t g_glow_r2;              /* radius squared */
+static uint32_t g_glow_rcp;              /* (AMAX << 16) / r2: fixed-point alpha */
+static uint32_t g_line_y;               /* first accent-line scanline */
+static uint32_t g_line_half;            /* accent-line half width in px */
+static uint32_t g_acc_rcp;              /* (255 << 12) / half: fixed-point alpha */
 
-static void splash_fill_rect(uint32_t x, uint32_t y,
-                              uint32_t w, uint32_t h, uint32_t color)
+/* Animated band: the union of icon + spinner + text areas. Fade frames
+ * repaint, redraw and swap only this rectangle. */
+static uint32_t g_band_x, g_band_y, g_band_w, g_band_h;
+
+/* ---- Deterministic scene helpers -------------------------------------
+ * Everything below is pure integer math over the caller's buffer: safe in
+ * ISR context, allocation-free, and byte-identical for the same rectangle
+ * on every call -- which is what makes partial repaints seamless. */
+
+static inline uint32_t splash_grad_row(uint32_t y)
 {
-    for (uint32_t py = y; py < y + h && py < scr_h; py++)
-        for (uint32_t px = x; px < x + w && px < scr_w; px++)
-            fb_put_pixel(px, py, color);
+    uint32_t t = y * 255u / scr_h;   /* 0..255 down the screen */
+    uint32_t r = SPLASH_GRAD_TOP_R - ((SPLASH_GRAD_TOP_R - SPLASH_GRAD_BOT_R) * t >> 8);
+    uint32_t g = SPLASH_GRAD_TOP_G - ((SPLASH_GRAD_TOP_G - SPLASH_GRAD_BOT_G) * t >> 8);
+    uint32_t b = SPLASH_GRAD_TOP_B - ((SPLASH_GRAD_TOP_B - SPLASH_GRAD_BOT_B) * t >> 8);
+    return (r << 16) | (g << 8) | b;
 }
 
+/* Classic LCG: fixed seed, so the starfield is identical every boot and
+ * identical between a full-screen paint and any partial repaint. */
+static inline uint32_t splash_star_rand(uint32_t *seed)
+{
+    *seed = *seed * 1103515245u + 12345u;
+    return *seed >> 17;             /* 15 bits */
+}
 
+static void splash_blend_px(uint32_t *buf, uint32_t bw, uint32_t bh,
+                            int32_t x, int32_t y,
+                            uint32_t cr, uint32_t cg, uint32_t cb, uint32_t a)
+{
+    if (x < 0 || y < 0 || x >= (int32_t)bw || y >= (int32_t)bh) return;
+    uint32_t c = buf[(uint32_t)y * bw + (uint32_t)x];
+    int32_t r = (int32_t)(c >> 16 & 0xFF) + (((int32_t)cr - (int32_t)(c >> 16 & 0xFF)) * (int32_t)a >> 8);
+    int32_t g = (int32_t)(c >> 8 & 0xFF) + (((int32_t)cg - (int32_t)(c >> 8 & 0xFF)) * (int32_t)a >> 8);
+    int32_t b = (int32_t)(c & 0xFF) + (((int32_t)cb - (int32_t)(c & 0xFF)) * (int32_t)a >> 8);
+    buf[(uint32_t)y * bw + (uint32_t)x] =
+        ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
+}
+
+static void splash_paint_glow(uint32_t *buf, uint32_t bw,
+                               int32_t x0, int32_t y0, int32_t x1, int32_t y1)
+{
+    /* Bounding-box reject first: the glow touches a fraction of the
+     * screen, and the fade band / spinner box repaints must stay cheap. */
+    int32_t gx0 = g_glow_cx - g_glow_r, gx1 = g_glow_cx + g_glow_r;
+    int32_t gy0 = g_glow_cy - g_glow_r, gy1 = g_glow_cy + g_glow_r;
+    if (gx1 < x0 || gx0 >= x1 || gy1 < y0 || gy0 >= y1) return;
+    if (gx0 < x0) gx0 = x0;
+    if (gx1 > x1) gx1 = x1;
+    if (gy0 < y0) gy0 = y0;
+    if (gy1 > y1) gy1 = y1;
+
+    for (int32_t y = gy0; y < gy1; y++) {
+        uint32_t *row = buf + (uint32_t)y * bw;
+        int32_t dy = y - g_glow_cy;
+        uint32_t dy2 = (uint32_t)(dy * dy);
+        for (int32_t x = gx0; x < gx1; x++) {
+            int32_t dx = x - g_glow_cx;
+            uint32_t d2 = dy2 + (uint32_t)(dx * dx);
+            if (d2 >= g_glow_r2) continue;
+            uint32_t a = ((g_glow_r2 - d2) * g_glow_rcp) >> 16;
+            uint32_t c = row[x];
+            int32_t r = (int32_t)(c >> 16 & 0xFF) +
+                (((int32_t)SPLASH_GLOW_R - (int32_t)(c >> 16 & 0xFF)) * (int32_t)a >> 8);
+            int32_t g = (int32_t)(c >> 8 & 0xFF) +
+                (((int32_t)SPLASH_GLOW_G - (int32_t)(c >> 8 & 0xFF)) * (int32_t)a >> 8);
+            int32_t b = (int32_t)(c & 0xFF) +
+                (((int32_t)SPLASH_GLOW_B - (int32_t)(c & 0xFF)) * (int32_t)a >> 8);
+            row[x] = ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
+        }
+    }
+}
+
+static void splash_paint_stars(uint32_t *buf, uint32_t bw, uint32_t bh,
+                               int32_t x0, int32_t y0, int32_t x1, int32_t y1)
+{
+    uint32_t seed = 0x5EED0001u;
+    for (uint32_t i = 0; i < SPLASH_STAR_COUNT; i++) {
+        int32_t sx = (int32_t)(splash_star_rand(&seed) % scr_w);
+        int32_t sy = (int32_t)(splash_star_rand(&seed) % scr_h);
+        uint32_t br = SPLASH_STAR_BR_MIN + splash_star_rand(&seed) % SPLASH_STAR_BR_SPAN;
+        /* Cheap reject: core pixel outside the requested rectangle? The
+         * glint arms may still reach into it, so fall through and let
+         * splash_blend_px() clip them to the buffer. */
+        if (sx + 2 < x0 || sx - 2 >= x1 || sy + 2 < y0 || sy - 2 >= y1) continue;
+
+        /* Slightly blue-white: stars read cold against a navy gradient. */
+        uint32_t cb = br + 16u; if (cb > 255u) cb = 255u;
+        splash_blend_px(buf, bw, bh, sx, sy, br, br, cb, br);
+        if (i < SPLASH_STAR_GLINTS) {
+            uint32_t arm = br / 3u;
+            for (int32_t d = 1; d <= 2; d++) {
+                splash_blend_px(buf, bw, bh, sx + d, sy, br, br, cb, arm);
+                splash_blend_px(buf, bw, bh, sx - d, sy, br, br, cb, arm);
+                splash_blend_px(buf, bw, bh, sx, sy + d, br, br, cb, arm);
+                splash_blend_px(buf, bw, bh, sx, sy - d, br, br, cb, arm);
+            }
+        }
+    }
+}
+
+static void splash_paint_accent(uint32_t *buf, uint32_t bw,
+                                int32_t x0, int32_t y0, int32_t x1, int32_t y1)
+{
+    /* Two scanlines of Fluent blue, alpha tapering to zero at both ends.
+     * The line sits below the whole status stack, so repaints of the
+     * text or diag areas never touch it. */
+    int32_t ly = (int32_t)g_line_y;
+    if (ly + 1 < y0 || ly >= y1) return;
+
+    int32_t cx = (int32_t)(scr_w / 2);
+    int32_t hx = (int32_t)g_line_half;
+    int32_t lx0 = cx - hx, lx1 = cx + hx;
+    if (lx1 < x0 || lx0 >= x1) return;
+    if (lx0 < x0) lx0 = x0;
+    if (lx1 > x1) lx1 = x1;
+
+    for (int32_t y = ly; y <= ly + 1; y++) {
+        if (y < y0 || y >= y1) continue;
+        uint32_t *row = buf + (uint32_t)y * bw;
+        for (int32_t x = lx0; x < lx1; x++) {
+            int32_t dx = x - cx; if (dx < 0) dx = -dx;
+            uint32_t a = ((uint32_t)(hx - dx) * g_acc_rcp) >> 12;
+            if (y != ly) a = a * 2u / 5u;   /* second line: dimmer skirt */
+            uint32_t c = row[x];
+            int32_t r = (int32_t)(c >> 16 & 0xFF) +
+                (((int32_t)SPLASH_ACCENT_R - (int32_t)(c >> 16 & 0xFF)) * (int32_t)a >> 8);
+            int32_t g = (int32_t)(c >> 8 & 0xFF) +
+                (((int32_t)SPLASH_ACCENT_G - (int32_t)(c >> 8 & 0xFF)) * (int32_t)a >> 8);
+            int32_t b = (int32_t)(c & 0xFF) +
+                (((int32_t)SPLASH_ACCENT_B - (int32_t)(c & 0xFF)) * (int32_t)a >> 8);
+            row[x] = ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
+        }
+    }
+}
+
+/* Repaint a rectangle of the splash scene into any BGRA buffer. This is
+ * the painter registered with the spinner and used for every background
+ * restore in this file. Signature: spinner_bg_painter_t. */
+static void splash_bg_paint(uint32_t *buf, uint32_t bw, uint32_t bh,
+                            int32_t rx, int32_t ry, int32_t rw, int32_t rh)
+{
+    if (!buf || bw == 0 || bh == 0 || rw <= 0 || rh <= 0) return;
+
+    int32_t x0 = rx, y0 = ry, x1 = rx + rw, y1 = ry + rh;
+    if (x0 < 0) x0 = 0;
+    if (y0 < 0) y0 = 0;
+    if (x1 > (int32_t)bw) x1 = (int32_t)bw;
+    if (y1 > (int32_t)bh) y1 = (int32_t)bh;
+    if (x0 >= x1 || y0 >= y1) return;
+
+    for (int32_t y = y0; y < y1; y++) {
+        uint32_t bgc = splash_grad_row((uint32_t)y);
+        uint32_t *row = buf + (uint32_t)y * bw;
+        for (int32_t x = x0; x < x1; x++)
+            row[x] = bgc;
+    }
+    splash_paint_glow(buf, bw, x0, y0, x1, y1);
+    splash_paint_stars(buf, bw, bh, x0, y0, x1, y1);
+    splash_paint_accent(buf, bw, x0, y0, x1, y1);
+}
+
+/* Forward: defined with the foreground helpers below. */
+static void splash_draw_icon_faded(uint8_t fade);
+
+/* Repaint the animated band's background, then draw icon + spinner at
+ * the given fade levels (0 = leave that layer out). Used by both fade
+ * sequences; the caller follows with any text and one fb_swap_rect(). */
+static void splash_band_frame(uint8_t icon_fade, uint8_t spin_fade)
+{
+    splash_bg_paint(fb_get_backbuffer(), scr_w, scr_h,
+                    (int32_t)g_band_x, (int32_t)g_band_y,
+                    (int32_t)g_band_w, (int32_t)g_band_h);
+    if (icon_fade > 0)
+        splash_draw_icon_faded(icon_fade);
+    if (spin_fade > 0)
+        spinner_draw_faded(spin_fade);
+}
+
+/* ---- Foreground helpers ---------------------------------------------- */
 
 /* Draw the icon with alpha-blending, optionally dimmed by fade/255.
  * Pixel-perfect 1:1 blit from the prebuilt native-size logo array. */
@@ -99,13 +317,15 @@ static void splash_draw_icon_faded(uint8_t fade)
 }
 
 /* Draw a status string centered horizontally at text_y using the TTF font.
- * Falls back to no-op if TTF is not yet initialized. */
+ * Falls back to no-op if TTF is not yet initialized. The clear step is a
+ * background repaint, not a black box, so the gradient stays continuous. */
 static void splash_draw_text(const char *text, uint32_t color)
 {
-    /* Clear text area */
     uint32_t area_x = (scr_w > g_text_area_w) ? (scr_w - g_text_area_w) / 2 : 0;
     uint32_t text_h = g_font_size + 8;  /* conservative height */
-    splash_fill_rect(area_x, text_y, g_text_area_w, text_h, 0x000000);
+    splash_bg_paint(fb_get_backbuffer(), scr_w, scr_h,
+                    (int32_t)area_x, (int32_t)text_y,
+                    (int32_t)g_text_area_w, (int32_t)text_h);
 
     if (!ttf_ready) return;
 
@@ -114,12 +334,9 @@ static void splash_draw_text(const char *text, uint32_t color)
     boot_font_render(text, sx, (int32_t)text_y, color);
 }
 
-
-
 /* ============================================================================
  * Public API
  * ============================================================================ */
-
 uint8_t boot_splash_init(void)
 {
     /* postbars=diag (2): the Tier 1 VPD diagnostic layout is authoritative for
@@ -173,8 +390,9 @@ uint8_t boot_splash_init(void)
 
     klog(LOG_DEBUG, "SPLASH",
          "%ux%u  scale=%ux  icon=%upx  font=%upx  ring_r=%d  ring_s=%d",
-         scr_w, scr_h, g_scale, icon_size, g_font_size,
-         ring.radius, ring.stroke);
+         (uint64_t)scr_w, (uint64_t)scr_h, (uint64_t)g_scale,
+         (uint64_t)icon_size, (uint64_t)g_font_size,
+         (int64_t)ring.radius, (int64_t)ring.stroke);
 
     /* ---- Compute layout positions ------------------------------------- */
     uint32_t icon_center_y = scr_h * ICON_Y_PCT / 100;
@@ -187,6 +405,33 @@ uint8_t boot_splash_init(void)
     text_y = spinner_cy + g_text_y_offset;
     diag_y = text_y + g_font_size + 8;   /* diagnostic line below status */
 
+    /* ---- Painter state: glow, accent line, animated band --------------- */
+    g_glow_cx = (int32_t)(icon_x + icon_size / 2);
+    g_glow_cy = (int32_t)(icon_y + icon_size / 2);
+    g_glow_r  = (int32_t)(icon_size * SPLASH_GLOW_SPAN / 2);
+    if (g_glow_r < 32) g_glow_r = 32;
+    g_glow_r2  = (uint32_t)g_glow_r * (uint32_t)g_glow_r;
+    g_glow_rcp = (SPLASH_GLOW_AMAX << 16) / g_glow_r2;
+
+    g_line_y    = diag_y + g_font_size + 18;
+    g_line_half = scr_w * 3 / 10;
+    if (g_line_half < 120) g_line_half = 120;
+    g_acc_rcp = (255u << 12) / g_line_half;
+
+    uint32_t bound = (uint32_t)ring.radius + 4u;   /* spinner bbox incl. AA fringe */
+    uint32_t content_w = icon_size;
+    if (g_text_area_w > content_w) content_w = g_text_area_w;
+    if (bound * 2u > content_w) content_w = bound * 2u;
+    g_band_w = content_w + 32u;
+    if (g_band_w > scr_w) g_band_w = scr_w;
+    g_band_x = (scr_w - g_band_w) / 2;
+    g_band_y = (icon_y > 16u) ? icon_y - 16u : 0u;
+    {
+        uint32_t band_bottom = diag_y + g_font_size + 8 + 16u;
+        g_band_h = (band_bottom > g_band_y) ? band_bottom - g_band_y : 1u;
+        if (g_band_y + g_band_h > scr_h) g_band_h = scr_h - g_band_y;
+    }
+
     /* ---- Initialize spinner (does NOT start animation yet) ------------ */
     spinner_init((int32_t)spinner_cx, (int32_t)spinner_cy,
                  ring.radius, ring.stroke, SPINNER_ACCENT_COLOR);
@@ -196,29 +441,34 @@ uint8_t boot_splash_init(void)
     fb_lock_compositor();
     splash_on = 1;
 
-    /* Push a clean black frame immediately to replace UEFI/VRAM content. */
-    splash_fill_rect(0, 0, scr_w, scr_h, 0x000000);
+    /* First visible frame: the whole scene in one straight-write pass,
+     * then one fb_swap(). The splash is fully on screen from the first
+     * tick -- no black gap, no 500 ms of progressive black fills. */
+    splash_bg_paint(fb_get_backbuffer(), scr_w, scr_h,
+                    0, 0, (int32_t)scr_w, (int32_t)scr_h);
     fb_swap();
+
+    /* From here on the spinner's ISR clear step restores this scene. */
+    spinner_set_bg_painter(splash_bg_paint);
 
     /* Try to init TTF font at scaled size. */
     ttf_ready = 0;
     if (boot_font_init((int)g_font_size) == 0)
         ttf_ready = 1;
 
-    /* ---- Fade-in: 5 frames × 100ms = 500ms total ----
-     * Text is included from frame 1 onwards so it appears 200ms in,
-     * not after the entire fade completes. The fill_rect black-wipe
-     * at the start of each frame clears everything, so text must be
-     * re-drawn after icon + spinner in every frame where it's wanted. */
-    static const uint8_t fade_levels[5] = { 51, 102, 153, 204, 255 };
-    for (int fi = 0; fi < 5; fi++) {
-        splash_fill_rect(0, 0, scr_w, scr_h, 0x000000);
-        splash_draw_icon_faded(fade_levels[fi]);
-        spinner_draw_faded(fade_levels[fi]);
+    /* ---- Fade-in: 4 frames × 60ms = 240ms ------------------------------
+     * Only the band animates; the rest of the scene is already on screen.
+     * The band repaint restores the background underneath the icon and
+     * spinner each frame, so no full-screen fill is needed. The wordmark
+     * joins from frame 2 so it appears with the brighter logo, not in
+     * the dark first frame. */
+    static const uint8_t fade_levels[4] = { 90, 150, 210, 255 };
+    for (int fi = 0; fi < 4; fi++) {
+        splash_band_frame(fade_levels[fi], fade_levels[fi]);
         if (fi >= 1 && ttf_ready)
-            splash_draw_text("Starting...", 0x00AAAAAA);
-        fb_swap();
-        sleep_ms(100);
+            splash_draw_text("Universe-OS", 0x00C4D6EA);
+        fb_swap_rect(g_band_x, g_band_y, g_band_w, g_band_h);
+        sleep_ms(60);
     }
     /* Without the TTF font every boot_splash_status()/diag() line is
      * dropped, including the warnings Phase 3 posts there, so the splash is
@@ -257,7 +507,9 @@ void boot_splash_diag(const char *msg)
 
     uint32_t area_x = (scr_w > g_text_area_w) ? (scr_w - g_text_area_w) / 2 : 0;
     uint32_t dh = g_font_size + 8;
-    splash_fill_rect(area_x, diag_y, g_text_area_w, dh, 0x000000);
+    splash_bg_paint(fb_get_backbuffer(), scr_w, scr_h,
+                    (int32_t)area_x, (int32_t)diag_y,
+                    (int32_t)g_text_area_w, (int32_t)dh);
 
     if (ttf_ready && msg && msg[0]) {
         int32_t tw = boot_font_measure(msg);
@@ -290,26 +542,25 @@ void boot_splash_finish(void)
 {
     if (!splash_on) return;
 
-    /* Stop spinner animation */
+    /* Stop spinner animation and detach the painter hook before the
+     * fade sequence: nothing may repaint the scene after this point. */
     spinner_stop();
-
+    spinner_set_bg_painter((spinner_bg_painter_t)0);
     splash_on = 0;
 
-    /* ---- Fade-out: 5 frames × 67ms ≈ 330ms total ----
-     * Dim splash to black before handing off to the desktop compositor.
-     * timer_hal_init() provides g_system_timer so sleep_ms() works correctly. */
-    static const uint8_t fade_out[5] = { 204, 153, 102, 51, 0 };
-    for (int fi = 0; fi < 5; fi++) {
-        if (fade_out[fi] > 0) {
-            splash_fill_rect(0, 0, scr_w, scr_h, 0x000000);
-            splash_draw_icon_faded(fade_out[fi]);
-            spinner_draw_faded(fade_out[fi]);
-        } else {
-            splash_fill_rect(0, 0, scr_w, scr_h, 0x000000);
-        }
-        fb_swap();
-        sleep_ms(67);
+    /* ---- Fade-out: 4 frames × 50ms = 200ms ------------------------------
+     * The band sinks back into the background scene, then one black
+     * frame hands a clean screen to the desktop compositor.
+     * timer_hal_init() provides g_system_timer so sleep_ms() works. */
+    static const uint8_t fade_out[4] = { 210, 150, 90, 0 };
+    for (int fi = 0; fi < 4; fi++) {
+        splash_band_frame(fade_out[fi], fade_out[fi]);
+        fb_swap_rect(g_band_x, g_band_y, g_band_w, g_band_h);
+        sleep_ms(50);
     }
+
+    fb_fill_rect(0, 0, scr_w, scr_h, 0x00000000u);
+    fb_swap();
 
     /* NOTE: compositor remains LOCKED after this function returns.
      * fb_unlock_compositor() is called from main.c's first-frame compositor
@@ -339,10 +590,11 @@ void boot_splash_abort(void)
 {
     if (!splash_on) return;
     spinner_stop();
+    spinner_set_bg_painter((spinner_bg_painter_t)0);
     splash_on = 0;
     debug_mode = 1;
     /* Clear to black and unlock framebuffer for printk */
-    splash_fill_rect(0, 0, scr_w, scr_h, 0x000000);
+    fb_fill_rect(0, 0, scr_w, scr_h, 0x00000000u);
     fb_swap();
     fb_unlock_compositor();
 }

@@ -21,6 +21,17 @@
 
 /* ---- Initialization ---- */
 
+/* Background painter hook: repaints a rectangle of the splash background
+ * into an arbitrary pixel buffer. Registered by boot_splash.c so the
+ * spinner's clear step restores the procedural scene (gradient + glow +
+ * stars) instead of punching a black box through it. Runs in ISR context
+ * from spinner_advance(): implementations must be pure integer math over
+ * the given buffer -- no allocation, no locks, no serial output. Passing
+ * NULL restores the stock black-box clear. */
+typedef void (*spinner_bg_painter_t)(uint32_t *buf, uint32_t buf_w, uint32_t buf_h,
+                                     int32_t x, int32_t y, int32_t w, int32_t h);
+void spinner_set_bg_painter(spinner_bg_painter_t paint);
+
 /* Set up the spinner at position (cx, cy) with given dimensions and color.
  * Does NOT start animation -- call spinner_start() when ready. */
 void spinner_init(int32_t cx, int32_t cy,

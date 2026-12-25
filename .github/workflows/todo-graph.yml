@@ -246,10 +246,27 @@ jobs:
               echo "no earlier commit; the gate will derive a base"
           else
               # Every one of the last 400 commits either never ran or did not
-              # pass. Falling back to a near base would let a regression older
-              # than that base become the next green baseline, so refuse.
-              echo "::error::no successful run of this workflow in the last $walked commit(s) -- the gate cannot establish its range. Fix the oldest failure first."
-              exit 1
+              # pass. Falling back to a NEAR base would let a regression older
+              # than that base become the next green baseline, so refuse --
+              # unless no adjudicable boundary exists at all. A repository whose
+              # Actions history began with infrastructure failures (this one:
+              # run 1 died on an un-pullable CI image, so no run ever went
+              # green) can never satisfy the walk, and every commit it walks
+              # past predates the gate's own jurisdiction. The workflow file's
+              # introduction on this branch is the oldest commit the gate
+              # COULD have adjudicated, so deriving the base there skips no
+              # adjudicated failure; the base..HEAD differential covers every
+              # commit after it, failed runs included. This branch arms exactly
+              # once: the first run through it goes green and becomes the next
+              # walk's base.
+              base="$(git log --first-parent --format=%H --diff-filter=A -1 -- .github/workflows/todo-graph.yml 2>/dev/null || true)"
+              if [ -n "$base" ] && [ "$base" != "$(git rev-parse HEAD)" ] && git cat-file -e "$base^{commit}" 2>/dev/null; then
+                  echo "sha=$base" >>"$GITHUB_OUTPUT"
+                  echo "bootstrap: no green run among $walked walked commit(s); deriving base from the workflow's introduction: $base"
+              else
+                  echo "::error::no successful run of this workflow in the last $walked commit(s) -- the gate cannot establish its range. Fix the oldest failure first."
+                  exit 1
+              fi
           fi
       - name: Resolver identity gate
         env:

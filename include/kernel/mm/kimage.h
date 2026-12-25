@@ -37,6 +37,21 @@ static inline uint64_t kimage_phys_end(void)
     return (last + 0xFFFull) & ~0xFFFull;
 }
 
+/* The end of what the PMM must keep for the image: one frame PAST
+ * kimage_phys_end(). The loader's direct-map exclusion envelope covers the
+ * whole frame containing the last loaded byte, and the loaded segments can
+ * end inside a frame that __kernel_end itself does not reach (observed
+ * 2026-12-25: last segment ends at 0x2bf1540 while __kernel_end lands on
+ * the 0x2bf1000 boundary). That frame holds the image's tail to the loader
+ * -- no writable HHDM leaf is installed for it -- so the PMM must never
+ * hand it out. One frame beyond the rounded end is a safe superset of every
+ * such envelope; when the segments end exactly on __kernel_end's frame it
+ * costs one kept frame. */
+static inline uint64_t kimage_phys_keep_end(void)
+{
+    return kimage_phys_end() + 0x1000ull;
+}
+
 /* The bus address a device must be given for a kernel buffer (the higher-half
  * relocation). A driver hands a device one of three kinds of kernel pointer:
  *   - the image (.data, .bss, a static buffer), within

@@ -1065,7 +1065,7 @@ uint32_t pmm_bitmap_keep(struct boot_span *keep)
     uint32_t n = 0;
 
     keep[n++] = (struct boot_span){ 0, 0x100000 };                    /* the low 1 MiB */
-    keep[n++] = (struct boot_span){ kimage_phys_start(), kimage_phys_end() - kimage_phys_start() };
+    keep[n++] = (struct boot_span){ kimage_phys_start(), kimage_phys_keep_end() - kimage_phys_start() };
     keep[n++] = (struct boot_span){ USER_PT_WINDOW_BASE, USER_PT_WINDOW_SIZE };
     for (uint32_t i = 0; i < boot_reserved_count(); i++) {
         const struct boot_reserved_region *region = boot_reserved_get(i);
@@ -1348,7 +1348,7 @@ boot_result_t pmm_init(void)
     pmm_mark_region_used(0, 0x100000);
 
     /* Kernel image: its load address to its end (kimage.h) */
-    pmm_mark_region_used(kernel_start_phys, kernel_end_phys - kernel_start_phys);
+    pmm_mark_region_used(kernel_start_phys, kimage_phys_keep_end() - kernel_start_phys);
 
     /* Bitmap itself */
     pmm_mark_region_used(bitmap_base, bitmap_end - bitmap_base);

@@ -9,7 +9,7 @@ title: "TODO-12 -- Long-Term Features"
 # TODO-12 -- Long-Term Features
 
 **Domain:** `10-platform-services`
-**Goal:** Track the advanced features that elevate Impossible OS to a mature production platform -- developer tools, kernel/user-mode debugger, touch/gamepad input, print, TTS, software OpenGL, multi-user sessions, telemetry, and parental controls.
+**Goal:** Track the advanced features that elevate Universe OS to a mature production platform -- developer tools, kernel/user-mode debugger, touch/gamepad input, print, TTS, software OpenGL, multi-user sessions, telemetry, and parental controls.
 
 > [!IMPORTANT]
 > **Depends on:** Core OS complete -- ring-3 PE execution (`TODO-07`), Win32 API surface (`TODO-08`), audio system (`10-platform-services/TODO-01`), user accounts (`09-desktop-shell/TODO-06-security-accounts.md`), IxUI (`TODO-08 §13`). No section here is a prerequisite for any other active TODO.
@@ -248,7 +248,7 @@ Port SAM (Software Automatic Mouth, public domain, ~2 K lines) as the initial TT
 - [ ] Create `src/kernel/tts.c` + `include/tts.h`
 - [ ] Port SAM source: replace `malloc`/`free` → `kmalloc`/`kfree`; replace POSIX audio output → `audio_play(pcm_buf, size, sample_rate)` from `TODO-01`
 - [ ] API:
-  - `tts_init()` → load phoneme tables (from `C:\Impossible\System\tts\sam_phonemes.dat`)
+  - `tts_init()` → load phoneme tables (from `C:\Universe\System\tts\sam_phonemes.dat`)
   - `tts_speak(text)` → blocking: synthesize text → PCM → `audio_play()`
   - `tts_speak_async(text)` → non-blocking (queue to TTS thread)
   - `tts_set_rate(rate)` → 0 (slow) – 100 (fast); default 50
@@ -265,7 +265,7 @@ Port SAM (Software Automatic Mouth, public domain, ~2 K lines) as the initial TT
 
 **Release:** later
 
-Port TinyGL (~5 K lines, zlib license) to render to the Impossible OS framebuffer. Enables 3D apps and games.
+Port TinyGL (~5 K lines, zlib license) to render to the Universe OS framebuffer. Enables 3D apps and games.
 
 - [ ] Obtain TinyGL source (`github.com/C-Chads/tinygl` or similar zlib-licensed fork)
 - [ ] Replace platform I/O: `malloc`/`free` → `kmalloc`/`kfree`; `memcpy`/`memset` → kernel versions
@@ -309,10 +309,10 @@ Privacy-first, zero-by-default telemetry. All collection requires explicit user 
 - [ ] `HKLM\SYSTEM\Privacy\Telemetry = 0` (0 = off, 1 = basic, 2 = full) -- set during OOBE; default 0
 - [ ] Create `src/kernel/telemetry.c` + `include/telemetry.h`:
   - `telemetry_init()` → read registry; if 0 → no-op
-  - `telemetry_record_event(type, data)` → if enabled: append JSON line to `C:\Impossible\System\Diagnostics\telemetry.log` (rotating, max 1 MiB)
+  - `telemetry_record_event(type, data)` → if enabled: append JSON line to `C:\Universe\System\Diagnostics\telemetry.log` (rotating, max 1 MiB)
   - Event types: `BOOT_TIME(ms)`, `CRASH_DUMP(anonymized_hash)`, `FEATURE_USE(feature_name)`, `HW_INFO(cpu_model, ram_gb)` -- no filenames, passwords, or user-identifying data ever
   - `telemetry_generate_report(path)` → export collected log as structured JSON
-- [ ] Upload (stretch): HTTP POST to `https://telemetry.impossible-os.dev/api/v1/report` -- only on explicit `[Send Report]` button click; never automatic
+- [ ] Upload (stretch): HTTP POST to `https://telemetry.universe-os.dev/api/v1/report` -- only on explicit `[Send Report]` button click; never automatic
 - [ ] `privacy.cpl` Control Panel applet:
   - Telemetry level radio group (Off / Basic / Full)
   - `[View collected data]` → opens `telemetry.log` in Notepad
@@ -361,7 +361,7 @@ Per-user time limits, app blocking, and activity logging. Admin password require
 ## OS Comparison
 
 
-| ⭐  | Feature                                    | 🪟 Win11             | 🐧 Linux               | 🚀 Impossible OS                             |
+| ⭐  | Feature                                    | 🪟 Win11             | 🐧 Linux               | 🚀 Universe OS                             |
 | --- | ------------------------------------------ | -------------------- | ---------------------- | -------------------------------------------- |
 | 💎  | Kernel debugger                            | ✅ WinDbg KD         | ✅ KGDB (GDB RSP)      | ⬜ GDB RSP on COM1                           |
 | 💎  | User-mode debugger with Win32 debug API    | ✅ WinDbg user       | ✅ GDB/ptrace          | ⬜ `debugger.exe` + INT3/DR*                 |
@@ -377,7 +377,7 @@ Per-user time limits, app blocking, and activity logging. Admin password require
 | ⭐  | F12 in-kernel debug console                | ❌ DevTools are apps | ❌ External tools      | ⬜ composited overlay, zero process overhead |
 | ⭐  | Kernel GDB stub + user debugger in same OS | ❌ Separate KD + VS  | ❌ KGDB + GDB separate | ⬜ unified debug story                       |
 
-**Impossible OS advantage:** The F12 debug console is implemented in-kernel with zero process overhead -- it reads live kernel state without IPC, making it faster than any userland tool. The GDB stub and user-mode debugger share the same OS, giving a unified debugging story from kernel panic to user-mode INT3 that no other OS provides out of the box.
+**Universe OS advantage:** The F12 debug console is implemented in-kernel with zero process overhead -- it reads live kernel state without IPC, making it faster than any userland tool. The GDB stub and user-mode debugger share the same OS, giving a unified debugging story from kernel panic to user-mode INT3 that no other OS provides out of the box.
 
 ---
 
@@ -397,7 +397,7 @@ Per-user time limits, app blocking, and activity logging. Admin password require
 - `ShowFPS=1` in registry → FPS counter appears in top-right corner
 
 **§7: TTS**
-- `tts_speak("Hello from Impossible OS")` → audible speech via speakers in QEMU (requires `-soundhw hda`)
+- `tts_speak("Hello from Universe OS")` → audible speech via speakers in QEMU (requires `-soundhw hda`)
 - `SYS_TTS_SPEAK` from a PE process → same output
 
 **§8: OpenGL**

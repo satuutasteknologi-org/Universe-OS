@@ -16,7 +16,7 @@ File search finds files by name without walking the whole disk each time. This r
 
 **Planned design.**
 
-1. **Index core.** A flat array of up to 65,536 entries (name, full path, type, size, modified time), filled by a walk of every mounted drive. Two buffers are swapped under a lock, so queries keep working during a rebuild. The index is cached on disk at `C:\Impossible\System\Cache\search.idx` and rebuilt by a background thread and by a 30-minute scheduled job.
+1. **Index core.** A flat array of up to 65,536 entries (name, full path, type, size, modified time), filled by a walk of every mounted drive. Two buffers are swapped under a lock, so queries keep working during a rebuild. The index is cached on disk at `C:\Universe\System\Cache\search.idx` and rebuilt by a background thread and by a 30-minute scheduled job.
 2. **Query API.** Case-insensitive substring match, scored 3 for an exact name, 2 for a prefix and 1 for a substring, with programs listed first. A search syscall exposes it to user programs.
 3. **`find` command.** `find <text>` with `--type` and `--path` filters.
 4. **Start menu.** Results appear in the Start search after a 150 ms pause in typing.
@@ -61,7 +61,7 @@ The scheduled rebuild depends on the task scheduler in [Recycle Bin, ZIP and Tas
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 runs Windows Search, an indexing service fed by the NTFS change journal, and shows results in Start and File Explorer; `dir /s /b` and `Get-ChildItem` search without an index. Linux has `locate` with `updatedb`, inotify and fanotify for change events, `find` and `fd`, and desktop indexers such as Tracker and Baloo. Impossible OS has no search yet. The plan puts the index in the kernel with no separate daemon, updates it directly from the file system instead of through a change-event round trip, and keeps Start search local only.
+Windows 11 runs Windows Search, an indexing service fed by the NTFS change journal, and shows results in Start and File Explorer; `dir /s /b` and `Get-ChildItem` search without an index. Linux has `locate` with `updatedb`, inotify and fanotify for change events, `find` and `fd`, and desktop indexers such as Tracker and Baloo. Universe OS has no search yet. The plan puts the index in the kernel with no separate daemon, updates it directly from the file system instead of through a change-event round trip, and keeps Start search local only.
 
 ## See also
 

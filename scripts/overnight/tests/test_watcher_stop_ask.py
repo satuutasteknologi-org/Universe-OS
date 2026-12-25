@@ -17,5 +17,5 @@ def test_the_desktop_stop_asks_first(tmp_path, answer, stops):
                        env={**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"})
     calls = (tmp_path / "calls").read_text() if (tmp_path / "calls").exists() else ""
     assert r.returncode == 0, r.stderr
-    assert ("kill-session -t =impossible-os-watcher\n" in calls) is stops
+    assert ("kill-session -t =universe-os-watcher\n" in calls) is stops
     assert ("watcher stopped" if stops else "left running") in r.stdout

@@ -93,7 +93,7 @@ class DeadlinePassed(Exception):
 def fetch(url: str, deadline: float, timeout: float = 30.0) -> bytes | None:
     """The body at URL, None on 404. Read in chunks so a body that trickles in
     forever stops at `deadline` (a time.time() value) instead of holding the run past it."""
-    req = urllib.request.Request(url, headers={"User-Agent": "impossible-os-verify-live",
+    req = urllib.request.Request(url, headers={"User-Agent": "universe-os-verify-live",
                                                "Cache-Control": "no-cache"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:   # deadline: the read1 loop checks `deadline`

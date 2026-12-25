@@ -896,7 +896,7 @@ veh_test_handler_continue_search(EXCEPTION_POINTERS *info)
 static void test_veh_node_layout(void)
 {
     /* Layer 3: prove the shared VEH/VCH node ABI at runtime (except.h
-     * static-asserts it as Layer 1). Impossible OS's own ntdll uses this ONE node
+     * static-asserts it as Layer 1). Universe OS's own ntdll uses this ONE node
      * layout for BOTH its process-global lists -- the Vectored Exception Handler
      * list and the Vectored Continue Handler list reuse the same 24-byte node;
      * there is no separate VCH node type and no kernel anchor for either. The

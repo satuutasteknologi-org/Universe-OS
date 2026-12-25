@@ -21,7 +21,7 @@ title: "TODO-09 -- File Manager"
 - `include/gfx.h` -- `gfx_fill_rect()`, `gfx_surface_t`, `ttf_draw_string()` -- cell and label rendering
 - `include/font_mgr.h` -- `ttf_get(FONT_UI, px)`, `ttf_draw_string()` -- filename labels, status bar
 - `include/kernel/mm/pmm.h` -- `pmm_alloc_contiguous()` -- 64 KiB copy buffer, large grid allocations
-- `include/registry.h` -- `HKCU\Software\Impossible\FileManager\ViewMode/SortColumn/SidebarWidth` -- §3 view persist
+- `include/registry.h` -- `HKCU\Software\Universe\FileManager\ViewMode/SortColumn/SidebarWidth` -- §3 view persist
 - `include/kernel/time.h` (TODO-10) -- `time_to_datetime()`, `time_format()` -- §3 Date Modified column
 - `include/desktop/controls.h` (08-graphics-ui/TODO-06) -- `CTRL_LISTVIEW`, `CTRL_TABSTRIP` -- §2 detail view, §8 tabs
 - `include/desktop/context_menu.h` (08-graphics-ui/TODO-09 §1) -- `context_menu_show()` -- §5 right-click menus
@@ -266,7 +266,7 @@ Preview pane (toggle right panel: text via `ttf_draw_string`, images via `stb_im
 
 **Design:** [`shell.md#file-explorer`](../../docs/design/shell.md#file-explorer), [`controls.md#dialog`](../../docs/design/controls.md#dialog)
 
-`C:\Impossible\Fonts` opens as Windows opens its Fonts folder: families, not files. All work is done by the font service (`08-graphics-ui/TODO-02` §14 to §17). The requests are Heliograph 1797363053056270-adde98 (import), 1797363359256166-b69033 (management) and 1797364674807114-1ad2f5 (growth), and the design is [the font system](https://github.com/rizonesoft/ImpossibleFonts/blob/main/docs/specs/2026-12-15-font-system-design.md).
+`C:\Universe\Fonts` opens as Windows opens its Fonts folder: families, not files. All work is done by the font service (`08-graphics-ui/TODO-02` §14 to §17). The requests are Heliograph 1797363053056270-adde98 (import), 1797363359256166-b69033 (management) and 1797364674807114-1ad2f5 (growth), and the design is [the font system](https://github.com/rizonesoft/ImpossibleFonts/blob/main/docs/specs/2026-12-15-font-system-design.md).
 
 - [ ] One tile per family with a live sample in its own face; opening a family shows its styles, and Preview opens the viewer (`11-apps/TODO-13` §10)
   - Test: the folder shows 35 families and not 262 files, and scrolling opens only the fonts on the screen
@@ -305,7 +305,7 @@ The ways in that need the general menus (§5) and drag and drop (§7). Until the
 ## OS Comparison
 
 
-| ⭐  | Feature         | 🪟 Win11                                                       | 🐧 Linux                                                                   | 🚀 Impossible OS                                                               |
+| ⭐  | Feature         | 🪟 Win11                                                       | 🐧 Linux                                                                   | 🚀 Universe OS                                                               |
 | --- | --------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 💎  | Core layout     | ✅ File Explorer: Ribbon (simplified in                        | ✅ Nautilus/Dolphin: toolbar; sidebar; main area;                          | ⬜ §1 -- 4-zone layout; 16-entry history stack                                 |
 | 💎  | Sidebar         | ✅ File Explorer nav pane: Quick                               | ✅ Nautilus bookmarks + Drives (GIO                                        | ⬜ §2 -- nav pane: folders + drives hardcoded + `auth_get_userprofile()`       |
@@ -316,12 +316,12 @@ The ways in that need the general menus (§5) and drag and drop (§7). Until the
 | 💎  | Drag and drop   | ✅ Full OLE drag-drop; ghost thumbnail                         | ✅ Nautilus/Dolphin: drag to sidebar/desktop/other windows;                | ⬜ §7 -- PMM ghost surface stack of                                            |
 | 💎  | Advanced        | ✅ Preview pane; Details pane; tabbed                          | ✅ Dolphin: preview pane; tabs (Ctrl+T);                                   | ⬜ §8 -- preview pane text+image via `stb_image`                               |
 
-> **After §1–§8:** Impossible OS has a full-featured File Manager. The `⭐` differentiator: file search is instant at any depth of the current directory tree because it routes through the kernel PMM index from TODO-05 -- no waiting for an indexer to catch up, no full VFS walk on demand.
+> **After §1–§8:** Universe OS has a full-featured File Manager. The `⭐` differentiator: file search is instant at any depth of the current directory tree because it routes through the kernel PMM index from TODO-05 -- no waiting for an indexer to catch up, no full VFS walk on demand.
 
 ## Verification
 
 - [ ] `bash scripts/build.sh clean` → `tail -1 build/build.log` → `=== BUILD OK ===`
-- [ ] File Explorer opens at This PC: 40 px tabbed title bar, 48 px address row, 48 px command bar, 220 px navigation pane, "Devices and drives" + "Folders", 24 px status bar "N items" (matches `impossibleos.co/design/`)
+- [ ] File Explorer opens at This PC: 40 px tabbed title bar, 48 px address row, 48 px command bar, 220 px navigation pane, "Devices and drives" + "Folders", 24 px status bar "N items" (matches `satuutasteknologi-org.github.io/universe-os/design/`)
 - [ ] Double-click `C:\Users\Default\Documents\` → navigates; Back (←) → returns to C:\
 - [ ] Navigation pane: "Documents" → navigates with the accent bar on it; This PC shows every mounted drive as a tile with a usage bar and free space
 - [ ] Icon view: icons drawn at 48 px; switch to Details view → Name, Date modified, Type, Size columns visible; click Name header → alphabetical sort; click again → reverse
@@ -332,5 +332,5 @@ The ways in that need the general menus (§5) and drag and drop (§7). Until the
 - [ ] Right-click file → context menu; click Properties → modal with size, dates, permissions shown
 - [ ] Type "Inter" in search bar → file area shows matching results from current subtree after 150 ms; click × → normal dir listing restored
 - [ ] Drag file from file area → ghost appears; drop onto desktop → shortcut created; drop on the Recycle Bin → file moved to the Recycle Bin
-- [ ] A framebuffer capture of File Explorer at This PC matches the `impossibleos.co/design/?shot` window in dark and light within the perceptual diff threshold of `00-infrastructure/TODO-05 §9`
+- [ ] A framebuffer capture of File Explorer at This PC matches the `satuutasteknologi-org.github.io/universe-os/design/?shot` window in dark and light within the perceptual diff threshold of `00-infrastructure/TODO-05 §9`
 - [ ] Commit: `"filemgr: file manager -- all sections complete"`

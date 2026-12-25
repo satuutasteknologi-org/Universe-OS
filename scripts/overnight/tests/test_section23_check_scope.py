@@ -53,7 +53,7 @@ def _init_git_repo(tmp_path: Path) -> Path:
     (repo / "src" / "a.c").write_text("int a(void) { return 1; }\n", encoding="utf-8")
     (repo / "COUNT.md").write_text("# Count\nLines: 100\n", encoding="utf-8")
     (repo / "README.md").write_text(
-        "# Impossible OS\n"
+        "# Universe OS\n"
         "<!-- COUNT-BADGE:START -->\n![Lines](https://example.com/100)\n<!-- COUNT-BADGE:END -->\n"
         "<!-- project:lines -->100<!-- /project -->\n"
         "Real prose line.\n",
@@ -381,7 +381,7 @@ def test_review_candidate_classifies_generated_only_dirt_and_rejects_manual_read
     (repo / "COUNT.md").write_text("# Count\nLines: 200\n", encoding="utf-8")
     (repo / "docs" / "test-coverage" / "coverage.json").write_text('{"n": 2}\n', encoding="utf-8")
     (repo / "README.md").write_text(
-        "# Impossible OS\n"
+        "# Universe OS\n"
         "<!-- COUNT-BADGE:START -->\n![Lines](https://example.com/200)\n<!-- COUNT-BADGE:END -->\n"
         "<!-- project:lines -->200<!-- /project -->\n"
         "Real prose line.\n",
@@ -395,7 +395,7 @@ def test_review_candidate_classifies_generated_only_dirt_and_rejects_manual_read
 
     # 2) Unstaged MANUAL edit to README.md (index unchanged!) -> generated_only_dirty=False.
     (repo / "README.md").write_text(
-        "# Impossible OS\n"
+        "# Universe OS\n"
         "<!-- COUNT-BADGE:START -->\n![Lines](https://example.com/200)\n<!-- COUNT-BADGE:END -->\n"
         "<!-- project:lines -->200<!-- /project -->\n"
         "HAND EDITED PROSE.\n",
@@ -633,11 +633,11 @@ def test_post_commit_reserve_skips_lookup_when_low_and_real_delay_falls_back(tmp
     spec.loader.exec_module(pcsb)
 
     # When <= 45s remain (35s fallback reserve + 10s reap allowance), lookup budget is 0.0.
-    monkeypatch.setenv("IMPOSSIBLE_POSTCOMMIT_DEADLINE", str(time.time() + 40.0))
+    monkeypatch.setenv("UNIVERSE_POSTCOMMIT_DEADLINE", str(time.time() + 40.0))
     assert pcsb._receipt_lookup_budget() == 0.0
 
     # When 50s remain, lookup budget is bounded to 5s (leaving 35s reserve + 10s reap allowance).
-    monkeypatch.setenv("IMPOSSIBLE_POSTCOMMIT_DEADLINE", str(time.time() + 50.0))
+    monkeypatch.setenv("UNIVERSE_POSTCOMMIT_DEADLINE", str(time.time() + 50.0))
     b = pcsb._receipt_lookup_budget()
     assert 0.0 < b <= 5.5
 
@@ -1089,10 +1089,10 @@ def test_post_commit_receipt_budget_reserves_reap_allowance(monkeypatch: pytest.
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
 
-    monkeypatch.setenv("IMPOSSIBLE_POSTCOMMIT_DEADLINE", f"{time.time() + 40.0:.3f}")
+    monkeypatch.setenv("UNIVERSE_POSTCOMMIT_DEADLINE", f"{time.time() + 40.0:.3f}")
     assert mod._receipt_lookup_budget() == 0.0
 
-    monkeypatch.setenv("IMPOSSIBLE_POSTCOMMIT_DEADLINE", f"{time.time() + 60.0:.3f}")
+    monkeypatch.setenv("UNIVERSE_POSTCOMMIT_DEADLINE", f"{time.time() + 60.0:.3f}")
     assert 7.0 <= mod._receipt_lookup_budget() <= 8.0
 
 

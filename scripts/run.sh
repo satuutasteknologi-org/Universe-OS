@@ -54,7 +54,7 @@ RUN_T="$(run_target "$RUN_SESSION")"
 HEART_T="$(run_target "$RUN_HEARTBEAT_SESSION")"
 RUN_SYSTEMD_DIR="${RUN_SYSTEMD_DIR:-$HOME/.config/systemd/user}"
 RUN_BOOT_START_SECS=600                         # a boot resume's own deadline (autostart)
-RUN_UNIT="impossible-os-run.service"
+RUN_UNIT="universe-os-run.service"
 
 # One value inside a double-quoted systemd setting: backslash, quote and the %
 # specifier are escaped, and `$` too where systemd would expand it (ExecStart).
@@ -79,7 +79,7 @@ install_autostart() {
   tmp="$(mktemp "$unit.XXXXXX")" || { echo "note: could not write the boot service, so it was not updated"; return 0; }
   {
     echo "[Unit]"
-    echo "Description=Impossible OS run: resume at boot if it was live"
+    echo "Description=Universe OS run: resume at boot if it was live"
     echo "After=default.target"
     echo "# An interrupted resume is retried with a growing delay, at most ten times an hour."
     echo "StartLimitIntervalSec=3600"
@@ -345,7 +345,7 @@ case "${1:-status}" in
       echo "started ($RUN_ENGINE). Watch it: bash scripts/run.sh attach"
     fi
     tmux has-session -t "$HEART_T" 2>/dev/null \
-      || tmux new-session -d -s "$RUN_HEARTBEAT_SESSION" -c "$ROOT" -e IMPOSSIBLE_OS_PRIMARY_ROOT="$ROOT" -e PATH="$PATH" \
+      || tmux new-session -d -s "$RUN_HEARTBEAT_SESSION" -c "$ROOT" -e UNIVERSE_OS_PRIMARY_ROOT="$ROOT" -e PATH="$PATH" \
            -e RUN_ENGINE="$RUN_ENGINE" -e RUN_MODEL="$RUN_MODEL" -e RUN_EFFORT="$RUN_EFFORT" \
            -e RUN_MAIN_LOCK="$RUN_MAIN_LOCK" -e XDG_STATE_HOME="$(run_xdg_state_home)" \
            -- bash "$ROOT/scripts/overnight/heartbeat.sh" \

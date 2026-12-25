@@ -641,7 +641,7 @@ REVIEWS_TAIL = ".claude/overnight/reviews/"
 
 def resolve_log(path, root=None, prefer=False):
     """A receipt's transcript path as it is now. Receipts record an absolute path, and the checkout moved (from
-    ~/projects/impossible-os to ~/impossible/OS by 2026-11-28, with 7,694 receipts behind): a recorded path under
+    ~/projects/universe-os to ~/universe/OS by 2026-11-28, with 7,694 receipts behind): a recorded path under
     another checkout's reviews directory that is gone resolves to the same file name in this checkout's, when it
     is there. The whole path under the reviews directory is kept, so a transcript an import copied into
     imported/<handoff>/<placement>/ is found there too (section 91). With `prefer` (a receipt read for the

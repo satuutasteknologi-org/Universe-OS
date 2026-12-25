@@ -9,7 +9,7 @@ title: "TODO-05 -- AI/ML Native Inference Runtime"
 # TODO-05 -- AI/ML Native Inference Runtime
 
 > **Goal:** Research spike to determine how to run ONNX models and small LLMs
-> (Phi-3-mini, LLaMA 7B Q4, Whisper) natively on Impossible OS without a Linux kernel
+> (Phi-3-mini, LLaMA 7B Q4, Whisper) natively on Universe OS without a Linux kernel
 > -- assessing ggml/llama.cpp portability, designing user-mode AVX2 SIMD enablement,
 > specifying GGUF model loading, defining the `SYS_AI_INFER` syscall, and producing
 > a bench-backed plan for native on-device inference.
@@ -111,7 +111,7 @@ A `docs/architecture/ai-ml-runtime-plan.md` with: option comparison, SIMD enable
 **Release:** later
 
 > [!NOTE]
-> **Shipped since this spike was written (verified 2026-09-30):** `cpu_configure_xcr0()` (`src/kernel/cpuid.c`) enables AVX and AVX-512 state (the AVX-512 bits are cleared again if `simd_enable_avx512()`'s throttle guard trips, so select paths on `g_cpu.xcr0_active`, not CPUID), and each `struct task` (process) gets a lazily allocated `xsave_area` (`#NM` in `src/kernel/sched/task.c`) saved with XSAVEOPT on switch, per `02-kernel-core/TODO-09` §1-§3. The area is per PROCESS, so sibling threads share it; per-thread areas are owned by `03-memory-concurrency/TODO-06` §16, which also keeps the SSE2 baseline per user thread (AVX optional, detected at run time) before the Impossible SDK apps run threaded; this section adds nothing there. The kernel also uses AVX2/AVX-512 in its memops, so the "kernel never uses AVX" bullet below is stale. Still open here: per-thread areas (via that owner), `TEB.XSaveArea`, the benchmark.
+> **Shipped since this spike was written (verified 2026-09-30):** `cpu_configure_xcr0()` (`src/kernel/cpuid.c`) enables AVX and AVX-512 state (the AVX-512 bits are cleared again if `simd_enable_avx512()`'s throttle guard trips, so select paths on `g_cpu.xcr0_active`, not CPUID), and each `struct task` (process) gets a lazily allocated `xsave_area` (`#NM` in `src/kernel/sched/task.c`) saved with XSAVEOPT on switch, per `02-kernel-core/TODO-09` §1-§3. The area is per PROCESS, so sibling threads share it; per-thread areas are owned by `03-memory-concurrency/TODO-06` §16, which also keeps the SSE2 baseline per user thread (AVX optional, detected at run time) before the Universe SDK apps run threaded; this section adds nothing there. The kernel also uses AVX2/AVX-512 in its memops, so the "kernel never uses AVX" bullet below is stale. Still open here: per-thread areas (via that owner), `TEB.XSaveArea`, the benchmark.
 
 > Hardware-interface primitives: `CR4.OSXSAVE`, `XSETBV(XCR0, ...)`, per-thread XSAVE
 > area in TEB, XSAVE/XRSTOR on context switch. Security-critical: corrupting a thread's
@@ -170,7 +170,7 @@ A `docs/architecture/ai-ml-runtime-plan.md` with: option comparison, SIMD enable
 
 - [ ] **Dependency map** (what to replace):
 
-| ggml POSIX dependency                           | 🚀 Impossible OS replacement                                       | Notes                      |
+| ggml POSIX dependency                           | 🚀 Universe OS replacement                                       | Notes                      |
 | ----------------------------------------------- | ------------------------------------------------------------------ | -------------------------- |
 | `malloc(n)`                                     | `kmalloc(n)` for < 4 KB; `pmm_alloc_contiguous(pages)` for tensors | Tensor allocation via PMM  |
 | `free(p)`                                       | `kfree(p)` / `pmm_free_contiguous(p, pages)`                       | Match allocator            |
@@ -304,7 +304,7 @@ A `docs/architecture/ai-ml-runtime-plan.md` with: option comparison, SIMD enable
 - [ ] **Blocking dependencies for GPU inference**:
   1. VirtIO-GPU Vulkan ICD (TODO-03 §6) -- minimum requirement
   2. `SYS_GPU_MAP` syscall (TODO-03 §6)
-  3. ggml Vulkan backend compile with Impossible OS headers (needs C++ or rewritten in C)
+  3. ggml Vulkan backend compile with Universe OS headers (needs C++ or rewritten in C)
   4. Large model VRAM budget: 7B Q4 needs ~4 GB VRAM; VirtIO-GPU shares host GPU VRAM
 
 ---
@@ -340,7 +340,7 @@ A `docs/architecture/ai-ml-runtime-plan.md` with: option comparison, SIMD enable
 ## OS Comparison
 
 
-| ⭐  | Feature                                           | 🪟 Win11                                              | 🐧 Linux                                           | 🚀 Impossible OS                                                        |
+| ⭐  | Feature                                           | 🪟 Win11                                              | 🐧 Linux                                           | 🚀 Universe OS                                                        |
 | --- | ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
 | ⭐  | Native on-device LLM inference                    | ✅ Copilot+ (NPU/ONNX Runtime); DirectML; llama.cpp   | ✅ llama.cpp natively; ONNX Runtime; CPU/GPU       | ⬜ §3 -- ggml C99 port; AVX2 user-mode                                  |
 | ⭐  | AVX2 user-mode SIMD with per-thread XSAVE context | ✅ Windows handles XSAVE/XRSTOR automatically (FXSAVE | ✅ Linux XSAVE per-task (`task_struct.thread.fpu`) | ⬜ §2 -- `TEB.XSaveArea`; XSAVEOPT on context switch                    |
@@ -349,7 +349,7 @@ A `docs/architecture/ai-ml-runtime-plan.md` with: option comparison, SIMD enable
 | ⭐  | Start Menu semantic search                        | ✅ Windows Search AI (Copilot+, NPU,                  | ✅ GNOME/KDE: no on-device semantic search         | ⬜ §5 -- `all-MiniLM-L6-v2` 25 MB resident; cosine                      |
 | 💎  | GPU inference via Vulkan compute                  | ✅ DirectML Vulkan; CUDA; ROCm                        | ✅ Vulkan compute (`kompute`, `ggml-vulkan`)       | ⬜ §6 -- (stretch); `ggml-vulkan.c` backend; blocked by                 |
 
-Impossible OS's `⭐` advantage: `SYS_AI_INFER` makes inference a first-class kernel primitive -- the OS schedules inference workloads alongside threads, applies power management policies to AI background tasks, and allows the scheduler to pre-empt inference workers in favor of user-interactive tasks. No other OS exposes inference at the syscall level; Windows Copilot+ and Linux both delegate entirely to user-mode libraries. The Start Menu semantic search (`all-MiniLM-L6-v2`, 25 MB, always resident) also sets a standard -- a local-first AI search feature that works offline without cloud calls or NPU hardware.
+Universe OS's `⭐` advantage: `SYS_AI_INFER` makes inference a first-class kernel primitive -- the OS schedules inference workloads alongside threads, applies power management policies to AI background tasks, and allows the scheduler to pre-empt inference workers in favor of user-interactive tasks. No other OS exposes inference at the syscall level; Windows Copilot+ and Linux both delegate entirely to user-mode libraries. The Start Menu semantic search (`all-MiniLM-L6-v2`, 25 MB, always resident) also sets a standard -- a local-first AI search feature that works offline without cloud calls or NPU hardware.
 
 ---
 

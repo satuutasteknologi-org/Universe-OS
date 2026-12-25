@@ -4,7 +4,7 @@
 #
 # Owner: TODO-07 clangd Integration (C / H) in 00-infrastructure.
 #
-# Spawns clangd-19 over stdio with two pieces of Impossible-OS-specific
+# Spawns clangd-19 over stdio with two pieces of Universe-OS-specific
 # wiring that a generic clangd invocation would miss:
 #
 #   1. `--compile-commands-dir=<repo-root>` points clangd at the

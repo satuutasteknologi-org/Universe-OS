@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """bootcfg -- offline boot-entry-store editor.
 
-Edits `\\EFI\\ImpossibleOS\\bootentries.json` (or any offline copy on a mounted
+Edits `\\EFI\\UniverseOS\\bootentries.json` (or any offline copy on a mounted
 ESP) using the canonical schema validator at `tools/boot-entry-validate/`.
 Every write goes through the validator before persisting; reject invalid
 stores rather than corrupting the file. Atomic CoW + fsync durability matches
@@ -77,7 +77,7 @@ SEED_KERNEL_PATH = "\\boot\\kernel.exe"
 # machine_id differs (i.e. all of them, since SMBIOS UUID extraction
 # has not shipped). The seed must be a wildcard.
 SEED_MACHINE_ID = ""
-# Canonical placeholder GUID for the Impossible OS recovery partition.
+# Canonical placeholder GUID for the Universe OS recovery partition.
 # The recovery-partition-in-disk-layout feature adopts this GUID when it
 # ships; until then the recovery entry is dormant -- the bootloader filters
 # kind=recovery via supported_kinds_mask (KIND_UNAVAILABLE) so no resolve
@@ -111,7 +111,7 @@ def _seed_store() -> dict:
         "entries": [
             {
                 "id": "slot-a",
-                "title": "Impossible OS (slot A)",
+                "title": "Universe OS (slot A)",
                 "kind": "split",
                 "flags": ["active"],
                 "sort_key": "00-slot-a",
@@ -125,7 +125,7 @@ def _seed_store() -> dict:
             },
             {
                 "id": "slot-b",
-                "title": "Impossible OS (slot B)",
+                "title": "Universe OS (slot B)",
                 "kind": "split",
                 "flags": [],
                 "sort_key": "50-slot-b",
@@ -139,7 +139,7 @@ def _seed_store() -> dict:
             },
             {
                 "id": "recovery",
-                "title": "Impossible OS Recovery",
+                "title": "Universe OS Recovery",
                 "kind": "recovery",
                 "flags": ["active"],
                 "sort_key": "99-recovery",

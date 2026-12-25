@@ -53,7 +53,7 @@ bash scripts/test-smoke-matrix.sh      # boots TCG+KVM x 1+2 CPUs; exercises thi
 
 On a live boot, serial shows the sequence in order: `MADT: N CPUs, LAPIC=0x..., IOAPIC=0x... GSI=..., M overrides, PCAT_COMPAT=N`, then `LAPIC enabled: base=0x..., ID=N, ver=0x..., maxLVT=N`, then `I/O APIC at 0x...: N entries, ISA IRQs routed to BSP (LAPIC N)`, then either `Switched to LAPIC/IOAPIC (PIC disabled)` or `LAPIC/IOAPIC active (APIC-only, no PIC)`, then a `UTS: <name> selected (...)` line naming the chosen timer backend, and finally `LAPIC timer: periodic, vec=N, ICR=N, div=1 (calibrated, N Hz target)` (or `fallback` when no tier measured a usable frequency).
 
-After a desktop boot, `X:\Perf\boot-timeline.json` (BlackBox mounted) or `C:\Impossible\System\Logs\boot-timeline.json` (fallback) holds the machine-readable per-stage timeline; its wire format is documented in [`boot-timeline.json` Wire Format](boot-timeline-schema.md).
+After a desktop boot, `X:\Perf\boot-timeline.json` (BlackBox mounted) or `C:\Universe\System\Logs\boot-timeline.json` (fallback) holds the machine-readable per-stage timeline; its wire format is documented in [`boot-timeline.json` Wire Format](boot-timeline-schema.md).
 
 ## What is not implemented yet?
 
@@ -67,7 +67,7 @@ After a desktop boot, `X:\Perf\boot-timeline.json` (BlackBox mounted) or `C:\Imp
 
 ## How does it compare with Windows 11 and Linux?
 
-MADT-first topology discovery, LAPIC/IOAPIC-before-PIT ordering, conditional PIC disable, full IDT coverage with a named spurious and unhandled path, dynamic IRQ registration with shared-line support, and a unified timer HAL all match what the Windows HAL (`IoConnectInterrupt`, `KiUnexpectedInterrupt`, QPC) and Linux (MADT parsing, `request_irq`, the clocksource framework) already do; this is table-stakes parity. MSI/MSI-X is the one row where Impossible OS is behind both today, and that gap is owned by the APIC interrupt routing roadmap. LAPIC timer calibration is per-CPU on Windows and Linux; here it is BSP-only until AP LAPIC timer bringup lands, so that row is partial. The one place Impossible OS goes further is the on-disk `boot-timeline.json`: the Windows equivalent is an offline WPA trace and the Linux one is a `systemd-analyze` report, neither of which ships as a structured on-disk artifact by default.
+MADT-first topology discovery, LAPIC/IOAPIC-before-PIT ordering, conditional PIC disable, full IDT coverage with a named spurious and unhandled path, dynamic IRQ registration with shared-line support, and a unified timer HAL all match what the Windows HAL (`IoConnectInterrupt`, `KiUnexpectedInterrupt`, QPC) and Linux (MADT parsing, `request_irq`, the clocksource framework) already do; this is table-stakes parity. MSI/MSI-X is the one row where Universe OS is behind both today, and that gap is owned by the APIC interrupt routing roadmap. LAPIC timer calibration is per-CPU on Windows and Linux; here it is BSP-only until AP LAPIC timer bringup lands, so that row is partial. The one place Universe OS goes further is the on-disk `boot-timeline.json`: the Windows equivalent is an offline WPA trace and the Linux one is a `systemd-analyze` report, neither of which ships as a structured on-disk artifact by default.
 
 ## See also
 

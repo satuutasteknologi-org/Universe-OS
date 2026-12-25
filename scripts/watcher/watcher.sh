@@ -7,7 +7,7 @@
 #   bash scripts/watcher/watcher.sh stop       # stop the watcher session (the recorder stays up)
 #   bash scripts/watcher/watcher.sh stop --ask # the same from the desktop shortcut: asks first, and waits at the end
 #   bash scripts/watcher/watcher.sh status
-#   bash scripts/watcher/watcher.sh install    # the recorder service + the two "Impossible OS - ..." watcher shortcuts
+#   bash scripts/watcher/watcher.sh install    # the recorder service + the two "Universe OS - ..." watcher shortcuts
 #
 # The session reads from the primary checkout and never edits it: a machinery fix is made in a
 # throwaway worktree that is removed once the fix is on main. Data: .claude/overnight/watcher/
@@ -16,13 +16,13 @@ set -uo pipefail
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 ROOT=$(cd "$HERE" && git rev-parse --path-format=absolute --git-common-dir); ROOT=${ROOT%/.git}
 D=$ROOT/.claude/overnight/watcher
-SESSION=impossible-os-watcher
+SESSION=universe-os-watcher
 S=/tmp/tmux-$(id -u)/default
 T() { tmux -S "$S" "$@"; }
 Tb() { timeout 10 tmux -S "$S" "$@"; }   # start-up queries: a stalled server never hangs the start
 
-UNIT=impossible-os-recorder.service
-NEEDS_TIMER=impossible-os-needs.timer
+UNIT=universe-os-recorder.service
+NEEDS_TIMER=universe-os-needs.timer
 
 # The recorder is a permanent fixture: a systemd user service that starts with WSL and restarts on
 # failure. It only reads state and writes its own data dir, so it is not a run that resumes itself.
@@ -31,7 +31,7 @@ install_recorder() {
   mkdir -p "$dir"
   cat > "$dir/$UNIT" <<UNITEOF
 [Unit]
-Description=Impossible OS recorder (watcher snapshots every 10 minutes)
+Description=Universe OS recorder (watcher snapshots every 10 minutes)
 
 [Service]
 ExecStart=/bin/bash $HERE/loop.sh $D
@@ -58,14 +58,14 @@ case "${1:-}" in
     if [ "$up" -ne 0 ]; then
       # The writer's pane is recorded in the session (scripts/watcher/panes.py reads it), as the run records its own.
       # HELIO_AS: it works in the primary checkout, whose helio.conf names the run's lane, so without its own address every
-      # message it sent was signed impossible/main and the answers went to the run (operator, 2026-12-18).
-      P=$(Tb new-session -d -P -F '#{pane_id}' -s "$SESSION" -x 200 -y 50 -c "$ROOT" -e HELIO_AS=impossible/watcher \
+      # message it sent was signed universe/main and the answers went to the run (operator, 2026-12-18).
+      P=$(Tb new-session -d -P -F '#{pane_id}' -s "$SESSION" -x 200 -y 50 -c "$ROOT" -e HELIO_AS=universe/watcher \
         "claude --dangerously-skip-permissions --model opus --effort medium '/loop /watch-lanes'" \
-        \; set-environment -t "=$SESSION" -F IMPOSSIBLE_OS_WRITER_PANE '#{pane_id}')
+        \; set-environment -t "=$SESSION" -F UNIVERSE_OS_WRITER_PANE '#{pane_id}')
       [[ "$P" =~ ^%[0-9]+$ ]] || { echo "$SESSION could not be made, or tmux did not answer (it may already exist: status shows it); not started" >&2; exit 1; }
       # Recorded by the same tmux command that made the session, so there is no window for an unrecorded writer;
       # the record is read back, and a writer started without it is reported, never called removed.
-      [ "$(Tb show-environment -t "=$SESSION" IMPOSSIBLE_OS_WRITER_PANE 2>/dev/null)" = "IMPOSSIBLE_OS_WRITER_PANE=$P" ] \
+      [ "$(Tb show-environment -t "=$SESSION" UNIVERSE_OS_WRITER_PANE 2>/dev/null)" = "UNIVERSE_OS_WRITER_PANE=$P" ] \
         || { echo "$SESSION started but its writer pane is not recorded: stop it (stop) and start it again" >&2; exit 1; }
     fi
     T attach -t "=$SESSION" ;;

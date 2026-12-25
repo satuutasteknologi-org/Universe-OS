@@ -314,7 +314,7 @@ def _judge_missing(judge: str, root=None, deadline: float | None = None) -> None
         pass                       # fail-direction: an unwritten stamp sends the note again, which loses nothing
 
 
-TELL_ARGV = ["helio", "tell", "impossible/main"]   # `helio tell <to> <subject> < body`: a heads-up
+TELL_ARGV = ["helio", "tell", "universe/main"]   # `helio tell <to> <subject> < body`: a heads-up
 
 
 def _tell_operator(line: str, timeout: float = 20) -> bool:
@@ -665,7 +665,7 @@ def ask(use: str, question: str, evidence: list, schema: dict, root=None, timeou
         return None
     key, order = route(use)
     request = {"use": use, "question": question, "evidence": evidence, "schema": schema,
-               "repository": "impossible-os", "key": key}
+               "repository": "universe-os", "key": key}
     if model:
         request["model"] = model
     sent = set()                          # the pairs an approved-shape request offered the judge

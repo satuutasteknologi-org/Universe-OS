@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# run-vbox.sh -- Launch Impossible OS in VirtualBox (Linux/WSL)
+# run-vbox.sh -- Launch Universe OS in VirtualBox (Linux/WSL)
 #
 # Prerequisites:
 #   1. Install VirtualBox: https://www.virtualbox.org/
@@ -30,7 +30,7 @@ boot_conf_lock_if_under_build "$REPO_ROOT" 9 "$DISK_VDI" || exit 1
 OVMF_CODE="$BUILD/OVMF_CODE_4M.fd"
 OVMF_VARS="$BUILD/OVMF_VARS_4M.fd"
 
-VM_NAME="ImpossibleOS"
+VM_NAME="UniverseOS"
 LOG_OFFSET=68157440  # Must match Makefile LOG_OFFSET
 
 # ---- Colors ----
@@ -170,7 +170,7 @@ done
 
 # ---- Launch ----
 echo ""
-echo -e "${GREEN}Launching Impossible OS in VirtualBox...${NC}"
+echo -e "${GREEN}Launching Universe OS in VirtualBox...${NC}"
 echo -e "  ${DIM}VM: $VM_NAME${NC}"
 echo -e "  ${DIM}Disk: $DISK_VDI${NC}"
 echo -e "  ${DIM}Display: VMSVGA 1280x720 (UEFI)${NC}"

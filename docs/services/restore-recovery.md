@@ -9,7 +9,7 @@ This roadmap is the OS safety net: restore points and rollback, the Restore UI (
 
 **Today.** These pieces ship, owned by other roadmaps:
 
-- **Event log on disk.** The kernel log keeps a 1,000-entry ring and `klog_disk.c` flushes it as JSON Lines to `events.jsonl`, one object per line with `ts`, `lvl`, `sub`, `cpu`, `pid`, `tid`, `msg` and `dropped`, rotating old files into LZ4 archives ([`klog_disk.c`](../../src/kernel/klog_disk.c)). The folder is `X:\Logs\` on the BlackBox partition, or `C:\Impossible\System\Logs\` without one ([`klog.h`](../../include/kernel/klog.h)). The log levels are Debug, Info, Warn, Error and Fatal (0 to 4). See [System Logging](../kernel/system-logging.md).
+- **Event log on disk.** The kernel log keeps a 1,000-entry ring and `klog_disk.c` flushes it as JSON Lines to `events.jsonl`, one object per line with `ts`, `lvl`, `sub`, `cpu`, `pid`, `tid`, `msg` and `dropped`, rotating old files into LZ4 archives ([`klog_disk.c`](../../src/kernel/klog_disk.c)). The folder is `X:\Logs\` on the BlackBox partition, or `C:\Universe\System\Logs\` without one ([`klog.h`](../../include/kernel/klog.h)). The log levels are Debug, Info, Warn, Error and Fatal (0 to 4). See [System Logging](../kernel/system-logging.md).
 - **Crash records.** A panic writes `X:\Crash\last-panic.txt` ([`panic.c`](../../src/kernel/panic.c)), and Windows Error Reporting style reports go to `X:\Crash\WER\` ([`wer.c`](../../src/kernel/wer.c)). On the next boot the splash shows "system shut down unexpectedly" with the report path ([`boot_desktop.c`](../../src/kernel/main/boot_desktop.c)). No minidump (`.dmp`) writer exists yet; see [Crash Dump Generation](../kernel/crash-dump-generation.md).
 - **Degraded-boot screen.** When boot fails in Phase 2 or 3, `boot_recovery_show()` offers Retry, Console (which today halts to the serial log) and Power off ([`boot_recovery.h`](../../include/kernel/boot_recovery.h)).
 - **Primitives for repair.** GPT recovery partition types, `gpt_sync_backup()` and `gpt_crc32()` ([`gpt.h`](../../include/kernel/fs/gpt.h)), and `uefi_reset()` with cold, warm and shutdown modes ([`uefi_runtime.h`](../../include/kernel/uefi_runtime.h)).
@@ -53,7 +53,7 @@ After a crash, reboot and read the notice on the splash, then open `X:\Crash\las
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 has System Restore on Volume Shadow Copy, the graphical Windows Recovery Environment with Startup Repair and Reset this PC, an XML event log and minidump-based error reports. Linux has journald or syslog, GRUB recovery mode, kdump and apport, and snapshots only through Btrfs, ZFS or snapper. Impossible OS already records events, panics and crash reports on a dedicated BlackBox partition; the plan adds ZIP-based restore points checked by SHA-256 before extraction, and startup repair that also verifies the kernel image's hash.
+Windows 11 has System Restore on Volume Shadow Copy, the graphical Windows Recovery Environment with Startup Repair and Reset this PC, an XML event log and minidump-based error reports. Linux has journald or syslog, GRUB recovery mode, kdump and apport, and snapshots only through Btrfs, ZFS or snapper. Universe OS already records events, panics and crash reports on a dedicated BlackBox partition; the plan adds ZIP-based restore points checked by SHA-256 before extraction, and startup repair that also verifies the kernel image's hash.
 
 ## See also
 

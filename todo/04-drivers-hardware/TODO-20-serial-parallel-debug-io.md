@@ -128,7 +128,7 @@ title: "TODO-20 -- Serial, Parallel, GPIO/SPI & Debug I/O Devices"
 
 ## OS Comparison
 
-| Priority  | Feature             | Windows            | Linux           | Impossible OS |
+| Priority  | Feature             | Windows            | Linux           | Universe OS |
 | --------- | ------------------- | ------------------ | --------------- | ------------- |
 | Parity    | COM devices         | serial.sys         | tty/serial core | TODO-20       |
 | Parity    | USB serial          | usbser.sys         | cdc_acm         | TODO-20 §4    |

@@ -62,12 +62,12 @@ title: "TODO-06 -- Extended Widget Library: Complex Controls & Dialogs"
 
 **Design:** [`controls.md#list-tree-and-grid-views`](../../docs/design/controls.md#list-tree-and-grid-views)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings ListView"`
+- [ ] Commit: `"imports: universe-sdk brings ListView"`
 
 ## 2. TreeView
 
@@ -75,12 +75,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#list-tree-and-grid-views`](../../docs/design/controls.md#list-tree-and-grid-views)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings TreeView"`
+- [ ] Commit: `"imports: universe-sdk brings TreeView"`
 
 ## 3. Toolbar
 
@@ -88,12 +88,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#button`](../../docs/design/controls.md#button), [`controls.md#menu-bar-and-menus`](../../docs/design/controls.md#menu-bar-and-menus)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Toolbar"`
+- [ ] Commit: `"imports: universe-sdk brings Toolbar"`
 
 ## 4. MenuBar
 
@@ -101,12 +101,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#menu-bar-and-menus`](../../docs/design/controls.md#menu-bar-and-menus)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings MenuBar"`
+- [ ] Commit: `"imports: universe-sdk brings MenuBar"`
 
 ## 5. StatusBar
 
@@ -114,12 +114,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control), [`controls.md#cards-and-settings-rows`](../../docs/design/controls.md#cards-and-settings-rows)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings StatusBar"`
+- [ ] Commit: `"imports: universe-sdk brings StatusBar"`
 
 ## 6. GroupBox + Separator
 
@@ -127,12 +127,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control), [`controls.md#cards-and-settings-rows`](../../docs/design/controls.md#cards-and-settings-rows)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings GroupBox + Separator"`
+- [ ] Commit: `"imports: universe-sdk brings GroupBox + Separator"`
 
 ## 7. Tooltip Integration
 
@@ -140,16 +140,16 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#tooltip`](../../docs/design/controls.md#tooltip)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 What is this OS's own work stays here:
 
 - [ ] Apply to WM buttons: in `wm.c` window creation: `tooltip_register(close_btn_id, "Close")`, `"Minimize"`, `"Maximize"`
 - [ ] `void tooltip_init(void)` called from `desktop_init()`; `void tooltip_shutdown(void)` (no-op for now)
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Tooltip Integration"`
+- [ ] Commit: `"imports: universe-sdk brings Tooltip Integration"`
 
 ## 8. Dialog System
 
@@ -157,15 +157,15 @@ What is this OS's own work stays here:
 
 **Design:** [`controls.md#dialog`](../../docs/design/controls.md#dialog)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 What is this OS's own work stays here:
 
 - [ ] `#define SYS_MSGBOX` at the next free number in `include/kernel/sched/syscall.h`; `sys_msgbox()` handler in `syscall.c` dispatches to `MessageBox()` on desktop thread (post to desktop event queue)
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Dialog System"`
+- [ ] Commit: `"imports: universe-sdk brings Dialog System"`
 
 ---
 
@@ -177,19 +177,19 @@ What is this OS's own work stays here:
 
 **Design:** [`controls.md#info-bar`](../../docs/design/controls.md#info-bar), [`controls.md#status-colours`](../../docs/design/controls.md#status-colours)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Info Bar Control"`
+- [ ] Commit: `"imports: universe-sdk brings Info Bar Control"`
 
 **Test checkpoint:** the controls gallery shows all four severities in light and dark with correct glyphs and fills; a long message wraps and grows the bar; close removes it and the owner receives the notification. Test on: QEMU TCG, VirtualBox.
 
 ## OS Comparison
 
 
-| ⭐  | Feature                                          | 🪟 Win11                                                        | 🐧 Linux                                                       | 🚀 Impossible OS                                                           |
+| ⭐  | Feature                                          | 🪟 Win11                                                        | 🐧 Linux                                                       | 🚀 Universe OS                                                           |
 | --- | ------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | 💎  | ListView                                         | ✅ WinUI3 `ListView`/`GridView`; Win32 `LVM_SORTITEMS`; virtual | ✅ GTK `GtkTreeView`/`GtkIconView`; Qt `QListView`; virtual    | ⬜ §1 -- DFS-rebuilt visible list; shell-sort; `pmm_alloc_contiguous`      |
 | 💎  | TreeView                                         | ✅ WinUI3 `TreeView`; Win32 `WC_TREEVIEW`; `TVN_ITEMEXPANDING`  | ✅ GTK `GtkTreeView` with `GtkTreeStore`; Qt                   | ⬜ §2 -- 512-node `pmm_alloc_contiguous` slab; DFS visible-list            |
@@ -203,7 +203,7 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 | 💎  | File Open/Save dialog                            | ✅ `GetOpenFileNameW`; IFileOpenDialog Shell API; breadcrumb    | ✅ GTK `GtkFileChooserDialog`; Qt `QFileDialog`; bookmarks     | ⬜ §8 -- TreeView left + ListView right                                    |
 | ⭐  | `SYS_MSGBOX`                                     | ✅ User-mode `MessageBoxW` via `user32.dll`; `msg`              | ❌ No kernel-level MessageBox syscall; all                     | ⬜ §8 -- `⭐` kernel-dispatched MessageBox via syscall                     |
 
-> **After §1–§8:** Impossible OS has a production-quality widget library and dialog system entirely in kernel-native code. The `⭐` differentiators are: (1) `dialog_color()` rasterizes the hue wheel at init time -- no external color picker library needed; (2) `SYS_MSGBOX` (next free number) lets any user-mode program pop a MessageBox with a single syscall -- a pattern Linux has no equivalent for (GTK/Qt are userspace-only).
+> **After §1–§8:** Universe OS has a production-quality widget library and dialog system entirely in kernel-native code. The `⭐` differentiators are: (1) `dialog_color()` rasterizes the hue wheel at init time -- no external color picker library needed; (2) `SYS_MSGBOX` (next free number) lets any user-mode program pop a MessageBox with a single syscall -- a pattern Linux has no equivalent for (GTK/Qt are userspace-only).
 
 ## Verification
 

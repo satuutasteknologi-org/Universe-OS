@@ -22,7 +22,7 @@ if [ "${HEAVY_NO_BOSUN:-}" != "1" ] && command -v bosun >/dev/null 2>&1; then
   # Under the push lock, time in the queue does not count toward the push's limit (scripts/push_lock.py): this mark
   # holds text while the job waits for its slot and is emptied as the job starts. Other pushes wait for that lock, so
   # the wait is 900 s here whatever the machine's own setting is.
-  if [ -d "${IMPOSSIBLE_OS_PUSH_WAIT_DIR:-}" ] && MARK="$(mktemp "$IMPOSSIBLE_OS_PUSH_WAIT_DIR/queued.XXXXXX")"; then
+  if [ -d "${UNIVERSE_OS_PUSH_WAIT_DIR:-}" ] && MARK="$(mktemp "$UNIVERSE_OS_PUSH_WAIT_DIR/queued.XXXXXX")"; then
     echo queued > "$MARK"
     bosun run --max-wait 900 -- bash -c ': > "$0"; exec "$@"' "$MARK" "$@"
     RC=$?

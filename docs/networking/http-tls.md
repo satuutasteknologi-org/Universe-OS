@@ -3,7 +3,7 @@
 
 ## What is it?
 
-This roadmap builds the web client layer: a URL parser, HTTP GET and POST, `wget` and `curl` commands, TLS through Mbed TLS, a store of trusted root certificates, HTTPS, and a pool of reusable connections. It is the foundation for the web browser, the email client, update downloads and anything else that talks to a server on the internet. Only the URL parser runs in Impossible OS today. The Mbed TLS source is already in the tree but is not compiled, and HTTP needs the TCP connections and sockets that earlier roadmaps have not built yet. The URL parser is in the kernel; the other seven sections are unstarted.
+This roadmap builds the web client layer: a URL parser, HTTP GET and POST, `wget` and `curl` commands, TLS through Mbed TLS, a store of trusted root certificates, HTTPS, and a pool of reusable connections. It is the foundation for the web browser, the email client, update downloads and anything else that talks to a server on the internet. Only the URL parser runs in Universe OS today. The Mbed TLS source is already in the tree but is not compiled, and HTTP needs the TCP connections and sockets that earlier roadmaps have not built yet. The URL parser is in the kernel; the other seven sections are unstarted.
 
 ## How does it work?
 
@@ -26,7 +26,7 @@ There is no HTTP code, no certificate store and no `wget` or `curl`.
 Then the secure half:
 
 5. The Mbed TLS kernel port: memory through `kmalloc`, randomness through the kernel generator, and a transport that sends over the kernel socket layer.
-6. A certificate store loaded from `C:\Impossible\System\Certs\ca-bundle.crt`, planned as the Mozilla root bundle of about 130 authorities. That bundle is MPL-2.0 data, so adding it needs its own provenance and credits entries.
+6. A certificate store loaded from `C:\Universe\System\Certs\ca-bundle.crt`, planned as the Mozilla root bundle of about 130 authorities. That bundle is MPL-2.0 data, so adding it needs its own provenance and credits entries.
 7. `https_get()` and `https_post()` with TLS 1.2 and 1.3 and full certificate chain and host name checks.
 8. A keep-alive pool of up to eight connections per host, reused across requests and closed after 30 idle seconds.
 
@@ -53,7 +53,7 @@ flowchart LR
 | `http_get(url, buf, max)`, `http_post(url, ct, body, blen, buf, max)` | Plain HTTP requests |
 | `https_get()`, `https_post()` | The same over TLS |
 | `wget`, `curl` | Command-line downloads |
-| `C:\Impossible\System\Certs\ca-bundle.crt` | Trusted root certificates |
+| `C:\Universe\System\Certs\ca-bundle.crt` | Trusted root certificates |
 
 These are kernel functions first. User programs will reach HTTP through the socket system calls from [DNS Resolver and Sockets](dns-sockets.md), not through new system calls.
 
@@ -85,7 +85,7 @@ For the rest, the closest check today is confirming the library is vendored: the
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 ships WinHTTP and WinINet, TLS in `schannel.dll`, the Windows Certificate Store and, since Windows 10, `curl.exe`. Linux distributions use libcurl and wget over OpenSSL or GnuTLS, with root certificates under `/etc/ssl/certs` and optional in-kernel TLS offload. Impossible OS plans a kernel-resident HTTP and TLS client on a mature vendored TLS library, so the browser, mail client and updater share one audited TLS path rather than each bringing its own.
+Windows 11 ships WinHTTP and WinINet, TLS in `schannel.dll`, the Windows Certificate Store and, since Windows 10, `curl.exe`. Linux distributions use libcurl and wget over OpenSSL or GnuTLS, with root certificates under `/etc/ssl/certs` and optional in-kernel TLS offload. Universe OS plans a kernel-resident HTTP and TLS client on a mature vendored TLS library, so the browser, mail client and updater share one audited TLS path rather than each bringing its own.
 
 ## See also
 

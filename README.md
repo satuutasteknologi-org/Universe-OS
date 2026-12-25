@@ -2,11 +2,11 @@
 
 <br>
 
-<a href="https://impossibleos.co/">
+<a href="https://satuutasteknologi-org.github.io/universe-os/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="resources/brand/wordmark-dark-bg.png">
     <source media="(prefers-color-scheme: light)" srcset="resources/brand/wordmark-light-bg.png">
-    <img alt="Impossible OS" src="resources/brand/wordmark-light-bg.png" width="420">
+    <img alt="Universe OS" src="resources/brand/wordmark-light-bg.png" width="420">
   </picture>
 </a>
 
@@ -15,11 +15,11 @@
 
 <p><strong>A 64-bit operating system built from scratch for modern x86-64 hardware.</strong><br>UEFI boot, an SMP kernel, a frosted-glass compositing desktop, and a native Win32 API. No Linux kernel, no borrowed foundations.</p>
 
-[![Build](https://github.com/rizonesoft/impossible-os/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rizonesoft/impossible-os/actions/workflows/build.yml)
-[![Release](https://github.com/rizonesoft/impossible-os/actions/workflows/release.yml/badge.svg)](https://github.com/rizonesoft/impossible-os/actions/workflows/release.yml)
-[![Pages](https://github.com/rizonesoft/impossible-os/actions/workflows/pages.yml/badge.svg)](https://impossibleos.co/docs/)
-[![Latest release](https://img.shields.io/github/v/release/rizonesoft/impossible-os?include_prereleases&sort=date&label=release)](https://github.com/rizonesoft/impossible-os/releases)
-[![Last commit](https://img.shields.io/github/last-commit/rizonesoft/impossible-os?label=last%20commit)](https://github.com/rizonesoft/impossible-os/commits/main)
+[![Build](https://github.com/satuutasteknologi-org/universe-os/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/satuutasteknologi-org/universe-os/actions/workflows/build.yml)
+[![Release](https://github.com/satuutasteknologi-org/universe-os/actions/workflows/release.yml/badge.svg)](https://github.com/satuutasteknologi-org/universe-os/actions/workflows/release.yml)
+[![Pages](https://github.com/satuutasteknologi-org/universe-os/actions/workflows/pages.yml/badge.svg)](https://satuutasteknologi-org.github.io/universe-os/docs/)
+[![Latest release](https://img.shields.io/github/v/release/satuutasteknologi-org/universe-os?include_prereleases&sort=date&label=release)](https://github.com/satuutasteknologi-org/universe-os/releases)
+[![Last commit](https://img.shields.io/github/last-commit/satuutasteknologi-org/universe-os?label=last%20commit)](https://github.com/satuutasteknologi-org/universe-os/commits/main)
 <br>
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
 [![x86-64](https://img.shields.io/badge/arch-x86--64-0078D4)](#architecture)
@@ -34,18 +34,18 @@
 
 <br>
 
-<img src="resources/brand/desktop-preview.png" alt="The Impossible OS desktop: a frosted-glass taskbar centred along the bottom edge, an open Start menu with pinned apps, and desktop icons for This PC and the Recycle Bin" width="860">
+<img src="resources/brand/desktop-preview.png" alt="The Universe OS desktop: a frosted-glass taskbar centred along the bottom edge, an open Start menu with pinned apps, and desktop icons for This PC and the Recycle Bin" width="860">
 
 </div>
 
-**Website:** [impossibleos.co](https://impossibleos.co/) · **Documentation:** [impossibleos.co/docs](https://impossibleos.co/docs/), generated from [`docs/`](docs/index.md) · **Design system:** [`docs/design/`](docs/design/index.md) · **Live design mockup:** [impossibleos.co/design](https://impossibleos.co/design/)
+**Website:** [satuutasteknologi-org.github.io/universe-os](https://satuutasteknologi-org.github.io/universe-os/) · **Documentation:** [satuutasteknologi-org.github.io/universe-os/docs](https://satuutasteknologi-org.github.io/universe-os/docs/), generated from [`docs/`](docs/index.md) · **Design system:** [`docs/design/`](docs/design/index.md) · **Live design mockup:** [satuutasteknologi-org.github.io/universe-os/design](https://satuutasteknologi-org.github.io/universe-os/design/)
 
 > [!NOTE]
 > **Status: pre-alpha, targeting a first public release on <!-- project:release_date_long -->August 8, 2028<!-- /project -->.** It boots on real hardware and runs a desktop, but it is not ready for daily use. The roadmap spans <!-- project:stat_todo_files -->245<!-- /project --> planning files across <!-- project:stat_todo_domains -->18<!-- /project --> domains, and <!-- project:stat_test_suites -->4,634<!-- /project --> kernel test suites (<!-- project:stat_test_assertions -->28,399<!-- /project --> assertion sites) run after every commit.
 
 ## Contents
 
-- [Why Impossible OS](#why-impossible-os)
+- [Why Universe OS](#why-universe-os)
 - [Features](#features)
 - [Quick start](#quick-start)
 - [Architecture](#architecture)
@@ -58,15 +58,15 @@
 - [Acknowledgements](#acknowledgements)
 - [License](#license)
 
-## Why Impossible OS
+## Why Universe OS
 
 *"It always seems impossible until it's done."* Nelson Mandela
 
 **The goal: one operating system that is better than Windows and Linux combined, and measured to prove it.** The [manifesto](docs/manifesto.md) says what that means.
 
-They said building a fully functional, feature-rich operating system from scratch was impossible, so we named it after the challenge. Everything is written from the ground up: a custom UEFI bootloader, a 64-bit SMP kernel, a compositing desktop, and everything in between.
+Everything is written from the ground up: a custom UEFI bootloader, a 64-bit SMP kernel, a compositing desktop, and everything in between. **Universe OS is a fork of [Impossible OS](https://github.com/rizonesoft/impossible-os) by Rizonesoft** (GPL-3.0-only); the Rust no_std network stack rewrite and the rebrand to Universe OS are ours, and the full history before the fork is preserved in the git log.
 
-- **Windows 11 where it matters.** Win32 is the native API, paths look like `C:\Impossible\System32\`, and the desktop follows Windows 11 closely, with a slightly frostier glass.
+- **Windows 11 where it matters.** Win32 is the native API, paths look like `C:\Universe\System32\`, and the desktop follows Windows 11 closely, with a slightly frostier glass.
 - **Linux where it widens reach.** Linux binaries are planned through a compatibility layer, not a renamed POSIX API.
 - **Bare metal first.** Virtual machines are for fast iteration. A feature is done when it works on real hardware.
 - **SMP from day one.** Per-CPU data, real locking and atomics everywhere, with no big kernel lock to remove later.
@@ -95,8 +95,8 @@ Legend: ✅ shipped · 🚧 in progress · 📋 planned
 ## Quick start
 
 ```bash
-git clone https://github.com/rizonesoft/impossible-os.git
-cd impossible-os
+git clone https://github.com/satuutasteknologi-org/universe-os.git
+cd universe-os
 bash scripts/setup.sh          # install the toolchain and emulators
 bash scripts/build.sh run      # build, then boot in QEMU
 ```
@@ -130,10 +130,10 @@ Always build through `scripts/build.sh`, never raw `make`. A good build ends wit
 
 ### Try the demo
 
-Download the newest archive from the [Releases](https://github.com/rizonesoft/impossible-os/releases) page and follow the [QEMU guide](docs/getting-started/qemu.md). The archive holds a raw GPT `system-disk.img` for QEMU or a USB stick, and a `system-disk.vdi` for [VirtualBox](docs/getting-started/virtualbox.md). Use these guides rather than the copies inside the March archive, which are out of date.
+Download the newest archive from the [Releases](https://github.com/satuutasteknologi-org/universe-os/releases) page and follow the [QEMU guide](docs/getting-started/qemu.md). The archive holds a raw GPT `system-disk.img` for QEMU or a USB stick, and a `system-disk.vdi` for [VirtualBox](docs/getting-started/virtualbox.md). Use these guides rather than the copies inside the March archive, which are out of date.
 
 > [!IMPORTANT]
-> **The March 2026 demo (`v26.3.18-alpha.821`) needs 1 CPU.** Use `-smp 1` in QEMU, or 1 vCPU in virt-manager. With 2 or more CPUs and an AHCI (SATA) disk it stops at "Timer: sleeping 1 second" ([issue 6](https://github.com/rizonesoft/impossible-os/issues/6)). Demos published after it are booted with 1, 2 and 4 CPUs before they are published.
+> **The March 2026 demo (`v26.3.18-alpha.821`) needs 1 CPU.** Use `-smp 1` in QEMU, or 1 vCPU in virt-manager. With 2 or more CPUs and an AHCI (SATA) disk it stops at "Timer: sleeping 1 second" ([issue 6](https://github.com/satuutasteknologi-org/universe-os/issues/6)). Demos published after it are booted with 1, 2 and 4 CPUs before they are published.
 
 A new demo of `main` is published every Sunday, but only when every check passes and the packaged image boots. The 5 newest are kept.
 
@@ -179,7 +179,7 @@ Memory flows from the physical page allocator through the page tables to `kmallo
 | `include/` | Headers, mirroring `src/` |
 | `user/` | User-mode programs, including `cmd.exe` |
 | `resources/` | Fonts, icons, cursors, wallpapers, brand assets |
-| `docs/` | Documentation, published to [impossibleos.co/docs](https://impossibleos.co/docs/) |
+| `docs/` | Documentation, published to [satuutasteknologi-org.github.io/universe-os/docs](https://satuutasteknologi-org.github.io/universe-os/docs/) |
 | `todo/` | The roadmap: one planning file per subsystem |
 | `scripts/` | Build, test, lint and site generation |
 
@@ -191,22 +191,22 @@ Memory flows from the physical page allocator through the page tables to `kmallo
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rizonesoft/ImpossibleSDK/main/brand/wordmark-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rizonesoft/ImpossibleSDK/main/brand/wordmark-light.png">
-    <img alt="Impossible SDK" src="https://raw.githubusercontent.com/rizonesoft/ImpossibleSDK/main/brand/wordmark-light.png" width="340">
+    <img alt="Universe SDK" src="https://raw.githubusercontent.com/rizonesoft/ImpossibleSDK/main/brand/wordmark-light.png" width="340">
   </picture>
 </a>
 
-Many of the programs of Impossible OS are built beside it with [Impossible SDK](https://github.com/rizonesoft/ImpossibleSDK), a small MIT-licensed C kit. They run on Windows first, and are imported here at a pinned commit when the OS can run them. The controls of Windows 11 come from the kit; the engines, drivers and every Windows function are built here. What a program needs of the OS becomes a section of the [roadmap](todo/10-platform-services/TODO-13-program-needs.md) by itself, and a change made to an imported program goes back to its repository as a pull request.
+Many of the programs of Universe OS are built beside it with [Universe SDK](https://github.com/rizonesoft/ImpossibleSDK), a small MIT-licensed C kit. They run on Windows first, and are imported here at a pinned commit when the OS can run them. The controls of Windows 11 come from the kit; the engines, drivers and every Windows function are built here. What a program needs of the OS becomes a section of the [roadmap](todo/10-platform-services/TODO-13-program-needs.md) by itself, and a change made to an imported program goes back to its repository as a pull request.
 
 | Repository | What it is |
 | --- | --- |
-| [Impossible SDK](https://github.com/rizonesoft/ImpossibleSDK) | The kit: the list of Windows functions, Impossible UI, shared parts, with its guide at [sdk.impossibleos.co](https://sdk.impossibleos.co/) |
-| [Impossible Brand](https://github.com/rizonesoft/ImpossibleBrand) | The logo, the banners, the colours and the drawing rules, to see at [brand.impossibleos.co](https://brand.impossibleos.co/) |
-| [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons) | The colour icons, drawn for every size from 16 to 256 pixels, to see at [icons.impossibleos.co](https://icons.impossibleos.co/) |
-| [Impossible Cursors](https://github.com/rizonesoft/ImpossibleCursors) | Pointers for Windows, Mac and Linux, sharp at every size, to see at [cursors.impossibleos.co](https://cursors.impossibleos.co/) |
-| [Impossible Wallpapers](https://github.com/rizonesoft/ImpossibleWallpapers) | Desktop backgrounds in pairs, for the day and for the night, to see at [wallpapers.impossibleos.co](https://wallpapers.impossibleos.co/) |
-| [Impossible Sounds](https://github.com/rizonesoft/ImpossibleSounds) | Three sets of system sounds, to hear and to download at [sounds.impossibleos.co](https://sounds.impossibleos.co/) |
-| [Impossible Fonts](https://github.com/rizonesoft/ImpossibleFonts) | The system fonts, with the widths that documents expect, to see at [fonts.impossibleos.co](https://fonts.impossibleos.co/) |
-| [Impossible Iodine](https://github.com/rizonesoft/Iodine) | Every interface symbol of Impossible OS, to search and to export at [iodine.impossibleos.co](https://iodine.impossibleos.co/) |
+| [Universe SDK](https://github.com/rizonesoft/ImpossibleSDK) | The kit: the list of Windows functions, Universe UI, shared parts, with its guide at [satuutasteknologi-org.github.io/universe-os/sdk/](https://satuutasteknologi-org.github.io/universe-os/sdk/) |
+| [Impossible Brand](https://github.com/rizonesoft/ImpossibleBrand) | The logo, the banners, the colours and the drawing rules, to see at [satuutasteknologi-org.github.io/universe-os/brand/](https://satuutasteknologi-org.github.io/universe-os/brand/) |
+| [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons) | The colour icons, drawn for every size from 16 to 256 pixels, to see at [satuutasteknologi-org.github.io/universe-os/icons/](https://satuutasteknologi-org.github.io/universe-os/icons/) |
+| [Impossible Cursors](https://github.com/rizonesoft/ImpossibleCursors) | Pointers for Windows, Mac and Linux, sharp at every size, to see at [satuutasteknologi-org.github.io/universe-os/cursors/](https://satuutasteknologi-org.github.io/universe-os/cursors/) |
+| [Impossible Wallpapers](https://github.com/rizonesoft/ImpossibleWallpapers) | Desktop backgrounds in pairs, for the day and for the night, to see at [satuutasteknologi-org.github.io/universe-os/wallpapers/](https://satuutasteknologi-org.github.io/universe-os/wallpapers/) |
+| [Impossible Sounds](https://github.com/rizonesoft/ImpossibleSounds) | Three sets of system sounds, to hear and to download at [satuutasteknologi-org.github.io/universe-os/sounds/](https://satuutasteknologi-org.github.io/universe-os/sounds/) |
+| [Impossible Fonts](https://github.com/rizonesoft/ImpossibleFonts) | The system fonts, with the widths that documents expect, to see at [satuutasteknologi-org.github.io/universe-os/fonts/](https://satuutasteknologi-org.github.io/universe-os/fonts/) |
+| [Impossible Iodine](https://github.com/rizonesoft/Iodine) | Every interface symbol of Universe OS, to search and to export at [satuutasteknologi-org.github.io/universe-os/iodine/](https://satuutasteknologi-org.github.io/universe-os/iodine/) |
 | [Command](https://github.com/rizonesoft/Command) | Command line tools |
 | [Heliograph](https://github.com/rizonesoft/Heliograph) | Messages between the sessions that build all of this |
 
@@ -226,7 +226,7 @@ Install the local git hooks (lint on commit, line counts and README sync after c
 
 ## Documentation
 
-The documentation site at [impossibleos.co/docs](https://impossibleos.co/docs/) is generated from the Markdown in [`docs/`](docs/index.md) by [`scripts/site/build.py`](scripts/site/build.py) on every push. The same generator keeps the website and this README honest: project facts come from [`project.json`](project.json), and a drift check fails the commit on a dead link, a stale fact or an undocumented new roadmap file. <!-- project:stat_docs_covered -->245<!-- /project --> of the roadmap files are documented so far; the [coverage page](https://impossibleos.co/docs/coverage.html) tracks the rest.
+The documentation site at [satuutasteknologi-org.github.io/universe-os/docs](https://satuutasteknologi-org.github.io/universe-os/docs/) is generated from the Markdown in [`docs/`](docs/index.md) by [`scripts/site/build.py`](scripts/site/build.py) on every push. The same generator keeps the website and this README honest: project facts come from [`project.json`](project.json), and a drift check fails the commit on a dead link, a stale fact or an undocumented new roadmap file. <!-- project:stat_docs_covered -->245<!-- /project --> of the roadmap files are documented so far; the [coverage page](https://satuutasteknologi-org.github.io/universe-os/docs/coverage.html) tracks the rest.
 
 ## Roadmap
 
@@ -275,12 +275,12 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately 
 
 ## Acknowledgements
 
-Impossible OS stands on excellent open source work, including [ACPICA](https://github.com/acpica/acpica), [Mbed TLS](https://github.com/Mbed-TLS/mbedtls), [LZ4](https://github.com/lz4/lz4), [miniz](https://github.com/richgel999/miniz), [cJSON](https://github.com/DaveGamble/cJSON), [Monocypher](https://monocypher.org), [stb](https://github.com/nothings/stb), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [Inter](https://rsms.me/inter/), [Selawik](https://github.com/microsoft/Selawik), [OVMF/EDK2](https://github.com/tianocore/edk2) and the [OSDev Wiki](https://wiki.osdev.org/). The full list with licenses is in [CREDITS.md](CREDITS.md).
+Universe OS stands on excellent open source work, including [ACPICA](https://github.com/acpica/acpica), [Mbed TLS](https://github.com/Mbed-TLS/mbedtls), [LZ4](https://github.com/lz4/lz4), [miniz](https://github.com/richgel999/miniz), [cJSON](https://github.com/DaveGamble/cJSON), [Monocypher](https://monocypher.org), [stb](https://github.com/nothings/stb), [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), [Inter](https://rsms.me/inter/), [Selawik](https://github.com/microsoft/Selawik), [OVMF/EDK2](https://github.com/tianocore/edk2) and the [OSDev Wiki](https://wiki.osdev.org/). The full list with licenses is in [CREDITS.md](CREDITS.md).
 
 ## License
 
-Impossible OS is licensed under **GPL-3.0-only**. See [LICENSE](LICENSE).
+Universe OS is licensed under **GPL-3.0-only**. See [LICENSE](LICENSE).
 
 <div align="center">
-<sub>Made in the open by <a href="https://rizonetech.com">Rizonetech (Pty) Ltd</a> · <a href="https://impossibleos.co/">impossibleos.co</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=YKAQFQPPNJEZQ">Donate</a> · <a href="https://github.com/sponsors/rizonesoft">Sponsor</a></sub>
+<sub>Made in the open by <a href="https://rizonetech.com">Rizonetech (Pty) Ltd</a> · <a href="https://satuutasteknologi-org.github.io/universe-os/">satuutasteknologi-org.github.io/universe-os</a> · <a href="https://www.paypal.com/donate/?hosted_button_id=YKAQFQPPNJEZQ">Donate</a> · <a href="https://github.com/sponsors/rizonesoft">Sponsor</a></sub>
 </div>

@@ -296,17 +296,17 @@ static void build_fallback_cursors(void)
 /* ---- Cursor shape → Adwaita filename mapping ---- */
 
 static const char *cursor_filenames[CURSOR_COUNT] = {
-    [CURSOR_ARROW]       = "C:\\Impossible\\System\\Cursors\\default",
-    [CURSOR_HAND]        = "C:\\Impossible\\System\\Cursors\\pointer",
-    [CURSOR_TEXT]        = "C:\\Impossible\\System\\Cursors\\text",
-    [CURSOR_MOVE]        = "C:\\Impossible\\System\\Cursors\\fleur",
-    [CURSOR_RESIZE_NS]   = "C:\\Impossible\\System\\Cursors\\sb_v_double_arrow",
-    [CURSOR_RESIZE_EW]   = "C:\\Impossible\\System\\Cursors\\sb_h_double_arrow",
-    [CURSOR_RESIZE_NWSE] = "C:\\Impossible\\System\\Cursors\\bd_double_arrow",
-    [CURSOR_RESIZE_NESW] = "C:\\Impossible\\System\\Cursors\\fd_double_arrow",
-    [CURSOR_WAIT]        = "C:\\Impossible\\System\\Cursors\\progress",
-    [CURSOR_CROSSHAIR]   = "C:\\Impossible\\System\\Cursors\\crosshair",
-    [CURSOR_FORBIDDEN]   = "C:\\Impossible\\System\\Cursors\\not-allowed",
+    [CURSOR_ARROW]       = "C:\\Universe\\System\\Cursors\\default",
+    [CURSOR_HAND]        = "C:\\Universe\\System\\Cursors\\pointer",
+    [CURSOR_TEXT]        = "C:\\Universe\\System\\Cursors\\text",
+    [CURSOR_MOVE]        = "C:\\Universe\\System\\Cursors\\fleur",
+    [CURSOR_RESIZE_NS]   = "C:\\Universe\\System\\Cursors\\sb_v_double_arrow",
+    [CURSOR_RESIZE_EW]   = "C:\\Universe\\System\\Cursors\\sb_h_double_arrow",
+    [CURSOR_RESIZE_NWSE] = "C:\\Universe\\System\\Cursors\\bd_double_arrow",
+    [CURSOR_RESIZE_NESW] = "C:\\Universe\\System\\Cursors\\fd_double_arrow",
+    [CURSOR_WAIT]        = "C:\\Universe\\System\\Cursors\\progress",
+    [CURSOR_CROSSHAIR]   = "C:\\Universe\\System\\Cursors\\crosshair",
+    [CURSOR_FORBIDDEN]   = "C:\\Universe\\System\\Cursors\\not-allowed",
 };
 
 /* ---- Cursor state ---- */

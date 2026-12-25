@@ -5,7 +5,7 @@
 #   1. First acquirer wins; second gets acquired=False.
 #   2. Lock auto-releases when first context manager exits.
 #   3. emit_deferred() prints valid JSON with continue=True.
-#   4. Override via IMPOSSIBLE_OS_POSTCOMMIT_LOCK env honored.
+#   4. Override via UNIVERSE_OS_POSTCOMMIT_LOCK env honored.
 #
 # Run: python3 .claude/hooks/test_postcommit_lock.py
 import importlib
@@ -24,7 +24,7 @@ sys.path.insert(0, str(_HOOK_DIR))
 def _fresh_module(lock_path: str):
     """Re-import _postcommit_lock with the given _LOCK_PATH override
     so each subtest starts from a clean module-state baseline."""
-    os.environ["IMPOSSIBLE_OS_POSTCOMMIT_LOCK"] = lock_path
+    os.environ["UNIVERSE_OS_POSTCOMMIT_LOCK"] = lock_path
     if "_postcommit_lock" in sys.modules:
         del sys.modules["_postcommit_lock"]
     return importlib.import_module("_postcommit_lock")

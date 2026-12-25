@@ -28,17 +28,17 @@ typedef signed long         int64_t;
 
 /* size_t / ssize_t / uintptr_t: host <stddef.h> / <sys/types.h> may have
  * already defined these. Use per-type probe macros. */
-#if !defined(_SIZE_T_IMPOSSIBLE_OS_) && !defined(__size_t_defined) && !defined(_SIZE_T) && !defined(_SIZE_T_DEFINED)
+#if !defined(_SIZE_T_UNIVERSE_OS_) && !defined(__size_t_defined) && !defined(_SIZE_T) && !defined(_SIZE_T_DEFINED)
 typedef uint64_t            size_t;
-#define _SIZE_T_IMPOSSIBLE_OS_
+#define _SIZE_T_UNIVERSE_OS_
 #endif
-#if !defined(_SSIZE_T_IMPOSSIBLE_OS_) && !defined(__ssize_t_defined) && !defined(_SSIZE_T_DEFINED)
+#if !defined(_SSIZE_T_UNIVERSE_OS_) && !defined(__ssize_t_defined) && !defined(_SSIZE_T_DEFINED)
 typedef int64_t             ssize_t;
-#define _SSIZE_T_IMPOSSIBLE_OS_
+#define _SSIZE_T_UNIVERSE_OS_
 #endif
-#if !defined(_UINTPTR_T_IMPOSSIBLE_OS_) && !defined(__uintptr_t_defined) && !defined(UINTPTR_MAX)
+#if !defined(_UINTPTR_T_UNIVERSE_OS_) && !defined(__uintptr_t_defined) && !defined(UINTPTR_MAX)
 typedef uint64_t            uintptr_t;
-#define _UINTPTR_T_IMPOSSIBLE_OS_
+#define _UINTPTR_T_UNIVERSE_OS_
 #endif
 
 #ifndef NULL

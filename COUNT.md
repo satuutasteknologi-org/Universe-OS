@@ -1,4 +1,4 @@
-# 📊 Impossible OS — Line Count
+# 📊 Universe OS — Line Count
 
 > *Because nothing says "production-ready operating system" quite like obsessively counting
 > your own lines of code after every single commit. We could be fixing bugs, implementing
@@ -75,7 +75,7 @@
 > Entire university courses teach that operating systems are a multi-decade, multi-hundred-
 > person endeavor. One developer apparently missed that lecture.*
 
-|                       |         Linux |     Windows |         Impossible OS |
+|                       |         Linux |     Windows |         Universe OS |
 | --------------------- | ------------: | ----------: | --------------------: |
 | **All lines in tree** |   ~28,000,000 | ~50,000,000 |             1,724,351 |
 | **Developers**        | ~1,000 active | ~5,000 peak |                     1 |
@@ -84,7 +84,7 @@
 > At industry rates (10,000 LOC/developer/year -- COCOMO II), the 998,661 lines
 > written here imply **124 developers** working for **9 month(s), 23 day(s)**.
 >
-> *The "impossible" in Impossible OS was supposed to be the name, not the development method.*
+> *The "impossible" in Universe OS was supposed to be the name, not the development method.*
 
 ---
 

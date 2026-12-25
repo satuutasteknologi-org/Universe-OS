@@ -1039,13 +1039,13 @@ boot_result_t boot_async_group_ex(const char *group_name,
 
 /* ---- UEFI NVRAM POST code persistence ----------------------------------- */
 
-/* Impossible OS POST GUID: {494D504F-5354-4F53-504F-535447554944} */
+/* Universe OS POST GUID: {494D504F-5354-4F53-504F-535447554944} */
 static const struct boot_uefi_guid s_post_guid = {
     0x494D504F, 0x5354, 0x4F53,
     { 0x50, 0x4F, 0x53, 0x54, 0x47, 0x55, 0x49, 0x44 }
 };
 
-/* UCS-2 variable name: "ImpossiblePOST" */
+/* UCS-2 variable name: "UniversePOST" */
 static const uint16_t s_post_name[] = {
     'I','m','p','o','s','s','i','b','l','e','P','O','S','T', 0
 };
@@ -1116,7 +1116,7 @@ void boot_post_nvram_write16(uint16_t code)
     uint64_t status = uefi_set_variable(&s_post_guid, s_post_name,
                                         POST_ATTRS, sizeof(code), &code);
 
-    /* A silently-dropped write leaves the OLD ImpossiblePOST in NVRAM, which
+    /* A silently-dropped write leaves the OLD UniversePOST in NVRAM, which
      * the next boot reads as authoritative -- so a failed success-mark can
      * masquerade as a prior failure (or vice versa). Surface it on serial.
      * Skip the panic POST-FAILED mark: serial_write() takes g_serial_lock and

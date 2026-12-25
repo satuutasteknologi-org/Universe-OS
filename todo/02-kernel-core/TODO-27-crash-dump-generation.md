@@ -11,7 +11,7 @@ title: "TODO-27 -- Crash Dump Generation"
 > **Goal:** Replace the current text-only `crashdump.log` with a complete binary crash-dump system: Windows-style STOP codes (`KeBugCheckEx`), FPU/XMM/XSAVE state capture, a kernel module registry, WinDbg-compatible MDMP binary format (Minidump / Kernel / Full variants), a raw-partition dump sink that bypasses the VFS (so a filesystem panic can still produce a dump), and a post-boot `dmpanalyze.exe` crash analyzer. When complete, any crash on real hardware produces a `.dmp` file that a developer can open directly in WinDbg or analyze with the built-in tool.
 
 > [!IMPORTANT]
-> **Current state (code-truth; `panic.c` is ~975 lines today):** **Implemented:** `KeBugCheckEx()` at `src/kernel/panic.c:120`, STOP taxonomy in `include/kernel/bugcheck.h`, `panic_capture_fpu_state()` at `panic.c:275` and `panic_build_context()` at `panic.c:328` (Win64 `CONTEXT`), module registry wiring with `exec_iterate_modules()` / `exec_iterate_modules_lockless()` in `src/kernel/exec.c`, MDMP structs and stream IDs in `include/kernel/crashdump.h`, unit coverage in `src/kernel/test/test_crashdump.c` (`TEST_CAT_BOOT`). **Still on VFS text path:** `panic_screen()` writes `C:\Impossible\System\crashdump.log` when no raw sink exists. **Still open:** `crashdump_write_minidump()` (§5), kernel/full writers + LZ4 (§6), `dump_sink_*` / `DUMP_PARTITION_HEADER` (§7), `dump_recovery_check()` + UI (§8), `dmpanalyze.exe` (§9), and §10 policy or interop documentation. **Doc note:** the older "greenfield" list is stale; STOP codes, FPU capture, module enumeration helpers, and MDMP type layout are in tree; writers, sink, recovery, analyzer, and §10 doc are not.
+> **Current state (code-truth; `panic.c` is ~975 lines today):** **Implemented:** `KeBugCheckEx()` at `src/kernel/panic.c:120`, STOP taxonomy in `include/kernel/bugcheck.h`, `panic_capture_fpu_state()` at `panic.c:275` and `panic_build_context()` at `panic.c:328` (Win64 `CONTEXT`), module registry wiring with `exec_iterate_modules()` / `exec_iterate_modules_lockless()` in `src/kernel/exec.c`, MDMP structs and stream IDs in `include/kernel/crashdump.h`, unit coverage in `src/kernel/test/test_crashdump.c` (`TEST_CAT_BOOT`). **Still on VFS text path:** `panic_screen()` writes `C:\Universe\System\crashdump.log` when no raw sink exists. **Still open:** `crashdump_write_minidump()` (§5), kernel/full writers + LZ4 (§6), `dump_sink_*` / `DUMP_PARTITION_HEADER` (§7), `dump_recovery_check()` + UI (§8), `dmpanalyze.exe` (§9), and §10 policy or interop documentation. **Doc note:** the older "greenfield" list is stale; STOP codes, FPU capture, module enumeration helpers, and MDMP type layout are in tree; writers, sink, recovery, analyzer, and §10 doc are not.
 
 > [!CAUTION]
 > **Memory rule:** The dump writer runs after a kernel panic: `kmalloc` may be unavailable (heap could be corrupt). All dump buffers must use `pmm_alloc_contiguous()` or statically allocated scratch pages reserved at boot. Never call `kmalloc` from the dump path.
@@ -23,7 +23,7 @@ title: "TODO-27 -- Crash Dump Generation"
 - `src/kernel/panic.c` -- current text-dump writer; extend, do not replace
 - `include/kernel/panic.h` -- `panic_screen` declaration
 - `include/kernel/bugcheck.h` -- `BUGCHECK_CODE`, `bugcheck_name()`, `KeBugCheckEx` declarations
-- `include/kernel/crashdump.h` -- `MINIDUMP_*` structs, `ImpossibleOSInfoStream`, stream type constants
+- `include/kernel/crashdump.h` -- `MINIDUMP_*` structs, `UniverseOSInfoStream`, stream type constants
 - `include/kernel/idt.h` -- `struct interrupt_frame` (15 GPRs + int_no + err_code + CPU-pushed RIP/CS/RFLAGS/RSP/SS)
 - `include/kernel/symtab.h` -- `symtab_resolve(addr, offset)`
 - `src/kernel/mm/pmm.c` -- `pmm_used_page_count()`, `pmm_for_each_used_page()` needed for Full dump page walk
@@ -79,7 +79,7 @@ title: "TODO-27 -- Crash Dump Generation"
 | ⭐  |  10   | Dump policy, WinDbg interop, confidentiality   | §4, §6, T04 §6                           |  [ ]   |
 
 > 💎 = parity work: matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work: Impossible OS is superior or first.
+> ⭐ = exclusive work: Universe OS is superior or first.
 
 ---
 
@@ -89,7 +89,7 @@ title: "TODO-27 -- Crash Dump Generation"
 
 Define Windows-compatible STOP code taxonomy and the `KeBugCheckEx` entry point that every kernel panic flows through.
 
-- [x] Define `BUGCHECK_CODE` typedef and STOP code constants in `include/kernel/bugcheck.h` -- 11 Windows-compatible codes (0x0A, 0x1E, 0x50, 0x3B, 0x77, 0x7A, 0x139, 0xEF, 0xC5, 0xD1, 0xE2) plus 4 Impossible OS exclusive codes (0xE0000001--0xE0000004)
+- [x] Define `BUGCHECK_CODE` typedef and STOP code constants in `include/kernel/bugcheck.h` -- 11 Windows-compatible codes (0x0A, 0x1E, 0x50, 0x3B, 0x77, 0x7A, 0x139, 0xEF, 0xC5, 0xD1, 0xE2) plus 4 Universe OS exclusive codes (0xE0000001--0xE0000004)
 - [x] `const char *bugcheck_name(BUGCHECK_CODE code)` -- lookup table in `panic.c`, 15 entries, returns `"UNKNOWN"` for unrecognized codes
 - [x] `KeBugCheckEx(code, p1, p2, p3, p4)` in `src/kernel/panic.c` -- stores params in `g_last_bugcheck`, builds STOP description string, routes to `panic_screen()`, `POST16(0xDE40)` on entry
 - [x] Update `KPANIC(msg)` macro to call `KeBugCheckEx(BUGCHECK_MANUALLY_INITIATED_CRASH, ...)` internally; `KPANIC_FRAME` unchanged (frame-aware)
@@ -137,7 +137,7 @@ Capture the crashing thread's FPU/XMM/YMM state and build a Windows-compatible `
 
 Wire the existing `exec_register_module()` / `exec_find_module_by_pc()` infrastructure (TODO-17 §7) into the crash dump pipeline so the ModuleList stream can enumerate all loaded binaries.
 
-- [x] In `boot_phase1()` after bugcheck_init: call `exec_register_module()` for the kernel itself -- `base_address = __kernel_start` (1 MiB), `size_of_image = __kernel_end - __kernel_start`, `entry_point = kernel_main`, `name = "kernel.exe"`, `full_path = "C:\Impossible\System32\kernel.exe"`, `format = EXEC_FMT_PE`; `__kernel_start` added to linker script
+- [x] In `boot_phase1()` after bugcheck_init: call `exec_register_module()` for the kernel itself -- `base_address = __kernel_start` (1 MiB), `size_of_image = __kernel_end - __kernel_start`, `entry_point = kernel_main`, `name = "kernel.exe"`, `full_path = "C:\Universe\System32\kernel.exe"`, `format = EXEC_FMT_PE`; `__kernel_start` added to linker script
 - [x] Verified ELF/PE/EIF loaders: PE loader calls `exec_register_module()` in `pe.c:767`; ELF path calls in `task.c:1183`; EIF tracked in TODO-20 §4 (not yet wired)
 - [x] Added `exec_iterate_modules(out, max)` (irqsave locked snapshot copy) and `exec_iterate_modules_lockless(out, max)` (NMI-safe, no lock) in `exec.c`/`exec.h` for crash dump ModuleList stream writer (§4)
 - [x] Commit: `"kernel/crashdump: wire exec module registry into crash dump pipeline"`
@@ -154,17 +154,17 @@ Define the WinDbg-compatible MDMP binary format structures for writing crash dum
 
 - [x] Define in `include/kernel/crashdump.h`: `MINIDUMP_HEADER` (32 bytes), `MDMP_SIGNATURE` (0x504D444D), `MDMP_VERSION` (0xA793), `MINIDUMP_TYPE` flags (`MiniDumpNormal`, `MiniDumpWithFullMemory`, `MiniDumpFilterMemory`, `MiniDumpWithCodeSegs` = 0x2000, `MiniDumpWithoutOptionalData`); all pack(4) matching Windows SDK `pshpack4.h`
 - [x] `MINIDUMP_DIRECTORY` (12 bytes): `StreamType`, `DataSize`, `Rva`; `MINIDUMP_LOCATION_DESCRIPTOR` (8 bytes): `DataSize`, `Rva`
-- [x] Stream type constants: `ThreadListStream` (3) through `MiscInfoStream` (15), plus `ImpossibleOSInfoStream` (0x8001, vendor range 0x8000+)
+- [x] Stream type constants: `ThreadListStream` (3) through `MiscInfoStream` (15), plus `UniverseOSInfoStream` (0x8001, vendor range 0x8000+)
 - [x] `MINIDUMP_EXCEPTION` (152 bytes) and `MINIDUMP_EXCEPTION_STREAM` (168 bytes): separate `MINIDUMP_EXCEPTION` type matching Windows layout, `ExceptionInformation[15]` for bugcheck params
 - [x] `MINIDUMP_MODULE` (108 bytes, pack(4)): `BaseOfImage`, `SizeOfImage`, `CheckSum`, `TimeDateStamp`, `ModuleNameRva` (RVA -> `MINIDUMP_STRING`), `VS_FIXEDFILEINFO` (52 bytes), `CvRecord`, `MiscRecord`, `Reserved0/1`
 - [x] `MINIDUMP_THREAD` (48 bytes): `ThreadId`, `SuspendCount`, `PriorityClass`, `Priority`, `Teb`, `Stack` (`MINIDUMP_MEMORY_DESCRIPTOR`), `ThreadContext`
 - [x] `MINIDUMP_MEMORY_DESCRIPTOR` (16 bytes): `StartOfMemoryRange`, `Memory` (`MINIDUMP_LOCATION_DESCRIPTOR`)
 - [x] `MINIDUMP_SYSTEM_INFO` (56 bytes): `ProcessorArchitecture` (AMD64=9), `ProcessorLevel/Revision`, `NumberOfProcessors/ProductType`, `MajorVersion=10`, `MinorVersion=0`, `BuildNumber`, `PlatformId` (2), `CSDVersionRva`, `SuiteMask`, `CPU_INFORMATION` union (24 bytes, X86CpuInfo + OtherCpuInfo)
-- [x] `IMPOSSIBLE_OS_INFO` (436 bytes, custom stream): `Magic` (0x10DEAD00), `KernelBuild`, `BugCheckCode`, `BugCheckParams[4]`, `BugCheckName[64]`, `PanicTimestamp`, `PhysicalMemoryKiB`, `CpuCount`, `CpuBrandString[48]`, `KernelPath[256]`
+- [x] `UNIVERSE_OS_INFO` (436 bytes, custom stream): `Magic` (0x10DEAD00), `KernelBuild`, `BugCheckCode`, `BugCheckParams[4]`, `BugCheckName[64]`, `PanicTimestamp`, `PhysicalMemoryKiB`, `CpuCount`, `CpuBrandString[48]`, `KernelPath[256]`
 - [x] 15 unit tests in `test_crashdump.c` S4: struct sizes, field offsets (MINIDUMP_HEADER, EXCEPTION_STREAM, MODULE, THREAD), all stream type constants, MINIDUMP_TYPE flag values, signature, version, POST16 code
-- [x] Commit: `"kernel/crashdump: MDMP header, directory, all stream type structs, ImpossibleOSInfo"`
+- [x] Commit: `"kernel/crashdump: MDMP header, directory, all stream type structs, UniverseOSInfo"`
 
-**Test checkpoint:** `sizeof(MINIDUMP_HEADER)` == 32 bytes. `MINIDUMP_DIRECTORY` == 12 bytes. `MINIDUMP_MODULE` == 108 bytes (pack(4)). `MDMP_SIGNATURE == 0x504D444D`. `ImpossibleOSInfoStream` type == 0x8001. Static asserts on all 12 struct sizes + 5 MINIDUMP_TYPE flags + signature/stream ID. `POST16(0xDE46)` on entry. Test on: QEMU WHPX, QEMU TCG, VirtualBox; bare metal.
+**Test checkpoint:** `sizeof(MINIDUMP_HEADER)` == 32 bytes. `MINIDUMP_DIRECTORY` == 12 bytes. `MINIDUMP_MODULE` == 108 bytes (pack(4)). `MDMP_SIGNATURE == 0x504D444D`. `UniverseOSInfoStream` type == 0x8001. Static asserts on all 12 struct sizes + 5 MINIDUMP_TYPE flags + signature/stream ID. `POST16(0xDE46)` on entry. Test on: QEMU WHPX, QEMU TCG, VirtualBox; bare metal.
 
 > [!NOTE]
 > **T23 alignment (LANDED):** `CONTEXT` now lives in `except.h` (`TODO-23-exception-dispatch-seh.md §1`) and `panic.h` includes it -- same 1232-byte layout, single source of truth. §5's writer must still assert MDMP `ThreadContext` RVAs stay binary-compatible with WinDbg against those types (item below).
@@ -186,7 +186,7 @@ Define the WinDbg-compatible MDMP binary format structures for writing crash dum
   [...]    ModuleListStream         (one entry per module)
   [...]    SystemInfoStream
   [...]    MiscInfoStream
-  [...]    ImpossibleOSInfoStream
+  [...]    UniverseOSInfoStream
   [...]    MemoryListStream descriptors
   [...]    Raw memory page data     (stack + referenced pages)
   [...]    Module name strings (UTF-16)
@@ -219,7 +219,7 @@ Define the WinDbg-compatible MDMP binary format structures for writing crash dum
 - [ ] `dump_classify_page(pa)` -> `PAGE_CLASS`:
   - `PAGE_CLASS_KERNEL`: physical page mapped in the kernel's address range (upper half, `va >= 0xFFFF800000000000`)
   - `PAGE_CLASS_USER`: mapped in user space (`va < 0x0000800000000000`)
-  - `PAGE_CLASS_HARDWARE`: MMIO / framebuffer / LAPIC ranges -- skip in kernel dump, include description in `ImpossibleOSInfoStream`
+  - `PAGE_CLASS_HARDWARE`: MMIO / framebuffer / LAPIC ranges -- skip in kernel dump, include description in `UniverseOSInfoStream`
   - `PAGE_CLASS_FREE`: not in PMM used list -- skip always
 
 - [ ] `crashdump_write_kernel_dump(frame, ctx)`:
@@ -315,11 +315,11 @@ This partition is for the kernel and full dumps of §6, which are too large for 
 - [ ] `src/apps/dmpanalyze/dmpanalyze.c` -- standalone command-line app:
   - Open `.dmp` file; validate `MINIDUMP_HEADER.Signature == MDMP_SIGNATURE`
   - Parse `MINIDUMP_DIRECTORY` to locate all streams by `StreamType`
-  - Extract `ExceptionStream`, `ModuleListStream`, `ThreadListStream`, `SystemInfoStream`, and `ImpossibleOSInfoStream`
+  - Extract `ExceptionStream`, `ModuleListStream`, `ThreadListStream`, `SystemInfoStream`, and `UniverseOSInfoStream`
 
 - [ ] `dmpanalyze.exe <path.dmp>` produces a text report to stdout:
   ```
-  === IMPOSSIBLE OS CRASH ANALYSIS ===
+  === UNIVERSE OS CRASH ANALYSIS ===
   STOP: 0x00000050 PAGE_FAULT_IN_NONPAGED_AREA
   Params: 0xDEADBEEF 0x0000000000000000 0x0000000000000001 0x0000000000000000
 
@@ -340,11 +340,11 @@ This partition is for the kernel and full dumps of §6, which are too large for 
     ...
 
   SYSTEM INFO:
-    OS: Impossible OS build 1024
+    OS: Universe OS build 1024
     CPU: Intel(R) Core(TM) i7-1165G7 x 8
     RAM: 16384 MiB
   ```
-- [ ] Stack trace: read thread stack pages from the dump's `MemoryListStream`; simulate the RBP chain walk the same way `panic.c` does; look up each frame in `ModuleListStream` + the embedded `symtab` (load `kernel.sym` if it exists on disk, or read symbol names from `ImpossibleOSInfoStream`)
+- [ ] Stack trace: read thread stack pages from the dump's `MemoryListStream`; simulate the RBP chain walk the same way `panic.c` does; look up each frame in `ModuleListStream` + the embedded `symtab` (load `kernel.sym` if it exists on disk, or read symbol names from `UniverseOSInfoStream`)
 
 - [ ] The `.dmp` file produced by the dump writer (§5) uses the standard MDMP format (`MDMP` magic, standard stream types, standard CONTEXT layout). A Windows developer can open it directly in WinDbg 10+ and run `!analyze -v`; module names and addresses from `ModuleListStream` appear in the module list; the `CONTEXT` record allows stack unwinding via PDB symbols if available
 - [ ] Note: WinDbg needs matching PDB symbols for deep analysis; for kernel-only debugging, the MDMP alone is sufficient for `!analyze -v`
@@ -368,7 +368,7 @@ Windows 11 exposes multiple crash-dump settings (small, kernel, complete, automa
 
 - [ ] Author `docs/kernel/crashdump-policy-interop.md`: map Microsoft Learn kernel dump varieties (complete, kernel, small, automatic, active) to planned `crashdump_type` in §6 and paging-file or raw-partition sizing notes
 - [ ] Same doc: WinDbg Linux KDUMP rules (WinDbg 1.2402+; ZLIB KDUMP supported; LZO or Snappy unsupported per Microsoft Learn); record primary workflow as "ship native `.dmp` for WinDbg" and optional deflate second path if Linux KDUMP interop is required
-- [ ] Same doc: map Linux `makedumpfile` dump_level filter bits to Impossible OS `PAGE_CLASS_*` in §6 for active-dump style subsets
+- [ ] Same doc: map Linux `makedumpfile` dump_level filter bits to Universe OS `PAGE_CLASS_*` in §6 for active-dump style subsets
 - [ ] Registry design stub in the doc: `HKLM\SYSTEM\CrashControl\CrashDumpEncryption` (DWORD `0` = off, future `1` = encrypt-at-rest on raw sink); gate any implementation on `→ XREF: TODO-10-kernel-security-hardening.md` review
 - [ ] When object ACL or SDDL APIs exist: `dump_set_default_sd()` contract for `X:\Crash\` (SYSTEM + Administrators read); until then §8 recovery path emits one `klog(LOG_WARN, "CrashDumps: ACL not enforced")` on first archive write
 - [ ] Mirror JSON field names into `TODO-04-system-logging.md §8` when TODO-27 §7 first sets `DUMP_PARTITION_HEADER` (`dump_encryption_state`, `dump_present_on_raw`; see T04 for the unchecked follow-up)
@@ -382,7 +382,7 @@ Windows 11 exposes multiple crash-dump settings (small, kernel, complete, automa
 
 ## OS Comparison
 
-| ⭐  | Feature                 | 🪟 Win11        | 🐧 Linux         | 🚀 Impossible OS |
+| ⭐  | Feature                 | 🪟 Win11        | 🐧 Linux         | 🚀 Universe OS |
 | --- | ----------------------- | --------------- | ---------------- | ---------------- |
 | 💎  | Text panic log          | ✅ Event log    | ✅ dmesg journal | ✅ crashdump.log |
 | 💎  | STOP bugcheck codes     | ✅ Full codes   | ❌ OOPS differs  | ✅ Done §1       |
@@ -396,7 +396,7 @@ Windows 11 exposes multiple crash-dump settings (small, kernel, complete, automa
 | 💎  | Dump archive rotate     | ✅ Minidump dir | ⚠️ distro        | ⬜ §8            |
 | 💎  | WinDbg open same file   | ✅ Yes          | ❌ ELF no        | ⬜ §5            |
 | 💎  | LZ4 compression         | ❌ Xpress       | ✅ makedumpfile  | ⬜ §6            |
-| ⭐  | ImpossibleOSInfo stream | ❌ None         | ❌ None          | ✅ Done §4       |
+| ⭐  | UniverseOSInfo stream | ❌ None         | ❌ None          | ✅ Done §4       |
 | ⭐  | dmpanalyze compare      | ❌ Portal       | ❌ None          | ⬜ §9            |
 | 💎  | Active memory dump      | ✅ Win10+       | ❌ None          | ⬜ §6            |
 | 💎  | Automatic memory dump   | ✅ Pagefile     | ❌ N/A           | ⬜ §10 doc       |
@@ -406,7 +406,7 @@ Windows 11 exposes multiple crash-dump settings (small, kernel, complete, automa
 | ⭐  | Ctrl ScrollLock crash   | ✅ Registry     | ❌ None          | ✅ Done §1       |
 | ⭐  | On device dmpanalyze    | ❌ WinDbg       | ❌ crash tool    | ⬜ §9            |
 
-After §1 through §4, Impossible OS matches Windows-style STOP codes, `CONTEXT`, module plumbing, and MDMP struct layout. §5 through §9 add writers, raw sink, recovery UI, and `dmpanalyze.exe`. §10 documents Windows dump-type parity, WinDbg versus Linux KDUMP compression limits, ACL or encryption stubs, and `makedumpfile` filter mapping before those knobs ship in code. Linux stays on ELF or KDUMP; Impossible OS keeps native `.dmp` plus `ImpossibleOSInfoStream` and on-device `/compare`.
+After §1 through §4, Universe OS matches Windows-style STOP codes, `CONTEXT`, module plumbing, and MDMP struct layout. §5 through §9 add writers, raw sink, recovery UI, and `dmpanalyze.exe`. §10 documents Windows dump-type parity, WinDbg versus Linux KDUMP compression limits, ACL or encryption stubs, and `makedumpfile` filter mapping before those knobs ship in code. Linux stays on ELF or KDUMP; Universe OS keeps native `.dmp` plus `UniverseOSInfoStream` and on-device `/compare`.
 
 ---
 
@@ -419,7 +419,7 @@ After §1 through §4, Impossible OS matches Windows-style STOP codes, `CONTEXT`
 - [x] §1 bugcheck: `bugcheck_name()` known/unknown/exclusive, `g_last_bugcheck` / POST codes (`test_crashdump.c`)
 - [x] §2 FPU/CONTEXT: `CONTEXT` size/offsets, `panic_build_context`, XSAVE buffer alignment, FPU POST (`test_crashdump.c`)
 - [x] §3 module registry: kernel module registered, `exec_find_module_by_pc`, iterate snapshot/lockless (`test_crashdump.c`)
-- [x] §4 MDMP structs: header/directory/exception/module/thread sizes, signature, stream IDs, `ImpossibleOSInfoStream`, type flags (`test_crashdump.c`)
+- [x] §4 MDMP structs: header/directory/exception/module/thread sizes, signature, stream IDs, `UniverseOSInfoStream`, type flags (`test_crashdump.c`)
 - [ ] §5 minidump writer: `crashdump_write_minidump()` MDMP signature at offset 0; `MemoryListStream` includes stack pages; CRC32C; `POST16(0xDE48)` when writer lands
 - [ ] §6 and §7 kernel or full dump plus raw sink: `dump_sink_probe()` / `dump_sink_write()` smoke with mock or test partition when implemented
 - [ ] §8 recovery: `dump_recovery_check()` moves `.dmp` to `X:\Crash\` and clears `DumpPresent` (integration or harness test)

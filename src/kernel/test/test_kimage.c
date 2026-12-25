@@ -64,8 +64,8 @@ static void test_kimage_lifetime_gate(void)
  * are genuinely terminated, not just a single byte with a lying length. */
 static void test_kimage_field_roundtrip(void)
 {
-    /* full_path = "C:\Impossible\System32\kernel.exe" (33 chars, NUL-terminated
-     * by the literal); name = "kernel.exe" (10); signer = "Impossible OS" (13). */
+    /* full_path = "C:\Universe\System32\kernel.exe" (33 chars, NUL-terminated
+     * by the literal); name = "kernel.exe" (10); signer = "Universe OS" (13). */
     kimage_entry_t e = {
         .base = 0x1000,
         .size = 0x2000,
@@ -89,11 +89,11 @@ static void test_kimage_field_roundtrip(void)
         .identity = { [0] = 0x11, [19] = 0x99 },
         .identity_kind = KIMAGE_ID_PE_CODEVIEW,
         .identity_len = 20,
-        .full_path = "C:\\Impossible\\System32\\kernel.exe",
+        .full_path = "C:\\Universe\\System32\\kernel.exe",
         .full_path_len = 33,
         .name = "kernel.exe",
         .name_len = 10,
-        .signer = "Impossible OS",
+        .signer = "Universe OS",
     };
 
     /* Runtime confirmation of the pinned ABI (the _Static_assert is compile

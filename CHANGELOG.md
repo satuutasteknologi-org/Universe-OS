@@ -347,7 +347,7 @@
 ### Refactoring
 
 - renumber TODO-021 through TODO-029 -- Scheduler moves to 021 (`a55b18f`)
-- consolidate OS logo -- impossible_os_logo_pixels[], remove VFS start icon (`b4a874e`)
+- consolidate OS logo -- universe_os_logo_pixels[], remove VFS start icon (`b4a874e`)
 - merge Phase 01 HAL into Phase 16 §1.4 Driver Model (`07eb976`)
 - organize include/ into subdirectories (`e631e2a`)
 
@@ -405,7 +405,7 @@
 - Srclight MCP server + spec documents (`aaf8deb`)
 - MCP server for hardware docs (`20df6c2`)
 - update source-code-organization skill (`064c42a`)
-- update impossible-os skill paths (`6fe24a8`)
+- update universe-os skill paths (`6fe24a8`)
 - add freestanding C rule (`2282c5d`)
 - add Win32 API surface rule (`04c398e`)
 - add hardware constraint rules (`680b4b5`)

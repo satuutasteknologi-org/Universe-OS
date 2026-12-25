@@ -10,7 +10,7 @@ _Static_assert(_Generic(theme_get(), const theme_t *: 1, default: 0), "read-only
 static const char *paths[] = {
     "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
     "Software\\Microsoft\\Windows\\DWM",
-    "Software\\Impossible\\Theme"
+    "Software\\Universe\\Theme"
 };
 enum { PERSONALIZE, DWM, LEGACY };
 static struct {

@@ -1,7 +1,7 @@
 /* ============================================================================
  * string.h -- Freestanding string and memory operations
  *
- * Canonical implementation for the Impossible OS kernel.  Replaces the
+ * Canonical implementation for the Universe OS kernel.  Replaces the
  * duplicate weak symbols in image.c and stb_truetype_impl.c, and the
  * hand-rolled str_eq() functions scattered across the codebase.
  *

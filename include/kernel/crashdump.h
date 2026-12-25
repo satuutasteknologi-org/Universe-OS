@@ -37,8 +37,8 @@
 #define Memory64ListStream          9
 #define UnloadedModuleListStream   14
 #define MiscInfoStream             15
-/* Impossible OS extension stream (vendor range 0x8000+) */
-#define ImpossibleOSInfoStream     0x8001
+/* Universe OS extension stream (vendor range 0x8000+) */
+#define UniverseOSInfoStream     0x8001
 
 /* ---- Processor architecture --------------------------------------------- */
 
@@ -195,12 +195,12 @@ typedef struct _MINIDUMP_SYSTEM_INFO {
     CPU_INFORMATION Cpu;
 } MINIDUMP_SYSTEM_INFO;
 
-/* ---- IMPOSSIBLE_OS_INFO (custom extension stream, 436 bytes) ------------ */
+/* ---- UNIVERSE_OS_INFO (custom extension stream, 436 bytes) ------------ */
 
-#define IMPOSSIBLE_OS_INFO_MAGIC  0x10DEAD00
+#define UNIVERSE_OS_INFO_MAGIC  0x10DEAD00
 
-typedef struct _IMPOSSIBLE_OS_INFO {
-    uint32_t Magic;                     /* IMPOSSIBLE_OS_INFO_MAGIC */
+typedef struct _UNIVERSE_OS_INFO {
+    uint32_t Magic;                     /* UNIVERSE_OS_INFO_MAGIC */
     uint32_t KernelBuild;              /* BUILD_NUMBER */
     uint64_t BugCheckCode;
     uint64_t BugCheckParams[4];        /* p1-p4 */
@@ -209,8 +209,8 @@ typedef struct _IMPOSSIBLE_OS_INFO {
     uint64_t PhysicalMemoryKiB;
     uint32_t CpuCount;
     char     CpuBrandString[48];       /* CPUID 0x80000002-0x80000004 */
-    char     KernelPath[256];          /* "C:\\Impossible\\System32\\kernel.exe" */
-} IMPOSSIBLE_OS_INFO;
+    char     KernelPath[256];          /* "C:\\Universe\\System32\\kernel.exe" */
+} UNIVERSE_OS_INFO;
 
 #pragma pack(pop)
 
@@ -238,15 +238,15 @@ _Static_assert(sizeof(CPU_INFORMATION) == 24,
                "CPU_INFORMATION must be 24 bytes");
 _Static_assert(sizeof(MINIDUMP_SYSTEM_INFO) == 56,
                "MINIDUMP_SYSTEM_INFO must be 56 bytes");
-_Static_assert(sizeof(IMPOSSIBLE_OS_INFO) == 436,
-               "IMPOSSIBLE_OS_INFO must be 436 bytes");
+_Static_assert(sizeof(UNIVERSE_OS_INFO) == 436,
+               "UNIVERSE_OS_INFO must be 436 bytes");
 
 /* ---- Signature and constant validation ---------------------------------- */
 
 _Static_assert(MDMP_SIGNATURE == 0x504D444D,
                "MDMP_SIGNATURE must be 'MDMP' (0x504D444D)");
-_Static_assert(ImpossibleOSInfoStream == 0x8001,
-               "ImpossibleOSInfoStream must be 0x8001");
+_Static_assert(UniverseOSInfoStream == 0x8001,
+               "UniverseOSInfoStream must be 0x8001");
 
 /* MINIDUMP_TYPE flag ABI guards (must match Windows SDK dbghelp.h) */
 _Static_assert(MiniDumpNormal == 0x00000000,

@@ -1,10 +1,10 @@
 /******************************************************************************
  *
- * Module Name: acimpossible.h - OS specific defines for Impossible OS
+ * Module Name: acuniverse.h - OS specific defines for Universe OS
  *
  * LOCAL ADDITION -- not part of upstream ACPICA. See src/libs/PROVENANCE.md.
  *
- * Selected by -D__IMPOSSIBLE_OS__ from the platform dispatch in acenv.h.
+ * Selected by -D__UNIVERSE_OS__ from the platform dispatch in acenv.h.
  *
  * Design note: this header deliberately pulls in NO kernel headers. ACPICA's
  * handle types are declared as void pointers and the OS Services Layer in
@@ -14,8 +14,8 @@
  *
  *****************************************************************************/
 
-#ifndef __ACIMPOSSIBLE_H__
-#define __ACIMPOSSIBLE_H__
+#ifndef __ACUNIVERSE_H__
+#define __ACUNIVERSE_H__
 
 /* x86-64 long mode, always. */
 #define ACPI_MACHINE_WIDTH          64
@@ -81,13 +81,13 @@
  * Both helpers live in acpi_osl.c so the algorithm is one testable C function
  * rather than a macro-expanded asm block repeated across translation units.
  */
-int  AcpiOsImpossibleAcquireGlobalLock (volatile unsigned int *Lock);
-int  AcpiOsImpossibleReleaseGlobalLock (volatile unsigned int *Lock);
+int  AcpiOsUniverseAcquireGlobalLock (volatile unsigned int *Lock);
+int  AcpiOsUniverseReleaseGlobalLock (volatile unsigned int *Lock);
 
 #define ACPI_ACQUIRE_GLOBAL_LOCK(GLptr, Acq) \
-    do { (Acq) = AcpiOsImpossibleAcquireGlobalLock ((volatile unsigned int *)(GLptr)); } while (0)
+    do { (Acq) = AcpiOsUniverseAcquireGlobalLock ((volatile unsigned int *)(GLptr)); } while (0)
 
 #define ACPI_RELEASE_GLOBAL_LOCK(GLptr, Pnd) \
-    do { (Pnd) = AcpiOsImpossibleReleaseGlobalLock ((volatile unsigned int *)(GLptr)); } while (0)
+    do { (Pnd) = AcpiOsUniverseReleaseGlobalLock ((volatile unsigned int *)(GLptr)); } while (0)
 
-#endif /* __ACIMPOSSIBLE_H__ */
+#endif /* __ACUNIVERSE_H__ */

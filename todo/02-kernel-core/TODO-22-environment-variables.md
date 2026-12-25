@@ -90,7 +90,7 @@ title: "TODO-22 -- Environment Variables & Process Arguments"
 | 💎  |  25   | Counted (non-`_U`) Rtl env read forms              | §20, §21, T33 §10          |  [x]   |
 
 > 💎 = parity work -- matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work -- Impossible OS is superior or first.
+> ⭐ = exclusive work -- Universe OS is superior or first.
 
 ---
 
@@ -147,7 +147,7 @@ title: "TODO-22 -- Environment Variables & Process Arguments"
 ## 2. System Default Variables from Registry
 
 - [x] `env_init_defaults(task)` (`src/kernel/env.c`) -- seeds a task's environment in three precedence layers applied via `env_set` (last write wins):
-  1. **Synth base** (`env_synth_base`): `COMPUTERNAME` (← `HKLM\SYSTEM\ComputerName\ActiveComputerName\ComputerName`, default `IMPOSSIBLE-PC`); `USERNAME`=`Default`; `USERPROFILE`/`APPDATA`/`LOCALAPPDATA` derived from `USERNAME`; `TEMP`/`TMP`=`C:\Temp`; `PROCESSOR_ARCHITECTURE`=`AMD64`; `NUMBER_OF_PROCESSORS` (← `HKLM\HARDWARE\CPU\Count`, else `smp_cpu_count()`); `OS`=`Impossible_OS`; `WINDIR`/`SYSTEMROOT`=`C:\Impossible`; `SYSTEMDRIVE`=`C:`; `PATH`=`C:\Impossible\Bin;C:\Impossible\System32;C:\Programs`.
+  1. **Synth base** (`env_synth_base`): `COMPUTERNAME` (← `HKLM\SYSTEM\ComputerName\ActiveComputerName\ComputerName`, default `UNIVERSE-PC`); `USERNAME`=`Default`; `USERPROFILE`/`APPDATA`/`LOCALAPPDATA` derived from `USERNAME`; `TEMP`/`TMP`=`C:\Temp`; `PROCESSOR_ARCHITECTURE`=`AMD64`; `NUMBER_OF_PROCESSORS` (← `HKLM\HARDWARE\CPU\Count`, else `smp_cpu_count()`); `OS`=`Universe_OS`; `WINDIR`/`SYSTEMROOT`=`C:\Universe`; `SYSTEMDRIVE`=`C:`; `PATH`=`C:\Universe\Bin;C:\Universe\System32;C:\Programs`.
   2. **System overlay**: enumerate `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment` (→ XREF `TODO-14-registry-completion.md §4`) via `RegEnumValue`; `env_set` each REG_SZ/REG_EXPAND_SZ value (overrides synth; non-string types skipped).
   3. **User overlay**: enumerate `HKCU\Environment`; `env_set` each (overrides system). `PATH` is APPENDED to the base with `;`, not replaced.
   Value buffers are heap/PMM-sized from `RegQueryInfoKey`, never a 32 KiB stack buffer (design-review adoption). Missing/unreadable keys are skipped so the synth base always lands.
@@ -155,8 +155,8 @@ title: "TODO-22 -- Environment Variables & Process Arguments"
 - [x] `env_init_kernel_task()` seeds PID 0 (`task_get_by_pid(0)`) from `boot_phase3` after `task_init()`; applies a hardcoded bootstrap fallback table when `SUBSYS_REGISTRY` is not ready:
   ```c
   static const struct { const char *name, *value; } bootstrap_env[] = {
-      { "PATH",       "C:\\Impossible\\Bin" },
-      { "SYSTEMROOT", "C:\\Impossible" },
+      { "PATH",       "C:\\Universe\\Bin" },
+      { "SYSTEMROOT", "C:\\Universe" },
       { "TEMP",       "C:\\Temp" },
   };
   ```
@@ -381,7 +381,7 @@ title: "TODO-22 -- Environment Variables & Process Arguments"
 - [/] `resources/defaults/.profile` file included in the ISO/image, copied to `C:\Users\Default\.profile` during OS install / first boot:
   - BLOCKED: `resources/defaults/` does not exist, and a default file has no reader until the startup hook lands; its lines need §7's `SET`.
   ```
-  # Impossible OS default user profile
+  # Universe OS default user profile
   # Edit this file to customise your shell environment.
 
   SET PATH=%PATH%;C:\Users\%USERNAME%\Bin
@@ -580,7 +580,7 @@ title: "TODO-22 -- Environment Variables & Process Arguments"
 
 - [x] Commit: `"kernel/env: SearchPathW/A Win32 API, NeedCurrentDirectoryForExePathW"`
 
-**Test checkpoint:** `env_search_path` / `SearchPathA` finds a `vfs_create`d binary in `C:\Impossible\System32\`; a missing name returns 0 + `ERROR_FILE_NOT_FOUND`; a `\`-qualified name bypasses iteration; a duplicate name in CWD and System32 returns the System32 path under safe mode and the CWD path under unsafe mode (precedence, not participation); `SetSearchPathMode` rejects bad flags (`ERROR_INVALID_PARAMETER`) and locks after `PERMANENT` (`ERROR_ACCESS_DENIED`); A/W exact-fit returns length excl NUL and one-short returns required incl NUL with the buffer untouched. QEMU WHPX, QEMU TCG, VirtualBox, bare metal.
+**Test checkpoint:** `env_search_path` / `SearchPathA` finds a `vfs_create`d binary in `C:\Universe\System32\`; a missing name returns 0 + `ERROR_FILE_NOT_FOUND`; a `\`-qualified name bypasses iteration; a duplicate name in CWD and System32 returns the System32 path under safe mode and the CWD path under unsafe mode (precedence, not participation); `SetSearchPathMode` rejects bad flags (`ERROR_INVALID_PARAMETER`) and locks after `PERMANENT` (`ERROR_ACCESS_DENIED`); A/W exact-fit returns length excl NUL and one-short returns required incl NUL with the buffer untouched. QEMU WHPX, QEMU TCG, VirtualBox, bare metal.
 
 > **Test runner:** `scripts\debug\kernel\run-abi-tests.bat` (SUITE=abi) | 1804 kernel suites, 0 failures (16 SearchPath/`SetSearchPathMode`/`NeedCurrentDir` cases)
 > **Notes:**
@@ -630,7 +630,7 @@ title: "TODO-22 -- Environment Variables & Process Arguments"
 
 ## 16. Environment Variable Security & Sanitization
 
-- [x] Blocklist `env_name_is_privilege_sensitive` (`env.c`): case-insensitive `LD_PRELOAD`, `LD_LIBRARY_PATH` (Linux loader-hijack -- XREF `TODO-23-exception-dispatch-seh.md`), any `_IMPOSSIBLE_DEBUG_`-prefix name
+- [x] Blocklist `env_name_is_privilege_sensitive` (`env.c`): case-insensitive `LD_PRELOAD`, `LD_LIBRARY_PATH` (Linux loader-hijack -- XREF `TODO-23-exception-dispatch-seh.md`), any `_UNIVERSE_DEBUG_`-prefix name
 - [x] `env_sanitize_for_elevation(task)` (`env.c`): physically strips blocklisted vars, audit-logs each NAME at `LOG_WARN`, idempotent; detaches under `environ_lock` then klog+free after unlock
 - [/] Elevation-transition invocation DEFERRED: `NtCreateProcess` never raises child IL above parent; owners TODO-15 SRM (UAC in-place token install) + TODO-12 §7 (child env inheritance)
 - [x] AT_SECURE read gate `env_is_secure_context` + `env_get_copy`/`env_peek_locked`/block builders: token IL > Medium hides blocklisted names, NULL-token fail-closed; active now, independent of the deferred strip wiring
@@ -759,7 +759,7 @@ The three BLOCKING gates §19's review filed against the shipped `nt_rtlenv.c` e
 
 ## 21. ntdll Rtl Environment Exports
 
-Real Win11 resolves env access entirely in user-mode via ntdll `Rtl*Environment*` over the PEB-resident block (no syscall). Impossible OS stores env in the kernel (`task->environ`, §1), so these Rtl functions are thin kernel-side routines over the §5 Nt syscalls -- provide them so ntdll-importing apps and the CRT resolve. Consumes §20's bounded lookup + extent guarantees; builds on §19's hardened expansion path. ABI facts below are sourced from ReactOS `sdk/lib/rtl/env.c` + the Microsoft WRK `base/ntos/rtl/environ.c`.
+Real Win11 resolves env access entirely in user-mode via ntdll `Rtl*Environment*` over the PEB-resident block (no syscall). Universe OS stores env in the kernel (`task->environ`, §1), so these Rtl functions are thin kernel-side routines over the §5 Nt syscalls -- provide them so ntdll-importing apps and the CRT resolve. Consumes §20's bounded lookup + extent guarantees; builds on §19's hardened expansion path. ABI facts below are sourced from ReactOS `sdk/lib/rtl/env.c` + the Microsoft WRK `base/ntos/rtl/environ.c`.
 
 > [!NOTE]
 > Architecture divergence: env lives in the kernel here vs the PEB in Windows; the syscall-backed Rtl layer is the compat bridge. The kernel-vs-PEB storage choice is operator-reserved (security/ABI) -- flag for review, do not silently redesign §1/§5.
@@ -930,7 +930,7 @@ The counted `RtlQueryEnvironmentVariable` / `RtlExpandEnvironmentStrings` (raw p
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11              | 🐧 Linux              | 🚀 Impossible OS      |
+| ⭐  | Feature                    | 🪟 Win11              | 🐧 Linux              | 🚀 Universe OS      |
 | --- | -------------------------- | --------------------- | --------------------- | --------------------- |
 | 💎  | Per-process env storage    | ✅ PEB UTF-16         | ✅ POSIX environ      | ✅ §1 kernel API      |
 | 💎  | `%VAR%` / `$VAR`           | ✅ cmd `%VAR%`        | ✅ bash `$VAR`        | ✅ §3 `env_expand`    |
@@ -969,9 +969,9 @@ The counted `RtlQueryEnvironmentVariable` / `RtlExpandEnvironmentStrings` (raw p
 | ⭐  | Rtl lookup work bound      | ❌ O(n) scan per ref  | ❌ n/a                | ✅ §20 work budget    |
 | 💎  | Exec argv+envp size cap    | ⚠️ per-var only       | ✅ E2BIG/ARG_MAX      | ✅ §4 frame+ARG_MAX   |
 
-After §1 through §9, Impossible OS reaches base Windows 11 and Linux parity for core environment variable features: per-process UTF-8 env storage, `%VAR%` expansion, Registry-backed system defaults, Win32 `GetEnvironmentVariable` / `ExpandEnvironmentStrings`, PATH lookup, `SET`, and `.profile` startup.
+After §1 through §9, Universe OS reaches base Windows 11 and Linux parity for core environment variable features: per-process UTF-8 env storage, `%VAR%` expansion, Registry-backed system defaults, Win32 `GetEnvironmentVariable` / `ExpandEnvironmentStrings`, PATH lookup, `SET`, and `.profile` startup.
 
-§10 through §17 close the remaining competitive gaps: sorted environment blocks (a hard Windows contract), `PATHEXT` extension search order, hidden drive-letter CWD variables, `CreateEnvironmentBlock` for service-launched processes, `SearchPathW` / `CommandLineToArgvW` formal Win32 APIs, security sanitization for elevated processes (matching both Windows restricted tokens and Linux `AT_SECURE`), and App Paths registry-based executable discovery (an Impossible OS differentiator: avoids `PATH` pollution). §18 adds cmd.exe dynamic pseudo-variables (`%CD%`, `%ERRORLEVEL%`, `%RANDOM%`) and delayed `!VAR!` expansion; §19 hardens the shipped Rtl expansion path (saturating output count + `%=X:%` parity), §20 closes the three gates that path must clear before anything user-reachable sits on it (bounded block lookup, a trusted extent for foreign blocks, and the at-cap allocation), and §21 provides the ntdll Rtl environment exports real Win32 apps and the CRT import over the §5 syscalls.
+§10 through §17 close the remaining competitive gaps: sorted environment blocks (a hard Windows contract), `PATHEXT` extension search order, hidden drive-letter CWD variables, `CreateEnvironmentBlock` for service-launched processes, `SearchPathW` / `CommandLineToArgvW` formal Win32 APIs, security sanitization for elevated processes (matching both Windows restricted tokens and Linux `AT_SECURE`), and App Paths registry-based executable discovery (an Universe OS differentiator: avoids `PATH` pollution). §18 adds cmd.exe dynamic pseudo-variables (`%CD%`, `%ERRORLEVEL%`, `%RANDOM%`) and delayed `!VAR!` expansion; §19 hardens the shipped Rtl expansion path (saturating output count + `%=X:%` parity), §20 closes the three gates that path must clear before anything user-reachable sits on it (bounded block lookup, a trusted extent for foreign blocks, and the at-cap allocation), and §21 provides the ntdll Rtl environment exports real Win32 apps and the CRT import over the §5 syscalls.
 
 The `source` / `.` command (section 8 above) remains a differentiator over Windows cmd.exe.
 
@@ -989,7 +989,7 @@ The `source` / `.` command (section 8 above) remains a differentiator over Windo
   - Nonexistent var: `%NOEXIST%` left as-is or empty per Windows semantics
   - `GetEnvironmentStrings()` → block contains `PATH=`, `SystemRoot=`
   - Child inherits parent env: set var, fork, child reads same var
-  - `PATH` search: `SearchPath(NULL, "hello.exe")` finds binary in `C:\Impossible\System32\`
+  - `PATH` search: `SearchPath(NULL, "hello.exe")` finds binary in `C:\Universe\System32\`
   - Case insensitivity: `%path%` and `%PATH%` resolve to same value
   - Sorted order: after setting `ZZZ=1`, `AAA=2`, `MMM=3`, `GetEnvironmentStrings()` returns block in alphabetical order (AAA before MMM before ZZZ)
   - Name validation: `env_set(t, "BAD=NAME", "val")` returns error; `env_set(t, "", "val")` returns error
@@ -1020,18 +1020,18 @@ The `source` / `.` command (section 8 above) remains a differentiator over Windo
 - [ ] **env_get/set**: kernel unit test: create a task with empty environ; `env_set(t, "GREETING", "hello")`; `env_get(t, "GREETING")` → `"hello"`; `env_unset(t, "GREETING")`; `env_get(t, "GREETING")` → `NULL`.
 - [ ] **env_expand**: `env_set(t, "NAME", "World")`; `env_expand(t, "Hello %NAME%!", buf, ...)` → `"Hello World!"`; `env_expand(t, "%%", buf, ...)` → `"%%"` (Win32: empty var preserved, NOT a cmd escape).
 - [ ] **Default vars**: boot to shell; run `SET` with no args; output must include `PATH=`, `SYSTEMROOT=`, `TEMP=`, `USERNAME=`, `COMPUTERNAME=`.
-- [ ] **PATH lookup**: place a test binary in `C:\Impossible\Bin\`; type just its name without path in the shell; it must launch.
+- [ ] **PATH lookup**: place a test binary in `C:\Universe\Bin\`; type just its name without path in the shell; it must launch.
 - [ ] **argv round-trip**: run `echo hello world`; child process must receive `argc=3`, `argv=["echo","hello","world"]`; verify via a debug print in the program's `main()`.
 - [ ] **NtQueryEnvironmentVariable**: user-mode test calls `NtQueryEnvironmentVariable` with `"PATH"` → returns the PATH string.
-- [ ] **GetEnvironmentVariableW**: `GetEnvironmentVariableW(L"SYSTEMROOT", buf, MAX_PATH)` → `L"C:\\Impossible"`.
+- [ ] **GetEnvironmentVariableW**: `GetEnvironmentVariableW(L"SYSTEMROOT", buf, MAX_PATH)` → `L"C:\\Universe"`.
 - [ ] **.profile**: create `C:\Users\Default\.profile` with `SET TEST_VAR=from_profile`; restart shell; run `ECHO %TEST_VAR%` → `"from_profile"`.
 - [ ] **Remaining limits**: `ExpandEnvironmentStringsW` with deeply nested `%A%%B%%C%` (> 4 levels) must return the partially expanded string rather than hanging; `WM_SETTINGCHANGE` broadcast requires the window manager to be running (§9): skip in headless QEMU test.
 - [ ] **Sorted block**: `GetEnvironmentStrings()` output is alphabetically sorted; insert `ZZZ` then `AAA`; `AAA` must appear before `ZZZ` in the block.
-- [ ] **PATHEXT**: set `PATHEXT=.CMD;.EXE`; create both `test.cmd` and `test.exe` in `C:\Impossible\Bin\`; type `test` in shell; `test.cmd` must be selected (`.CMD` first in PATHEXT).
+- [ ] **PATHEXT**: set `PATHEXT=.CMD;.EXE`; create both `test.cmd` and `test.exe` in `C:\Universe\Bin\`; type `test` in shell; `test.cmd` must be selected (`.CMD` first in PATHEXT).
 - [ ] **Hidden drive vars**: after `SetCurrentDirectory("D:\\Docs")`, `GetEnvironmentStrings()` block contains `=D:=D:\Docs` before any letter-named variable.
 - [ ] **CreateEnvironmentBlock**: `env_create_block(caller, NULL, 1, &blk)` gives the caller's variables as a sorted UTF-16 block, and `env_destroy_block(blk)` frees it by the pointer alone
   - Without inheritance it gives the machine's alone; a non-NULL token returns `ENV_ERR_UNSUPPORTED`
-- [ ] **SearchPathW**: `SearchPathW(NULL, L"notepad", L".exe", ...)` → finds `C:\Impossible\System32\notepad.exe`; `SearchPathW(NULL, L"nonexistent", L".exe", ...)` → returns 0, `GetLastError() == ERROR_FILE_NOT_FOUND`.
+- [ ] **SearchPathW**: `SearchPathW(NULL, L"notepad", L".exe", ...)` → finds `C:\Universe\System32\notepad.exe`; `SearchPathW(NULL, L"nonexistent", L".exe", ...)` → returns 0, `GetLastError() == ERROR_FILE_NOT_FOUND`.
 - [ ] **CommandLineToArgvW**: `CommandLineToArgvW(L"a.exe \"hello world\" test", &argc)` → `argc==3`, `argv[0]=="a.exe"`, `argv[1]=="hello world"`, `argv[2]=="test"`.
 - [x] **Security sanitization** (§16): a High/System task reads `LD_PRELOAD` as absent and `env_build_block` omits it; `env_sanitize_for_elevation` strips blocklisted vars. Elevated-CHILD strip deferred (TODO-12 §7, TODO-15 §9).
 - [ ] **App Paths**: register `myapp.exe` in `HKLM\...\App Paths\myapp.exe` pointing to `C:\Programs\MyApp\myapp.exe`; type `myapp` in shell (not in PATH); App Paths fallback finds and launches it.

@@ -14,7 +14,7 @@ description: Deep quality review of an implemented TODO section -- industry stan
 > - **Apply `superpowers:receiving-code-review` to EVERY Codex finding.** Verify before acting -- reject wrong findings with evidence.
 > - **Fix all valid findings.** Spec violations, best practices, dead code, parity gaps -- if it's real, fix it. Only Accept findings that are wrong, irrelevant, or need missing infrastructure.
 > - **One section = one commit.** All fixes committed together.
-> - **Think beyond parity.** This pass asks whether the result is refined, competitive, and worthy of Impossible OS, not merely equivalent to the current checklist text.
+> - **Think beyond parity.** This pass asks whether the result is refined, competitive, and worthy of Universe OS, not merely equivalent to the current checklist text.
 
 ## Workflow
 
@@ -29,8 +29,8 @@ description: Deep quality review of an implemented TODO section -- industry stan
 
 3. **Win11/Linux parity and superiority analysis** -- concrete function/file references, not vague comparisons.
    - What do Win11 and Linux already do here?
-   - Where is Impossible OS still behind?
-   - Where can Impossible OS be cleaner, faster, safer, or more coherent without turning this into a rewrite?
+   - Where is Universe OS still behind?
+   - Where can Universe OS be cleaner, faster, safer, or more coherent without turning this into a rewrite?
 
 4. **Codex comprehensive review** (MANDATORY -- NO EXCEPTIONS) -- single dispatch covering performance, consistency, AND dead code. If Codex responds with "no diff available", re-dispatch with actual file content (read 100-200 relevant lines). A shallow response requires re-prompting with specific angles. This step CANNOT be replaced with self-review.
 

@@ -2,7 +2,7 @@
  *
  * The bootloader reports this boot's facts to the OS through the Loader*
  * variables (vendor GUID 4a67b082-0a4c-41cf-b6c7-440b29bb8c4f) and its own
- * ImpossibleOSLoaderFeaturesExt. Every one of them describes THIS boot, so
+ * UniverseOSLoaderFeaturesExt. Every one of them describes THIS boot, so
  * every one is VOLATILE (BOOTSERVICE_ACCESS | RUNTIME_ACCESS): firmware drops
  * it at reset and no value can outlive the boot it describes. That matches
  * systemd-boot, which writes these with no NON_VOLATILE flag, and it is what
@@ -67,7 +67,7 @@ struct boot_loader_var_ops {
  * unknown here rather than given a placeholder value. */
 struct boot_loader_var_inputs {
     const void *systemd_guid;              /* 4a67b082-... */
-    const void *impossible_guid;           /* ImpossibleOSLoaderFeaturesExt's vendor */
+    const void *impossible_guid;           /* UniverseOSLoaderFeaturesExt's vendor */
 
     int have_firmware;                     /* the system table was available */
     const unsigned short *firmware_vendor; /* NUL-terminated UCS-2, may be NULL */
@@ -99,7 +99,7 @@ struct boot_loader_var_inputs {
     unsigned int scratch_bytes;
 
     unsigned long long loader_features;    /* LoaderFeatures bitmap */
-    unsigned long long impossible_features;/* ImpossibleOSLoaderFeaturesExt bitmap */
+    unsigned long long impossible_features;/* UniverseOSLoaderFeaturesExt bitmap */
 };
 
 /* Counts for the one-line serial summary and for the tests. */

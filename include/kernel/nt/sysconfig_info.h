@@ -4,7 +4,7 @@
  * Shared contract for the read-only kernel configuration query exposed through
  * NtQuerySystemInformation(SystemKernelConfigInformation). Both the kernel
  * marshaller (nt_syscall.c) and the unit tests consume this single definition
- * so the on-the-wire layout cannot drift. Impossible OS extension class value
+ * so the on-the-wire layout cannot drift. Universe OS extension class value
  * 0x1000 sits above the Windows SYSTEM_INFORMATION_CLASS range.
  *
  * The configuration SET path is owned by NtSetSystemInformation and gated on

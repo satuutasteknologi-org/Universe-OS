@@ -1,5 +1,5 @@
 /* ============================================================================
- * cmd.c -- Impossible OS Command Prompt (cmd.exe)
+ * cmd.c -- Universe OS Command Prompt (cmd.exe)
  *
  * User-mode REPL with line editing, command parsing, and built-in commands.
  * Equivalent to Windows cmd.exe -- linked against libc.a.
@@ -156,7 +156,7 @@ static int readline(char *buf, int max)
 
 static void cmd_help(void)
 {
-    printf("Impossible OS Command Prompt v" BUILD_VERSION " - Commands:\n\n");
+    printf("Universe OS Command Prompt v" BUILD_VERSION " - Commands:\n\n");
     printf("  help              Show this message\n");
     printf("  echo [args...]    Print arguments\n");
     printf("  clear             Clear the screen\n");
@@ -192,12 +192,12 @@ static void cmd_clear(void)
 
 static void cmd_uname(void)
 {
-    printf("Impossible OS x86_64\n");
+    printf("Universe OS x86_64\n");
 }
 
 static void cmd_version(void)
 {
-    printf("Impossible OS v" BUILD_VERSION " (build %d, " BUILD_BRANCH "@" BUILD_COMMIT ", " BUILD_TIMESTAMP ")\n",
+    printf("Universe OS v" BUILD_VERSION " (build %d, " BUILD_BRANCH "@" BUILD_COMMIT ", " BUILD_TIMESTAMP ")\n",
            BUILD_NUMBER);
     printf("  Architecture: x86-64 (Long Mode)\n");
     printf("  Shell:        cmd.exe\n");
@@ -495,7 +495,7 @@ int main(void)
     char *argv[ARGV_MAX];
     int argc, len, result;
 
-    printf("Impossible OS [Version " BUILD_VERSION "]\n");
+    printf("Universe OS [Version " BUILD_VERSION "]\n");
     printf("(c) Rizonesoft. All rights reserved.\n");
     printf("\n");
 

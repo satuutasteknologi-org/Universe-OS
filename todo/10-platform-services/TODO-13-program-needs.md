@@ -8,20 +8,20 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 # TODO-13 -- What Programs Need of This OS
 
-> **Goal:** Whatever a program built beside this repository needs of Impossible OS, a Windows function, an engine or a service, is a section here or in the file that owns it, from the day it is declared.
+> **Goal:** Whatever a program built beside this repository needs of Universe OS, a Windows function, an engine or a service, is a section here or in the file that owns it, from the day it is declared.
 
 > [!NOTE]
-> **Grows by itself.** `python3 scripts/imports.py --needs` names what no section answers, and `--file-needs` writes a section here for it: its items, its row below, its place in the plan and its row in `todo/imports.json`. Lint Check 42 warns on unanswered needs without blocking commits, while the scheduled `scripts/imports_needs_job.py` timer (`impossible-os-needs.timer`) automatically files SDK needs under the push lock (run `--file-needs` manually for application needs). The program never waits for it. A section may be answered in the file that owns the subject instead: the line `**Need:** <id>` and the ledger row then point there.
+> **Grows by itself.** `python3 scripts/imports.py --needs` names what no section answers, and `--file-needs` writes a section here for it: its items, its row below, its place in the plan and its row in `todo/imports.json`. Lint Check 42 warns on unanswered needs without blocking commits, while the scheduled `scripts/imports_needs_job.py` timer (`universe-os-needs.timer`) automatically files SDK needs under the push lock (run `--file-needs` manually for application needs). The program never waits for it. A section may be answered in the file that owns the subject instead: the line `**Need:** <id>` and the ledger row then point there.
 
 ## Inputs
 
-- `abi/tiers.json` of Impossible SDK: every Windows function a program may call, by tier. It grows as programs are built
+- `abi/tiers.json` of Universe SDK: every Windows function a program may call, by tier. It grows as programs are built
 - `app.json` of each program: what else it needs
 - [`TODO-08-win32-api-surface.md`](TODO-08-win32-api-surface.md), [`TODO-07-win32-pe-loader.md`](TODO-07-win32-pe-loader.md): where most functions are built
-- `impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`: the GPU tier, its `resolved` and `methods` records (§7 to §9)
+- `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`: the GPU tier, its `resolved` and `methods` records (§7 to §9)
 - -> XREF: `11-apps/TODO-14-inkeys.md` §3, §5 and `12-user-platform-sdk/TODO-07-win32-compat-matrix.md` §13: Inkeys' Direct3D 11 needs are answered by §7 and §8, never by a second list
 - -> XREF: `11-apps/TODO-16-office.md`, `11-apps/TODO-17-isotone.md` §5: the programs that call the tier
-- `impossible-sdk` `todo/09-platform/TODO-03-gpu.md` -- the SDK's GPU tier, the owner of the list that §7 to §9 implement
+- `universe-sdk` `todo/09-platform/TODO-03-gpu.md` -- the SDK's GPU tier, the owner of the list that §7 to §9 implement
 
 ## Outcome
 
@@ -68,7 +68,7 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-**Need:** impossible-sdk-tier-0
+**Need:** universe-sdk-tier-0
 
 - [ ] Name what each stands on (a driver, a protocol, an engine of `08-graphics-ui/TODO-18`, a file system), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] `kernel32.dll`: `AcquireSRWLockExclusive`, `CloseHandle`, `CreateDirectoryW`, `CreateEventW`, `CreateFileW`, `CreateThread`, `DeleteFileW`, `ExitProcess` act as on Windows, whichever section builds each
@@ -77,8 +77,8 @@ title: "TODO-13 -- What Programs Need of This OS"
 - [ ] `kernel32.dll`: `GetSystemTimeAsFileTime`, `HeapAlloc`, `HeapFree`, `HeapReAlloc`, `LoadLibraryW`, `MoveFileExW`, `QueryPerformanceCounter`, `QueryPerformanceFrequency` act as on Windows, whichever section builds each
 - [ ] `kernel32.dll`: `ReadConsoleW`, `ReadFile`, `ReleaseSRWLockExclusive`, `SetEndOfFile`, `SetEvent`, `SetFilePointerEx`, `Sleep`, `VirtualAlloc` act as on Windows, whichever section builds each
 - [ ] `kernel32.dll`: `VirtualFree`, `WaitForSingleObject`, `WriteConsoleW`, `WriteFile`, `GetCurrentDirectoryW` act as on Windows, whichever section builds each
-- [ ] Run Impossible SDK's test of each on this OS and on Windows, and compare the results and the errors
-- [ ] Commit: `"win32: tier 0 of Impossible SDK"`
+- [ ] Run Universe SDK's test of each on this OS and on Windows, and compare the results and the errors
+- [ ] Commit: `"win32: tier 0 of Universe SDK"`
 
 ## 2. Tier 1 Functions: Window
 
@@ -88,7 +88,7 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-**Need:** impossible-sdk-tier-1
+**Need:** universe-sdk-tier-1
 
 - [ ] Name what each stands on (a driver, a protocol, an engine of `08-graphics-ui/TODO-18`, a file system), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] `user32.dll`: `BeginPaint`, `CreateWindowExW`, `DefWindowProcW`, `DestroyWindow`, `DispatchMessageW`, `EndPaint`, `GetClientRect`, `GetCursorPos` act as on Windows, whichever section builds each
@@ -97,8 +97,8 @@ title: "TODO-13 -- What Programs Need of This OS"
 - [ ] `user32.dll`: `ScreenToClient`, `SetCapture`, `SetCursor`, `SetTimer`, `SetWindowLongPtrW`, `SetWindowPos`, `SetWindowTextW`, `ShowWindow` act as on Windows, whichever section builds each
 - [ ] `user32.dll`: `TranslateMessage` act as on Windows, whichever section builds each
 - [ ] `gdi32.dll`: `SetDIBitsToDevice` act as on Windows, whichever section builds each
-- [ ] Run Impossible SDK's test of each on this OS and on Windows, and compare the results and the errors
-- [ ] Commit: `"win32: tier 1 of Impossible SDK"`
+- [ ] Run Universe SDK's test of each on this OS and on Windows, and compare the results and the errors
+- [ ] Commit: `"win32: tier 1 of Universe SDK"`
 
 ## 3. Tier 2 Functions: Documents
 
@@ -108,14 +108,14 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-**Need:** impossible-sdk-tier-2
+**Need:** universe-sdk-tier-2
 
 - [ ] Name what each stands on (a driver, a protocol, an engine of `08-graphics-ui/TODO-18`, a file system), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] `user32.dll`: `CloseClipboard`, `EmptyClipboard`, `GetClipboardData`, `OpenClipboard`, `SetClipboardData` act as on Windows, whichever section builds each
 - [ ] `kernel32.dll`: `CreateProcessW`, `GlobalAlloc`, `GlobalLock`, `GlobalUnlock`, `ReadDirectoryChangesW` act as on Windows, whichever section builds each
 - [ ] `shell32.dll`: `DragAcceptFiles`, `DragFinish`, `DragQueryFileW`, `ShellExecuteW` act as on Windows, whichever section builds each
-- [ ] Run Impossible SDK's test of each on this OS and on Windows, and compare the results and the errors
-- [ ] Commit: `"win32: tier 2 of Impossible SDK"`
+- [ ] Run Universe SDK's test of each on this OS and on Windows, and compare the results and the errors
+- [ ] Commit: `"win32: tier 2 of Universe SDK"`
 
 ## 4. Tier 3 Functions: Media
 
@@ -125,13 +125,13 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-**Need:** impossible-sdk-tier-3
+**Need:** universe-sdk-tier-3
 
 - [ ] Name what each stands on (a driver, a protocol, an engine of `08-graphics-ui/TODO-18`, a file system), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] `winmm.dll`: `waveInAddBuffer`, `waveInClose`, `waveInOpen`, `waveInPrepareHeader`, `waveInReset`, `waveInStart`, `waveInUnprepareHeader`, `waveOutClose` act as on Windows, whichever section builds each
 - [ ] `winmm.dll`: `waveOutOpen`, `waveOutPrepareHeader`, `waveOutReset`, `waveOutUnprepareHeader`, `waveOutWrite` act as on Windows, whichever section builds each
-- [ ] Run Impossible SDK's test of each on this OS and on Windows, and compare the results and the errors
-- [ ] Commit: `"win32: tier 3 of Impossible SDK"`
+- [ ] Run Universe SDK's test of each on this OS and on Windows, and compare the results and the errors
+- [ ] Commit: `"win32: tier 3 of Universe SDK"`
 
 ## 5. Tier 4 Functions: Network
 
@@ -141,7 +141,7 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-**Need:** impossible-sdk-tier-4
+**Need:** universe-sdk-tier-4
 
 - [ ] Name what each stands on (a driver, a protocol, an engine of `08-graphics-ui/TODO-18`, a file system), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] `ws2_32.dll`: `WSACleanup`, `WSAGetLastError`, `WSAStartup`, `accept`, `bind`, `closesocket`, `connect`, `freeaddrinfo` act as on Windows, whichever section builds each
@@ -150,8 +150,8 @@ title: "TODO-13 -- What Programs Need of This OS"
 - [ ] `bcrypt.dll`: `BCryptGenRandom` act as on Windows, whichever section builds each
 - [ ] `crypt32.dll`: `CryptProtectData`, `CryptUnprotectData` act as on Windows, whichever section builds each
 - [ ] `kernel32.dll`: `LocalFree` act as on Windows, whichever section builds each
-- [ ] Run Impossible SDK's test of each on this OS and on Windows, and compare the results and the errors
-- [ ] Commit: `"win32: tier 4 of Impossible SDK"`
+- [ ] Run Universe SDK's test of each on this OS and on Windows, and compare the results and the errors
+- [ ] Commit: `"win32: tier 4 of Universe SDK"`
 
 ## 6. Tier 5 Functions: Desktop
 
@@ -161,7 +161,7 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-**Need:** impossible-sdk-tier-5
+**Need:** universe-sdk-tier-5
 
 - [ ] Name what each stands on (a driver, a protocol, an engine of `08-graphics-ui/TODO-18`, a file system), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] `user32.dll`: `EnumDisplayMonitors`, `EnumWindows`, `GetDC`, `GetForegroundWindow`, `GetKeyboardLayout`, `GetWindowTextW`, `GetWindowThreadProcessId`, `IsWindowVisible` act as on Windows, whichever section builds each
@@ -170,8 +170,8 @@ title: "TODO-13 -- What Programs Need of This OS"
 - [ ] `gdi32.dll`: `BitBlt`, `CreateCompatibleDC`, `CreateDIBSection`, `DeleteDC`, `DeleteObject`, `SelectObject` act as on Windows, whichever section builds each
 - [ ] `dwmapi.dll`: `DwmGetWindowAttribute` act as on Windows, whichever section builds each
 - [ ] `kernel32.dll`: `DeviceIoControl` act as on Windows, whichever section builds each
-- [ ] Run Impossible SDK's test of each on this OS and on Windows, and compare the results and the errors
-- [ ] Commit: `"win32: tier 5 of Impossible SDK"`
+- [ ] Run Universe SDK's test of each on this OS and on Windows, and compare the results and the errors
+- [ ] Commit: `"win32: tier 5 of Universe SDK"`
 
 ## 7. GPU Tier Functions: Direct3D 11 and DXGI
 
@@ -181,7 +181,7 @@ title: "TODO-13 -- What Programs Need of This OS"
 
 **Design:** n/a -- functions, they draw nothing
 
-Impossible SDK gets a GPU tier after Desktop (the approved design `impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`). Its `abi/tiers.json` lists the Direct3D 11 and DXGI functions, the names looked up at run time (`resolved`) and the COM methods by interface (`methods`) that a program may use. `abi/tiers.json` does not list the tier yet; its number and exact lists are set by two workloads, Recto's page tiles and a layered canvas sample shaped like Isotone's, and they are shared with what Inkeys needs (`11-apps/TODO-14-inkeys.md` §3 and §5, `12-user-platform-sdk/TODO-07-win32-compat-matrix.md` §13). Programs never touch `d3d11.dll` or `dxgi.dll` directly: the SDK's `gpu` part loads them at run time with `LoadLibraryW` and `GetProcAddress`, so a program still starts on a system that lacks them. This section makes Impossible OS provide the listed functions and names, and nothing the list does not hold. Impossible OS implements the listed calls and never edits the list.
+Universe SDK gets a GPU tier after Desktop (the approved design `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`). Its `abi/tiers.json` lists the Direct3D 11 and DXGI functions, the names looked up at run time (`resolved`) and the COM methods by interface (`methods`) that a program may use. `abi/tiers.json` does not list the tier yet; its number and exact lists are set by two workloads, Recto's page tiles and a layered canvas sample shaped like Isotone's, and they are shared with what Inkeys needs (`11-apps/TODO-14-inkeys.md` §3 and §5, `12-user-platform-sdk/TODO-07-win32-compat-matrix.md` §13). Programs never touch `d3d11.dll` or `dxgi.dll` directly: the SDK's `gpu` part loads them at run time with `LoadLibraryW` and `GetProcAddress`, so a program still starts on a system that lacks them. This section makes Universe OS provide the listed functions and names, and nothing the list does not hold. Universe OS implements the listed calls and never edits the list.
 
 - [ ] Name what each stands on (the software rasterizer below, the window surface of `08-graphics-ui/TODO-14`, a GPU driver once one exists), and the section that builds it; add it to this row's dependencies, and file a section where there is none
 - [ ] Each listed function of `d3d11.dll` and `dxgi.dll` acts as on Windows, whichever section builds it, so `LoadLibraryW` finds both and `GetProcAddress` resolves every name of the tier's `resolved` record
@@ -191,9 +191,9 @@ Impossible SDK gets a GPU tier after Desktop (the approved design `impossible-sd
   - Device creation fails with Windows' status when no adapter offers the required feature level
 - [ ] A software rasterizer device (a WARP-equivalent) answers device and swap chain creation until a GPU driver exists, and reports the feature level it really has
 - [ ] The Direct3D 11 entry points that Inkeys' `d3d11_canvas.c` probe needs are answered here, from this one list: the §2 inventory of `11-apps/TODO-14-inkeys.md` points at this section instead of keeping its own
-- [ ] Run Impossible SDK's GPU sample on this OS and on Windows through its three start-up failure cases (DLL cannot be loaded, export missing, no adapter) and compare the results and the errors
-- [ ] When `abi/tiers.json` lists the tier, give this section the line `**Need:** impossible-sdk-tier-<n>` and its row under `needs` in `todo/imports.json` in the same commit, so `--needs` finds its answers here and files no second section
-- [ ] Commit: `"win32: GPU tier functions of Impossible SDK"`
+- [ ] Run Universe SDK's GPU sample on this OS and on Windows through its three start-up failure cases (DLL cannot be loaded, export missing, no adapter) and compare the results and the errors
+- [ ] When `abi/tiers.json` lists the tier, give this section the line `**Need:** universe-sdk-tier-<n>` and its row under `needs` in `todo/imports.json` in the same commit, so `--needs` finds its answers here and files no second section
+- [ ] Commit: `"win32: GPU tier functions of Universe SDK"`
 
 ## 8. GPU Tier Methods: Direct3D 11 by Interface
 
@@ -203,7 +203,7 @@ Impossible SDK gets a GPU tier after Desktop (the approved design `impossible-sd
 
 **Design:** n/a -- COM methods, they draw nothing
 
-The `methods` record of the GPU tier lists COM interface methods by interface: device and device context, swap chain, buffers, textures, views, compiled shaders and the draw calls. A COM method is an indirect call that names nothing in an import table, so the list is the only place Impossible OS can learn what to implement. The SDK's `gpu` part reaches Direct3D only through a generated header that declares the listed methods and no others.
+The `methods` record of the GPU tier lists COM interface methods by interface: device and device context, swap chain, buffers, textures, views, compiled shaders and the draw calls. A COM method is an indirect call that names nothing in an import table, so the list is the only place Universe OS can learn what to implement. The SDK's `gpu` part reaches Direct3D only through a generated header that declares the listed methods and no others.
 
 - [ ] Each listed method of each listed interface acts as on Windows through its COM virtual table, whichever section builds it; an interface method that is not listed is not built for this tier
 - [ ] Shaders arrive compiled at build time in the bytecode format the tier fixes; the software rasterizer of §7 runs that bytecode, and a program never needs a shader compiler on this OS
@@ -212,9 +212,9 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
   - Test by removing the device while a canvas is open, once at presentation and once during a resize: the canvas must keep drawing, on a new device or on its CPU path
 - [ ] The Direct3D 11 methods that Inkeys' `d3d11_canvas.c` probe calls are among these, and it passes on exactly them (`11-apps/TODO-14-inkeys.md` §3)
   - Direct2D and DirectComposition stay owned by `12-user-platform-sdk/TODO-07-win32-compat-matrix.md` §13
-- [ ] Run Impossible SDK's layered canvas sample on this OS and on Windows, compare the pictures within the sample's tolerance, and keep the timings separate
-- [ ] When `abi/tiers.json` lists the tier, give this section the line `**Need:** impossible-sdk-tier-<n>-methods` and its row under `needs` in `todo/imports.json` in the same commit
-- [ ] Commit: `"win32: GPU tier methods of Impossible SDK"`
+- [ ] Run Universe SDK's layered canvas sample on this OS and on Windows, compare the pictures within the sample's tolerance, and keep the timings separate
+- [ ] When `abi/tiers.json` lists the tier, give this section the line `**Need:** universe-sdk-tier-<n>-methods` and its row under `needs` in `todo/imports.json` in the same commit
+- [ ] Commit: `"win32: GPU tier methods of Universe SDK"`
 
 ## 9. The GPU Tier in `--needs`: Resolved Names and Methods
 
@@ -228,7 +228,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 - [ ] Read `resolved` and `methods` from each tier in the shape the SDK's `abi/tiers.json` gives them at the pinned commit, and adopt that shape without defining one; a tier that has neither (every tier today) reads as none
 - [ ] Teach `functions_of()` the item form for a method: an item whose first backticked name is an interface (`ID3D11Device`) followed by method names answers each (interface, method) pair, as `` `kernel32.dll`: `f` `` answers a function
-- [ ] `--needs` reports a `resolved` name that no item answers like an unanswered function, and a method that no item answers under its interface, one line per interface: `impossible-sdk needs: ID3D11Device: CreateBuffer, CreateTexture2D`
+- [ ] `--needs` reports a `resolved` name that no item answers like an unanswered function, and a method that no item answers under its interface, one line per interface: `universe-sdk needs: ID3D11Device: CreateBuffer, CreateTexture2D`
 - [ ] `--file-needs` writes a section for them with the same layout as for functions, one item per interface
 - [ ] Add tests to `scripts/tests/test_imports.py`, each failing before the change, over a fixture `tiers.json` with `resolved` and `methods`
   - An unprovided method is reported under its interface; a provided method is not reported
@@ -236,7 +236,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 - [ ] Describe the two new kinds in `docs/services/program-needs.md`
 - [ ] Commit: `"imports: --needs reads resolved names and methods of a tier"`
 
-**Test checkpoint:** `python3 scripts/tests/test_imports.py` passes with the new cases; with a fixture tier listing `ID3D11Device` `CreateBuffer` and no item answering it, `python3 scripts/imports.py --needs` prints `impossible-sdk needs: ID3D11Device: CreateBuffer` and exits 1; adding the item makes it print nothing. Test on: WSL2 dev host.
+**Test checkpoint:** `python3 scripts/tests/test_imports.py` passes with the new cases; with a fixture tier listing `ID3D11Device` `CreateBuffer` and no item answering it, `python3 scripts/imports.py --needs` prints `universe-sdk needs: ID3D11Device: CreateBuffer` and exits 1; adding the item makes it print nothing. Test on: WSL2 dev host.
 
 ## 10. 11 more Windows function(s) of tier 0
 
@@ -246,7 +246,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-0-flsalloc
+**Need:** universe-sdk-tier-0-flsalloc
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `FlsAlloc` of `kernel32.dll` acts as on Windows, whichever section builds it
@@ -260,8 +260,8 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 - [ ] `TryAcquireSRWLockExclusive` of `kernel32.dll` acts as on Windows, whichever section builds it
 - [ ] `WakeAllConditionVariable` of `kernel32.dll` acts as on Windows, whichever section builds it
 - [ ] `WakeConditionVariable` of `kernel32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-0-flsalloc"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-0-flsalloc"`
 
 ## 11. 9 more Windows function(s) of tier 0
 
@@ -271,7 +271,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-0-formatmessagea
+**Need:** universe-sdk-tier-0-formatmessagea
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `FormatMessageA` of `kernel32.dll` acts as on Windows, whichever section builds it
@@ -283,8 +283,8 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 - [ ] `RtlRestoreContext` of `kernel32.dll` acts as on Windows, whichever section builds it
 - [ ] `RtlUnwindEx` of `kernel32.dll` acts as on Windows, whichever section builds it
 - [ ] `RtlVirtualUnwind` of `kernel32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-0-formatmessagea"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-0-formatmessagea"`
 
 ## 12. 2 more Windows function(s) of tier 6
 
@@ -294,13 +294,13 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-6-getprocaddress
+**Need:** universe-sdk-tier-6-getprocaddress
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `GetProcAddress` of `kernel32.dll` acts as on Windows, whichever section builds it
 - [ ] `LoadLibraryW` of `kernel32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-6-getprocaddress"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-6-getprocaddress"`
 
 ## 13. 9 more Windows function(s) of tier 1
 
@@ -310,7 +310,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-createbitmap
+**Need:** universe-sdk-tier-1-createbitmap
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `CreateBitmap` of `gdi32.dll` acts as on Windows, whichever section builds it
@@ -322,8 +322,8 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 - [ ] `GetWindow` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `MonitorFromRect` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `SendMessageW` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-createbitmap"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-createbitmap"`
 
 ## 14. 1 more Windows function(s) of tier 1
 
@@ -333,12 +333,12 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-enumdisplaymonitors
+**Need:** universe-sdk-tier-1-enumdisplaymonitors
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `EnumDisplayMonitors` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-enumdisplaymonitors"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-enumdisplaymonitors"`
 
 ## 15. 7 more Windows function(s) of tier 2
 
@@ -348,7 +348,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-2-globalfree
+**Need:** universe-sdk-tier-2-globalfree
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `GlobalFree` of `kernel32.dll` acts as on Windows, whichever section builds it
@@ -358,8 +358,8 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 - [ ] `EnumClipboardFormats` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `GetClipboardFormatNameW` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `RegisterClipboardFormatW` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-2-globalfree"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-2-globalfree"`
 
 ## 16. 3 more Windows function(s) of tier 1
 
@@ -369,14 +369,14 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-getcaretblinktime
+**Need:** universe-sdk-tier-1-getcaretblinktime
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `GetCaretBlinkTime` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `GetDoubleClickTime` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `SystemParametersInfoW` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-getcaretblinktime"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-getcaretblinktime"`
 
 ## 17. 4 more Windows function(s) of tier 1
 
@@ -386,15 +386,15 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-getpointerinfo
+**Need:** universe-sdk-tier-1-getpointerinfo
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `GetPointerInfo` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `GetPointerPenInfo` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `GetPointerTouchInfo` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `GetPointerType` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-getpointerinfo"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-getpointerinfo"`
 
 ## 18. 1 more Windows function(s) of tier 0
 
@@ -404,12 +404,12 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-0-removedirectoryw
+**Need:** universe-sdk-tier-0-removedirectoryw
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `RemoveDirectoryW` of `kernel32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-0-removedirectoryw"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-0-removedirectoryw"`
 
 ## 19. 3 more Windows function(s) of tier 1
 
@@ -419,14 +419,14 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-getcapture
+**Need:** universe-sdk-tier-1-getcapture
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `GetCapture` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `GetMessageExtraInfo` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `TrackMouseEvent` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-getcapture"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-getcapture"`
 
 ## 20. 2 more Windows function(s) of tier 0
 
@@ -436,13 +436,13 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-0-filetimetosystemtime
+**Need:** universe-sdk-tier-0-filetimetosystemtime
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `FileTimeToSystemTime` of `kernel32.dll` acts as on Windows, whichever section builds it
 - [ ] `SystemTimeToTzSpecificLocalTimeEx` of `kernel32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-0-filetimetosystemtime"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-0-filetimetosystemtime"`
 
 ## 21. 6 more Windows function(s) of tier 1
 
@@ -452,7 +452,7 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-enumdisplaysettingsw
+**Need:** universe-sdk-tier-1-enumdisplaysettingsw
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `EnumDisplaySettingsW` of `user32.dll` acts as on Windows, whichever section builds it
@@ -461,8 +461,8 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 - [ ] `SetFocus` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `SetForegroundWindow` of `user32.dll` acts as on Windows, whichever section builds it
 - [ ] `WindowFromPoint` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-enumdisplaysettingsw"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-enumdisplaysettingsw"`
 
 ## 22. 1 more Windows function(s) of tier 1
 
@@ -472,12 +472,12 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-adjustwindowrectexfordpi
+**Need:** universe-sdk-tier-1-adjustwindowrectexfordpi
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `AdjustWindowRectExForDpi` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-adjustwindowrectexfordpi"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-adjustwindowrectexfordpi"`
 
 ## 23. 3 more Windows function(s) of tier 3
 
@@ -487,14 +487,14 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-3-waveoutgetposition
+**Need:** universe-sdk-tier-3-waveoutgetposition
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `waveOutGetPosition` of `winmm.dll` acts as on Windows, whichever section builds it
 - [ ] `waveOutPause` of `winmm.dll` acts as on Windows, whichever section builds it
 - [ ] `waveOutRestart` of `winmm.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-3-waveoutgetposition"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-3-waveoutgetposition"`
 
 ## 24. A Processor Renderer Behind Direct3D 11
 
@@ -525,18 +525,18 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 
 **Design:** n/a -- declared by a program; the session that builds it names its design
 
-**Need:** impossible-sdk-tier-1-updatewindow
+**Need:** universe-sdk-tier-1-updatewindow
 
 - [ ] Name what it stands on (a driver, a protocol, an engine, a file system) and the section that builds that; add it to this row's dependencies, and file a section where there is none
 - [ ] `UpdateWindow` of `user32.dll` acts as on Windows, whichever section builds it
-- [ ] Show it on this OS and on Windows with impossible-sdk's own test, and compare
-- [ ] Commit: `"needs: impossible-sdk-tier-1-updatewindow"`
+- [ ] Show it on this OS and on Windows with universe-sdk's own test, and compare
+- [ ] Commit: `"needs: universe-sdk-tier-1-updatewindow"`
 
 ---
 
 ## OS Comparison
 
-| ⭐  | Feature                      | 🪟 Win11  | 🐧 Linux | 🚀 Impossible OS    |
+| ⭐  | Feature                      | 🪟 Win11  | 🐧 Linux | 🚀 Universe OS    |
 | --- | ---------------------------- | --------- | -------- | ------------------- |
 | 💎  | Win32 functions for programs | ✅ Native | ⚠️ Wine  | ⬜ Planned -- §1-§9 |
 | ⭐  | Every program's needs listed | ❌        | ❌       | ⬜ Planned -- §1-§9 |
@@ -544,4 +544,4 @@ The `methods` record of the GPU tier lists COM interface methods by interface: d
 ## Verification
 
 - [ ] `python3 scripts/imports.py --needs` prints nothing
-- [ ] The samples of Impossible SDK for each tier run on this OS
+- [ ] The samples of Universe SDK for each tier run on this OS

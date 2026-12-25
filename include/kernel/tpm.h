@@ -541,7 +541,7 @@ void tpm_pcr_test_busy_pcr_then(uint32_t pcr_index, uint32_t busy_times,
  *
  * Decodes EV_EFI_VARIABLE_* events from the parsed TCG event log and reconciles
  * the MEASURED Secure Boot variable payloads against the LIVE UEFI variables
- * (UEFI runtime GetVariable), plus structural impossible-combination checks.
+ * (UEFI runtime GetVariable), plus structural universe-combination checks.
  * This is a STRUCTURAL diagnostic ONLY: with no in-kernel SHA yet (SHA-256/1/384
  * are blocked on the absent kernel hash primitives) it cannot prove the logged
  * digest equals SHA-256(payload) or that the event was extended into PCR7. It
@@ -625,7 +625,7 @@ int uefi_var_data_parse(const uint8_t *payload, uint32_t size,
                         uint16_t *out_name, uint32_t name_cap, uint32_t *out_name_chars,
                         uint32_t *out_data_off, uint32_t *out_data_len);
 
-/* Pure impossible-combination classifier (testable without firmware). */
+/* Pure universe-combination classifier (testable without firmware). */
 uint8_t sb_reconcile_classify(int log_clean, int pcr7_events, int sb_state_valid,
                               int sb_enabled, int setup_mode, int pk_present);
 

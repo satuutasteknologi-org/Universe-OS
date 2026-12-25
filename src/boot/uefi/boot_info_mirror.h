@@ -70,7 +70,7 @@ struct boot_gop_handle {
 _Static_assert(sizeof(struct boot_gop_handle) == 32,
     "boot_gop_handle must be 32 bytes -- kernel + bootloader mirror ABI");
 
-/* Boot configuration from \EFI\ImpossibleOS\boot.conf
+/* Boot configuration from \EFI\UniverseOS\boot.conf
  * Must match struct boot_config in kernel/boot_info.h exactly. */
 #define BOOT_CONF_CMDLINE_MAX 256
 #define BOOT_CMDLINE_SOURCE_CONF   0u   /* mirror of include/kernel/boot_info.h */
@@ -793,7 +793,7 @@ struct boot_info {
     UINT32   rejected_entry_overflow;
 
     /* v20: Policy audit surface. Bootloader is read-only on the
-     * `ImpossibleOS-BootSticky` UEFI variable; kernel acks consumed
+     * `UniverseOS-BootSticky` UEFI variable; kernel acks consumed
      * triggers post-publish. See include/boot/boot_audit_codes.h. */
     UINT8    audit_degraded;
     UINT8    sticky_present;

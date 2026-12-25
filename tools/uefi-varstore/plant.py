@@ -3,7 +3,7 @@
 
 The smoke test boots from a fresh store, so a value an OLDER build left in a
 real machine's NVRAM is never seen by any gate. On 2026-11-13 such a value, the
-klog crash-region pointer ImpossibleCrashLog, named what the new layout made the
+klog crash-region pointer UniverseCrashLog, named what the new layout made the
 heap guard page, and the first boot of the new build faulted in Phase 0. This
 tool plants the value a stale store would hold, so the boot that reads it runs
 in the gates.

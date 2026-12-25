@@ -259,7 +259,7 @@ void test_usermode_set_tap(int enable);
 
 /* Enable or disable per-test isolation. When enabled (default), the
  * launcher creates C:\Temp\utest\<name>\ as a scratch root, deletes
- * HKLM\SOFTWARE\ImpossibleOS\Test\<name> before and after each run,
+ * HKLM\SOFTWARE\UniverseOS\Test\<name> before and after each run,
  * snapshots the task's handle-table count, and logs a WARN on leak.
  * Disable only for debugging broken cleanup hooks; boot.conf
  * `utest_isolation=0` toggles this via test_usermode_set_isolation(). */

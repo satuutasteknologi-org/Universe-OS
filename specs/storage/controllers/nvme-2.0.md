@@ -969,7 +969,7 @@ qemu-img create -f raw ns2.img 256M
 
 ---
 
-## Implementation Priorities for Impossible OS
+## Implementation Priorities for Universe OS
 
 | Priority | Feature                                     | Notes                                     |
 | -------- | ------------------------------------------- | ----------------------------------------- |

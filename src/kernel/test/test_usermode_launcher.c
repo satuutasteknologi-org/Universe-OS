@@ -3648,24 +3648,24 @@ static void test_path_join_adds_separator(void)
 
 /* u_path_has_traversal regression: a raw prefix check in
  * u_cleanup_manifest_apply is bypassable by
- * `C:\Impossible\..\hello.txt`. The traversal guard must catch every
+ * `C:\Universe\..\hello.txt`. The traversal guard must catch every
  * variant of a `..` component; these cases cover the common
  * separator + position combinations. */
 static void test_path_has_traversal_catches_variants(void)
 {
-    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Impossible\\..\\hello.txt") == 1,
+    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Universe\\..\\hello.txt") == 1,
                 "rejects leading subtree + \\..\\hello.txt");
-    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Impossible\\..") == 1,
+    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Universe\\..") == 1,
                 "rejects trailing \\.. ");
     TEST_ASSERT(test_usermode_path_has_traversal("..\\Impossible") == 1,
                 "rejects leading ..\\");
     TEST_ASSERT(test_usermode_path_has_traversal("SOFTWARE/../Impossible") == 1,
                 "rejects mixed / separator with ..");
-    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Impossible\\a..b\\c.txt") == 0,
+    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Universe\\a..b\\c.txt") == 0,
                 "allows `a..b` as a single component (no separator before)");
-    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Impossible\\...\\c.txt") == 0,
+    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Universe\\...\\c.txt") == 0,
                 "allows `...` (three dots) -- not a `..` component");
-    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Impossible\\foo") == 0,
+    TEST_ASSERT(test_usermode_path_has_traversal("C:\\Universe\\foo") == 0,
                 "happy path accepted");
     TEST_ASSERT(test_usermode_path_has_traversal("") == 0,
                 "empty string accepted (caller's job to reject empty paths)");

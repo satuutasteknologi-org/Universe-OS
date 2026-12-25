@@ -51,7 +51,7 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
 
 ## Outcome
 
-`kmod_load("C:\\Impossible\\System\\Drivers\\foo.kmod")` validates, relocates, and calls `init_fn` of a `.kmod` ELF relocatable object. `ksym_lookup("pmm_alloc_contiguous")` returns the kernel function address. `EXPORT_SYMBOL(fn)` populates the `__ksymtab` section at link time. `lsmod`/`insmod`/`rmmod`/`modprobe` shell commands work. The GOT/PLT lazy-binding engine is available for the Linux ELF compat `dlopen` path.
+`kmod_load("C:\\Universe\\System\\Drivers\\foo.kmod")` validates, relocates, and calls `init_fn` of a `.kmod` ELF relocatable object. `ksym_lookup("pmm_alloc_contiguous")` returns the kernel function address. `EXPORT_SYMBOL(fn)` populates the `__ksymtab` section at link time. `lsmod`/`insmod`/`rmmod`/`modprobe` shell commands work. The GOT/PLT lazy-binding engine is available for the Linux ELF compat `dlopen` path.
 
 ---
 
@@ -75,7 +75,7 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
 **Release:** later
 
 > Novel architecture: applies CPU-specific `R_X86_64_*` relocation types against
-> live kernel address space. No prior Impossible OS relocation engine exists.
+> live kernel address space. No prior Universe OS relocation engine exists.
 
 **Source file:** `src/kernel/elf_reloc.c`; extend `include/kernel/elf.h`
 
@@ -206,7 +206,7 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
   - Find in `g_loaded_kmods[]` by name; check `refcount == 1`; call `info->exit_fn()`; `pmm_free` pages; remove from array
   - If `refcount > 1`: return `-EBUSY` + log `"module {name} still in use (refcount={n})"`
 - [ ] **`void kmod_list(void)`**: for each `g_loaded_kmods[]` entry, `klog(INFO, "kmod", "[%d] %s v%s @ 0x%llx",...)`
-- [ ] **Auto-load at boot**: in `kernel_main`, after VFS is mounted: scan `C:\Impossible\System\Drivers\*.kmod`; call `kmod_load` for each; skip if kernel cmdline contains `nokmod={name}`
+- [ ] **Auto-load at boot**: in `kernel_main`, after VFS is mounted: scan `C:\Universe\System\Drivers\*.kmod`; call `kmod_load` for each; skip if kernel cmdline contains `nokmod={name}`
 - [ ] **Dependency resolution order**: topological sort via `depends[]` array before loading; detect cycles → `klog(ERROR)` + skip
 
 ---
@@ -215,7 +215,7 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
 
 **Release:** later
 
-> Novel linker-script + macro infrastructure. No prior Impossible OS `__ksymtab` exists.
+> Novel linker-script + macro infrastructure. No prior Universe OS `__ksymtab` exists.
 
 **Header:** `include/kernel/export.h`; linker script: `scripts/linker-kernel.ld`
 
@@ -286,7 +286,7 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
 
 **Release:** later
 
-> Novel lazy-binding PLT trampoline patching GOT entries. No prior Impossible OS precedent.
+> Novel lazy-binding PLT trampoline patching GOT entries. No prior Universe OS precedent.
 
 **Source file:** `src/kernel/elf_plt.c`
 
@@ -346,8 +346,8 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
 - [ ] **`insmod <path.kmod>`**: `kmod_load(path)`; print `"Loaded: {name} v{version}"` on success; print error on failure
 - [ ] **`rmmod <name>`**: `kmod_unload(name)`; print `"Unloaded: {name}"` or error
 - [ ] **`modprobe <name>`**:
-  - Search `C:\Impossible\System\Drivers\{name}.kmod` first; if found: `kmod_load`
-  - If not found: search `C:\Impossible\System\Drivers\` for any `.kmod` whose `struct kmod_info.name` matches; load that
+  - Search `C:\Universe\System\Drivers\{name}.kmod` first; if found: `kmod_load`
+  - If not found: search `C:\Universe\System\Drivers\` for any `.kmod` whose `struct kmod_info.name` matches; load that
   - Recursively resolve `depends[]` array (depth-first, detect cycles)
   - Print all loaded modules in dependency order
 - [ ] **Error messages**: POSIX-style: `"insmod: {path}: no such file"`, `"rmmod: {name}: module not loaded"`, `"modprobe: {name}: dependency {dep} not found"`
@@ -357,7 +357,7 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                | 🐧 Linux                               | 🚀 Impossible OS                                           |
+| ⭐  | Feature                                            | 🪟 Win11                                | 🐧 Linux                               | 🚀 Universe OS                                           |
 | --- | -------------------------------------------------- | --------------------------------------- | -------------------------------------- | ---------------------------------------------------------- |
 | 💎  | ELF `R_X86_64_*` relocation engine                 | ❌ PE/COFF only in ntoskrnl             | ✅ `arch/x86/kernel/module.c`          | ⬜ §1 -- `elf_apply_rela/rel` for all 9 reloc              |
 | ⭐  | `.kmod` ELF relocatable kernel modules             | ✅ Windows drivers (PE `.sys`)          | ✅ Linux `ko` (ELF `ET_REL`)           | ⬜ §2 -- §3; ELF format + `kmod_load/unload`               |
@@ -367,7 +367,7 @@ title: "TODO-03 -- ELF Relocations & Kernel Module System"
 | ⭐  | Module hot-swap without reboot                     | ✅ Partial (driver update via WU,       | ✅ `rmmod`+`insmod` (limited)          | ⬜ §7 -- (Stretch) -- ; `kmod_reload` with                 |
 | 💎  | `lsmod`/`insmod`/`rmmod`/`modprobe` shell commands | ✅ `sc.exe` / `devcon.exe` (PE drivers) | ✅ `lsmod`/`insmod`/`rmmod`/`modprobe` | ⬜ §8 -- full command suite with dependency                |
 
-Impossible OS kernel modules use **ELF `ET_REL` format** (the same format the Linux kernel uses for `.ko` files), giving access to the entire LLVM/Clang toolchain for driver development, while the native user-mode binary format remains PE for Win32 compatibility. The `EXPORT_SYMBOL` + `__ksymtab` model explicitly bounds the attack surface: a malicious module cannot call arbitrary kernel addresses -- only the kernel's published symbol table.
+Universe OS kernel modules use **ELF `ET_REL` format** (the same format the Linux kernel uses for `.ko` files), giving access to the entire LLVM/Clang toolchain for driver development, while the native user-mode binary format remains PE for Win32 compatibility. The `EXPORT_SYMBOL` + `__ksymtab` model explicitly bounds the attack surface: a malicious module cannot call arbitrary kernel addresses -- only the kernel's published symbol table.
 
 ---
 
@@ -381,7 +381,7 @@ Run `bash scripts/build.sh run` for each verification step.
 - [ ] **Missing symbol**: `kmod` that references `nonexistent_fn` → `kmod_load` returns `-ENOSYM` + log names the missing symbol
 - [ ] **EXPORT_SYMBOL**: `ksym_lookup("pmm_alloc_contiguous")` returns a non-zero address; `ksym_lookup("not_exported")` returns NULL
 - [ ] **lsmod**: after loading a `.kmod`, `lsmod` shows its name, version, and address
-- [ ] **insmod / rmmod**: `insmod C:\Impossible\System\Drivers\virtio_blk.kmod` → driver init fires; `rmmod virtio_blk` → exit fires; `lsmod` no longer shows it
+- [ ] **insmod / rmmod**: `insmod C:\Universe\System\Drivers\virtio_blk.kmod` → driver init fires; `rmmod virtio_blk` → exit fires; `lsmod` no longer shows it
 - [ ] **modprobe**: `modprobe rtl8139` → finds `rtl8139.kmod` in drivers dir; loads it; shows in `lsmod`
 - [ ] **dlopen** (when TODO-10 §11 is ready): `dlopen("libfoo.so", RTLD_LAZY)` → returns handle; `dlsym(handle, "foo_fn")` → returns address; call it → correct result; `dlclose` → no crash
 - [ ] **PLT lazy binding**: first call to imported symbol via PLT → GOT patched; second call goes direct (verify by checking GOT entry before and after first call)

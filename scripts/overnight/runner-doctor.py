@@ -127,7 +127,7 @@ def main(argv) -> int:
     # heartbeat (soft): a live run (scripts/run.sh start) has its heartbeat session
     if (root / ".claude/state/sequencer-armed").exists():
         try:
-            r = run(["tmux", "has-session", "-t", "=impossible-os-heartbeat"], root, 15)
+            r = run(["tmux", "has-session", "-t", "=universe-os-heartbeat"], root, 15)
             check("heartbeat", r.returncode == 0,
                   "run is live but its heartbeat session is not (bash scripts/run.sh start)",
                   hard_fail=False)

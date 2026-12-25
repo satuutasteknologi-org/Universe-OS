@@ -4,32 +4,32 @@
   "entries": [
     {
       "id": "slot-a-normal",
-      "title": "Impossible OS (Slot A)",
+      "title": "Universe OS (Slot A)",
       "kind": "split",
       "flags": [
         "active"
       ],
-      "sort_key": "00-impossible-os-a",
+      "sort_key": "00-universe-os-a",
       "machine_id": "11111111-2222-3333-4444-555555555555",
       "policy_tags": [],
       "payload": {
-        "kernel": "\\EFI\\ImpossibleOS\\kernel.exe",
+        "kernel": "\\EFI\\UniverseOS\\kernel.exe",
         "cmdline": "console=serial debug=0",
         "root": "A"
       }
     },
     {
       "id": "slot-b-normal",
-      "title": "Impossible OS (Slot B)",
+      "title": "Universe OS (Slot B)",
       "kind": "split",
       "flags": [
         "active"
       ],
-      "sort_key": "01-impossible-os-b",
+      "sort_key": "01-universe-os-b",
       "machine_id": "11111111-2222-3333-4444-555555555555",
       "policy_tags": [],
       "payload": {
-        "kernel": "\\EFI\\ImpossibleOS\\kernel.exe",
+        "kernel": "\\EFI\\UniverseOS\\kernel.exe",
         "cmdline": "console=serial debug=0",
         "root": "B"
       }

@@ -8,10 +8,10 @@ title: "TODO-14 -- The System Fits the Machine"
 
 # TODO-14 -- The System Fits the Machine
 
-> **Goal:** Impossible OS measures the machine it runs on and spends accordingly, so a 1 GB board, a ten-year-old PC, a virtual machine and a new desktop each feel as quick as they can be, with the same programs, settings and files on all of them.
+> **Goal:** Universe OS measures the machine it runs on and spends accordingly, so a 1 GB board, a ten-year-old PC, a virtual machine and a new desktop each feel as quick as they can be, with the same programs, settings and files on all of them.
 
 > [!NOTE]
-> The operator's decision of 2026-12-23: three levels, Light, Balanced and Full, chosen from measurements and never from the name of a board. A level changes what things cost and never what a person can do. It is planned here and in Impossible SDK; the programs hear of it when the SDK has it ready.
+> The operator's decision of 2026-12-23: three levels, Light, Balanced and Full, chosen from measurements and never from the name of a board. A level changes what things cost and never what a person can do. It is planned here and in Universe SDK; the programs hear of it when the SDK has it ready.
 
 ## Inputs
 
@@ -77,7 +77,7 @@ The first start measures and the later ones read the result. A board, a brand or
 Programs ask Windows about power through settings with a GUID, and get the present value at once and every change after it. The level uses that same road, so it needs no new function and a program that does not know it loses nothing.
 
 - [ ] A power setting `GUID_IMPOSSIBLE_MACHINE_LEVEL` with a 32-bit value: 0 Light, 1 Balanced, 2 Full
-  - Agreed with Impossible SDK on 2026-12-23 (`impossible/apps` 1798040496689746-7c4130). It owns the GUID and the values, in `include/impossible/machine.h`, and the OS takes them with its pin; its side is `impossible-sdk` `todo/09-platform/TODO-06-machine-levels.md`
+  - Agreed with Universe SDK on 2026-12-23 (`universe/apps` 1798040496689746-7c4130). It owns the GUID and the values, in `include/universe/machine.h`, and the OS takes them with its pin; its side is `universe-sdk` `todo/09-platform/TODO-06-machine-levels.md`
   - The SDK registers on every system and follows the system from the first value it gets, so the present value is sent at once, also to a program that starts later
   - A value above 2 or of another length is left alone by programs, so a fourth level can come later
 - [ ] Both ways to register, each with its counterpart to unregister, and the present value first
@@ -183,7 +183,7 @@ The Light level needs no Raspberry Pi to be proved: an x86-64 machine with 1 GB 
 
 ## OS Comparison
 
-| ⭐  | Feature                                     | 🪟 Win11                                   | 🐧 Linux                         | 🚀 Impossible OS |
+| ⭐  | Feature                                     | 🪟 Win11                                   | 🐧 Linux                         | 🚀 Universe OS |
 | --- | ------------------------------------------- | ------------------------------------------ | -------------------------------- | ---------------- |
 | 💎  | Chooses its own costs from what it measures | ⚠️ Some effects, by memory and graphics    | ❌ The person picks a desktop    | ⬜ Planned -- §1 |
 | 💎  | Tells programs, and tells them of a change  | ⚠️ Memory and power signals, one at a time | ⚠️ Pressure files, no one answer | ⬜ Planned -- §2 |

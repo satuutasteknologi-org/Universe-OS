@@ -3,7 +3,7 @@
 
 ## What is it?
 
-This is the plan to run Impossible OS on the Raspberry Pi 3, 4 and 5 from one card image. The Pi 4 and 5 are to be fully supported. The Pi 3 is to be basic, if it works: a start, a screen, storage, keyboard, mouse and the network cable. Nothing of it runs today. It stands on two earlier pieces that have not started either: the [architecture abstraction layer](arch-abstraction-layer.md) and the [AArch64 kernel port](aarch64-kernel-port.md). It was asked for in [issue 13](https://github.com/rizonesoft/impossible-os/issues/13).
+This is the plan to run Universe OS on the Raspberry Pi 3, 4 and 5 from one card image. The Pi 4 and 5 are to be fully supported. The Pi 3 is to be basic, if it works: a start, a screen, storage, keyboard, mouse and the network cable. Nothing of it runs today. It stands on two earlier pieces that have not started either: the [architecture abstraction layer](arch-abstraction-layer.md) and the [AArch64 kernel port](aarch64-kernel-port.md). It was asked for in [issue 13](https://github.com/satuutasteknologi-org/universe-os/issues/13).
 
 ## How does it work?
 

@@ -701,7 +701,7 @@ CPU and disk I/O are charged per task (§7), but socket traffic is not, so Task 
 
 ## OS Comparison
 
-| ⭐  | Feature                          | 🪟 Win11                                              | 🐧 Linux                                              | 🚀 Impossible OS                                             |
+| ⭐  | Feature                          | 🪟 Win11                                              | 🐧 Linux                                              | 🚀 Universe OS                                             |
 | --- | -------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------ |
 | 💎  | Unified resource-type registry   | ⚠️ scattered across subsystems                        | ⚠️ split rlimit/cgroup/quotactl                       | ✅ one 16-type registry §1                                   |
 | 💎  | Central quota/charge API         | ✅ `PsChargeProcessQuota` per pool                    | ⚠️ split: rlimits + cgroups, no unified API           | ✅ one `quota_charge`/`return` §2                            |

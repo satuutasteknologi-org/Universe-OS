@@ -69,7 +69,7 @@ title: "TODO-09 -- Desktop Shell Features"
 **Files:** `src/desktop/context_menu.c` (new), `include/desktop/context_menu.h` (new)
 
 > [!NOTE]
-> This is `[Opus]` -- the context menu engine is a novel overlay architecture: it must (1) render above all application windows, (2) auto-close on any click outside its bounds, (3) support cascading submenus (a child overlay spawned at the ▶ item's right edge on hover after 300 ms), and (4) capture keyboard input globally while open -- none of which exist in Impossible OS. **Popup window**: `wm_create_window(NULL, cx, cy, popup_w, popup_h, WM_FLAG_VISIBLE)` at z_order=25000; no decoration. **Acrylic**: `gfx_acrylic()` with `theme_get()->mat.menu` (tint, tint_opacity, blur, noise; tint only when transparency is off). **Item height**: `DPI_SCALE(THEME_SIZE_CONTEXT_MENU_ITEM_HEIGHT)` (32). **Outside-click close**: in `wm_handle_mouse()`, if any context menu open and click is not in any context menu window: `context_menu_hide()`. **Submenu**: `struct menu_item.submenu_ptr` → pointer to another `context_menu_t`; on hover > 300 ms: `context_menu_show_sub(parent, item_idx)`; child spawns at right edge of parent + item's y. **Checked items**: draw Fluent checkmark icon at left if `item.checked`. Max nesting depth: 3.
+> This is `[Opus]` -- the context menu engine is a novel overlay architecture: it must (1) render above all application windows, (2) auto-close on any click outside its bounds, (3) support cascading submenus (a child overlay spawned at the ▶ item's right edge on hover after 300 ms), and (4) capture keyboard input globally while open -- none of which exist in Universe OS. **Popup window**: `wm_create_window(NULL, cx, cy, popup_w, popup_h, WM_FLAG_VISIBLE)` at z_order=25000; no decoration. **Acrylic**: `gfx_acrylic()` with `theme_get()->mat.menu` (tint, tint_opacity, blur, noise; tint only when transparency is off). **Item height**: `DPI_SCALE(THEME_SIZE_CONTEXT_MENU_ITEM_HEIGHT)` (32). **Outside-click close**: in `wm_handle_mouse()`, if any context menu open and click is not in any context menu window: `context_menu_hide()`. **Submenu**: `struct menu_item.submenu_ptr` → pointer to another `context_menu_t`; on hover > 300 ms: `context_menu_show_sub(parent, item_idx)`; child spawns at right edge of parent + item's y. **Checked items**: draw Fluent checkmark icon at left if `item.checked`. Max nesting depth: 3.
 
 - [ ] `struct menu_item { char label[128]; uint32_t icon_id; void (*callback)(void); void *submenu_ptr; uint8_t flags; }` -- `flags`: `MENU_SEPARATOR=1`, `MENU_DISABLED=2`, `MENU_CHECKED=4`, `MENU_SUBMENU=8`
 - [ ] `typedef struct { struct menu_item items[32]; int count; int popup_wh; int hovered_idx; } context_menu_t;` in `context_menu.h`
@@ -109,7 +109,7 @@ Right-click on wallpaper → the desktop menu in the order fixed by `docs/design
 - [ ] `static struct menu_item desktop_menu[]` + view/sort/new submenu arrays in `desktop_rightclick.c`
 - [ ] `void desktop_show_context_menu(int32_t x, int32_t y)` -- calls `context_menu_show()` with desktop menu
 - [ ] Right-click handler in `desktop_handle_mouse()`: if no window at cursor → `desktop_show_context_menu()`
-- [ ] View submenu callbacks: set icon size (small=32 in 64x70 cells, medium=48 in 76x86, large=96 in 120x132; `THEME_SIZE_DESKTOP_*`, `docs/design/shell.md#desktop`); persist to `HKCU\Software\Impossible\Shell\Desktop\IconSize`
+- [ ] View submenu callbacks: set icon size (small=32 in 64x70 cells, medium=48 in 76x86, large=96 in 120x132; `THEME_SIZE_DESKTOP_*`, `docs/design/shell.md#desktop`); persist to `HKCU\Software\Universe\Shell\Desktop\IconSize`
 - [ ] Sort By callbacks: `desktop_icons_sort(SORT_NAME|SORT_SIZE|SORT_TYPE|SORT_DATE)` stub
 - [ ] Refresh: `desktop_icons_init()` re-scans `C:\Users\Default\Desktop\`
 - [ ] New Folder: `dialog_input("New folder name:", "", "New Folder")` → `vfs_mkdir(path)`
@@ -149,7 +149,7 @@ Right-click on wallpaper → the desktop menu in the order fixed by `docs/design
 
 **Design:** [`shell.md#display-scaling`](../../docs/design/shell.md#display-scaling)
 
-`g_dpi_pct` global (default 100). `DPI_SCALE(x)` macro. Auto-detect: ≥2560×1440→150%, ≥3840×2160→200%. Read from `HKCU\Software\Impossible\Display\ScaleFactor`. Apply to font sizes, icon sizes, chrome heights, control heights. `WM_DPI_CHANGED` broadcast. Display Control Panel dropdown.
+`g_dpi_pct` global (default 100). `DPI_SCALE(x)` macro. Auto-detect: ≥2560×1440→150%, ≥3840×2160→200%. Read from `HKCU\Software\Universe\Display\ScaleFactor`. Apply to font sizes, icon sizes, chrome heights, control heights. `WM_DPI_CHANGED` broadcast. Display Control Panel dropdown.
 
 **Files:** `include/desktop/dpi.h` (new), `src/desktop/dpi.c` (new), `include/desktop/wm.h` (extend)
 
@@ -194,7 +194,7 @@ Intercept PrintScreen in keyboard handler. `screenshot_capture_full()`: copy com
 
 **Design:** [`shell.md#quick-settings`](../../docs/design/shell.md#quick-settings)
 
-`night_light_set_active(enabled, strength_pct)`: apply warm RGB shift LUT in `wm_composite()`. `R_out=R, G_out=G*(1-0.3*s), B_out=B*(1-0.6*s)`. Registry: `HKCU\Software\Impossible\Display\NightLight\Enabled`, `Strength` (0–100), `ScheduleStart/End` (HH:MM). Kernel timer checks schedule every minute.
+`night_light_set_active(enabled, strength_pct)`: apply warm RGB shift LUT in `wm_composite()`. `R_out=R, G_out=G*(1-0.3*s), B_out=B*(1-0.6*s)`. Registry: `HKCU\Software\Universe\Display\NightLight\Enabled`, `Strength` (0–100), `ScheduleStart/End` (HH:MM). Kernel timer checks schedule every minute.
 
 **Files:** `src/desktop/night_light.c` (new), `include/desktop/night_light.h` (new), `src/desktop/wm.c` (extend compositor)
 
@@ -217,7 +217,7 @@ Intercept PrintScreen in keyboard handler. `screenshot_capture_full()`: copy com
 
 **Inventory:** `win11.flyouts.notifications.focus`, `win11.flyouts.notifications.calendar.decreasetimebutton`, `win11.flyouts.notifications.calendar.duration`, `win11.flyouts.notifications.calendar.increasetimebutton`, `win11.flyouts.notifications.calendar.startbutton`, `win11.flyouts.calendar-month.decreasetimebutton`, `win11.flyouts.calendar-month.duration`, `win11.flyouts.calendar-month.increasetimebutton`, `win11.flyouts.calendar-month.startbutton`
 
-`HKCU\Software\Impossible\Shell\FocusMode` (0=off, 1=priority, 2=alarms-only). Priority: suppress non-priority toasts. Alarms-only: suppress all toasts. Toggled from the bell in the notifications header (Do not disturb) and the Focus row under the calendar, per `docs/design/shell.md#notifications-and-calendar`; also in Settings. Auto-enable during fullscreen apps (`DetectFullscreen` flag).
+`HKCU\Software\Universe\Shell\FocusMode` (0=off, 1=priority, 2=alarms-only). Priority: suppress non-priority toasts. Alarms-only: suppress all toasts. Toggled from the bell in the notifications header (Do not disturb) and the Focus row under the calendar, per `docs/design/shell.md#notifications-and-calendar`; also in Settings. Auto-enable during fullscreen apps (`DetectFullscreen` flag).
 
 **Files:** `src/desktop/focus_mode.c` (new), `include/desktop/focus_mode.h` (new)
 
@@ -226,7 +226,7 @@ Intercept PrintScreen in keyboard handler. `screenshot_capture_full()`: copy com
 
 - [ ] `typedef enum { FOCUS_OFF=0, FOCUS_PRIORITY=1, FOCUS_ALARMS=2 } focus_mode_t;` in `focus_mode.h`
 - [ ] `extern focus_mode_t g_focus_mode;`
-- [ ] `void focus_mode_init(void)`: read `HKCU\Software\Impossible\Shell\FocusMode` + `DetectFullscreen` DWORDs
+- [ ] `void focus_mode_init(void)`: read `HKCU\Software\Universe\Shell\FocusMode` + `DetectFullscreen` DWORDs
 - [ ] `void focus_mode_set(focus_mode_t mode)`: set `g_focus_mode`; persist to Registry; `wm_mark_dirty()` to update tray icon
 - [ ] `int focus_mode_allows_toast(uint8_t priority)` → 1 if toast should show: `FOCUS_OFF`=always; `FOCUS_PRIORITY`=only `PRIORITY_HIGH+ALARM`; `FOCUS_ALARMS`=only `PRIORITY_ALARM`
 - [ ] `desktop_toast(msg, icon)` stub: call `focus_mode_allows_toast(PRIORITY_NORMAL)` before showing; if 0: log to serial only
@@ -277,7 +277,7 @@ Up to 8 desktops. `vdesk_create()`, `vdesk_destroy(idx)`, `vdesk_switch(idx)` (c
 **Files:** `src/desktop/vdesk.c` (new), `include/desktop/vdesk.h` (new), `src/desktop/wm.c` (extend)
 
 > [!NOTE]
-> This is `[Opus]` -- virtual desktops require a novel architecture for Impossible OS: each desktop is an independent Z-order group (windows on the inactive desktop are hidden from the compositor), and `vdesk_switch()` must fade out the current desktop and fade in the new one atomically. **Per-desktop window assignment**: add `uint8_t desktop_idx` to `struct wm_window`. Compositor: skip windows where `win->desktop_idx != g_current_desktop` (they are invisible). **Switch**: `vdesk_switch(idx)`: set `g_switch_from = g_current_desktop`; `gfx_tween_start(&vdesk_fade, 255, 0, THEME_MOTION_FAST_MS, gfx_ease_accelerate)` (fade out); `on_complete`: set `g_current_desktop = idx`; `gfx_tween_start(&vdesk_fade, 0, 255, THEME_MOTION_FAST_MS, gfx_ease_decelerate)` (fade in). During fade: compositor applies `vdesk_fade.current / 255.0` alpha to all windows. **Task View**: `wm_create_window(NULL, 0, 0, fb_w, fb_h, WM_FLAG_VISIBLE)` at z_order=40000; dark acrylic full-screen; render `g_desktop_count` rows of desktop thumbnails (each thumbnail is a scaled composite of that desktop's windows rendered offscreen); click thumbnail → `vdesk_switch(idx)`.
+> This is `[Opus]` -- virtual desktops require a novel architecture for Universe OS: each desktop is an independent Z-order group (windows on the inactive desktop are hidden from the compositor), and `vdesk_switch()` must fade out the current desktop and fade in the new one atomically. **Per-desktop window assignment**: add `uint8_t desktop_idx` to `struct wm_window`. Compositor: skip windows where `win->desktop_idx != g_current_desktop` (they are invisible). **Switch**: `vdesk_switch(idx)`: set `g_switch_from = g_current_desktop`; `gfx_tween_start(&vdesk_fade, 255, 0, THEME_MOTION_FAST_MS, gfx_ease_accelerate)` (fade out); `on_complete`: set `g_current_desktop = idx`; `gfx_tween_start(&vdesk_fade, 0, 255, THEME_MOTION_FAST_MS, gfx_ease_decelerate)` (fade in). During fade: compositor applies `vdesk_fade.current / 255.0` alpha to all windows. **Task View**: `wm_create_window(NULL, 0, 0, fb_w, fb_h, WM_FLAG_VISIBLE)` at z_order=40000; dark acrylic full-screen; render `g_desktop_count` rows of desktop thumbnails (each thumbnail is a scaled composite of that desktop's windows rendered offscreen); click thumbnail → `vdesk_switch(idx)`.
 
 - [ ] `uint8_t desktop_idx` field in `struct wm_window` (default 0 = first desktop)
 - [ ] `int g_current_desktop = 0`, `int g_desktop_count = 1`, `gfx_tween_t vdesk_fade` in `vdesk.c`
@@ -303,7 +303,7 @@ Up to 8 desktops. `vdesk_create()`, `vdesk_destroy(idx)`, `vdesk_switch(idx)` (c
 
 **Inventory:** `win11.flyouts.page-2`, `win11.flyouts.accessibility-page`, `win11.flyouts.cast-page`, `win11.flyouts.project-page`, `win11.flyouts.tile-menu`, `win11.flyouts.quick-settings.pager`, `win11.flyouts.quick-settings.edit-mode`, `win11.flyouts.quick-settings.project-modes`, `win11.flyouts.sound-output-page`, `win11.flyouts.vpn-page`, `win11.flyouts.media-card`
 
-What the flyout of section 8 needs past its first six tiles, measured in `docs/design/inventory/flyouts/quick-settings.json`: further pages of tiles behind a pager, the pages a tile opens in place of the grid, a tile's menu, and an edit mode, which the reference build has dropped and Impossible OS keeps.
+What the flyout of section 8 needs past its first six tiles, measured in `docs/design/inventory/flyouts/quick-settings.json`: further pages of tiles behind a pager, the pages a tile opens in place of the grid, a tile's menu, and an edit mode, which the reference build has dropped and Universe OS keeps.
 
 **Files:** `src/desktop/quick_settings.c` (extend), `include/desktop/quick_settings.h` (extend)
 
@@ -322,7 +322,7 @@ What the flyout of section 8 needs past its first six tiles, measured in `docs/d
 ## OS Comparison
 
 
-| ⭐  | Feature              | 🪟 Win11                                                                      | 🐧 Linux                                                            | 🚀 Impossible OS                                                        |
+| ⭐  | Feature              | 🪟 Win11                                                                      | 🐧 Linux                                                            | 🚀 Universe OS                                                        |
 | --- | -------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | 💎  | Context menu engine  | ✅ Win32 `CreatePopupMenu`; WinUI3 `MenuFlyout`; Acrylic                      | ✅ GTK `GtkMenu`; Qt `QMenu`; cascading                             | ⬜ §1 -- z_order=25000 overlay; 300 ms hover                            |
 | 💎  | Wallpaper engine     | ✅ `SystemParametersInfo(SPI_SETDESKWALLPAPER)`; fill/fit/stretch/tile/center | ✅ GNOME `gsettings org.gnome.desktop.background`; feh/nitrogen for | ⬜ §3 -- `image_scale(mode)` + `pmm_alloc_contiguous` cache; 5          |
@@ -333,13 +333,13 @@ What the flyout of section 8 needs past its first six tiles, measured in `docs/d
 | 💎  | Quick settings panel | ✅ Win+A; Fluent slide-in panel; tiles                                        | ✅ GNOME quick settings (since 43);                                 | ⬜ §8 -- anchored 360 px flyout; 6 tiles; sliders                       |
 | ⭐  | Virtual desktops     | ✅ Win+Ctrl+D/F4/←/→; Task View (Win+Tab); per-desktop                        | ✅ GNOME workspaces; KDE virtual desktops;                          | ⬜ §9 -- `⭐` fade composited in kernel                                 |
 
-> **After §1–§9:** Impossible OS matches Windows 11 on every desktop shell feature. The `⭐` virtual desktop fade is composited in the kernel's software renderer -- a single `gfx_fill_rect_alpha` pass over the already-composited frame buffer -- meaning the transition is frame-perfect with no GPU needed and no per-window alpha manipulation.
+> **After §1–§9:** Universe OS matches Windows 11 on every desktop shell feature. The `⭐` virtual desktop fade is composited in the kernel's software renderer -- a single `gfx_fill_rect_alpha` pass over the already-composited frame buffer -- meaning the transition is frame-perfect with no GPU needed and no per-window alpha manipulation.
 
 ## Verification
 
 - [ ] `bash scripts/build.sh clean` → `tail -1 build/build.log` → `=== BUILD OK ===`
 - [ ] Context menu: right-click on empty desktop → menu appears with Acrylic background; click outside → closes; keyboard Up/Down/Enter/Escape; hover View → submenu appears at right edge after 300 ms
-- [ ] Wallpaper: `wallpaper_set("C:\\Impossible\\Web\\Wallpaper\\default.jpg", IMAGE_FIT_FILL)` → wallpaper visible; change `HKCU\...\Wallpaper` Registry key → reloads within 5 s; invalid path → background color shown
+- [ ] Wallpaper: `wallpaper_set("C:\\Universe\\Web\\Wallpaper\\default.jpg", IMAGE_FIT_FILL)` → wallpaper visible; change `HKCU\...\Wallpaper` Registry key → reloads within 5 s; invalid path → background color shown
 - [ ] DPI: set `g_dpi_pct = 150` → fonts 50% larger, icons 50% larger, title bar 48 px instead of 32 px; `WM_DPI_CHANGED` in serial log; auto-detect on 1920×1080 → 100%
 - [ ] PrintScreen → serial log `[screenshot] saved: C:\Users\Default\Pictures\Screenshot_...png`; file exists in VFS; Alt+PrintScreen → only focused window captured
 - [ ] Night light: `night_light_set_active(1, 80)` → visible warm tint in QEMU; pixels have reduced blue/green; disable → full color restored

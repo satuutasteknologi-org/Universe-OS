@@ -53,7 +53,7 @@ esac
 # with legs ending in 0-5 s -- indistinguishable from a real boot regression --
 # while the same tree passed 4/4 alone. Serialise like scripts/test-tooling.sh:
 # wait for the other run, refuse loudly only if it is still running afterwards.
-_SM_LOCK="${TMPDIR:-/tmp}/impossible-os-smoke-matrix.$(printf '%s' "$REPO_ROOT" | cksum | cut -d' ' -f1).lock"
+_SM_LOCK="${TMPDIR:-/tmp}/universe-os-smoke-matrix.$(printf '%s' "$REPO_ROOT" | cksum | cut -d' ' -f1).lock"
 _SM_WAIT="${SMOKE_MATRIX_LOCK_TIMEOUT:-1200}"
 if command -v flock >/dev/null 2>&1 && { exec 8>"$_SM_LOCK"; } 2>/dev/null; then
     if ! flock -n 8 2>/dev/null; then
@@ -242,7 +242,7 @@ done
 
 # Crash logs of a previous boot, one boot each on the default engine.
 # Every other leg boots a fresh variable store, so none of them sees the
-# ImpossibleCrashLog pointer an update inherits from an older build; on
+# UniverseCrashLog pointer an update inherits from an older build; on
 # 2026-11-13 one named the new heap guard page and Phase 0 faulted. `mmio`
 # plants the IOAPIC window and `runtime` a firmware runtime-services region:
 # neither is free memory and nothing may be read there. The others plant a log

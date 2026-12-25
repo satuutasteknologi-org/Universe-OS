@@ -155,7 +155,7 @@ void boot_version_render_fatal(const struct boot_version_fault *fault)
     __attribute__((noreturn));
 
 /* Persist `fault` to a dedicated UEFI NVRAM variable
- * (ImpossibleBootProtoFault). Returns 1 on successful write, 0
+ * (UniverseBootProtoFault). Returns 1 on successful write, 0
  * otherwise. At early boot the uefi_runtime service layer may not be
  * available yet; this function tolerates that (returns 0). */
 int boot_version_persist_nvram(const struct boot_version_fault *fault);

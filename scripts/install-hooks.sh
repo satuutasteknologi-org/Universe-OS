@@ -17,7 +17,7 @@
 #   - .githooks/pre-push     always-on: the branch policy, the review debt,
 #                            the dash check over outgoing commits and the
 #                            conditional suites; the sentinel
-#                            .git/.impossible-os-prepush adds only the
+#                            .git/.universe-os-prepush adds only the
 #                            delegated build + test.sh (scripts/hooks/pre-push).
 #
 # Usage:
@@ -51,8 +51,8 @@ HOOKS_DIR="$PROJECT/.githooks"
 # lives per-worktree so contributors using `git worktree add` can opt into
 # pre-push independently of the primary checkout. --path-format=absolute:
 # the plain form is relative to the CALLER's directory in the primary
-# checkout, so running this from docs/ wrote docs/.git/.impossible-os-prepush.
-SENTINEL="$(git -C "$PROJECT" rev-parse --path-format=absolute --git-path .impossible-os-prepush 2>/dev/null || echo "$PROJECT/.git/.impossible-os-prepush")"
+# checkout, so running this from docs/ wrote docs/.git/.universe-os-prepush.
+SENTINEL="$(git -C "$PROJECT" rev-parse --path-format=absolute --git-path .universe-os-prepush 2>/dev/null || echo "$PROJECT/.git/.universe-os-prepush")"
 # core.hooksPath as git reads it, exactly. --null keeps every byte, a trailing
 # newline included, which a plain command substitution would strip; the NUL
 # is turned into \001 so the substitution has nothing to strip. It is the
@@ -69,7 +69,7 @@ hooks_path_raw() {
 lock_hooks_config() {
     command -v flock >/dev/null || { echo "flock (util-linux) is required to change core.hooksPath safely" >&2; return 1; }
     local lock
-    lock="$(git -C "$PROJECT" rev-parse --path-format=absolute --git-common-dir)/impossible-os-hooks.lock" || return 1
+    lock="$(git -C "$PROJECT" rev-parse --path-format=absolute --git-common-dir)/universe-os-hooks.lock" || return 1
     exec 9>"$lock"
     flock -w 30 9 || { echo "another install-hooks.sh holds $lock; run again once it finishes" >&2; return 1; }
 }

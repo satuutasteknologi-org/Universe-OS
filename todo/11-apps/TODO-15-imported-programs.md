@@ -8,7 +8,7 @@ title: "TODO-15 -- Imported Programs and Parts"
 
 # TODO-15 -- Imported Programs and Parts
 
-> **Goal:** Every program and part that is developed in its own repository, and has no roadmap file of its own here, arrives on Impossible OS and is not forgotten.
+> **Goal:** Every program and part that is developed in its own repository, and has no roadmap file of its own here, arrives on Universe OS and is not forgotten.
 
 > [!NOTE]
 > A program is written in its own repository, proved on Windows first, and waits for nothing here; nothing here waits for it either. An import is taken when what it depends on is there. A section here is one source of [`todo/imports.json`](../imports.json); `scripts/imports.py` brings it and keeps its pin. Programs that have a roadmap file here are imported by a section of that file.
@@ -20,8 +20,8 @@ title: "TODO-15 -- Imported Programs and Parts"
 - -> XREF: `08-graphics-ui/TODO-19` §27 -- the interface the windowed programs are drawn with
 - -> XREF: `11-apps/TODO-05-pdf-viewer.md` §21 -- Recto's one transfer onto the SDK build; it needs §21, §22 and §23 here before it replaces anything
 - -> XREF: `11-apps/TODO-16-office.md` §3, `11-apps/TODO-17-isotone.md` §3 -- the programs that use the shared reproducible build check of §23 and the `cxx` part of §22
-- `impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` -- the approved design these sections carry out
-- `impossible-sdk` `todo/09-platform/TODO-01-cxx.md` (the `cxx` part §22 imports) and `TODO-02-boundary.md` (the checks §23 reruns on import)
+- `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` -- the approved design these sections carry out
+- `universe-sdk` `todo/09-platform/TODO-01-cxx.md` (the `cxx` part §22 imports) and `TODO-02-boundary.md` (the checks §23 reruns on import)
 
 ## Outcome
 
@@ -32,8 +32,8 @@ title: "TODO-15 -- Imported Programs and Parts"
 
 | ⭐  | Order | Deliverable | Depends On | Status |
 | --- | :---: | --- | --- | :----: |
-| 💎 | 1 | §1 Import Impossible SDK | §24 | [ ] |
-| 💎 | 2 | §2 Impossible SDK's parts here | §1 | [ ] |
+| 💎 | 1 | §1 Import Universe SDK | §24 | [ ] |
+| 💎 | 2 | §2 Universe SDK's parts here | §1 | [ ] |
 | 💎 | 3 | §3 Import Command | §1, `10-platform-services/TODO-07` §7 (PE programs run), `10-platform-services/TODO-13` §1 | [ ] |
 | 💎 | 4 | §4 Import Character Map | §1, `10-platform-services/TODO-07` §7 (PE programs run), `08-graphics-ui/TODO-19` §27, `10-platform-services/TODO-13` §3 | [ ] |
 | 💎 | 5 | §5 Import Chess | §1, `10-platform-services/TODO-07` §7 (PE programs run), `08-graphics-ui/TODO-19` §27, `10-platform-services/TODO-13` §2 | [ ] |
@@ -53,45 +53,45 @@ title: "TODO-15 -- Imported Programs and Parts"
 | 💎 | 19 | §19 Import Sudoku | §1 | [ ] |
 | 💎 | 20 | §20 Import Weather | §1, `10-platform-services/TODO-07` §7 (PE programs run), `08-graphics-ui/TODO-19` §27, `10-platform-services/TODO-13` §5 | [ ] |
 | ⭐ | 21 | §21 Moved rows carry the old text's hash | -- | [ ] |
-| 💎 | 22 | §22 Impossible SDK's cxx part here | §1, `02-kernel-core/TODO-23` §5, §6, §9 | [ ] |
+| 💎 | 22 | §22 Universe SDK's cxx part here | §1, `02-kernel-core/TODO-23` §5, §6, §9 | [ ] |
 | ⭐ | 23 | §23 Reproducible build check for imported programs | §1, §22 | [ ] |
 | ⭐ | 24 | §24 Copy lists take everything a source needs | -- | [ ] |
 | 💎 | 25 | §25 The first programs open on the desktop | §12, §19, `11-apps/TODO-09` §7, `10-platform-services/TODO-05` §7, `10-platform-services/TODO-07` §7 (PE programs run), `08-graphics-ui/TODO-19` §27, `08-graphics-ui/TODO-01` §13, `10-platform-services/TODO-13` §2 | [ ] |
 
 ---
 
-## 1. Import Impossible SDK
+## 1. Import Universe SDK
 
 **Release:** 1
 
 **Design:** n/a -- imports code, it designs nothing
 
-**Import:** impossible-sdk
+**Import:** universe-sdk
 
-Impossible SDK is developed in its own repository and proved on Windows. This section brings what every program is built with: its headers, its Windows layer, its build and the list of Windows functions a program may call.
+Universe SDK is developed in its own repository and proved on Windows. This section brings what every program is built with: its headers, its Windows layer, its build and the list of Windows functions a program may call.
 
-- [ ] Copy it with `python3 scripts/imports.py --pull impossible-sdk` into `src/libs/impossible-sdk/`
+- [ ] Copy it with `python3 scripts/imports.py --pull universe-sdk` into `src/libs/universe-sdk/`
 - [ ] Build it here and run its tests
 - [ ] Show that no import of a built program is outside `abi/tiers.json`, and that this OS provides each function of the tiers its programs use
 - [ ] The shell takes its UI glyphs from the imported SDK, one glyph source for the whole system (operator, 2026-12-09, `todo/answers.md` Q124)
   - `src/kernel/icon_store.c` reads the SDK's glyph table; `include/generated/fluent_codepoints.h`, `tools/gen_icon_map.sh` and `resources/icons/FluentSystemIcons-Filled.css` are retired in the same change
   - `scripts/brand_contract.py` drops the codepoints input and its rules are re-derived; the brand contract's colour icons and cursors are untouched
   - A test fails if a shell surface names a glyph the SDK table does not hold
-- [ ] Propose what had to change here with `python3 scripts/imports.py --propose impossible-sdk`
-- [ ] Commit: `"libs: Impossible SDK imported"`
+- [ ] Propose what had to change here with `python3 scripts/imports.py --propose universe-sdk`
+- [ ] Commit: `"libs: Universe SDK imported"`
 
-## 2. Impossible SDK's parts here
+## 2. Universe SDK's parts here
 
 **Release:** 1
 
 **Design:** n/a -- imports code, it designs nothing
 
-Impossible SDK is developed in its own repository and proved on Windows. They arrive with §1. This section builds and tests here its formats, network and web readers, each a part without system calls where it can be.
+Universe SDK is developed in its own repository and proved on Windows. They arrive with §1. This section builds and tests here its formats, network and web readers, each a part without system calls where it can be.
 
 - [ ] Build each part with the flags of this kernel and of user programs, and run its tests
 - [ ] Show that no import of a built program is outside `abi/tiers.json`, and that this OS provides each function of the tiers its programs use
-- [ ] Propose what had to change here with `python3 scripts/imports.py --propose impossible-sdk`
-- [ ] Commit: `"libs: Impossible SDK's parts imported"`
+- [ ] Propose what had to change here with `python3 scripts/imports.py --propose universe-sdk`
+- [ ] Commit: `"libs: Universe SDK's parts imported"`
 
 ## 3. Import Command
 
@@ -387,7 +387,7 @@ Weather is developed in its own repository and proved on Windows. This section b
 
 **Design:** n/a -- a ledger field and its check, it draws nothing
 
-A moved row accepts only `section`, `source` and `to` today (`ROW` in `scripts/imports.py`), so the ledger cannot record the text a section had when it moved. The 2026-11-23 ledger rule says a section moves only when its new item exists, with a ledger row and the hash of its old text; the approved design `impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` reconciles Recto's `11-apps/TODO-05-pdf-viewer.md` through one transfer that follows that rule. This section adds the field and its check, and it precedes every transfer: `11-apps/TODO-05-pdf-viewer.md` §21 does not start before it is done.
+A moved row accepts only `section`, `source` and `to` today (`ROW` in `scripts/imports.py`), so the ledger cannot record the text a section had when it moved. The 2026-11-23 ledger rule says a section moves only when its new item exists, with a ledger row and the hash of its old text; the approved design `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` reconciles Recto's `11-apps/TODO-05-pdf-viewer.md` through one transfer that follows that rule. This section adds the field and its check, and it precedes every transfer: `11-apps/TODO-05-pdf-viewer.md` §21 does not start before it is done.
 
 - [ ] Define the hash once, in `scripts/imports.py` as `old_text_hash()` with a docstring, and in the ledger table of `docs/infrastructure/todo-metadata.md`: SHA-256 as lowercase hex of the section's text as the check reads it from the staged tree
   - The text runs from the heading line to the line before the next `## ` heading or `---` rule, with LF line ends and trailing blank lines trimmed
@@ -407,7 +407,7 @@ A moved row accepts only `section`, `source` and `to` today (`ROW` in `scripts/i
 
 **Test checkpoint:** `python3 scripts/tests/test_imports.py` passes with the new cases; `python3 scripts/imports.py --check` exits 0 over the real ledger with every moved row carrying `old`; editing one word of a moved section makes it exit 1 naming that section. Test on: WSL2 dev host.
 
-## 22. Impossible SDK's cxx part here
+## 22. Universe SDK's cxx part here
 
 **Release:** 1
 
@@ -415,17 +415,17 @@ A moved row accepts only `section`, `source` and `to` today (`ROW` in `scripts/i
 
 **Design:** n/a -- a language runtime, it draws nothing
 
-Impossible SDK's `cxx` part supplies the C++ runtime for user programs: LLVM libc++, libc++abi and libunwind built on the SDK's base and linked statically, with exceptions and RTTI on and no Microsoft runtime DLL. It arrives with §1. Impossible OS builds none of it (the work `11-apps/TODO-05-pdf-viewer.md` §11 planned moves here by the owner decision of 2026-11-27, no double work) and keeps only what the OS alone can do: the unwinder on its exception dispatch, the link from the compiler roadmap to the supported subset, and the tests of the runtime on this kernel.
+Universe SDK's `cxx` part supplies the C++ runtime for user programs: LLVM libc++, libc++abi and libunwind built on the SDK's base and linked statically, with exceptions and RTTI on and no Microsoft runtime DLL. It arrives with §1. Universe OS builds none of it (the work `11-apps/TODO-05-pdf-viewer.md` §11 planned moves here by the owner decision of 2026-11-27, no double work) and keeps only what the OS alone can do: the unwinder on its exception dispatch, the link from the compiler roadmap to the supported subset, and the tests of the runtime on this kernel.
 
 - [ ] Build the imported `cxx` part for user mode with the flags of user programs, and run its own tests
 - [ ] Wire the part's unwinder to this kernel's user-mode exception dispatch and the image's unwind tables (`02-kernel-core/TODO-23-exception-dispatch-seh.md` §5, §6, §9)
   - An exception thrown two frames up through a live object is caught and the object's destructor runs
-- [ ] Link the SDK's supported C++ subset (`docs/guide/cxx.md` in Impossible SDK) from `10-platform-services/TODO-09-compiler-sdk.md` §11, which keeps on-device compilers
+- [ ] Link the SDK's supported C++ subset (`docs/guide/cxx.md` in Universe SDK) from `10-platform-services/TODO-09-compiler-sdk.md` §11, which keeps on-device compilers
   - It is the one reference: write no `docs/sdk/cxx-runtime.md` of our own
 - [ ] Run the whole of the old `11-apps/TODO-05-pdf-viewer.md` §11 checkpoint here: all six `user/tests/cxx/` tests under the user-mode launcher
   - Exceptions across frames, `std::thread` with `std::mutex`, `std::string`, `std::vector`, `std::format`, `std::expected`
-- [ ] Propose what had to change here with `python3 scripts/imports.py --propose impossible-sdk`
-- [ ] Commit: `"libs: Impossible SDK's cxx part imported"`
+- [ ] Propose what had to change here with `python3 scripts/imports.py --propose universe-sdk`
+- [ ] Commit: `"libs: Universe SDK's cxx part imported"`
 
 **Test checkpoint:** `user/tests/cxx/test_cxx.exe` prints `cxx: 6 of 6 passed` under the user-mode test launcher, and a thrown exception caught two frames up returns the expected value. Test on: QEMU TCG and KVM at 1 and 2 CPUs.
 
@@ -473,7 +473,7 @@ Programs built with the SDK toolchain are reproducible (no timestamps), so an ex
 - [ ] Add tests to `scripts/tests/test_imports.py`: an unnamed top-level folder is refused by name; a copy that lacks a file its build reads fails `--alone`; a whole copy passes
 - [ ] Commit: `"imports: copy lists take everything a source needs"`
 
-**Test checkpoint:** `python3 scripts/tests/test_imports.py` passes with the new cases; `python3 scripts/imports.py --alone impossible-sdk` exits 0 with the network off. Test on: WSL2 dev host.
+**Test checkpoint:** `python3 scripts/tests/test_imports.py` passes with the new cases; `python3 scripts/imports.py --alone universe-sdk` exits 0 with the network off. Test on: WSL2 dev host.
 
 ## 25. The First Programs Open on the Desktop
 
@@ -505,7 +505,7 @@ Calculator, Minesweeper, Sudoku and Screensavers are imported with their source 
 
 ## OS Comparison
 
-| ⭐  | Feature                           | 🪟 Win11           | 🐧 Linux             | 🚀 Impossible OS     |
+| ⭐  | Feature                           | 🪟 Win11           | 🐧 Linux             | 🚀 Universe OS     |
 | --- | --------------------------------- | ------------------ | -------------------- | -------------------- |
 | 💎  | Games, tools and media programs   | ✅ Inbox and Store | ✅ Per desktop       | ⬜ Planned -- §3-§25 |
 | ⭐  | One source for the OS and Windows | ❌                 | ⚠️ Toolkit dependent | ⬜ Planned -- §1-§25 |

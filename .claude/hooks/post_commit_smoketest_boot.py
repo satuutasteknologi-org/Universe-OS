@@ -173,7 +173,7 @@ def _receipt_lookup_budget() -> float:
     """Bounded wall-clock budget for the post-commit smoke-receipt lookup so a stalled git or
     toolchain probe (plus group reaping) never starves the fallback `test-smoke.sh` run. When the
     remaining shared deadline is at or below reserve + reap allowance, returns 0.0 to skip lookup."""
-    raw_deadline = os.environ.get("IMPOSSIBLE_POSTCOMMIT_DEADLINE", "").strip()
+    raw_deadline = os.environ.get("UNIVERSE_POSTCOMMIT_DEADLINE", "").strip()
     if not raw_deadline:
         return _RECEIPT_LOOKUP_CAP_SECS
     try:

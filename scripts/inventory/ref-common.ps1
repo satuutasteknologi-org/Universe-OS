@@ -237,7 +237,7 @@ if ($PSVersionTable.PSEdition -eq 'Desktop') {
     }
 }
 
-# Impossible SDK's own machine and its folder are never ours to start, stop,
+# Universe SDK's own machine and its folder are never ours to start, stop,
 # change or delete: a script given either refuses before it does anything. A
 # pattern is refused too: Hyper-V's cmdlets expand one, and the VM lock does not.
 # $Paths are the names of the caller's path variables, and each becomes the full
@@ -248,7 +248,7 @@ function Resolve-RefTarget([string]$Name, [string[]]$Paths) {
         Write-Host "ref: -Name $Name is a pattern; give the VM's own name"; exit 2
     }
     $reserved = 'ui-test-win11'
-    $refuse = { Write-Host "ref: $reserved is Impossible SDK's machine; refused"; exit 2 }
+    $refuse = { Write-Host "ref: $reserved is Universe SDK's machine; refused"; exit 2 }
     if ($Name.Trim() -eq $reserved) { & $refuse }
     foreach ($p in $Paths) {
         $given = Get-Variable -Name $p -Scope 1 -ValueOnly

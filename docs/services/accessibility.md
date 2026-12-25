@@ -9,7 +9,7 @@ This roadmap delivers the accessibility settings a user turns on: high contrast,
 
 **Today.** No accessibility setting can be turned on. The pieces the features will reuse:
 
-- **Cursor.** [`cursor.h`](../../include/cursor.h) loads cursor images from `C:\Impossible\System\Cursors\` into a `cursor_image_t` of up to 8 sizes, each at most 48 pixels (`CURSOR_MAX_SIZE`), and draws them with `cursor_draw()`. The planned 64 and 96 pixel cursors need that limit raised.
+- **Cursor.** [`cursor.h`](../../include/cursor.h) loads cursor images from `C:\Universe\System\Cursors\` into a `cursor_image_t` of up to 8 sizes, each at most 48 pixels (`CURSOR_MAX_SIZE`), and draws them with `cursor_draw()`. The planned 64 and 96 pixel cursors need that limit raised.
 - **Keyboard.** The keyboard driver already latches Shift, Ctrl and Alt, and `keyboard_inject_hid_key()` feeds a key from USB HID into the same path ([`keyboard.h`](../../include/kernel/drivers/keyboard.h)). Sticky keys will extend these latches.
 - **Pointer.** `mouse_inject_state(x, y, buttons)` sets the cursor position and buttons directly; today only the desktop tests and their input record and replay call it ([`mouse.h`](../../include/kernel/drivers/mouse.h)). Mouse keys will rename it `mouse_event_inject()` and drive it from the numeric keypad, and the [desktop test framework](../infrastructure/desktop-ui-test-framework.md) will keep using the same primitive.
 - **Magnifier design.** The spec is fixed in [Shell design: Magnifier](../design/shell.md#magnifier): a 400 by 300 lens that follows the pointer (`THEME_SIZE_MAGNIFIER_LENS_WIDTH` and `..._HEIGHT` in [`theme_tokens.h`](../../include/desktop/theme_tokens.h)), with full-screen and docked views.
@@ -54,7 +54,7 @@ Screen reader support, the accessibility tree and UI Automation are not part of 
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 has every feature on this list in Settings > Accessibility, including colour filters, plus Narrator. GNOME and KDE offer high contrast, large text, sticky and mouse keys, zoom and reduced animation, with Orca as the screen reader. The Impossible OS plan applies magnification and colour correction inside its own compositor, the correction as a fixed-point matrix on the final frame, and puts every setting on one page. Nothing is usable yet.
+Windows 11 has every feature on this list in Settings > Accessibility, including colour filters, plus Narrator. GNOME and KDE offer high contrast, large text, sticky and mouse keys, zoom and reduced animation, with Orca as the screen reader. The Universe OS plan applies magnification and colour correction inside its own compositor, the correction as a fixed-point matrix on the final frame, and puts every setting on one page. Nothing is usable yet.
 
 ## See also
 

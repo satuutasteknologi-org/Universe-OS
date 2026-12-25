@@ -12,7 +12,7 @@ command:
      value-attached form like `--model=gpt-5.5`, `--effort=high`,
      etc.
 
-Per the impossible-os Codex invocation policy (CLAUDE.md "Model
+Per the universe-os Codex invocation policy (CLAUDE.md "Model
 Roles" -> "Codex Invocation Policy"): Claude must NEVER pass these
 flags. Codex CLI uses `~/.codex/config.toml` defaults; the user
 controls those values centrally.

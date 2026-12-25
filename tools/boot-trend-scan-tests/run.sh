@@ -15,7 +15,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 HERE="$REPO_ROOT/tools/boot-trend-scan-tests"
-OUT="${TMPDIR:-/tmp}/impossible-os-boot-trend-scan-tests"
+OUT="${TMPDIR:-/tmp}/universe-os-boot-trend-scan-tests"
 
 CC_BIN="${CC:-cc}"
 command -v "$CC_BIN" >/dev/null 2>&1 || {

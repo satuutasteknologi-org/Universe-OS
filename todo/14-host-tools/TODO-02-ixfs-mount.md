@@ -8,10 +8,10 @@ title: "TODO-02 -- IXFS Mount (Linux)"
 
 # TODO-02 -- IXFS Mount (Linux)
 
-> **Goal:** Mount IXFS partitions from Linux so developers can browse Impossible OS filesystems from the host -- read logs, inspect files, copy assets, without booting the OS. Also provides a mount script for USB boot drives.
+> **Goal:** Mount IXFS partitions from Linux so developers can browse Universe OS filesystems from the host -- read logs, inspect files, copy assets, without booting the OS. Also provides a mount script for USB boot drives.
 
 > [!IMPORTANT]
-> This is an **host tool**, not part of the Impossible OS kernel. Uses libfuse3 on Linux to mount IXFS partitions as regular directories. Shared IXFS parsing code (`ixfs-core.c`) with platform-independent disk I/O.
+> This is an **host tool**, not part of the Universe OS kernel. Uses libfuse3 on Linux to mount IXFS partitions as regular directories. Shared IXFS parsing code (`ixfs-core.c`) with platform-independent disk I/O.
 
 ## Inputs
 
@@ -126,7 +126,7 @@ Implement libfuse3 callbacks for read-only mounting.
 
 **Test checkpoint (Linux):**
 - `./ixfs-mount build/system-disk.img:3 /mnt/ixfs` -- mounts without error
-- `ls /mnt/ixfs/` lists root directory (Impossible/, Users/, etc.)
+- `ls /mnt/ixfs/` lists root directory (Universe/, Users/, etc.)
 - `fusermount -u /mnt/ixfs` -- clean unmount
 
 ## 4. Write Support
@@ -187,7 +187,7 @@ Found while writing the host-tools docs pages (`00-infrastructure/TODO-10` §26)
 **Files:** `tools/ixfs-mount/ixfs-structs.h`, `ixfs-core.c`, `ixfs-fuse-linux.c`, `test_ixfs_core.c`
 
 - [x] The host tool compiles the kernel's on-disk structures (`include/kernel/fs/ixfs_disk.h`), sizes pinned there, and its rules for a sound volume
-  - Waiting on it: the bad-strings crash smoke leg reads `C:\Impossible\System\crashdump.log` back through this parser -> XREF: `01-boot-platform/TODO-10-bare-metal-hardening.md` §19 (item: "read `crashdump.log` back off the fixture disk")
+  - Waiting on it: the bad-strings crash smoke leg reads `C:\Universe\System\crashdump.log` back through this parser -> XREF: `01-boot-platform/TODO-10-bare-metal-hardening.md` §19 (item: "read `crashdump.log` back off the fixture disk")
 - [x] The mount is read-only and the image is opened for reading; the version 2 writer is gone (`todo/answers.md` Q186)
 - [ ] A host writer for version 3 that goes through the volume's journal: create, write, delete, truncate, and rename across folders
   - The kernel's order (`todo/answers.md` Q183): new data, blocks and descriptor, flush, commit record, flush, places. It keeps the checksum table and the block counts too. Test: a host write cut at each device write, then mounted by the kernel. <- XREF: 05-storage-filesystems/TODO-06-ixfs-core-win32-compat.md §1 (item: "Host tools on version 3")
@@ -196,13 +196,13 @@ Found while writing the host-tools docs pages (`00-infrastructure/TODO-10` §26)
 - [ ] Add a regression net: build `test_ixfs_core`, run it on a freshly built image and assert the root lists `Impossible` -> XREF: `14-host-tools/TODO-01-host-tools-build.md` §4 (item: "Build the host tools and run `test_ixfs_core`")
 - [ ] Commit: `"sdk: resync ixfs-mount with the IXFS v2 on-disk format"`
 
-**Test checkpoint:** `test_ixfs_core build/system-disk.img 3` lists the root directory including `Impossible/`; a write through the mount is refused, or, once the writer lands, leaves an image the kernel's `ixfs_fsck()` reports clean.
+**Test checkpoint:** `test_ixfs_core build/system-disk.img 3` lists the root directory including `Universe/`; a write through the mount is refused, or, once the writer lands, leaves an image the kernel's `ixfs_fsck()` reports clean.
 
 ---
 
 ## OS Comparison
 
-| ⭐  | Feature               | 🪟 Win11            | 🐧 Linux          | 🚀 Impossible OS         |
+| ⭐  | Feature               | 🪟 Win11            | 🐧 Linux          | 🚀 Universe OS         |
 | --- | --------------------- | ------------------- | ----------------- | ------------------------ |
 | 💎  | Cross-OS FS mount     | ✅ ext2fsd          | ✅ ntfs-3g        | ✅ §3 IXFS FUSE mount    |
 | ⭐  | USB auto-mount        | ❌ No custom FS     | ❌ No custom FS   | ✅ §5 detect + mount USB |

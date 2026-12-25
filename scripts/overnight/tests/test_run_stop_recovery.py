@@ -63,7 +63,7 @@ def test_a_stop_that_cannot_ask_tmux_keeps_the_identity_and_kills_nothing(tmp_pa
     subprocess.run(["git", "init", "-q", str(repo)], check=True, timeout=30)
     ident = repo / ".claude/state/run-identity"
     ident.parent.mkdir(parents=True)
-    ident.write_text("/tmp/the-runs-socket\nimpossible-os-run\nimpossible-os-heartbeat\n")
+    ident.write_text("/tmp/the-runs-socket\nuniverse-os-run\nuniverse-os-heartbeat\n")
     env = {**_shell_tmux(tmp_path, "error connecting to /tmp/the-runs-socket (Permission denied)"),
            "RUN_MAIN_LOCK": str(tmp_path / "main.lock")}
     r = subprocess.run(["bash", "scripts/run.sh", "stop"], cwd=repo, env=env, capture_output=True, text=True, timeout=60)
@@ -123,7 +123,7 @@ def test_a_stop_through_a_denied_socket_named_like_absence_keeps_the_identity(tm
     subprocess.run(["git", "init", "-q", str(repo)], check=True, timeout=30)
     ident = repo / ".claude/state/run-identity"
     ident.parent.mkdir(parents=True)
-    ident.write_text("/tmp/no server running/s\nimpossible-os-run\nimpossible-os-heartbeat\n")
+    ident.write_text("/tmp/no server running/s\nuniverse-os-run\nuniverse-os-heartbeat\n")
     env = {**_shell_tmux(tmp_path, "error connecting to /tmp/no server running/s (Permission denied)"),
            "RUN_MAIN_LOCK": str(tmp_path / "main.lock")}
     r = subprocess.run(["bash", "scripts/run.sh", "stop"], cwd=repo, env=env, capture_output=True, text=True, timeout=60)
@@ -239,10 +239,10 @@ def test_the_desktop_stop_reaches_a_run_whose_writer_is_being_brought_back(tmp_p
 
 
 def test_a_watcher_stop_that_failed_is_not_reported_as_stopped(tmp_path):
-    for reply, rc in (("can't find session: impossible-os-watcher", 0), ("error connecting to /tmp/x (Permission denied)", 1)):
+    for reply, rc in (("can't find session: universe-os-watcher", 0), ("error connecting to /tmp/x (Permission denied)", 1)):
         env = _shell_tmux(tmp_path, reply)
         r = subprocess.run(["bash", str(REPO / "scripts/watcher/watcher.sh"), "stop"], cwd=tmp_path, env=env,
                            capture_output=True, text=True, timeout=60)
         assert r.returncode == rc and ("watcher stopped" in r.stdout) == (rc == 0), (reply, r.returncode, r.stdout, r.stderr)
         calls = (tmp_path / "tmux-calls").read_text()
-        assert "kill-session -t =impossible-os-watcher" in calls, calls
+        assert "kill-session -t =universe-os-watcher" in calls, calls

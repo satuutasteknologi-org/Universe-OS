@@ -17,7 +17,7 @@
  *
  *   ESP-controlled (an attacker with ESP write access sets these):
  *     boot.conf `tpm_enroll`, and the whole boot-entries store at
- *     \EFI\ImpossibleOS\bootentries.json. Entry KIND drives boot_path /
+ *     \EFI\UniverseOS\bootentries.json. Entry KIND drives boot_path /
  *     boot_reason / boot_source_flags through boot_policy_kind_to_path()
  *     (src/boot/uefi/boot_policy.c:268-296), so those three fields are
  *     NOT self-authorizing. A recovery-kind entry cannot be selected in
@@ -28,7 +28,7 @@
  *
  *   NVRAM-controlled (an ESP file writer canNOT set these):
  *     sticky_present / sticky_recovery_trigger, read from the UEFI
- *     variable ImpossibleOS-BootSticky (src/boot/uefi/bootx64.c:6381-6385),
+ *     variable UniverseOS-BootSticky (src/boot/uefi/bootx64.c:6381-6385),
  *     and the ladder's selection_reason, which is
  *     BOOT_SELECTION_RECOVERY_REQUEST only when that NVRAM trigger drove
  *     the choice (src/boot/uefi/boot_policy.c:454-473). audit_degraded == 1

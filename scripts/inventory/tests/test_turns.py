@@ -488,7 +488,7 @@ class Turns(unittest.TestCase):
 
     def test_the_sdk_machine_is_refused_before_anything_changes(self):
         folder = self.scripts(60)
-        sdk, pattern = "Impossible SDK's machine", "is a pattern"
+        sdk, pattern = "Universe SDK's machine", "is a pattern"
         for name, path, why in (("ui-test-win11", None, sdk), ("UI-Test-Win11", None, sdk), ("ui-test*", None, pattern),
                                 ("ios-win11-re[f]", None, pattern), (None, "G:\\11\\ui-test-win11", sdk),
                                 (None, "G:\\11\\x\\..\\UI-test-win11\\disks", sdk), ("ui-test-win11", "NoDrive:\\x", sdk),

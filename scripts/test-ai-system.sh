@@ -473,7 +473,7 @@ check_autonomous_agent_boundary() {
     assert_fixed_string "AGENTS.md has Autonomous-agent stop sign" \
         "AGENTS.md" "Autonomous-agent stop sign"
     # Non-automatable reminder.
-    t_info "GitHub-side: verify repo/org Settings -> Copilot access = disabled for rizonesoft/impossible-os (not detectable from this script)"
+    t_info "GitHub-side: verify repo/org Settings -> Copilot access = disabled for satuutasteknologi-org/universe-os (not detectable from this script)"
 }
 
 # ============================================================================
@@ -759,8 +759,8 @@ check_hook_json_parse() {
     section "[11/12] Hook JSON parse (TODO-02 §3)"
     local cfg
     for cfg in .claude/settings.json .agents/hooks.json .agents/skills.json \
-               .agents/plugins/impossible-os-mcp/plugin.json \
-               .agents/plugins/impossible-os-mcp/mcp_config.json; do
+               .agents/plugins/universe-os-mcp/plugin.json \
+               .agents/plugins/universe-os-mcp/mcp_config.json; do
         if python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$cfg" 2>/dev/null; then
             t_pass "$cfg is valid JSON"
         else
@@ -815,7 +815,7 @@ check_copilot_retired() {
 # ============================================================================
 # Run all checks
 # ============================================================================
-[ "$QUIET" = "0" ] && echo -e "${CYAN}Impossible OS -- AI workflow regression pack${NC}"
+[ "$QUIET" = "0" ] && echo -e "${CYAN}Universe OS -- AI workflow regression pack${NC}"
 [ "$QUIET" = "0" ] && echo -e "${DIM}Covering TODO-02 §1-§8 doctrine, catalog, hierarchy, and policy surfaces.${NC}"
 
 if [ "$ZERO_TRAILERS_ONLY" = 1 ]; then

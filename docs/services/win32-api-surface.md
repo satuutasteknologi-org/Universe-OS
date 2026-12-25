@@ -24,7 +24,7 @@ The Win32 API surface is the set of Windows DLLs and functions (`kernel32`, `msv
 | `RegOpenKeyEx`, `RegQueryValueEx`, `RegSetValueEx` and related kernel calls | Shipped in the kernel |
 | Five-function user-mode shim in `user/lib/win32.c` | Shipped, for tests |
 | `kernel32`, `msvcrt`, `ntdll`, `user32`, `gdi32`, `shell32` DLLs | Planned |
-| IxUI (`ImpossibleSDK/include/ixui.h` in the separate Impossible SDK repository, `libixui.a`), `impossible-cc`, import libraries | Planned |
+| IxUI (`UniverseSDK/include/ixui.h` in the separate Universe SDK repository, `libixui.a`), `universe-cc`, import libraries | Planned |
 
 ## How do I use it?
 
@@ -42,7 +42,7 @@ Only the test shim can be used: link an ELF test program against `user/libc.a` a
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 implements these DLLs in user mode over `ntdll` and the kernel's system calls, and `user32` and `gdi32` over `win32k`. On Linux the same programs run through Wine, which reimplements the DLLs in user space on top of POSIX and X11 or Wayland. The Impossible OS plan maps the Win32 names onto its own native services with no translation layer, and adds a logger that counts calls to unimplemented functions. Today only the name-to-service tables exist.
+Windows 11 implements these DLLs in user mode over `ntdll` and the kernel's system calls, and `user32` and `gdi32` over `win32k`. On Linux the same programs run through Wine, which reimplements the DLLs in user space on top of POSIX and X11 or Wayland. The Universe OS plan maps the Win32 names onto its own native services with no translation layer, and adds a logger that counts calls to unimplemented functions. Today only the name-to-service tables exist.
 
 ## See also
 

@@ -141,13 +141,13 @@ def test_refusal_code_no_test_can_call_needs_a_tested_by_line():
 
 
 def test_upstream_acpica_is_not_ours_but_its_local_additions_are():
-    prov = "# x\n\n## Local additions (NOT upstream)\n\n- `src/kernel/acpica/include/platform/acimpossible.h` -- ours\n\n## Other\n"
+    prov = "# x\n\n## Local additions (NOT upstream)\n\n- `src/kernel/acpica/include/platform/acuniverse.h` -- ours\n\n## Other\n"
     ok, msg, _ = _check({"src/libs/PROVENANCE.md": prov,
                          "src/kernel/acpica/components/tables/tbxface.c": "int AcpiX(void) {\n}\n"})
     assert ok, msg
     ok, msg, _ = _check({"src/libs/PROVENANCE.md": prov,
-                         "src/kernel/acpica/include/platform/acimpossible.h": "#define ACPI_SINGLE_THREADED\n"})
-    assert not ok and "acimpossible.h" in msg, msg
+                         "src/kernel/acpica/include/platform/acuniverse.h": "#define ACPI_SINGLE_THREADED\n"})
+    assert not ok and "acuniverse.h" in msg, msg
 
 
 def test_for_the_first_ten_sections_it_warns_and_lets_the_commit_through():
@@ -263,7 +263,7 @@ def test_alternative_if_branches_do_not_hide_the_next_definition():
 
 
 def test_refusal_acpica_without_its_provenance_record():
-    hdr = {"src/kernel/acpica/include/platform/acimpossible.h": "#define ACPI_SINGLE_THREADED\n"}
+    hdr = {"src/kernel/acpica/include/platform/acuniverse.h": "#define ACPI_SINGLE_THREADED\n"}
     ok, msg, _ = _check(hdr)
     assert not ok and "Local additions" in msg, msg
     ok, msg, _ = _check({"src/libs/PROVENANCE.md": "# no such heading\n", **hdr})

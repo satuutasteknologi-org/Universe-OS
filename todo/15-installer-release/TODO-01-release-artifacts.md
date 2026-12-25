@@ -53,7 +53,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 
 ## Outcome
 
-`make release` produces a complete set of versioned, zstd-compressed, SHA-256-verified artifacts: `impossible-os-1.0.22000.img.zst`, `.iso`, `.vmdk`, `.vhd`, `.vhdx`, and `release-1.0.22000.json`. `codesign_sign` is called on `kernel.exe` and `BOOTX64.EFI`. `make verify-reproducible` confirms byte-identical output from same source. `winver.exe` shows `Impossible OS 1.0 (Build 22000)`.
+`make release` produces a complete set of versioned, zstd-compressed, SHA-256-verified artifacts: `universe-os-1.0.22000.img.zst`, `.iso`, `.vmdk`, `.vhd`, `.vhdx`, and `release-1.0.22000.json`. `codesign_sign` is called on `kernel.exe` and `BOOTX64.EFI`. `make verify-reproducible` confirms byte-identical output from same source. `winver.exe` shows `Universe OS 1.0 (Build 22000)`.
 
 ---
 
@@ -83,14 +83,14 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 - [ ] **`OS_VERSION_STRING`** addition to `include/kernel/version.h`:
   ```c
   #define OS_VERSION_STRING \
-      "Impossible OS " VER_STR(VERSION_MAJOR) "." VER_STR(VERSION_MINOR) \
+      "Universe OS " VER_STR(VERSION_MAJOR) "." VER_STR(VERSION_MINOR) \
       " (Build " VER_STR(VERSION_BUILD) ")"
-  /* e.g. "Impossible OS 1.0 (Build 22000)" */
+  /* e.g. "Universe OS 1.0 (Build 22000)" */
   ```
 - [ ] **`scripts/set-version.sh <major> <minor> <patch>`**: write `#define VERSION_MAJOR`, `VERSION_MINOR`, `VERSION_PATCH` into `include/build_info.h`; leave `VERSION_BUILD` to be set by CI; commit `"build: bump version to {major}.{minor}.{patch}"` (no push; used by maintainer)
 - [ ] **`scripts/increment-build.sh`**: read `VERSION_BUILD` from `build_info.h`; increment by 1; write back; called by `scripts/build.sh` at the start of every build; commit-free (local update only)
-- [ ] **Registry baking at boot**: in `version_print()` (or kernel init, after Registry init): `reg_set_string(HKLM, "SOFTWARE\\Impossible\\Version", OS_VERSION_STRING)` + `reg_set_dword(HKLM, "SOFTWARE\\Impossible\\BuildNumber", VERSION_BUILD)`; sets the same key read by `winver.exe` and `sysinfo.exe`
-- [ ] **`winver.exe`** (`src/tools/winver.c`): small GUI app; `MessageBoxA(NULL, OS_VERSION_STRING "\n\nCopyright © 2026 Rizonetech (Pty) Ltd", "About Impossible OS", MB_OK | MB_ICONINFORMATION)` style dialog (or IxUI window); reads `HKLM\SOFTWARE\Impossible\Version` at runtime
+- [ ] **Registry baking at boot**: in `version_print()` (or kernel init, after Registry init): `reg_set_string(HKLM, "SOFTWARE\\Universe\\Version", OS_VERSION_STRING)` + `reg_set_dword(HKLM, "SOFTWARE\\Universe\\BuildNumber", VERSION_BUILD)`; sets the same key read by `winver.exe` and `sysinfo.exe`
+- [ ] **`winver.exe`** (`src/tools/winver.c`): small GUI app; `MessageBoxA(NULL, OS_VERSION_STRING "\n\nCopyright © 2026 Rizonetech (Pty) Ltd", "About Universe OS", MB_OK | MB_ICONINFORMATION)` style dialog (or IxUI window); reads `HKLM\SOFTWARE\Universe\Version` at runtime
 - [ ] **Kernel boot log**: `version_print()` already prints version; confirm it outputs `OS_VERSION_STRING` format to serial; visible in `build/serial.log`
 
 ---
@@ -108,11 +108,11 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
      - Kernel check: scan IXFS partition for `boot/kernel.exe` via `fdisk` + `dd` + raw path scan; confirm > 1 MiB
      - GPT signature check: `dd if=build/system-disk.img bs=512 count=1 | xxd | grep "4546 4920 5061 7274"` (EFI Part magic at LBA 1)
   3. Read `VERSION=$(grep VERSION_BUILD include/build_info.h | awk '{print $3}')` and `MAJOR/MINOR`
-  4. **Compress**: `zstd -T0 -9 -o "build/impossible-os-${MAJOR}.${MINOR}.${BUILD}.img.zst" build/system-disk.img`
-  5. **SHA-256**: `sha256sum "build/impossible-os-${MAJOR}.${MINOR}.${BUILD}.img.zst" > "build/impossible-os-${MAJOR}.${MINOR}.${BUILD}.img.zst.sha256"`
-  6. Print: `Release image: impossible-os-{ver}.img.zst ({size} bytes, SHA-256: {hash})`
+  4. **Compress**: `zstd -T0 -9 -o "build/universe-os-${MAJOR}.${MINOR}.${BUILD}.img.zst" build/system-disk.img`
+  5. **SHA-256**: `sha256sum "build/universe-os-${MAJOR}.${MINOR}.${BUILD}.img.zst" > "build/universe-os-${MAJOR}.${MINOR}.${BUILD}.img.zst.sha256"`
+  6. Print: `Release image: universe-os-{ver}.img.zst ({size} bytes, SHA-256: {hash})`
 - [ ] **`make release-image`** target: calls `scripts/release-image.sh`; depends on `make` (build) completing first
-- [ ] **Decompression instructions** in `docs/infrastructure/install-from-image.md`: `zstd -d impossible-os-{ver}.img.zst -o impossible-os.img && dd if=impossible-os.img of=/dev/sdX bs=4M status=progress`
+- [ ] **Decompression instructions** in `docs/infrastructure/install-from-image.md`: `zstd -d universe-os-{ver}.img.zst -o universe-os.img && dd if=universe-os.img of=/dev/sdX bs=4M status=progress`
 - [ ] **Deterministic-image XREF** -- `release-image.sh` calls `scripts/release/build-image.sh` (owner: `D01 T06 §2`) and runs `verify-esp.sh` as the pre-compress gate.
 - [ ] **Anti-rollback fixture capture** -- take the first release image's UEFI variable store as a rollback-harness drift fixture. -> XREF: [01-boot-platform/TODO-01](../01-boot-platform/TODO-01-boot-protocol-abi-handoff.md) §24.
   - The harness can only prove a coordinated kernel-writer + bootloader-reader drift is caught against a store written by an OLDER released build; a fresh current-writer/current-reader round trip passes either way, so no development build produces the evidence.
@@ -129,9 +129,9 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 - [ ] **`scripts/make-usb.sh <device>`**:
   1. Validate `<device>` is a block device (`test -b "$1"`); reject if not removable (`cat /sys/block/$(basename $1)/removable` must be `1`)
   2. Print: `WARNING: This will erase all data on $1 ($(lsblk -ndo SIZE $1)). Type "yes" to continue:`; read confirmation; abort if not `yes`
-  3. Decompress if passed `.img.zst`: `zstd -d "$IMG" -o /tmp/impossible-os-usb.img`
-  4. Write: `dd if=/tmp/impossible-os-usb.img of=$1 bs=4M conv=fsync status=progress`
-  5. Verify: `dd if=$1 bs=512 count=1 | cmp - <(dd if=/tmp/impossible-os-usb.img bs=512 count=1)` → print `Verify: OK` or `Verify: FAILED`
+  3. Decompress if passed `.img.zst`: `zstd -d "$IMG" -o /tmp/universe-os-usb.img`
+  4. Write: `dd if=/tmp/universe-os-usb.img of=$1 bs=4M conv=fsync status=progress`
+  5. Verify: `dd if=$1 bs=512 count=1 | cmp - <(dd if=/tmp/universe-os-usb.img bs=512 count=1)` → print `Verify: OK` or `Verify: FAILED`
   6. `sync && eject $1` -- safely eject
 - [ ] **`tools/usb-creator/usb_creator.c`** (Windows host tool, compiled with `gcc -mwindows`):
   - List removable drives: `SetupDiGetClassDevs` + `GUID_DEVCLASS_DISKDRIVE`; filter `BusType == BusTypeUsb`; display as `Removable: E:\ (SanDisk 32GB)`
@@ -157,26 +157,26 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
   xorriso -as mkisofs \
     -R -J \                    # Rock Ridge (-R) + Joliet (-J)
     --joliet-long \            # allow long Joliet filenames
-    -V "ImpossibleOS_${VER}" \ # volume label
+    -V "UniverseOS_${VER}" \ # volume label
     -e EFI/BOOT/BOOTX64.EFI \ # EFI boot entry (no GRUB)
     -no-emul-boot \
     -eltorito-alt-boot \       # El Torito for legacy BIOS
     -b boot/boot.img \
     -no-emul-boot \
-    -o "build/impossible-os-${VER}.iso" \
+    -o "build/universe-os-${VER}.iso" \
     staging/
   ```
-- [ ] **Versioned output filename**: `build/impossible-os-{MAJOR}.{MINOR}.{BUILD}.iso` (not `os-build.iso`); update `make iso` target in `Makefile`
+- [ ] **Versioned output filename**: `build/universe-os-{MAJOR}.{MINOR}.{BUILD}.iso` (not `os-build.iso`); update `make iso` target in `Makefile`
 - [ ] **`README.txt`** at ISO root (`staging/README.txt`):
   ```
-  Impossible OS {version}
+  Universe OS {version}
   =======================
   To install: boot from this disc (UEFI mode required).
   Minimum requirements: x86-64 CPU, 512 MB RAM, 4 GB disk.
-  For help: https://github.com/rizonesoft/impossible-os
+  For help: https://github.com/satuutasteknologi-org/universe-os
   ```
-- [ ] **SHA-256** alongside ISO: `sha256sum "build/impossible-os-${VER}.iso" > "build/impossible-os-${VER}.iso.sha256"`
-- [ ] **Verify**: `file build/impossible-os-*.iso` must match `ISO 9660 CD-ROM filesystem`; `isoinfo -d -i *.iso` shows Joliet + Rock Ridge present; ISO boots in QEMU with `-cdrom` flag
+- [ ] **SHA-256** alongside ISO: `sha256sum "build/universe-os-${VER}.iso" > "build/universe-os-${VER}.iso.sha256"`
+- [ ] **Verify**: `file build/universe-os-*.iso` must match `ISO 9660 CD-ROM filesystem`; `isoinfo -d -i *.iso` shows Joliet + Rock Ridge present; ISO boots in QEMU with `-cdrom` flag
 
 ---
 
@@ -185,7 +185,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 **Release:** 1
 
 > Security-critical: bootloader-side kernel signature verification is novel (no prior
-> Impossible OS bootloader verification path). Extends `09-desktop-shell/TODO-07 §7` code signing.
+> Universe OS bootloader verification path). Extends `09-desktop-shell/TODO-07 §7` code signing.
 
 **Source:** `scripts/sign-release.sh`; modification to `src/boot/uefi/bootx64.c`
 
@@ -196,15 +196,15 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
      - `tools/codesign_host build/os/kernel.exe /tmp/priv.key`
      - `tools/codesign_host build/esp/EFI/BOOT/BOOTX64.EFI /tmp/priv.key`
   4. **GPG-sign artifacts** for release integrity:
-     - `gpg --batch --detach-sign --armor "build/impossible-os-${VER}.iso"` → `.iso.asc`
-     - `gpg --batch --detach-sign --armor "build/impossible-os-${VER}.img.zst"` → `.img.zst.asc`
+     - `gpg --batch --detach-sign --armor "build/universe-os-${VER}.iso"` → `.iso.asc`
+     - `gpg --batch --detach-sign --armor "build/universe-os-${VER}.img.zst"` → `.img.zst.asc`
      - GPG key from `GPG_SIGNING_KEY` GitHub Actions secret
   5. Print manifest of signed artifacts
 - [ ] **`tools/codesign_host.c`**: host-side signing tool using the same Ed25519 COSI-trailer logic as `codesign_sign()` (→ XREF `09-desktop-shell/TODO-07 §7`)
   - Compiled with `gcc -O2`; reads PE/ELF file, signs with `crypto_ed25519_sign` (monocypher linked as host library), appends 100-byte trailer; replaces input file in-place
 - [ ] **Bootloader-side kernel signature verification** in `src/boot/uefi/bootx64.c`:
   - After loading `kernel.exe` into memory (existing step): check if last 4 bytes of ELF data == `0x434F5349` ("COSI" magic)
-  - Read `HKLM\SYSTEM\SecureBoot\Enforce` (or scan UEFI variable `ImpossibleOSSecureBoot` if Registry not yet mounted): value 0 = log only, 1 = enforce (halt on bad signature)
+  - Read `HKLM\SYSTEM\SecureBoot\Enforce` (or scan UEFI variable `UniverseOSSecureBoot` if Registry not yet mounted): value 0 = log only, 1 = enforce (halt on bad signature)
   - If magic present: verify Ed25519 signature using embedded public key (`tools/pubkey.h` generated at build time from private key); log result
   - If `Enforce=1` and verification fails: `Print(L"FATAL: kernel signature invalid\r\n")` + `EFI_ABORTED` halt; no jump to kernel
   - If magic absent and `Enforce=0`: log warning + continue (dev mode)
@@ -222,7 +222,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 
 - [ ] **`scripts/make-manifest.sh`**:
   - Read version from `build_info.h`; read git commit from `git rev-parse HEAD`
-  - For each artifact in `build/impossible-os-${VER}.*`: compute `sha256sum`, `stat -c%s` for size, `stat -c%Y` for mtime
+  - For each artifact in `build/universe-os-${VER}.*`: compute `sha256sum`, `stat -c%s` for size, `stat -c%Y` for mtime
   - Emit `build/release-${VER}.json`:
     ```json
     {
@@ -232,20 +232,20 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
       "build_time": "2026-03-26T12:00:00Z",
       "artifacts": [
         {
-          "name": "impossible-os-1.0.22000.img.zst",
+          "name": "universe-os-1.0.22000.img.zst",
           "type": "disk_image",
           "size_bytes": 123456789,
           "sha256": "abc123...",
-          "download_url": "https://github.com/rizonesoft/impossible-os/releases/download/v1.0.22000/impossible-os-1.0.22000.img.zst"
+          "download_url": "https://github.com/satuutasteknologi-org/universe-os/releases/download/v1.0.22000/universe-os-1.0.22000.img.zst"
         },
-        { "name": "impossible-os-1.0.22000.iso", "type": "iso", ... },
-        { "name": "impossible-os-1.0.22000.vmdk", "type": "vm_vmdk", ... },
+        { "name": "universe-os-1.0.22000.iso", "type": "iso", ... },
+        { "name": "universe-os-1.0.22000.vmdk", "type": "vm_vmdk", ... },
         { "name": "release-1.0.22000.json", "type": "manifest", ... }
       ]
     }
     ```
-  - `download_url` uses `https://github.com/rizonesoft/impossible-os/releases/download/v{VER}/` prefix
-- [ ] **Consumed by `TODO-03` update check**: `update_check()` fetches `https://sdk.impossible-os.dev/releases/latest.json` (which redirects to or mirrors the GitHub Release manifest); parses `version` field; compares to `HKLM\SYSTEM\Version`
+  - `download_url` uses `https://github.com/satuutasteknologi-org/universe-os/releases/download/v{VER}/` prefix
+- [ ] **Consumed by `TODO-03` update check**: `update_check()` fetches `https://sdk.universe-os.dev/releases/latest.json` (which redirects to or mirrors the GitHub Release manifest); parses `version` field; compares to `HKLM\SYSTEM\Version`
 - [ ] **Boot-platform schema XREF** -- run `bash scripts/release/build-manifest.sh build` per image; include each emitted `manifest.json` in `release-{version}.json` as `type: "boot_manifest"`. Schema owner: `D01 T06 §1`.
 - [ ] **`make manifest`** target: runs `scripts/make-manifest.sh`; depends on `make release-image`, `make iso`, `make vm-images`
 
@@ -263,21 +263,21 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
   SRC="build/system-disk.img"
 
   # VirtualBox / VMware
-  qemu-img convert -p -O vmdk "$SRC" "build/impossible-os-${VER}.vmdk"
-  sha256sum "build/impossible-os-${VER}.vmdk" > "build/impossible-os-${VER}.vmdk.sha256"
+  qemu-img convert -p -O vmdk "$SRC" "build/universe-os-${VER}.vmdk"
+  sha256sum "build/universe-os-${VER}.vmdk" > "build/universe-os-${VER}.vmdk.sha256"
 
   # Hyper-V legacy (VHD, fixed size, max 127 GB)
-  qemu-img convert -p -O vpc "$SRC" "build/impossible-os-${VER}.vhd"
-  sha256sum "build/impossible-os-${VER}.vhd" > "build/impossible-os-${VER}.vhd.sha256"
+  qemu-img convert -p -O vpc "$SRC" "build/universe-os-${VER}.vhd"
+  sha256sum "build/universe-os-${VER}.vhd" > "build/universe-os-${VER}.vhd.sha256"
 
   # Hyper-V modern (VHDX)
-  qemu-img convert -p -O vhdx "$SRC" "build/impossible-os-${VER}.vhdx"
-  sha256sum "build/impossible-os-${VER}.vhdx" > "build/impossible-os-${VER}.vhdx.sha256"
+  qemu-img convert -p -O vhdx "$SRC" "build/universe-os-${VER}.vhdx"
+  sha256sum "build/universe-os-${VER}.vhdx" > "build/universe-os-${VER}.vhdx.sha256"
   ```
-- [ ] **`.ovf` descriptor** (`build/impossible-os-${VER}.ovf`) for VirtualBox import:
+- [ ] **`.ovf` descriptor** (`build/universe-os-${VER}.ovf`) for VirtualBox import:
   ```xml
-  <VirtualSystem ovf:id="ImpossibleOS">
-    <Name>Impossible OS 1.0</Name>
+  <VirtualSystem ovf:id="UniverseOS">
+    <Name>Universe OS 1.0</Name>
     <VirtualHardwareSection>
       <Item><!-- 4 GB RAM --><rasd:VirtualQuantity>4096</rasd:VirtualQuantity></Item>
       <Item><!-- 2 vCPU --><rasd:VirtualQuantity>2</rasd:VirtualQuantity></Item>
@@ -286,7 +286,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
     <vbox:Machine firmware="EFI" />
   </VirtualSystem>
   ```
-  - Paired with `.vmdk` into `.ova` archive: `tar -cf "impossible-os-${VER}.ova" impossible-os-${VER}.ovf impossible-os-${VER}.vmdk`
+  - Paired with `.vmdk` into `.ova` archive: `tar -cf "universe-os-${VER}.ova" universe-os-${VER}.ovf universe-os-${VER}.vmdk`
 - [ ] **`make vm-images`** target: calls `scripts/make-vm-images.sh`; depends on `make` build completing
 - [ ] **Sizes**: VMDK typically 60–70% of raw image size due to sparse format; print final sizes after generation
 
@@ -331,7 +331,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 
 **Release:** 1
 
-> **XREF:** `08-graphics-ui/TODO-01` §22 puts the licences of the system fonts in `C:\Impossible\License` first; this section adds the rest beside them and keeps them.
+> **XREF:** `08-graphics-ui/TODO-01` §22 puts the licences of the system fonts in `C:\Universe\License` first; this section adds the rest beside them and keeps them.
 
 > **Spawned-by:** root
 
@@ -340,7 +340,7 @@ title: "TODO-01 -- Disk Image, USB & Release Artifacts"
 The permissive licenses this project vendors under (BSD-2-Clause, MIT, CC0-1.0, Apache-2.0, SIL OFL 1.1) attach their attribution requirement to **binary** redistribution, not only source redistribution. Today the notices exist only as files in the source tree, so a release image, ISO, or USB artifact handed to someone carries none of them. `CREDITS.md` closes the repository-side half; this section closes the shipped-artifact half.
 
 - [ ] **Attribution file inside the image**: install `CREDITS.md` plus every vendored license file to a fixed in-image path so the running OS carries its own notices
-  - Canonical path `C:\Impossible\License\` with `CREDITS.txt`, `LICENSE.txt` (GPL-3.0), and one file per vendored library
+  - Canonical path `C:\Universe\License\` with `CREDITS.txt`, `LICENSE.txt` (GPL-3.0), and one file per vendored library
   - Sourced from `src/libs/*/LICENSE` and `src/libs/*/LICENCE.md`; the glob MUST match both spellings, since Monocypher uses the British one and a `LICENSE*` sweep silently misses it
   - Plain text, CRLF, so the shipped shell and Notepad render it correctly
 - [ ] **ISO and USB carry the notices at the root**: `README.txt` on the ISO (§4) gains a license section, and `CREDITS.txt` sits beside it, so the notices are readable without booting the image
@@ -359,14 +359,14 @@ The permissive licenses this project vendors under (BSD-2-Clause, MIT, CC0-1.0, 
   - Every blob whose manifest sets the redistribution flag and ships inside a release image needs a `CREDITS.md` row plus an in-image license file
   - A blob whose flag is clear must be absent from the image, and the §9 drift gate is the place to assert that
 
-**Test checkpoint:** A built release image mounts and shows `C:\Impossible\License\CREDITS.txt` plus one license file per `src/libs/` directory, with Monocypher's `LICENCE.md` present under both-spelling globbing; `release-{version}.json` lists every vendored library with an SPDX id matching `PROVENANCE.md`; the drift gate fails a deliberately-added unlisted `src/libs/dummy/` and passes once rowed; the image contains zero Icons8 PNG payloads. Platforms: host build + loopback mount of the release image; ISO checked with `isoinfo`.
+**Test checkpoint:** A built release image mounts and shows `C:\Universe\License\CREDITS.txt` plus one license file per `src/libs/` directory, with Monocypher's `LICENCE.md` present under both-spelling globbing; `release-{version}.json` lists every vendored library with an SPDX id matching `PROVENANCE.md`; the drift gate fails a deliberately-added unlisted `src/libs/dummy/` and passes once rowed; the image contains zero Icons8 PNG payloads. Platforms: host build + loopback mount of the release image; ISO checked with `isoinfo`.
 
 ---
 
 ## OS Comparison
 
 
-| ⭐  | Feature                                                 | 🪟 Win11                                                                        | 🐧 Linux                                                  | 🚀 Impossible OS                                                          |
+| ⭐  | Feature                                                 | 🪟 Win11                                                                        | 🐧 Linux                                                  | 🚀 Universe OS                                                          |
 | --- | ------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 💎  | `MAJOR.MINOR.BUILD` versioning baked into OS + registry | ✅ `10.0.22000`; `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion`            | ✅ `/etc/os-release`; kernel `uname -r`                   | ⬜ §1 `OS_VERSION_STRING`; `winver.exe`; in `HKLM\...\Impossible\Version` |
 | 💎  | Compressed disk image with SHA-256                      | ✅ Windows ISO (no zstd); WinGet                                                | ✅ `xz`/`zstd` compressed images (Fedora, Arch)           | ⬜ §2 -- `zstd -T0 -9` + SHA-256                                          |
@@ -375,10 +375,10 @@ The permissive licenses this project vendors under (BSD-2-Clause, MIT, CC0-1.0, 
 | 💎  | Ed25519 code signing + bootloader verification          | ✅ Authenticode RSA; Secure Boot UEFI                                           | ✅ GRUB + shim + kernel                                   | ⬜ §5 -- `codesign_sign` on `kernel.exe`+`BOOTX64.EFI`; bootloader verify |
 | ⭐  | Artifact manifest JSON                                  | ✅ Windows Update XML feeds (private)                                           | ✅ Flatpak/Snap manifests; APT Packages                   | ⬜ §6 -- `release-{ver}.json`; consumed by `TODO-03` update               |
 | 💎  | VM image variants                                       | ✅ Hyper-V VHD; VMware tools                                                    | ✅ cloud images (QCOW2, VMDK, AMI)                        | ⬜ §7 -- `qemu-img convert` to VMDK/VHD/VHDX; `.ovf`                      |
-| 💎  | Third-party attribution shipped with artifacts          | ✅ Per-component licenses under `C:\Windows\System32\license.rtf` + OEM notices | ✅ `/usr/share/doc/*/copyright`; distro license manifests | ⬜ §9 `C:\Impossible\License\`; `third_party` manifest array; drift gate  |
+| 💎  | Third-party attribution shipped with artifacts          | ✅ Per-component licenses under `C:\Windows\System32\license.rtf` + OEM notices | ✅ `/usr/share/doc/*/copyright`; distro license manifests | ⬜ §9 `C:\Universe\License\`; `third_party` manifest array; drift gate  |
 | ⭐  | Byte-reproducible builds                                | ❌ Windows builds are not reproducible                                          | ✅ Debian/NixOS reproducible builds                       | ⬜ §8 -- `make verify-reproducible`; `llvm-ar rcsD`; documented           |
 
-Impossible OS's `⭐` advantages: the **artifact manifest JSON** closes the loop to the on-OS update check (no separate update metadata infrastructure needed), **Ed25519 code signing** in the bootloader is faster and uses a smaller key than Windows Authenticode RSA, and **reproducible builds** from day one establish a trust baseline that most operating systems never achieve.
+Universe OS's `⭐` advantages: the **artifact manifest JSON** closes the loop to the on-OS update check (no separate update metadata infrastructure needed), **Ed25519 code signing** in the bootloader is faster and uses a smaller key than Windows Authenticode RSA, and **reproducible builds** from day one establish a trust baseline that most operating systems never achieve.
 
 ---
 
@@ -386,10 +386,10 @@ Impossible OS's `⭐` advantages: the **artifact manifest JSON** closes the loop
 
 Run `bash scripts/build.sh` then each release step.
 
-- [ ] **Versioning**: `winver.exe` on-OS shows `Impossible OS 1.0 (Build {N})`; `HKLM\SOFTWARE\Impossible\Version` has matching string; serial log shows version on boot
-- [ ] **Release image**: `make release-image` → `build/impossible-os-1.0.*.img.zst` exists; `zstd -d *.img.zst -o /tmp/test.img && sha256sum -c *.sha256` passes; integrity check confirms `BOOTX64.EFI` and `kernel.exe` present
+- [ ] **Versioning**: `winver.exe` on-OS shows `Universe OS 1.0 (Build {N})`; `HKLM\SOFTWARE\Universe\Version` has matching string; serial log shows version on boot
+- [ ] **Release image**: `make release-image` → `build/universe-os-1.0.*.img.zst` exists; `zstd -d *.img.zst -o /tmp/test.img && sha256sum -c *.sha256` passes; integrity check confirms `BOOTX64.EFI` and `kernel.exe` present
 - [ ] **USB writer**: `scripts/make-usb.sh /dev/null` → aborts with "not a block device"; interactive test on a loop device confirms prompt + write + verify cycle
-- [ ] **ISO**: `make iso` produces `build/impossible-os-1.0.*.iso`; `file *.iso` shows ISO 9660; `isoinfo -d -i *.iso` shows Joliet+Rock Ridge; boots in `qemu-system-x86_64 -cdrom *.iso -bios /usr/share/ovmf/OVMF.fd`
+- [ ] **ISO**: `make iso` produces `build/universe-os-1.0.*.iso`; `file *.iso` shows ISO 9660; `isoinfo -d -i *.iso` shows Joliet+Rock Ridge; boots in `qemu-system-x86_64 -cdrom *.iso -bios /usr/share/ovmf/OVMF.fd`
 - [ ] **Code signing**: `scripts/sign-release.sh` (with test key): `BOOTX64.EFI` and `kernel.exe` have COSI trailer (last 4 bytes `49 53 4F 43`); `tools/codesign_host --verify kernel.exe` prints `Signature: VALID`; bootloader with `Enforce=0` boots signed kernel; with `Enforce=1` rejects tampered kernel (flip one byte → halt)
 - [ ] **Manifest**: `make manifest` → `build/release-1.0.*.json` valid JSON; `jq .version *.json` returns version string; all artifact sha256 entries match `sha256sum` of respective files
 - [ ] **VM images**: `make vm-images` → `.vmdk`, `.vhd`, `.vhdx`, `.ova` exist; `qemu-img info *.vmdk` shows correct virtual size; `.ova` unpacks to `.ovf` + `.vmdk`

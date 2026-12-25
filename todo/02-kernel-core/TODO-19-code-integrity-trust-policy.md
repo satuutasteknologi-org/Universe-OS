@@ -137,7 +137,7 @@ title: "TODO-19 -- Code Integrity & Trust Policy"
 - [/] EIF sig-block ABI decision (prereq): amend `specs/eif-format.md` to carry the signer pubkey[32] (+ key-id) + bump `EIF_VERSION`, so CI can Ed25519-verify and match the pubkey hash to a trust anchor. OWNED by D02 T20 §11. -> XREF: D02 T20 §11.
 - [ ] PE: parse `WIN_CERTIFICATE` (`WIN_CERT_TYPE_PKCS_SIGNED_DATA`) and verify its PKCS#7 SignedData with the vendored Mbed TLS against the Authenticode digest exclusions (Q165)
   - Consumer: 10-platform-services/TODO-07-win32-pe-loader.md §11 (item: "Signing: an Authenticode-signed image is verified before mapping"); the signer key chains to a section 1 anchor.
-- [/] ELF: Impossible-OS note-section signature. BLOCKED: no `PT_NOTE` walker + no vendor note namespace; needs a note-format decision (n_name namespace, n_type, 4-vs-8-byte align per the GNU-property precedent).
+- [/] ELF: Universe-OS note-section signature. BLOCKED: no `PT_NOTE` walker + no vendor note namespace; needs a note-format decision (n_name namespace, n_type, 4-vs-8-byte align per the GNU-property precedent).
 - [/] Anchor-lookup helper (prereq): add `ci_anchor_find(key_id, tier)` over `ci_policy_get()->anchors` to §1; needs the compiled Ed25519 policy-root anchor. -> XREF: T19 §1 (line 62).
 - [/] Reject malformed/ambiguous signed ranges -- `eif_validate()` already bounds-checks `signature_offset` + canonical ordering in `src/kernel/eif.c`; PE/ELF range checks land with those formats.
 - [/] Per-page hash validation on demand-paging (parity 💎: Win page-hashes + Linux fs-verity): a pre-map whole-file hash is bypassed if a page faults in later. Validate each executable page as paged in. -> XREF: TODO-17 (paging/loader).
@@ -154,8 +154,8 @@ title: "TODO-19 -- Code Integrity & Trust Policy"
 
 **Release:** later
 
-- [/] Load catalog files from `C:\Impossible\System\Catalogs\`. BLOCKED: a catalog file format must be decided (Windows `.cat` is PKCS#7/ASN.1 and §3 `ci_crypto` has no ASN.1 parser).
-- [/] Catalog file-format decision (prereq): define an Impossible-OS native catalog format (versioned header + hash->signer entries, Ed25519-signed) since ASN.1 `.cat` is out of scope. BLOCKED on §4 signer identity. -> XREF: D02 T20 §11.
+- [/] Load catalog files from `C:\Universe\System\Catalogs\`. BLOCKED: a catalog file format must be decided (Windows `.cat` is PKCS#7/ASN.1 and §3 `ci_crypto` has no ASN.1 parser).
+- [/] Catalog file-format decision (prereq): define an Universe-OS native catalog format (versioned header + hash->signer entries, Ed25519-signed) since ASN.1 `.cat` is out of scope. BLOCKED on §4 signer identity. -> XREF: D02 T20 §11.
 - [/] Catalog maps image hash to signer, policy tag, timestamp, allowed image type. BLOCKED on the format decision + §4 signer identity.
 - [/] Catalog cache indexed by hash + ERESOURCE-protected (the cache structure is format-independent). BLOCKED on the §5 catalog file-format decision. -> XREF: T19 §5.
 - [/] Recovery path if catalogs missing in Safe Mode. BLOCKED on the §5 catalog file-format decision + the catalog loader. -> XREF: T19 §5.
@@ -260,7 +260,7 @@ From the stamped section 2:
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11                          | 🐧 Linux                       | 🚀 Impossible OS                       |
+| ⭐  | Feature                    | 🪟 Win11                          | 🐧 Linux                       | 🚀 Universe OS                       |
 | --- | -------------------------- | --------------------------------- | ------------------------------ | -------------------------------------- |
 | 💎  | Kernel CI engine           | ✅ ci.dll (CI/WDAC)               | ✅ IMA/EVM appraisal           | 🔄 §1-§2 ci_validate_image + policy    |
 | 💎  | Enforce/audit mode split   | ✅ WDAC audit vs enforce          | ✅ IMA log vs enforce          | 🔄 §1 explicit mode enum               |

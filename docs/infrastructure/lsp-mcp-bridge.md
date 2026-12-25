@@ -36,7 +36,7 @@ The bridge registers 17 tools, confirmed by `--self-test` on 2026-09-28:
 | Type hierarchy | `type_hierarchy_supertypes`, `type_hierarchy_subtypes` |
 | Meta | `_health` |
 
-It is registered for Claude Code in [`.mcp.json`](../../.mcp.json) and identically for Antigravity CLI in `.agents/plugins/impossible-os-mcp/mcp_config.json`, starting with the C and Python servers warming in the background. Codex is configured with the same server set, but MCP calls from non-interactive Codex runs currently fail on an upstream Codex bug; that wiring and its status are part of [Automation Hardening](automation-hardening.md).
+It is registered for Claude Code in [`.mcp.json`](../../.mcp.json) and identically for Antigravity CLI in `.agents/plugins/universe-os-mcp/mcp_config.json`, starting with the C and Python servers warming in the background. Codex is configured with the same server set, but MCP calls from non-interactive Codex runs currently fail on an upstream Codex bug; that wiring and its status are part of [Automation Hardening](automation-hardening.md).
 
 ## How do I use it?
 

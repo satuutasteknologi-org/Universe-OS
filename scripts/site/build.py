@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and drift-check the Impossible OS website and documentation site.
+"""Build and drift-check the Universe OS website and documentation site.
 
 One generator owns every published surface, so no fact is maintained in two
 places by hand:
@@ -248,7 +248,7 @@ TEMPLATE_RE = re.compile(r"\{\{([a-z_]+)\}\}")
 # parser-allow: this repo's own `<!-- docs: -->` page directive, read from the Markdown source
 DIRECTIVE_RE = re.compile(r"<!--\s*docs:\s*(.*?)\s*-->", re.S)
 # parser-allow: finds repository mentions in any text, links or not (a clone command in a code block)
-REPO_URL_RE = re.compile(r"github\.com/([A-Za-z0-9-]+)/impossible-os\b")
+REPO_URL_RE = re.compile(r"github\.com/([A-Za-z0-9-]+)/universe-os\b")
 
 
 # --------------------------------------------------------------------------
@@ -961,7 +961,7 @@ class Renderer:
 
     def pin_absolute(self, page: Page, url: str) -> str | None:
         """A release build pins absolute links into this repository's `main` too:
-        a page that spells out https://github.com/<owner>/impossible-os/blob/main/X
+        a page that spells out https://github.com/<owner>/universe-os/blob/main/X
         would otherwise send a reader of an old release to today's X. The link is
         matched as a browser resolves it, by Node's WHATWG `URL` (`self.browser`,
         filled between the two release render passes): scheme, host, default
@@ -2192,7 +2192,7 @@ def merge_stats(old: str, new: str) -> str:
 def check_owner_urls(facts: dict, errors: list[str]) -> None:
     allowed_files = set(facts["_historical_owner_files"])
     where = ["--cached"] if SOURCE == "index" else ([SOURCE] if SOURCE != "worktree" else [])
-    proc = subprocess.run(["git", "grep", "-nIE", *where, "-e", r"github\.com/[A-Za-z0-9-]+/impossible-os\b", "--",
+    proc = subprocess.run(["git", "grep", "-nIE", *where, "-e", r"github\.com/[A-Za-z0-9-]+/universe-os\b", "--",
                            ":!src/libs", ":!src/kernel/acpica"],
                           cwd=REPO, capture_output=True, text=True, timeout=GIT_TIMEOUT)
     if proc.returncode not in (0, 1):  # 1 = no match; anything else is a failed search, not a clean one

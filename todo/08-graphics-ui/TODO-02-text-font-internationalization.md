@@ -11,7 +11,7 @@ title: "TODO-02 -- Text, Font, and Internationalization Foundation"
 > **Goal:** Upgrade the current TrueType font manager and text drawing code into a real desktop text stack: font catalog, fallback chains, emoji/color fonts, shaping, bidi, paragraph layout, caret and hit-testing services, and the Win32/Desktop integration points that make text-heavy apps feel real. The existing TTF renderer proved the desktop can draw glyphs; this TODO makes that text system complete, international, and reusable.
 
 > [!IMPORTANT]
-> **Current state:** `include/font_mgr.h` and `src/kernel/gfx/gfx_text.c` already load a small fixed font set from `C:\Impossible\Fonts\`, pre-bake ASCII 32-126 atlases for three sizes, and fall back to an LRU raster cache for uncached glyphs. `ttf_get()`, `ttf_draw_char()`, `ttf_draw_string()`, `ttf_measure_width()`, and `ttf_line_height()` already exist. `src/desktop/font.c` still carries the legacy ASCII bitmap font path for older UI callers. Desktop, controls, window manager, and shell code already call `ttf_get()` and `ttf_draw_string()` directly. What is missing is everything a full OS text stack needs beyond "draw this Latin string": font enumeration and installation policy, fallback chains, emoji/color-font handling, script shaping, bidi-aware layout, grapheme-safe cursor movement, paragraph measurement, composition hooks for IME, and shared font/dialog APIs for Win32 consumers.
+> **Current state:** `include/font_mgr.h` and `src/kernel/gfx/gfx_text.c` already load a small fixed font set from `C:\Universe\Fonts\`, pre-bake ASCII 32-126 atlases for three sizes, and fall back to an LRU raster cache for uncached glyphs. `ttf_get()`, `ttf_draw_char()`, `ttf_draw_string()`, `ttf_measure_width()`, and `ttf_line_height()` already exist. `src/desktop/font.c` still carries the legacy ASCII bitmap font path for older UI callers. Desktop, controls, window manager, and shell code already call `ttf_get()` and `ttf_draw_string()` directly. What is missing is everything a full OS text stack needs beyond "draw this Latin string": font enumeration and installation policy, fallback chains, emoji/color-font handling, script shaping, bidi-aware layout, grapheme-safe cursor movement, paragraph measurement, composition hooks for IME, and shared font/dialog APIs for Win32 consumers.
 
 > [!IMPORTANT]
 > **Evaluate HarfBuzz before implementing complex-script shaping.** HarfBuzz is "Old MIT" licensed (verified 2026-08-17) and therefore GPL-3.0-compatible. Complex-script shaping (Arabic joining, Indic reordering, ligature and kerning resolution via OpenType GSUB/GPOS) is a domain where a fresh implementation is wrong for years in ways only native readers notice, which makes it a poor from-scratch candidate. Simple Latin layout over the existing `stb_truetype` rasteriser does not need it; anything past that does.
@@ -39,7 +39,7 @@ title: "TODO-02 -- Text, Font, and Internationalization Foundation"
 - Missing glyphs, emoji, and mixed-script text resolve through explicit fallback chains with predictable metrics.
 - Paragraph layout, shaping, bidi, hit-testing, caret movement, and selection metrics become reusable services rather than app-specific math.
 - Text input controls, terminal, Notepad, and Win32 `DrawText` consume one text foundation.
-- Impossible OS text rendering becomes ready for international and accessibility-heavy workloads instead of remaining ASCII-first.
+- Universe OS text rendering becomes ready for international and accessibility-heavy workloads instead of remaining ASCII-first.
 
 ## Implementation Order
 
@@ -65,7 +65,7 @@ title: "TODO-02 -- Text, Font, and Internationalization Foundation"
 | 💎  |  18   | §18 A new pack leaves the user's fonts and choices alone                                               | §17                            |  [ ]   |
 
 > 💎 = parity work -- matches the text stacks used by Windows 11 and Linux desktops.
-> ⭐ = exclusive work -- Impossible OS gets a cleaner and more predictable text engine.
+> ⭐ = exclusive work -- Universe OS gets a cleaner and more predictable text engine.
 
 ---
 
@@ -85,12 +85,12 @@ Create the catalog layer that turns "slot 0/1/2" into a real system font invento
   - Shell and app text request sizes and weights by ramp name (e.g. `THEME_TYPE_BODY_SIZE`), never raw pixel sizes
 - [ ] Prove the UI face lays out like the reference: its advances and line metrics equal the text metrics in the Windows 11 inventory (`TODO-17` §14)
   - A metrics-override table corrects any glyph that differs, so every line breaks where Windows 11 breaks it
-- [ ] Add refresh helpers for `.ttf`, `.otf` and collection files, including a boot-time rescan of `C:\Impossible\Fonts\` (installing is §14, removing §16)
+- [ ] Add refresh helpers for `.ttf`, `.otf` and collection files, including a boot-time rescan of `C:\Universe\Fonts\` (installing is §14, removing §16)
 - [ ] Retire or strictly quarantine `src/desktop/font.c` bitmap rendering so legacy ASCII drawing cannot silently bypass the main font stack
 - [ ] Emit `klog(LOG_INFO, "FONT", ...)` lines for catalog reload, added families, and failed font probes
 - [ ] Fix `load_ttf_slot()` releasing a font that fails to parse with `kfree()` (`gfx_text.c:325,331`): the buffer comes from `pmm_alloc_contiguous()` in `load_ttf_file()`, so free it with `pmm_free_contiguous()`
   - `load_ttf_file()` rejects only `bytes_read <= 0` (`gfx_text.c:282-293`) and then reports the full file size, so a positive short read hands a partly unread buffer to stb_truetype; require a complete read before parsing and free the PMM pages on every failure (the error path keeps them today)
-  - A corrupt or truncated file in `C:\Impossible\Fonts\` reaches this at desktop start
+  - A corrupt or truncated file in `C:\Universe\Fonts\` reaches this at desktop start
   - Found while writing the docs pages (`00-infrastructure/TODO-10-documentation-site.md` §16); verified at source, not reproduced at runtime
 - [ ] Commit: `"font: catalog foundation -- enumerate families, default stacks, install/remove, reload"`
 
@@ -170,7 +170,7 @@ Make the text stack the only legitimate owner for system font enumeration and te
 Make text rendering more predictable than both old GDI and many Linux toolkit hot paths by caching shaped runs and minimizing runtime floating-point churn.
 
 > [!TIP]
-> Windows and Linux both provide strong text stacks, but their hot paths still depend heavily on framework-specific caches. Impossible OS can be cleaner by making shaped-run reuse and no-FPU steady-state drawing an explicit contract.
+> Windows and Linux both provide strong text stacks, but their hot paths still depend heavily on framework-specific caches. Universe OS can be cleaner by making shaped-run reuse and no-FPU steady-state drawing an explicit contract.
 
 - [ ] Add persistent run-cache entries keyed by `(font stack, size, dpi, text hash, layout flags)` so repeated chrome and shell strings reuse shaping work
 - [ ] Extend atlas management so steady-state shell drawing uses cached run metrics and glyph spans without new FPU work on every frame
@@ -261,9 +261,9 @@ A program asks for a name. A font the user installed under that name wins, even 
 
 - [ ] Name order: an installed family, then `FontSubstitutes`, then the default for that job
   - Test: `Segoe UI` gives Selenium UI and `Arial` gives Argon; after a font named Arial is installed, `Arial` gives that font; an unknown name gives the job's default
-- [ ] `Segoe UI Variable` and its optical names give Selenium UI; the pack lists only `Segoe UI`, so ask ImpossibleFonts for the rows and take them with the next pin
+- [ ] `Segoe UI Variable` and its optical names give Selenium UI; the pack lists only `Segoe UI`, so ask UniverseFonts for the rows and take them with the next pin
   - Test: each name resolves to Selenium UI from the registry, with no name written in code
-- [ ] `Segoe Fluent Icons` and `Segoe MDL2 Assets` give Iodine by code point; the shell draws its own symbols from Impossible SDK and never asks for them
+- [ ] `Segoe Fluent Icons` and `Segoe MDL2 Assets` give Iodine by code point; the shell draws its own symbols from Universe SDK and never asks for them
   - Test: a code point from each name draws Iodine's glyph
 - [ ] Font lists show the family that is used, never a substitute name, as Windows does
   - Test: the list holds Argon and not Arial until an Arial is installed
@@ -285,7 +285,7 @@ Not a file swap: Selenium UI has all 348 characters of Selawik, but 326 Semibold
   - Test: the faces in use equal the two tokens, and `python3 scripts/site/build.py --check` exits 0
 - [ ] No shell code assumes the old line height or the old Semibold widths; baselines come from the face
   - Test: every built-in control and window title at 100% and 200% shows its text whole, and the captures are renewed after they are looked at
-  - Title (28 px in a 36 px line) sits at 29 px from the top, not the centred 30, which clips descenders by 1 px; the other roles use the table in `families/selenium-ui/docs/README.md` of ImpossibleFonts (Heliograph 1797506453594180-c3dbb7)
+  - Title (28 px in a 36 px line) sits at 29 px from the top, not the centred 30, which clips descenders by 1 px; the other roles use the table in `families/selenium-ui/docs/README.md` of UniverseFonts (Heliograph 1797506453594180-c3dbb7)
 - [ ] The Selawik, Cascadia Code and Inter files leave `resources/fonts/` with their `CREDITS.md` rows; the FluentSystemIcons files stay until the SDK import retires their code point table
   - Test: a build with the old files absent shows text in every slot, and a search finds no reader of the old file names
 - [ ] Commit: `"font: Selenium UI and Tellurium Mono are the system faces"`
@@ -344,7 +344,7 @@ One service in the catalog that the viewer, the Fonts folder, the Settings page 
 
 - [ ] For me: copies the file to the user's font folder and writes `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts`, with no elevation
   - Test: the installing user sees the font, another user does not, and `HKLM` is unchanged
-- [ ] For all users: needs an elevated caller, copies to `C:\Impossible\Fonts` and writes the same key in `HKLM`
+- [ ] For all users: needs an elevated caller, copies to `C:\Universe\Fonts` and writes the same key in `HKLM`
   - The prompt is `09-desktop-shell/TODO-06` §11 (→ XREF); the service checks the caller's token itself
   - Test: a caller without the right is refused and nothing is written; an elevated one succeeds and every user sees the font
 - [ ] Types `.ttf`, `.otf`, `.ttc` and `.fon`
@@ -371,7 +371,7 @@ A failed install leaves the fonts and registry values that were there.
   - Test: on a full disk that one font is refused with the reason, and every other file and value is unchanged; a stop between each two steps leaves no half-installed font after the next boot
 - [ ] A damaged file is refused with the reason before anything is written
   - Test: a truncated file, a wrong table offset and a file that is no font each give their own reason
-- [ ] A font copied into `C:\Impossible\Fonts` by any program is noticed and installed the same way
+- [ ] A font copied into `C:\Universe\Fonts` by any program is noticed and installed the same way
   - Test: a plain file copy into the folder makes the font usable; a damaged copy gets no registry value and its reason is logged
 - [ ] Commit: `"font: whole installs only, and fonts copied into the folder"`
 
@@ -443,7 +443,7 @@ A later pack adds, renames or retires families. The slot it arrives in is the up
 
 ## OS Comparison
 
-| ⭐  | Feature                           | 🪟 Win11                | 🐧 Linux                 | 🚀 Impossible OS     |
+| ⭐  | Feature                           | 🪟 Win11                | 🐧 Linux                 | 🚀 Universe OS     |
 | --- | --------------------------------- | ----------------------- | ------------------------ | -------------------- |
 | 💎  | Font catalog + enumeration        | ✅ DirectWrite catalog  | ✅ Fontconfig + toolkit  | ⬜ Planned - §1      |
 | 💎  | Fallback + emoji/color fonts      | ✅ DirectWrite fallback | ✅ HarfBuzz/Pango stacks | ⬜ Planned - §2      |
@@ -455,7 +455,7 @@ A later pack adds, renames or retires families. The slot it arrives in is the up
 | 💎  | Install, remove, hide, restore    | ✅ Fonts folder         | ⚠️ Varies by desktop     | ⬜ Planned - §14-§17 |
 | 💎  | User fonts outside the kernel     | ✅ `fontdrvhost.exe`    | ✅ User space            | ⬜ Planned - §13     |
 
-After §1-§5, Impossible OS reaches parity with the text and font capabilities expected from modern Windows and Linux desktop stacks. After §6, it adds a more explicit and deterministic text-cache contract that should keep shell and Win32 redraw paths cleaner and cheaper.
+After §1-§5, Universe OS reaches parity with the text and font capabilities expected from modern Windows and Linux desktop stacks. After §6, it adds a more explicit and deterministic text-cache contract that should keep shell and Win32 redraw paths cleaner and cheaper.
 
 ## Unit Tests
 

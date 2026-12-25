@@ -1,7 +1,7 @@
 <!-- docs: covers=todo/00-infrastructure/TODO-10-documentation-site.md sources=scripts/site/build.py,scripts/site/check_parsers.py,scripts/site/check_nets.py,scripts/site/freshness.py,scripts/site/repo_meta.py,.github/workflows/pages.yml,.githooks/post-commit,scripts/site/render-brand.sh,scripts/site/verify_live.py,.github/workflows/site-live.yml,scripts/site/linkcheck.py,.github/workflows/linkcheck.yml,gh-pages/docs-template.html,scripts/site/releases.py,.github/workflows/docs-release.yml,scripts/site/a11y/audit.mjs reviewed=2026-09-30T12:40 -->
 # Documentation Site
 
-The documentation you are reading is generated from the Markdown files in the repository's `docs/` folder and published to [impossibleos.co/docs](https://impossibleos.co/docs/) on every push to `main`. The same generator builds the landing page and the [desktop design mockup](https://impossibleos.co/design/), and it refuses a commit when anything published would disagree with its source.
+The documentation you are reading is generated from the Markdown files in the repository's `docs/` folder and published to [satuutasteknologi-org.github.io/universe-os/docs](https://satuutasteknologi-org.github.io/universe-os/docs/) on every push to `main`. The same generator builds the landing page and the [desktop design mockup](https://satuutasteknologi-org.github.io/universe-os/design/), and it refuses a commit when anything published would disagree with its source.
 
 ## How does a Markdown file become a page?
 
@@ -39,7 +39,7 @@ A docs page declares which roadmap files it documents on its first line:
 <!-- docs: covers=todo/08-graphics-ui/TODO-10-taskbar.md -->
 ```
 
-The [coverage page](https://impossibleos.co/docs/coverage.html) lists every roadmap file under `todo/NN-domain/` with its pages. `docs/.coverage-baseline.json` records the files that are not documented yet. It only shrinks: `--update-baseline` removes entries that gained a page, and a roadmap file that is neither documented nor in the baseline fails the check. A new roadmap file therefore ships with its docs page. The one sanctioned way to add an entry is when a review removes a false claim: the path goes back into the list together with a written reason under `growth_reasons` in the same file, so the exception is visible in the diff; `--update-baseline` keeps reasons only for entries still listed and never re-adds anything.
+The [coverage page](https://satuutasteknologi-org.github.io/universe-os/docs/coverage.html) lists every roadmap file under `todo/NN-domain/` with its pages. `docs/.coverage-baseline.json` records the files that are not documented yet. It only shrinks: `--update-baseline` removes entries that gained a page, and a roadmap file that is neither documented nor in the baseline fails the check. A new roadmap file therefore ships with its docs page. The one sanctioned way to add an entry is when a review removes a false claim: the path goes back into the list together with a written reason under `growth_reasons` in the same file, so the exception is visible in the diff; `--update-baseline` keeps reasons only for entries still listed and never re-adds anything.
 
 What a page must contain, where it goes and how to start one is set by the [Documentation Page Contract](../contributing/docs-page-contract.md) and its [template](../contributing/_template.md).
 
@@ -93,7 +93,7 @@ A page is stale when its `sources` differ between the commit that last changed t
 
 To mark a still-accurate page as reviewed, change its `reviewed=` value: that edit is what moves the page's baseline commit. A second review on the same day uses minute precision, `reviewed=2026-09-28T08:07`, because repeating the date would not be an edit.
 
-Stale pages are warnings, never errors, because a code change is not always a docs change. A page whose history git cannot read, in a shallow clone or because git failed, is reported as unknown with the reason, and a git failure also prints a warning. Lint Check 30 prints them on every commit, `python3 scripts/site/build.py --freshness` lists every tracked page and its state, and the [coverage page](https://impossibleos.co/docs/coverage.html) shows a freshness table. Editing the page clears the warning; if the page is still accurate, bump its `reviewed=` date, which is a content change. A source must be a tracked file or directory, or the check fails.
+Stale pages are warnings, never errors, because a code change is not always a docs change. A page whose history git cannot read, in a shallow clone or because git failed, is reported as unknown with the reason, and a git failure also prints a warning. Lint Check 30 prints them on every commit, `python3 scripts/site/build.py --freshness` lists every tracked page and its state, and the [coverage page](https://satuutasteknologi-org.github.io/universe-os/docs/coverage.html) shows a freshness table. Editing the page clears the warning; if the page is still accurate, bump its `reviewed=` date, which is a content change. A source must be a tracked file or directory, or the check fails.
 
 ## How are the landing page feature cards kept true?
 
@@ -109,7 +109,7 @@ Every check above is about the SOURCES. The site people load is a separate copy,
 
 Every file of `main` is checked on every run. The release trees are SAMPLED: each run checks a release's index page and a slice of about 25 of its files (`--release-sample`, 0 for every file), and the slice moves every six hours, so each release file is checked within `ceil(files / 25)` six-hour slots, about three and a half days for a 330-file tree. A deploy that drops a release file outside the current slice is therefore caught when that slice comes round, not at once; checking every file of tens of releases on every run would pass GitHub Pages' bandwidth limit. A retry refetches only the files that failed. It runs in two places. The Pages workflow's `verify` job runs it after every deploy (6 attempts, 30 seconds apart, for CDN propagation), so a deploy is only green once the live site serves that commit's build of `main` and the sampled release files; it compares against the release store commit that deploy published, so a release frozen in the meantime cannot make a correct deploy read as drift. `.github/workflows/site-live.yml` runs it every six hours; on drift it redeploys `main` and fails, so the red run is the report and the redeploy is the repair, and the redeploy's own `verify` job proves the repair worked. Run it by hand with `python3 scripts/site/verify_live.py`.
 
-The site also says which commit it is. The first page links the commit it was built from, and `https://impossibleos.co/site.json` holds that commit and the SHA-256 of every published file but itself, the retained release trees included. `releases.py assemble` writes it last, so a deploy cannot leave a file out of it. Impossible SDK's family check reads both and reports a site that is behind its repository. Because every commit changes these two files, `site-live.yml` waits for a running deploy first and then checks out the commit of `main` that it read before its last look at the deploys.
+The site also says which commit it is. The first page links the commit it was built from, and `https://satuutasteknologi-org.github.io/universe-os/site.json` holds that commit and the SHA-256 of every published file but itself, the retained release trees included. `releases.py assemble` writes it last, so a deploy cannot leave a file out of it. Universe SDK's family check reads both and reports a site that is behind its repository. Because every commit changes these two files, `site-live.yml` waits for a running deploy first and then checks out the commit of `main` that it read before its last look at the deploys.
 
 Browsers and the CDN may still show a page up to ten minutes old (GitHub Pages sends `Cache-Control: max-age=600`), so a change you pushed can look missing for a few minutes after the deploy turns green.
 
@@ -168,7 +168,7 @@ The roadmap for the site is [TODO-10](../../todo/00-infrastructure/TODO-10-docum
 
 ## How does this compare with Windows and Linux?
 
-The Linux kernel builds its documentation with Sphinx from `Documentation/` in the source tree, and dead references there are warnings rather than failures. Microsoft publishes Windows documentation on Microsoft Learn from separate repositories. Impossible OS keeps docs beside the code like Linux, and additionally fails the build on dead links and stale facts.
+The Linux kernel builds its documentation with Sphinx from `Documentation/` in the source tree, and dead references there are warnings rather than failures. Microsoft publishes Windows documentation on Microsoft Learn from separate repositories. Universe OS keeps docs beside the code like Linux, and additionally fails the build on dead links and stale facts.
 
 ## Privacy page
 

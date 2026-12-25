@@ -990,8 +990,8 @@ static int u_type_attr_known(const char *val)
 #define UTEST_SCRATCH_ROOT_L1 "C:\\Temp"
 #define UTEST_SCRATCH_ROOT_L2 "C:\\Temp\\utest"
 #define UTEST_REG_ROOT_L1     "SOFTWARE"
-#define UTEST_REG_ROOT_L2     "SOFTWARE\\ImpossibleOS"
-#define UTEST_REG_ROOT_L3     "SOFTWARE\\ImpossibleOS\\Test"
+#define UTEST_REG_ROOT_L2     "SOFTWARE\\UniverseOS"
+#define UTEST_REG_ROOT_L3     "SOFTWARE\\UniverseOS\\Test"
 
 /* Hard caps on the iterative recursive-delete loop. The scratch dir is
  * launcher-owned and tests should not create deep hierarchies in it;
@@ -1212,7 +1212,7 @@ static int u_isolation_setup(const char *test_name)
         rc = -1;
     }
 
-    /* Registry subkey: HKLM\SOFTWARE\ImpossibleOS\Test\<name>.
+    /* Registry subkey: HKLM\SOFTWARE\UniverseOS\Test\<name>.
      * RegCreateKeyEx is idempotent (open-or-create); RegDeleteTree
      * scrubs any prior content first so a previous run's dirty state
      * cannot bleed through. */
@@ -1315,7 +1315,7 @@ static int u_isolation_reap(const char *test_name)
  * attacker or a typo; either way reject.
  *
  * Without this guard the raw prefix check authorizes
- * `C:\Impossible\..\hello.txt` because the VFS walker resolves real
+ * `C:\Universe\..\hello.txt` because the VFS walker resolves real
  * `..` entries in IXFS directories, so the delete escapes outside the
  * allowed subtree. The prefix match alone is not a containment
  * primitive; we have to ban the characters that let the walker leave
@@ -1404,13 +1404,13 @@ static void u_cleanup_manifest_apply(void)
         if (line_start[0] == 'C' && line_start[1] == ':' &&
             line_start[2] == '\\') {
             /* Guard: cleanup manifest C:\ entries must live under
-             * `C:\Impossible\` or the per-test scratch root so a typo
+             * `C:\Universe\` or the per-test scratch root so a typo
              * / malicious manifest cannot wipe hello.txt or cmd.exe
              * during a test boot. The per-test scratch at
              * `C:\Temp\utest\<stem>` is already scrubbed automatically
              * -- the cleanup manifest is for state OUTSIDE that root
              * (docs say DLL cache, etc.), which lives in
-             * `C:\Impossible\` on this OS. */
+             * `C:\Universe\` on this OS. */
             if (!(line_start[3] == 'I' && line_start[4] == 'm' &&
                   line_start[5] == 'p' && line_start[6] == 'o' &&
                   line_start[7] == 's' && line_start[8] == 's' &&
@@ -1418,12 +1418,12 @@ static void u_cleanup_manifest_apply(void)
                   line_start[11] == 'l' && line_start[12] == 'e' &&
                   line_start[13] == '\\')) {
                 klog(LOG_WARN, "UTEST",
-                     "cleanup manifest: rejecting C:\\ entry outside C:\\Impossible\\ -- '%s'",
+                     "cleanup manifest: rejecting C:\\ entry outside C:\\Universe\\ -- '%s'",
                      line_start);
                 continue;
             }
             /* Reject `..` components -- a path like
-             * `C:\Impossible\..\hello.txt` passes the prefix gate but
+             * `C:\Universe\..\hello.txt` passes the prefix gate but
              * the VFS walker would escape outside the subtree. Codex
              * H3, 2026-04-20. */
             if (u_path_has_traversal(line_start)) {
@@ -1441,7 +1441,7 @@ static void u_cleanup_manifest_apply(void)
              * with an empty lpSubKey wipes every child of
              * HKEY_LOCAL_MACHINE, i.e. the whole registry, which is
              * catastrophic even under test=1.  Also restrict to the
-             * ImpossibleOS test subtree to bound the blast radius. */
+             * UniverseOS test subtree to bound the blast radius. */
             if (sub[0] == '\0') {
                 klog(LOG_WARN, "UTEST",
                      "cleanup manifest: rejecting bare 'HKLM\\' (would wipe root) -- '%s'",
@@ -1456,7 +1456,7 @@ static void u_cleanup_manifest_apply(void)
                   sub[15] == 'i' && sub[16] == 'b' && sub[17] == 'l' &&
                   sub[18] == 'e')) {
                 klog(LOG_WARN, "UTEST",
-                     "cleanup manifest: rejecting HKLM entry outside SOFTWARE\\Impossible -- '%s'",
+                     "cleanup manifest: rejecting HKLM entry outside SOFTWARE\\Universe -- '%s'",
                      line_start);
                 continue;
             }
@@ -7205,7 +7205,7 @@ static void u_emit_xml_suite_open(void)
      * final counts; emit a placeholder header so the XML envelope is
      * recognizable even without post-processing. */
     utest_record_log(LOG_INFO,
-         "[UTEST-XML] <testsuite name=\"impossible-os-usermode\" tests=\"0\" "
+         "[UTEST-XML] <testsuite name=\"universe-os-usermode\" tests=\"0\" "
          "failures=\"0\" skipped=\"0\" errors=\"0\" time=\"0\">");
 }
 

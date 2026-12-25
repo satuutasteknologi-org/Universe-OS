@@ -22,7 +22,7 @@ title: "TODO-05 -- Screensaver, Widgets & Display"
 - `include/kernel/drivers/framebuffer.h` -- `fb_lock_compositor()`, `fb_unlock_compositor()` -- §1 screensaver exclusive surface
 - `include/kernel/mm/pmm.h` -- `pmm_get_total_frames/free_frames()` -- §4 RAM monitor widget
 - `include/kernel/image.h` -- `image_load()` -- §1 bouncing logo screensaver, §4 calendar widget
-- `include/registry.h` -- `HKCU\Software\Impossible\Screensaver\*`, `HKCU\Software\Impossible\Widgets\{id}\*`, `HKLM\HARDWARE\Display\*` -- §1 settings, §3 widget positions, §5 current mode
+- `include/registry.h` -- `HKCU\Software\Universe\Screensaver\*`, `HKCU\Software\Universe\Widgets\{id}\*`, `HKLM\HARDWARE\Display\*` -- §1 settings, §3 widget positions, §5 current mode
 - `include/desktop/wm.h` -- WM input event loop (add `g_last_input_ticks`); `wm_create_window()` -- §1 idle hook, §4 widget overlay
 - `include/desktop/controls.h` (06-desktop-foundation/TODO-04) -- `CTRL_DROPDOWN`, `CTRL_SLIDER`, `CTRL_CHECKBOX` -- §5 desk.cpl
 - `include/cpl.h` (09-desktop-shell/TODO-11) -- `CPlApplet_t` -- §5 desk.cpl mode picker update
@@ -74,7 +74,7 @@ Idle detection: track `g_last_input_ticks` in WM input handler. PIT tick compari
 - [ ] `int scr_launch(int type)` -- `fb_lock_compositor()`; PMM surface alloc; `scr_fn(SCR_INIT)`; enter frame loop
 - [ ] `void scr_dismiss(void)` -- `scr_fn(SCR_CLOSE)`; PMM free; `fb_unlock_compositor()`
 - [ ] Blank: `gfx_clear(s, 0xFF000000)` on every SCR_FRAME; it is the only saver the system draws, the others are the imported Screensavers (§7)
-- [ ] Registry: `HKCU\Software\Impossible\Screensaver\Program` (empty = Blank, else an imported saver); `IdleTimeout` (minutes, default 5)
+- [ ] Registry: `HKCU\Software\Universe\Screensaver\Program` (empty = Blank, else an imported saver); `IdleTimeout` (minutes, default 5)
 - [ ] `scr_check_idle()` called from compositor tick loop
 - [ ] Commit: `"desktop: screensaver -- idle tracking, scr_entry_fn API, Blank"`
 
@@ -84,7 +84,7 @@ Idle detection: track `g_last_input_ticks` in WM input handler. PIT tick compari
 
 **Design:** [`shell.md#lock-and-sign-in-screens`](../../docs/design/shell.md#lock-and-sign-in-screens)
 
-After dismiss: if `HKCU\Software\Impossible\Screensaver\RequirePassword=1` (default) → call `lock_screen_show()` (09-desktop-shell/TODO-06 §8) instead of resuming desktop directly. Screensaver runs over locked desktop.
+After dismiss: if `HKCU\Software\Universe\Screensaver\RequirePassword=1` (default) → call `lock_screen_show()` (09-desktop-shell/TODO-06 §8) instead of resuming desktop directly. Screensaver runs over locked desktop.
 
 **Files:** extend `src/desktop/screensaver.c`
 
@@ -93,7 +93,7 @@ After dismiss: if `HKCU\Software\Impossible\Screensaver\RequirePassword=1` (defa
 
 - [ ] Extend `scr_dismiss()`: check `HKCU\...\RequirePassword` → route to `lock_screen_show()` vs direct resume
 - [ ] `lock_screen_show()` from TODO-06 §7 called with `fb_unlock_compositor` as on-success callback
-- [ ] Registry: `HKCU\Software\Impossible\Screensaver\RequirePassword` (default 1, set at `auth_create_user()`)
+- [ ] Registry: `HKCU\Software\Universe\Screensaver\RequirePassword` (default 1, set at `auth_create_user()`)
 - [ ] Read `RequirePassword` and `IdleTimeout` anew at each idle check, so a change made in the selector (§8) holds at once
 - [ ] Commit: `"desktop: screensaver lock bridge -- RequirePassword Registry, lock_screen_show() on dismiss"`
 
@@ -110,7 +110,7 @@ After dismiss: if `HKCU\Software\Impossible\Screensaver\RequirePassword=1` (defa
 **Files:** `src/desktop/widget_manager.c` (new), `include/desktop/widget_manager.h` (new)
 
 > [!NOTE]
-> `typedef void (*wgt_fn_t)(int msg, struct widget *w, gfx_surface_t *s, void *event_data)`. `struct widget { int id; wgt_fn_t fn; int x, y, w, h; int z_order; int visible; int dragging; int drag_ox, drag_oy; }`. Global `g_widgets[16]` table; `g_widget_count`. **Rendering order**: compositor draws wallpaper → calls `widget_manager_render(compositor_surface)` → widgets are composited in z_order ascending → then windows are drawn on top. **Widget render**: for each visible widget: `gfx_acrylic()` with the flyout material of the current theme (`THEME_MAT_<THEME>_FLYOUT_*`: tint, tint opacity, blur, grain) and `THEME_RADIUS_CARD` (8), plus a 1 px `stroke_card` outline, as background; then `w->fn(WGT_RENDER, w, sub_surface, NULL)`. **Tick**: every compositor frame: `w->fn(WGT_TICK, w, NULL, NULL)` for each widget needing animation updates. **Mouse events**: if click lands in widget rect and NOT in any window rect → `w->fn(WGT_CLICK, w, NULL, &mouse_event)`. **Drag**: `WM_MOUSE_DOWN` on widget title area (top 20 px): enter drag mode; `WM_MOUSE_MOVE`: `w->x += delta_x; w->y += delta_y`; `WM_MOUSE_UP`: save to Registry `HKCU\Software\Impossible\Widgets\{id}\{x,y}`. **Registry load**: on `widget_manager_init()`: for each registered widget: read `HKCU\...\{id}\x` + `y` + `visible`; restore positions. **Add/remove**: right-click desktop → context menu → "Widgets" submenu → check/uncheck each widget type.
+> `typedef void (*wgt_fn_t)(int msg, struct widget *w, gfx_surface_t *s, void *event_data)`. `struct widget { int id; wgt_fn_t fn; int x, y, w, h; int z_order; int visible; int dragging; int drag_ox, drag_oy; }`. Global `g_widgets[16]` table; `g_widget_count`. **Rendering order**: compositor draws wallpaper → calls `widget_manager_render(compositor_surface)` → widgets are composited in z_order ascending → then windows are drawn on top. **Widget render**: for each visible widget: `gfx_acrylic()` with the flyout material of the current theme (`THEME_MAT_<THEME>_FLYOUT_*`: tint, tint opacity, blur, grain) and `THEME_RADIUS_CARD` (8), plus a 1 px `stroke_card` outline, as background; then `w->fn(WGT_RENDER, w, sub_surface, NULL)`. **Tick**: every compositor frame: `w->fn(WGT_TICK, w, NULL, NULL)` for each widget needing animation updates. **Mouse events**: if click lands in widget rect and NOT in any window rect → `w->fn(WGT_CLICK, w, NULL, &mouse_event)`. **Drag**: `WM_MOUSE_DOWN` on widget title area (top 20 px): enter drag mode; `WM_MOUSE_MOVE`: `w->x += delta_x; w->y += delta_y`; `WM_MOUSE_UP`: save to Registry `HKCU\Software\Universe\Widgets\{id}\{x,y}`. **Registry load**: on `widget_manager_init()`: for each registered widget: read `HKCU\...\{id}\x` + `y` + `visible`; restore positions. **Add/remove**: right-click desktop → context menu → "Widgets" submenu → check/uncheck each widget type.
 
 - [ ] `include/desktop/widget_manager.h`: `struct widget`, `wgt_fn_t`, `WGT_*` message constants, `widget_manager_init/tick/render/add/remove()` prototypes
 - [ ] `g_widgets[16]` table; `widget_manager_init()` -- register built-in widgets, restore Registry positions
@@ -160,7 +160,7 @@ Five widgets: **Analog Clock** (150×150, `gfx_draw_line` hands), **CPU Meter** 
 - [ ] `display_get_current_mode()` -- return `boot_info->gop_modes[boot_info->gop_mode_selected]`
 - [ ] Boot write: `HKLM\HARDWARE\Display\{Width,Height,BitsPerPixel,DPI}` from current GOP mode
 - [ ] `desk.cpl` update: call `display_enum_modes()` → populate `CTRL_DROPDOWN`; current mode pre-selected
-- [ ] `desk.cpl` Scale row: a combo box (100/125/150/175/200%) that calls `dpi_set_scale(pct)` of `08-graphics-ui/TODO-09 §4` (the single DPI owner, `HKCU\\Software\\Impossible\\Display\\ScaleFactor`)
+- [ ] `desk.cpl` Scale row: a combo box (100/125/150/175/200%) that calls `dpi_set_scale(pct)` of `08-graphics-ui/TODO-09 §4` (the single DPI owner, `HKCU\\Software\\Universe\\Display\\ScaleFactor`)
   - Applies live via `WM_DPI_CHANGED`, no restart and no second DPI Registry key
 - [ ] `display_set_mode()` stub: write pending W×H to Registry; show "Restart to apply" notification
 - [ ] Stretch: VirtIO-GPU `VIRTIO_GPU_CMD_SET_SCANOUT` for live resolution switch
@@ -211,7 +211,7 @@ Screensavers is developed in its own repository and proved on Windows. This sect
 
 **Need:** screensavers-selector
 
-One place to choose a saver, see it move and change its own settings (operator, 2026-12-17). It is reached from Settings > Personalisation > Lock screen > Screen saver. The savers and their choices come from the imported program (§7), through the catalogue its `docs/impossible-os.md` describes; the selector holds no list of its own.
+One place to choose a saver, see it move and change its own settings (operator, 2026-12-17). It is reached from Settings > Personalisation > Lock screen > Screen saver. The savers and their choices come from the imported program (§7), through the catalogue its `docs/universe-os.md` describes; the selector holds no list of its own.
 
 - [ ] List None, Blank and every saver the catalogue names, so a saver added there appears without a change here
 - [ ] Show the chosen saver live in the small monitor picture, drawn by the saver itself, and stop it when the window is hidden or closed
@@ -227,7 +227,7 @@ One place to choose a saver, see it move and change its own settings (operator, 
 ## OS Comparison
 
 
-| ⭐  | Feature                   | 🪟 Win11                                        | 🐧 Linux                                                   | 🚀 Impossible OS                                                            |
+| ⭐  | Feature                   | 🪟 Win11                                        | 🐧 Linux                                                   | 🚀 Universe OS                                                            |
 | --- | ------------------------- | ----------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------- |
 | 💎  | Screensaver               | ✅ Built-in screensavers; idle timeout; lock    | ✅ GNOME/KDE screensavers; `xscreensaver`; idle timeout    | ⬜ §1 -- `⭐` `scr_entry_fn` pluggable API; 5                               |
 | 💎  | Screensaver → lock bridge | ✅ Windows lock screen shown on                 | ✅ `gnome-screensaver` + PAM; `xscreensaver-auth`; `slock` | ⬜ §2 -- direct `lock_screen_show()` callback from `scr_dismiss()`          |
@@ -236,7 +236,7 @@ One place to choose a saver, see it move and change its own settings (operator, 
 | 💎  | Display management        | ✅ Display Settings: all resolutions; refresh   | ✅ `xrandr`; `arandr`; GNOME/KDE display settings;         | ⬜ §5 -- `display_enum_modes()` from `boot_info->gop_modes[]`; DPI Registry |
 | 💎  | Multi-monitor stubs       | ✅ Full multi-monitor: per-monitor taskbar; DPI | ✅ `xrandr --output`; wayland `wl_output`; virtual         | ⬜ §6 -- (stubs) -- ; `monitor_enum()`; `wm_to_monitor()`                   |
 
-> **After §1–§6:** The Impossible OS desktop shell is feature-complete for single-monitor use. The `⭐` differentiators: the widget framework runs as a compositor layer with zero separate processes (unlike KDE's QML plasmoids or Windows' Electron-based widgets panel); the screensaver uses a pluggable `scr_entry_fn` callback that runs in the compositor context with no process spawn overhead; and the CPU meter widget uses a precomputed sin/cos table (16 bytes) to avoid any floating-point dependency in the compositor rendering path.
+> **After §1–§6:** The Universe OS desktop shell is feature-complete for single-monitor use. The `⭐` differentiators: the widget framework runs as a compositor layer with zero separate processes (unlike KDE's QML plasmoids or Windows' Electron-based widgets panel); the screensaver uses a pluggable `scr_entry_fn` callback that runs in the compositor context with no process spawn overhead; and the CPU meter widget uses a precomputed sin/cos table (16 bytes) to avoid any floating-point dependency in the compositor rendering path.
 
 ## Verification
 
@@ -249,5 +249,5 @@ One place to choose a saver, see it move and change its own settings (operator, 
 - [ ] Drag clock widget to new position → persists after restart (Registry stores position)
 - [ ] Quick Notes widget: click → type text → close and reopen → text preserved (Registry)
 - [ ] Control Panel → Display (`desk.cpl`) → Resolution dropdown shows all GOP modes from boot_info
-- [ ] Scale change in `desk.cpl` → layout rescales immediately; `HKCU\Software\Impossible\Display\ScaleFactor` updated
+- [ ] Scale change in `desk.cpl` → layout rescales immediately; `HKCU\Software\Universe\Display\ScaleFactor` updated
 - [ ] Commit: `"desktop: screensaver, widget framework+5 built-ins, display management, multi-monitor stubs -- complete"`

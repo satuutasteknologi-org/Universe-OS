@@ -19,7 +19,7 @@ title: "TODO-02 -- Event Viewer (Log Viewer)"
 
 - `src/kernel/klog_disk.c` -- writes `events.jsonl` (JSONL format: `{"ts":N,"lvl":"INFO","sub":"net","cpu":N,"pid":N,"tid":N,"msg":"...","dropped":N}`; `ts` is milliseconds since boot)
 - `include/kernel/klog.h` -- `log_level_t` enum (DEBUG=0, INFO=1, WARN=2, ERROR=3, FATAL=4)
-- `X:\Logs\events.jsonl` -- on-disk event log (`C:\Impossible\System\Logs\events.jsonl` when BlackBox is not mounted; rotated like `kernel.log`)
+- `X:\Logs\events.jsonl` -- on-disk event log (`C:\Universe\System\Logs\events.jsonl` when BlackBox is not mounted; rotated like `kernel.log`)
 - → XREF: `02-kernel-core/TODO-04-system-logging.md` -- JSON Lines event format (was TODO-02 §6)
 - → XREF: `00-infrastructure/TODO-03-kernel-test-harness.md` -- unit test wiring
 
@@ -27,7 +27,7 @@ title: "TODO-02 -- Event Viewer (Log Viewer)"
 
 ## Outcome
 
-- `eventview.exe` deployed to `C:\Impossible\System32\`
+- `eventview.exe` deployed to `C:\Universe\System32\`
 - Launchable from shell: `C:\> eventview` or from Start Menu / Control Panel
 - Table view: timestamp, level, subsystem, message
 - Filter bar: level dropdown, subsystem dropdown, text search
@@ -58,7 +58,7 @@ title: "TODO-02 -- Event Viewer (Log Viewer)"
 Text-based event log reader -- works before GUI is needed.
 
 - [ ] Create `user/apps/eventview.c`
-- [ ] Open and parse `events.jsonl` line by line from the active log directory (`X:\Logs\`, else `C:\Impossible\System\Logs\`)
+- [ ] Open and parse `events.jsonl` line by line from the active log directory (`X:\Logs\`, else `C:\Universe\System\Logs\`)
 - [ ] Parse each JSON line for `ts`, `lvl`, `sub`, `msg` fields (plus `cpu`, `pid`, `tid`, `dropped`) (minimal JSON parser or string scan)
 - [ ] Print formatted table: `[+HH:MM:SS.mmm since boot] [LEVEL] [sub] message`
 - [ ] Colour output: green for INFO, yellow for WARN, red for ERROR/FATAL
@@ -107,7 +107,7 @@ Watch for new events and update the display.
 
 ## OS Comparison
 
-| ⭐  | Feature             | 🪟 Win11                | 🐧 Linux         | 🚀 Impossible OS |
+| ⭐  | Feature             | 🪟 Win11                | 🐧 Linux         | 🚀 Universe OS |
 | --- | ------------------- | ----------------------- | ---------------- | ---------------- |
 | 💎  | Event log viewer    | ✅ Event Viewer         | ✅ journalctl    | ⬜ §1–§2         |
 | 💎  | Level filtering     | ✅ Filter by type       | ✅ journalctl -p | ⬜ §1–§2         |

@@ -1581,7 +1581,7 @@ struct raw_smbios_data {
  * a1 = info class, a2 = buffer, a3 = buffer size,
  * a4 = return length pointer.
  * ----------------------------------------------------------------------- */
-/* SYSTEM_KERNEL_CONFIG_INFORMATION marshaller (Impossible OS extension): a
+/* SYSTEM_KERNEL_CONFIG_INFORMATION marshaller (Universe OS extension): a
  * read-only summary of the immutable kernel_config_t snapshot plus the runtime
  * tunable / feature counts and the policy lock phase. Read-only -- no privilege
  * required. Non-static so the config syscall unit tests exercise the marshalling
@@ -1634,7 +1634,7 @@ NTSTATUS nt_query_kernel_config_information(void *buffer, uint32_t buf_size,
     return STATUS_SUCCESS;
 }
 
-/* SYSTEM_NOTIFICATION_INFORMATION marshaller (Impossible OS extension 0x1002): a
+/* SYSTEM_NOTIFICATION_INFORMATION marshaller (Universe OS extension 0x1002): a
  * read-only Kernel Notification Facility diagnostics snapshot -- live state /
  * subscriber counts + cumulative publish / coalesced / security-denial + trace
  * drop/skip counters + KNF init health. All source values are best-effort
@@ -1687,7 +1687,7 @@ NTSTATUS nt_query_notification_information(void *buffer, uint32_t buf_size,
     return STATUS_SUCCESS;
 }
 
-/* SYSTEM_RESOURCE_PRESSURE_INFORMATION marshaller (Impossible OS extension
+/* SYSTEM_RESOURCE_PRESSURE_INFORMATION marshaller (Universe OS extension
  * 0x1003): a read-only PSI-shaped stall-telemetry snapshot -- per resource
  * domain, cumulative some/full stall time plus 10/60/300 s averages in permille,
  * each row carrying its own VALID flag.
@@ -1781,7 +1781,7 @@ NTSTATUS nt_query_resource_pressure_information(void *buffer, uint32_t buf_size,
     return STATUS_SUCCESS;
 }
 
-/* SYSTEM_NLS_INFORMATION marshaller (Impossible OS extension 0x1001): a
+/* SYSTEM_NLS_INFORMATION marshaller (Universe OS extension 0x1001): a
  * read-only snapshot of the active code-page / locale / UI-language policy and
  * the NLS/collation version. All source values are published (boot-cached ACP/
  * OEMCP, atomic locale caches, immutable NLS version) so no lock is held.
@@ -2224,7 +2224,7 @@ static NTSTATUS NtQuerySystemInformation(uint64_t a1, uint64_t a2, uint64_t a3,
         }
 
         if (provider == FW_PROVIDER_FIRM) {
-            /* Legacy BIOS shadow region (0xC0000-0xFFFFF). Impossible OS
+            /* Legacy BIOS shadow region (0xC0000-0xFFFFF). Universe OS
              * is UEFI-only; the bootloader does not preserve the BIOS
              * shadow segment. Matches Linux's posture on UEFI-only
              * systems. SCOPE-GAP-ALLOWED: legacy provider intentionally

@@ -9,7 +9,7 @@
 
 #include "kernel/nt/kusd.h"
 #include "kernel/config.h"     /* kernel_config_get() for the policy mirror */
-#include "kernel/abi_hash.h"   /* IMPOSSIBLE_OS_ABI_HASH for -18 AbiLayoutHash */
+#include "kernel/abi_hash.h"   /* UNIVERSE_OS_ABI_HASH for -18 AbiLayoutHash */
 #include "libc/string.h"
 #include "kernel/mm/pmm.h"
 #include "kernel/mm/vmm.h"
@@ -124,8 +124,8 @@ void kusd_init(void)
     g_kusd->ImageNumberLow  = 0x8664;
     g_kusd->ImageNumberHigh = 0x8664;
 
-    /* NtSystemRoot: L"C:\\Impossible" */
-    kusd_set_system_root(g_kusd->NtSystemRoot, "C:\\Impossible", 260);
+    /* NtSystemRoot: L"C:\\Universe" */
+    kusd_set_system_root(g_kusd->NtSystemRoot, "C:\\Universe", 260);
 
     /* Large page: 2 MiB on x86-64 */
     g_kusd->LargePageMinimum = 0x200000;
@@ -188,7 +188,7 @@ void kusd_init(void)
     g_kusd->AbiBuildTimestamp = 0;  /* future: plumb from build.sh; 0 today */
     g_kusd->AbiReserved0      = 0;
     g_kusd->AbiReserved1      = 0;
-    g_kusd->AbiLayoutHash     = IMPOSSIBLE_OS_ABI_HASH;
+    g_kusd->AbiLayoutHash     = UNIVERSE_OS_ABI_HASH;
     g_kusd->AbiStructSize     = 0x340;  /* size of Win-compat portion */
     g_kusd->AbiVersion        = KUSD_ABI_VERSION;
     g_kusd->AbiMagic          = KUSD_ABI_MAGIC;  /* WRITE LAST: makes header complete */

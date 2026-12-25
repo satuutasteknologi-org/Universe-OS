@@ -1,4 +1,4 @@
-# run-qemu.ps1 - Launch Impossible OS in QEMU on Windows
+# run-qemu.ps1 - Launch Universe OS in QEMU on Windows
 #
 # Parameters:
 #   -Xres   Horizontal resolution (default: 1280)
@@ -130,7 +130,7 @@ if ($Smp -eq 0) {
     $Smp = if ($Accel -eq 'tcg') { 1 } else { 2 }
 }
 
-Write-Host "Launching Impossible OS at ${Xres}x${Yres} (HiDPI scale=${Scale}x)..." -ForegroundColor Green
+Write-Host "Launching Universe OS at ${Xres}x${Yres} (HiDPI scale=${Scale}x)..." -ForegroundColor Green
 Write-Host "  Accel:  $Accel" -ForegroundColor DarkGray
 Write-Host "  CPUs:   $Smp" -ForegroundColor DarkGray
 Write-Host "  Timer:  $TimerExpected" -ForegroundColor DarkGray
@@ -304,7 +304,7 @@ if ($env:IOS_QEMU_TIMEOUT_SEC) { [int]::TryParse($env:IOS_QEMU_TIMEOUT_SEC, [ref
 # unattended sweep that guesses wrong kills work in progress. Only PIDs we
 # recorded ourselves are ever touched, and the name is re-checked first so a
 # recycled PID cannot be mistaken for ours.
-$QemuPidFile = Join-Path $env:TEMP "impossible-os-qemu.pid"
+$QemuPidFile = Join-Path $env:TEMP "universe-os-qemu.pid"
 
 # Self-heal: a hard kill never runs `finally`, so reap the previous run's child
 # here instead. This is what makes the cleanup survive `timeout` and Ctrl-C.

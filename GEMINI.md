@@ -12,5 +12,5 @@ This file is the workspace instruction pointer for Antigravity CLI (`agy`). Clau
 
 - **Skills:** `.agents/skills.json` loads `.claude/skills/` directly (zero parallel skill tree).
 - **Hooks:** `.agents/hooks.json` routes `SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `PostInvocation`, and `Stop` through `scripts/agy-hook-bridge.py` to the exact same `.claude/hooks/*.py` checks and state recorders Claude Code runs.
-- **MCP servers:** `.agents/plugins/impossible-os-mcp/mcp_config.json` exposes `todo-graph` and `lsp-bridge` identically to `.mcp.json`.
+- **MCP servers:** `.agents/plugins/universe-os-mcp/mcp_config.json` exposes `todo-graph` and `lsp-bridge` identically to `.mcp.json`.
 - **Reviews and commits:** dispatch passes through `scripts/codex-dispatch.sh` (Astra only; never pass model or effort flags), and `.githooks/` + CI run the exact same tests and commit gates for both writers.

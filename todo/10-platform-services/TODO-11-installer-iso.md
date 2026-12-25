@@ -9,7 +9,7 @@ title: "TODO-11 -- OS Installer & ISO Build"
 # TODO-11 -- OS Installer & ISO Build
 
 **Domain:** `10-platform-services`
-**Goal:** Deliver a bootable ISO and graphical installer that make Impossible OS distributable and installable on real hardware -- the capstone that transforms the OS from a QEMU-only raw disk image into a product that ships.
+**Goal:** Deliver a bootable ISO and graphical installer that make Universe OS distributable and installable on real hardware -- the capstone that transforms the OS from a QEMU-only raw disk image into a product that ships.
 
 > [!IMPORTANT]
 > **Depends on:** `TODO-07 §7` (ring-3 PE execution) and `TODO-08 §10–13` (IxUI windows, user32, gdi32) for the installer GUI. GPT + FAT32 + IXFS format APIs must be available: `fat32_format()` (`include/kernel/fs/fat32.h`), `ixfs_format()` (`include/kernel/fs/ixfs.h`), `gpt_parse()` (`include/kernel/fs/gpt.h`), `blkdev_count()` (`include/kernel/drivers/blkdev.h`).
@@ -85,8 +85,8 @@ Create `scripts/make-iso.sh` to produce a hybrid El Torito + EFI-bootable ISO fr
   - `EFI/BOOT/BOOTX64.EFI` -- copy from `build/bootx64.efi`
   - `boot/kernel.exe` -- copy from `build/kernel.elf`
   - `boot/fonts/`, `boot/icons/`, `boot/wallpaper/` -- from `resources/`
-  - `Impossible/System32/` -- system DLLs and apps (from `build/user/`)
-  - `Impossible/Fonts/` -- TTF fonts from `resources/fonts/`
+  - `Universe/System32/` -- system DLLs and apps (from `build/user/`)
+  - `Universe/Fonts/` -- TTF fonts from `resources/fonts/`
   - `installer.exe` -- installer PE (from `build/user/installer.exe`)
   - `EFI/BOOT/startup.nsh` -- optional UEFI shell script: `\EFI\BOOT\BOOTX64.EFI`
 - [ ] `xorriso -as mkisofs` command:
@@ -126,13 +126,13 @@ The installer runs as a user-mode PE process rather than a special kernel mode. 
 Seven IxUI wizard screens laid out per `docs/design/shell.md#first-run-setup`: full-screen dark silk wallpaper (`silk-dark.jpg`) under acrylic, a centred 800 x 600 card (radius 8, `window_bg`, `THEME_ELEV_START_*`) with an illustration or icon on the left third and the step on the right (title style 28/36, body style, controls per `docs/design/controls.md`). Navigation: accent `[Next]` / `[Install]` / `[Reboot]` bottom right, standard `[Back]` beside it.
 
 **Screen A -- Welcome:**
-- [ ] Title: "Install Impossible OS v1.0" (large `ttf_draw_string`)
-- [ ] Subtitle: "This wizard will guide you through installing Impossible OS on your computer."
+- [ ] Title: "Install Universe OS v1.0" (large `ttf_draw_string`)
+- [ ] Subtitle: "This wizard will guide you through installing Universe OS on your computer."
 - [ ] Language selector: `CTRL_LISTBOX` with "English (US)" only (future: add more); selection stored in `installer_state.lang`
 - [ ] `[Next →]` button advances to Screen B
 
 **Screen B -- License Agreement:**
-- [ ] Full license text in a `CTRL_SCROLLBAR`-wrapped `CTRL_LABEL` (read from `C:\Impossible\license.txt`)
+- [ ] Full license text in a `CTRL_SCROLLBAR`-wrapped `CTRL_LABEL` (read from `C:\Universe\license.txt`)
 - [ ] `CTRL_CHECKBOX` "I accept the terms of the license agreement"
 - [ ] `[Next →]` disabled until checkbox checked
 
@@ -200,9 +200,9 @@ Implement `gpt_create()` and `gpt_commit()` in `src/kernel/fs/gpt.c` (header: `i
 
 - [ ] After `gpt_commit()`, open each partition as a sub-device (offset `blkdev`): `blkdev_subdev(parent_dev, lba_start, lba_count)` → new `struct blkdev` scoped to the partition
 - [ ] Format ESP: `fat32_format(esp_dev, "EFI")` → returns 0 on success; log result to serial + update Screen F status
-- [ ] Format system partition: `ixfs_format(sys_dev, "ImpossibleOS")` → returns 0 on success
+- [ ] Format system partition: `ixfs_format(sys_dev, "UniverseOS")` → returns 0 on success
 - [ ] Verify formats: mount ESP via `fat32_mount()` and IXFS via `ixfs_mount()`; read back volume label; unmount
-- [ ] Create required directory tree on IXFS immediately after format: `C:\Impossible\`, `C:\Impossible\System32\`, `C:\Impossible\Fonts\`, `C:\Impossible\Icons\`, `C:\Impossible\Bin\`, `C:\Users\Default\`, `C:\Temp\`, `C:\Program Files\`
+- [ ] Create required directory tree on IXFS immediately after format: `C:\Universe\`, `C:\Universe\System32\`, `C:\Universe\Fonts\`, `C:\Universe\Icons\`, `C:\Universe\Bin\`, `C:\Users\Default\`, `C:\Temp\`, `C:\Program Files\`
 - [ ] Implement `blkdev_subdev(parent, lba_start, count)` if not already present (thin wrapper that offsets all `read`/`write` calls by `lba_start`)
 - [ ] Commit: `"installer: partition format (FAT32 ESP + IXFS system)"`
 
@@ -215,10 +215,10 @@ Implement `gpt_create()` and `gpt_commit()` in `src/kernel/fs/gpt.c` (header: `i
 Copy all OS files from the ISO's read-only VFS to the installed IXFS partition. A build-time generated copy manifest drives the copy loop.
 
 - [ ] Generate `build/install-manifest.txt` at build time (added to `Makefile`): one `src_path|dst_path` entry per file to install; examples:
-  - `\boot\kernel.exe | C:\Impossible\kernel.exe`
-  - `\Impossible\System32\cmd.exe | C:\Impossible\System32\cmd.exe`
-  - `\Impossible\Fonts\*.ttf | C:\Impossible\Fonts\`
-  - `\Impossible\Icons\icons.ires | C:\Impossible\Icons\icons.ires`
+  - `\boot\kernel.exe | C:\Universe\kernel.exe`
+  - `\Impossible\System32\cmd.exe | C:\Universe\System32\cmd.exe`
+  - `\Impossible\Fonts\*.ttf | C:\Universe\Fonts\`
+  - `\Impossible\Icons\icons.ires | C:\Universe\Icons\icons.ires`
   - `\installer\installer.reg | C:\Windows\System32\config\SYSTEM` (registry hive seed)
 - [ ] `installer_copy_files(manifest_path, progress_cb)`:
   - Open manifest via VFS; parse line by line
@@ -236,13 +236,13 @@ Copy all OS files from the ISO's read-only VFS to the installed IXFS partition. 
 
 **Release:** 1
 
-Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware boots Impossible OS first.
+Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware boots Universe OS first.
 
 - [ ] Copy `BOOTX64.EFI` to ESP: `EFI\BOOT\BOOTX64.EFI` (fallback path -- all UEFI firmware boots this automatically, no NVRAM required for the fallback case)
-- [ ] Copy `BOOTX64.EFI` to ESP: `EFI\ImpossibleOS\BOOTX64.EFI` (named path for NVRAM entry)
+- [ ] Copy `BOOTX64.EFI` to ESP: `EFI\UniverseOS\BOOTX64.EFI` (named path for NVRAM entry)
 - [ ] Write UEFI NVRAM boot entry via `uefi_set_variable()`:
   - Scan existing `BootNNNN` variables to find a free slot (try `Boot0001` through `Boot00FF`)
-  - Construct `EFI_LOAD_OPTION` struct: `Attributes = LOAD_OPTION_ACTIVE (0x1)`, `FilePathList` = `MEDIA_FILEPATH_DP` pointing to `\EFI\ImpossibleOS\BOOTX64.EFI` on the ESP partition (identified by partition GUID from GPT), description = `"Impossible OS"`
+  - Construct `EFI_LOAD_OPTION` struct: `Attributes = LOAD_OPTION_ACTIVE (0x1)`, `FilePathList` = `MEDIA_FILEPATH_DP` pointing to `\EFI\UniverseOS\BOOTX64.EFI` on the ESP partition (identified by partition GUID from GPT), description = `"Universe OS"`
   - `uefi_set_variable(EFI_GLOBAL_GUID, "BootNNNN", EFI_VARIABLE_NV | EFI_VARIABLE_BS | EFI_VARIABLE_RT, entry_data, entry_size)`
   - Update `BootOrder` variable: prepend our `BootNNNN` number to existing order array
 - [ ] QEMU/VM fallback: if `uefi_set_variable()` returns error (firmware read-only in some VMs), log warning and rely on fallback path `EFI/BOOT/BOOTX64.EFI` -- this is sufficient for QEMU + Hyper-V + VirtualBox
@@ -308,7 +308,7 @@ Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware 
 ## OS Comparison
 
 
-| ⭐  | Feature                             | 🪟 Win11          | 🐧 Linux                | 🚀 Impossible OS                      |
+| ⭐  | Feature                             | 🪟 Win11          | 🐧 Linux                | 🚀 Universe OS                      |
 | --- | ----------------------------------- | ----------------- | ----------------------- | ------------------------------------- |
 | 💎  | Bootable ISO image                  | ✅ Windows ISO    | ✅ distro ISO           | ⬜ `xorriso` EFI El Torito            |
 | 💎  | Graphical installer wizard          | ✅ Windows Setup  | ✅ Anaconda/Calamares   | ⬜ IxUI wizard (A–G screens)          |
@@ -322,7 +322,7 @@ Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware 
 | ⭐  | Build-time install manifest         | ❌ Black-box WIM  | ❌ Varies per distro    | ⬜ transparent, diff-able file list   |
 | ⭐  | `InstallerMode` registry flag       | ❌ Separate WinPE | ❌ Separate initramfs   | ⬜ same kernel, flag-switched path    |
 
-**Impossible OS advantage:** The installer uses the **exact same kernel** as the installed OS -- there is no separate WinPE or initramfs environment. A single registry flag (`InstallerMode=1`) switches the boot into installer mode. The bootloader is our own `BOOTX64.EFI` with no GRUB dependency, and the install manifest is a human-readable build artifact that makes the file copy process fully transparent.
+**Universe OS advantage:** The installer uses the **exact same kernel** as the installed OS -- there is no separate WinPE or initramfs environment. A single registry flag (`InstallerMode=1`) switches the boot into installer mode. The bootloader is our own `BOOTX64.EFI` with no GRUB dependency, and the install manifest is a human-readable build artifact that makes the file copy process fully transparent.
 
 ---
 
@@ -338,7 +338,7 @@ Install `BOOTX64.EFI` to the ESP and register a UEFI boot entry so the firmware 
 
 **File copy:**
 - Screen F progress bar advances per file; serial logs each copied filename
-- After copy: `dir C:\Impossible\System32\` on installed OS shows expected binaries
+- After copy: `dir C:\Universe\System32\` on installed OS shows expected binaries
 
 **First boot:**
 - After `[Reboot Now]` and removing ISO: kernel boots from IXFS; `HKLM\SYSTEM\InstallerMode = 0`; OOBE wizard appears

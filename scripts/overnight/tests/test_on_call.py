@@ -77,13 +77,13 @@ class Fake(on_call.World):
     def now(self):
         return self.clock
 
-    def ask(self, ident, sender="impossible/main", age=10):
+    def ask(self, ident, sender="universe/main", age=10):
         at = self.clock - datetime.timedelta(minutes=age)
         self.reqs.append({"id": ident, "time": at.isoformat().replace("+00:00", "Z"), "from": sender,
                           "state": "open", "subject": f"do {ident}"})
 
     def requests(self, lane):
-        return self.reqs if lane == "impossible/brand" else []
+        return self.reqs if lane == "universe/brand" else []
 
     def launcher(self, repo, verb, timeout=120):
         self.calls.append(verb)
@@ -140,7 +140,7 @@ class Fake(on_call.World):
         return self.shown
 
 
-def project(name="Brand", lane="impossible/brand", enabled=True):
+def project(name="Brand", lane="universe/brand", enabled=True):
     return {"name": name, "lane": lane, "repository": "x", "enabled": enabled, "path": pathlib.Path("/x")}
 
 
@@ -149,7 +149,7 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(on_call, "NO_FLOOR", {})            # the rules as they always are: each dated exception has its own test
     monkeypatch.setattr(on_call, "DATED_ORDER", (T0, on_call.ORDER))
     world, state = Fake(), on_call.load_state(tmp_path / "state.json")
-    projects = [project(), project("OS", "impossible/main", False)]
+    projects = [project(), project("OS", "universe/main", False)]
 
     def passes(n=1, minutes=3):
         for _ in range(n):
@@ -519,7 +519,7 @@ def test_a_request_of_the_watcher_wakes_an_open_runner_and_never_starts_one(desk
     """2026-12-20: Heliograph's runner sat idle for an hour and a half under the watcher's request, which the timer left out
     as no project's, until the operator saw it. Who may start a stopped runner is the operator's list, and stays so."""
     world, _state, _projects, passes = desk
-    world.ask("w", sender="impossible/watcher", age=500)
+    world.ask("w", sender="universe/watcher", age=500)
     passes(3)
     assert "start" not in world.calls and not world.told
     world.live, world.ours, world.wakes = True, False, "sent"
@@ -670,7 +670,7 @@ def test_planned_reads_the_roadmap_on_main_and_nothing_else(tmp_path):
     git("init", "-q", "-b", "main")
     assert not world.planned(tmp_path, "17-ab")        # no main yet
     (tmp_path / "todo").mkdir()
-    (tmp_path / "todo/TODO-01.md").write_text("  - **Requested-by:** impossible/apps 17-ab\n", encoding="utf-8")
+    (tmp_path / "todo/TODO-01.md").write_text("  - **Requested-by:** universe/apps 17-ab\n", encoding="utf-8")
     (tmp_path / "log.md").write_text("17-cd\n", encoding="utf-8")
     git("add", ".")
     assert not world.planned(tmp_path, "17-ab")        # written, and not committed
@@ -1005,7 +1005,7 @@ def test_the_first_run_of_a_planned_project_switches_it_on_once(desk):
     assert world.switched == ["Brand"] and projects[0]["enabled"] and world.calls.count("sdk") == 3
     world.opened = False                                               # its run ends; a request now starts it like any other
     world.started = True                                               # said for OS, whose lane asks
-    projects.append(project("OS", "impossible/main", False))
+    projects.append(project("OS", "universe/main", False))
     world.ask("r1")
     passes(1)
     assert "start" in world.calls
@@ -1033,11 +1033,11 @@ def test_switching_on_changes_one_line_of_the_real_list(tmp_path):
 
 
 def test_an_own_session_is_a_listed_run_that_is_open(tmp_path, monkeypatch):
-    listed = [{"name": "n", "kind": "campaign", "repository": "../N", "session": "impossible-n-run", "server": "-L kit"},
-              {"name": "o", "kind": "campaign", "repository": "../O", "session": "impossible-n-run"},
-              {"name": "m", "kind": "manual", "repository": "../M", "session": "impossible-m-terminal"}]
+    listed = [{"name": "n", "kind": "campaign", "repository": "../N", "session": "universe-n-run", "server": "-L kit"},
+              {"name": "o", "kind": "campaign", "repository": "../O", "session": "universe-n-run"},
+              {"name": "m", "kind": "manual", "repository": "../M", "session": "universe-m-terminal"}]
     monkeypatch.setattr(on_call.sessions, "load", lambda _root: listed)
-    monkeypatch.setattr(on_call, "run", lambda cmd, *_a, **_k: (0, "impossible-n-run\nimpossible-m-terminal") if cmd[2].endswith("/kit") else (1, ""))
+    monkeypatch.setattr(on_call, "run", lambda cmd, *_a, **_k: (0, "universe-n-run\nimpossible-m-terminal") if cmd[2].endswith("/kit") else (1, ""))
     world = on_call.World()
     assert world.own_session((on_call.ROOT / "../N").resolve())
     assert not world.own_session((on_call.ROOT / "../O").resolve())    # the same name on another tmux server is not its run

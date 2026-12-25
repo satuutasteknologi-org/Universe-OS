@@ -170,7 +170,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Release:** 1
 
-> Novel user-mode heap: free-list + best-fit with coalescing. No prior Impossible OS
+> Novel user-mode heap: free-list + best-fit with coalescing. No prior Universe OS
 > user-mode allocator exists; `kmalloc` is ring-0 only.
 
 **Source file:** `src/user/ntdll/ntdll_heap.c`
@@ -201,15 +201,15 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Release:** 1
 
-> Novel: ntdll-side DLL loading pipeline. No prior Impossible OS in-ntdll loader. Manages
+> Novel: ntdll-side DLL loading pipeline. No prior Universe OS in-ntdll loader. Manages
 > the PEB loaded-modules list and drives recursive import resolution.
 
 **Source file:** `src/user/ntdll/ntdll_loader.c`
 
 - [ ] **DLL search order**: `LdrLoadDll` searches:
   1. Process executable directory
-  2. `C:\Impossible\System32\`
-  3. `C:\Impossible\Bin\`
+  2. `C:\Universe\System32\`
+  3. `C:\Universe\Bin\`
   4. Each dir in `PATH` env var
 - [ ] Bound the recursive import walk: mark a module as loading before resolving its imports (mutual imports must not recurse), cap dependency depth, and unwind partial loads on failure
 - [ ] **`NTSTATUS LdrLoadDll(path, flags, basename, HMODULE *out)`**:
@@ -261,7 +261,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Design:** [`controls.md#dialog`](../../docs/design/controls.md#dialog), [`controls.md#status-colours`](../../docs/design/controls.md#status-colours)
 
-> Novel exception dispatch chain. No prior Impossible OS VEH exists. Kernel delivers
+> Novel exception dispatch chain. No prior Universe OS VEH exists. Kernel delivers
 > exceptions via `NtRaiseException`; ntdll dispatches VEH → SEH → VCH (Vectored Continue
 > Handlers, walked when dispatch continues execution -- via VEH or a frame handler -- before
 > resume) → UnhandledExceptionFilter.
@@ -344,7 +344,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Release:** 1
 
-**Output:** `user/lib/libc.lib` (static; linked by default by `impossible-cc` wrapper)
+**Output:** `user/lib/libc.lib` (static; linked by default by `universe-cc` wrapper)
 
 - [ ] **`printf(fmt, ...)`** → `WriteConsoleA(GetStdHandle(STD_OUTPUT_HANDLE), buf, len, NULL, NULL)` using a stack-local vsnprintf buffer (4096 bytes)
 - [ ] **`fprintf(stderr, fmt, ...)`** → `WriteConsoleA(GetStdHandle(STD_ERROR_HANDLE), ...)`
@@ -370,7 +370,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 
 **Release:** later
 
-> Novel user-mode context switching. No prior Impossible OS fiber/coroutine mechanism.
+> Novel user-mode context switching. No prior Universe OS fiber/coroutine mechanism.
 > Requires explicit register save/restore at user level without OS involvement.
 
 **Source file:** `src/user/ntdll/ntdll_fiber.c`
@@ -442,7 +442,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 ## OS Comparison
 
 
-| ⭐  | Feature                                  | 🪟 Win11                                                     | 🐧 Linux                                                    | 🚀 Impossible OS                                                     |
+| ⭐  | Feature                                  | 🪟 Win11                                                     | 🐧 Linux                                                    | 🚀 Universe OS                                                     |
 | --- | ---------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------- |
 | 💎  | User-mode heap                           | ✅ `ntdll!RtlAllocateHeap`; LFH + segment heap               | ✅ glibc `malloc` (ptmalloc)                                | ⬜ §2 -- free-list best-fit with coalescing; `HEAP_ZERO_MEMORY`      |
 | 💎  | PE DLL loader in user-mode ntdll         | ✅ `ntdll!LdrLoadDll`; full PEB LDR chain                    | ❌ Not applicable (ELF native)                              | ⬜ §3 -- full PEB LDR list; recursive                                |
@@ -453,7 +453,7 @@ Every Win32 process has a fully-functional user-mode runtime on startup: a proce
 | ⭐  | Fiber API                                | ✅ Windows fibers                                            | ⚠️ `makecontext`/`swapcontext` (POSIX; deprecated in glibc) | ⬜ §8 -- `SwitchToFiber` NASM context switch; `ConvertThreadToFiber` |
 | 💎  | WNF user runtime (Rtl publish/subscribe) | ✅ `ntdll!RtlSubscribeWnfStateChangeNotification` + dispatch | ✅ inotify/`sd-bus`/kdbus signals (different model)         | ⬜ §10 -- Rtl wrappers over kernel KNF; per-process table + 1 worker |
 
-Impossible OS `ntdll.dll` maps at a fixed VA (`0x7FF000000000`) with **zero import dependencies** and issues raw `SYSCALL` instructions for all `Nt*` functions -- identical to Windows NT's design. The heap and Ldr are built on `VirtualAlloc` (no kernel-heap backing), giving the same performance profile as Windows. The `⭐` edge: the fiber API will serve as the foundation for a future async I/O runtime (completion-port + fiber-yield model) with no POSIX compatibility burden.
+Universe OS `ntdll.dll` maps at a fixed VA (`0x7FF000000000`) with **zero import dependencies** and issues raw `SYSCALL` instructions for all `Nt*` functions -- identical to Windows NT's design. The heap and Ldr are built on `VirtualAlloc` (no kernel-heap backing), giving the same performance profile as Windows. The `⭐` edge: the fiber API will serve as the foundation for a future async I/O runtime (completion-port + fiber-yield model) with no POSIX compatibility burden.
 
 ---
 

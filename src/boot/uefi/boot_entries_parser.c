@@ -12,7 +12,7 @@
  *   - src/kernel/test (via test_boot_entry_parser.c) -> kernel unit-test build
  *
  * The translation unit avoids stdlib headers; `unsigned char` / `unsigned int`
- * are exact widths on every Impossible OS target (LP64 / LLP64).
+ * are exact widths on every Universe OS target (LP64 / LLP64).
  */
 
 #include "../../../include/boot/boot_entries_parser.h"
@@ -1653,9 +1653,9 @@ void boot_entries_synthesize_fallback(int uki_mode, boot_entry_envelope_t *out)
         for (i = 0; id[i] && i < sizeof(out->id) - 1u; i++) out->id[i] = id[i];
         out->id[i] = '\0';
     }
-    /* title = "Impossible OS (fallback)" */
+    /* title = "Universe OS (fallback)" */
     {
-        const char *t = "Impossible OS (fallback)";
+        const char *t = "Universe OS (fallback)";
         u32 i;
         for (i = 0; t[i] && i < sizeof(out->title) - 1u; i++) out->title[i] = t[i];
         out->title[i] = '\0';

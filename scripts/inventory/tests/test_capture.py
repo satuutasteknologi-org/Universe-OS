@@ -4059,7 +4059,7 @@ class ExplorerDialogs(unittest.TestCase):
     def test_the_merge_setting_round_trips_through_the_registry(self):
         # The real scripts against a throwaway key: absent and 1 come back as they
         # were, and a restore that fails keeps its record for a retry.
-        key = "HKCU:\\Software\\ImpossibleOsInventoryTest%d" % os.getpid()
+        key = "HKCU:\\Software\\UniverseOsInventoryTest%d" % os.getpid()
         saved = "$env:TEMP\\inventory-merge-test-%d.txt" % os.getpid()
         show = self.m.SHOW_MERGE.replace(self.m.MERGE_KEY, key).replace(self.m.MERGE_SAVED, saved)
         hide = self.m.HIDE_MERGE.replace(self.m.MERGE_KEY, key).replace(self.m.MERGE_SAVED, saved)

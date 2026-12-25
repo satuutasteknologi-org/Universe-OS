@@ -49,7 +49,7 @@ title: "TODO-08 -- BlackBox Log Extractor"
 - [ ] Find the partition by its GPT name `BlackBox` when there is no `.info` file beside the image, so a real drive or a copied image works, in place of the fixed default offset; the label check stays
 - [ ] Refuse a non-empty output directory unless `--force` clears it first: today the script copies into an existing folder and removes nothing, so a reused folder mixes two images' files
 - [ ] Decompress `.N.lz4` rotated logs: parse `klog_lz4_hdr_t` by explicit little-endian offsets, check its CRC32, then LZ4-decompress, as `klog_decompress_rotated` does (XREF: 02-kernel-core/TODO-04 §13)
-- [ ] Remove `tools/ixfs-mount/extract-logs.sh`: it mounts partition 2 through `ixfs-mount` and reads `Impossible/System/Logs`, but partition 2 is the BlackBox volume and the logs are in `X:\Logs\`
+- [ ] Remove `tools/ixfs-mount/extract-logs.sh`: it mounts partition 2 through `ixfs-mount` and reads `Universe/System/Logs`, but partition 2 is the BlackBox volume and the logs are in `X:\Logs\`
 - [ ] Commit: `"tools: read-blackbox reads any image or drive, whole"`
 
 **Test checkpoint:** On an image with its `.info` file removed, `bash scripts/tools/read-blackbox.sh <image> <empty dir>` extracts the same files as with it; a second run into that folder is refused; a planted `.1.lz4` log comes out as text.
@@ -58,7 +58,7 @@ title: "TODO-08 -- BlackBox Log Extractor"
 
 ## OS Comparison
 
-| S   | Feature                   | 🪟 Win11        | 🐧 Linux         | 🚀 Impossible OS                 |
+| S   | Feature                   | 🪟 Win11        | 🐧 Linux         | 🚀 Universe OS                 |
 | --- | ------------------------- | --------------- | ---------------- | -------------------------------- |
 | 💎  | Log extraction from image | ⚠️ Mount + copy | ✅ mount -o loop | ✅ read-blackbox.sh (gaps in §3) |
 

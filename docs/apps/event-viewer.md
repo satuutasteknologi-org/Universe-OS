@@ -14,7 +14,7 @@ Event Viewer is the planned `eventview.exe`: a viewer for the kernel's structure
 ```
 
 - **Fields.** `ts` is milliseconds since boot, not wall-clock time; `lvl` is one of `DEBUG`, `INFO`, `WARN`, `ERROR` or `FATAL`; `sub` is the subsystem tag; `cpu`, `pid` and `tid` say where the event came from; `msg` is the escaped message; `dropped` is a snapshot, taken at flush time, of how many messages the rate limiter has dropped for that subsystem in its current window; it resets when the window expires, so it is neither a running total nor tied to the event on its line.
-- **Location.** `X:\Logs\events.jsonl` when the BlackBox partition is mounted, otherwise `C:\Impossible\System\Logs\events.jsonl`.
+- **Location.** `X:\Logs\events.jsonl` when the BlackBox partition is mounted, otherwise `C:\Universe\System\Logs\events.jsonl`.
 - **Rotation.** When the file grows too large the writer renames it and creates a new `events.jsonl`, keeping up to three older generations (`.1` to `.3`, possibly LZ4-compressed), so a reader has to notice a new file even when it is already as large as the old one.
 
 **Planned design.**
@@ -37,7 +37,7 @@ flowchart LR
 | Interface | Status |
 | --- | --- |
 | `events.jsonl` writer and its eight fields | Shipped |
-| Log directory selection (`X:\Logs\` or `C:\Impossible\System\Logs\`) | Shipped |
+| Log directory selection (`X:\Logs\` or `C:\Universe\System\Logs\`) | Shipped |
 | Security events and `kevent_log()` | Planned in the [System Restore, Recovery and Observability](../services/restore-recovery.md) roadmap |
 | A JSON parser in user mode | Not available; the vendored cJSON is built into the kernel only |
 | Table and filter controls | Planned in the widget roadmaps |
@@ -58,7 +58,7 @@ Two limits come from the log itself. Times are milliseconds since boot, so a dat
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 has Event Viewer, a management console snap-in over the Windows event logs, with filters by level and source and a manual refresh. Linux has `journalctl`, which filters by priority with `-p` and follows new entries with `-f`, but only at the command line. The Impossible OS plan offers both: a colour-coded window and a live tail over one plain JSON Lines file. It does not exist yet.
+Windows 11 has Event Viewer, a management console snap-in over the Windows event logs, with filters by level and source and a manual refresh. Linux has `journalctl`, which filters by priority with `-p` and follows new entries with `-f`, but only at the command line. The Universe OS plan offers both: a colour-coded window and a live tail over one plain JSON Lines file. It does not exist yet.
 
 ## See also
 

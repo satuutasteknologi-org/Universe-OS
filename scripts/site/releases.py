@@ -235,7 +235,7 @@ def picker_manifest(releases: list[dict]) -> bytes:
 
 def site_record(site: Path, commit: str) -> bytes:
     """site.json: which commit is public, and the SHA-256 of every published file
-    but itself. Impossible SDK's family check (tools/family_sync.py, a `live` row)
+    but itself. Universe SDK's family check (tools/family_sync.py, a `live` row)
     reads it. Written after the release trees are in, so it names those too."""
     project = json.loads((REPO / "project.json").read_text(encoding="utf-8"))
     files = {f: hashlib.sha256((site / f).read_bytes()).hexdigest()

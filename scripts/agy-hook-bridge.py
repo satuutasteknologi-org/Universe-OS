@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Antigravity CLI hook bridge for Impossible OS.
+"""Antigravity CLI hook bridge for Universe OS.
 
 Translates Antigravity lifecycle payloads (camelCase stdin/stdout contracts
 from `.agents/hooks.json`) into Claude Code hook payloads so Antigravity CLI
@@ -1003,14 +1003,14 @@ def handle_post_tool_commit(payload: dict[str, Any], root: Path) -> dict[str, An
     if translated.get("tool_name") != "Bash":
         return {}
     messages: list[str] = []
-    # Bound each multi-worktree smoke hook with an internal IMPOSSIBLE_POSTCOMMIT_DEADLINE
+    # Bound each multi-worktree smoke hook with an internal UNIVERSE_POSTCOMMIT_DEADLINE
     # below its hard wait, and terminate cleanly first on timeout so `_postcommit_lock`
     # always reaps its child process group before releasing the flock.
     for hook, budget, hard_timeout in (
         ("post_commit_smoketest.py", 260.0, 280),
         ("post_commit_smoketest_boot.py", 260.0, 280),
     ):
-        deadline_env = {"IMPOSSIBLE_POSTCOMMIT_DEADLINE": f"{time.time() + budget:.3f}"}
+        deadline_env = {"UNIVERSE_POSTCOMMIT_DEADLINE": f"{time.time() + budget:.3f}"}
         _rc, out, err = _run_hook(
             root, hook, [], translated, timeout=hard_timeout, extra_env=deadline_env,
         )

@@ -347,7 +347,7 @@ JSON boot timeline on disk plus optional shell charting later (overlay bar remov
 > **Test runner:** `scripts\debug\kernel\run-boot-tests.bat` (SUITE=boot) | FPDT/timing producer suites in `test_boot_timing.c`, 0 failures; JSON dump itself is live-VFS (file presence validated by boot checkpoint)
 
 > **Notes:**
-> - `boot_timeline_dump_json()` (boot_progress.c) emits FPDT firmware phases + TSC kernel steps as one JSON array to `X:\Perf\boot-timeline.json` (fallback `C:\Impossible\System\Logs\`).
+> - `boot_timeline_dump_json()` (boot_progress.c) emits FPDT firmware phases + TSC kernel steps as one JSON array to `X:\Perf\boot-timeline.json` (fallback `C:\Universe\System\Logs\`).
 > - Record schema: stage/phase/post/start_ms/duration_ms/target_ms/source/unreliable; reliability tracking marks saturated or reverse-ordered TSC data.
 > - Review pass added create+truncate single-open with fail-closed short-write handling so consumers never see stale tails or partial JSON.
 > - Canonical schema contract lives in `include/kernel/boot_progress.h` above `boot_timeline_dump_json()`.
@@ -394,7 +394,7 @@ Clean up all `#ifdef HYPERV_WORKAROUND` blocks now that correct ACPI/LAPIC/IOAPI
 
 ## OS Comparison
 
-| ⭐  | Feature                      | 🪟 Win11                 | 🐧 Linux                 | 🚀 Impossible OS                  |
+| ⭐  | Feature                      | 🪟 Win11                 | 🐧 Linux                 | 🚀 Universe OS                  |
 | --- | ---------------------------- | ------------------------ | ------------------------ | --------------------------------- |
 | 💎  | MADT-driven topology         | ✅ HAL MADT first        | ✅ acpi MADT first       | ✅ §1 done                        |
 | 💎  | LAPIC/IOAPIC before PIT      | ✅ HAL APIC first        | ✅ APIC before IRQ       | ✅ §2 done                        |

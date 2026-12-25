@@ -137,7 +137,7 @@ Monocypher 4.0.2 is already vendored and built at `src/libs/monocypher/` (BSD-2-
 **Files:** `src/kernel/auth.c` (extend), `include/kernel/auth.h` (extend)
 
 > [!NOTE]
-> `typedef struct { uint16_t uid; char username[32]; char display_name[64]; char password_hash[AUTH_HASH_STR_SIZE]; uint8_t privilege; char avatar_path[128]; char home_dir[128]; uint8_t auto_login; } user_account_t;` Privilege: `#define PRIV_ADMIN 2`, `PRIV_USER 1`, `PRIV_GUEST 0`. Registry layout: `HKU\{name}\PasswordHash`, `HKU\{name}\Privilege`, `HKU\{name}\Avatar`, `HKU\{name}\AutoLogin`, `HKU\{name}\DisplayName`, `HKU\{name}\HomeDir`, `HKU\{name}\UID`. Global: `HKLM\SOFTWARE\Impossible\Accounts\LastUID` for auto-increment UID. First-boot detection: `HKLM\SOFTWARE\Impossible\Accounts\Initialized` flag. On first boot: create Admin user (uid=1, privilege=ADMIN, password="") + Guest (uid=2, privilege=GUEST, no password, `AutoLogin=0`). Supersedes the stub in TODO-03 §1.
+> `typedef struct { uint16_t uid; char username[32]; char display_name[64]; char password_hash[AUTH_HASH_STR_SIZE]; uint8_t privilege; char avatar_path[128]; char home_dir[128]; uint8_t auto_login; } user_account_t;` Privilege: `#define PRIV_ADMIN 2`, `PRIV_USER 1`, `PRIV_GUEST 0`. Registry layout: `HKU\{name}\PasswordHash`, `HKU\{name}\Privilege`, `HKU\{name}\Avatar`, `HKU\{name}\AutoLogin`, `HKU\{name}\DisplayName`, `HKU\{name}\HomeDir`, `HKU\{name}\UID`. Global: `HKLM\SOFTWARE\Universe\Accounts\LastUID` for auto-increment UID. First-boot detection: `HKLM\SOFTWARE\Universe\Accounts\Initialized` flag. On first boot: create Admin user (uid=1, privilege=ADMIN, password="") + Guest (uid=2, privilege=GUEST, no password, `AutoLogin=0`). Supersedes the stub in TODO-03 §1.
 
 - [ ] `typedef user_account_t` struct; `#define PRIV_ADMIN/USER/GUEST` in `auth.h`
 - [ ] `int auth_create_user(const char *name, const char *display_name, const char *password, uint8_t privilege)` -- uid = ++LastUID; `auth_hash_password()`; write Registry `HKU\{name}\*`; call `user_home_create(name)` (§4)
@@ -222,7 +222,7 @@ Other users as 48 px avatars in a bottom-left list (`docs/design/shell.md#lock-a
 **Files:** `src/desktop/login_screen.c` (extend)
 
 > [!NOTE]
-> **Multi-user**: `auth_list_users(users, 8)` → bottom-left vertical list of 48 px avatars with names (subtle-button hover, selected user with `subtle_fill_hover`). Selected username populates the username label; password field focused. **Shake animation**: on `AUTH_ERR_INVALID`: `anim_mgr_add()` tween on `x_offset` of password row; easing = `EASE_BACK` (overshoot); amplitude ±8 px; duration 400 ms; clear password field. **Incorrect password**: caption text in `caption_close_hover` below the box, auto-hide after 3 s. **Lockout**: on `AUTH_ERR_LOCKED`: disable sign-in button; show countdown "Try again in Xs" (update every second via `sched_task_add("login_unlock", ..., 1, 1)`). **Auto-login**: `auth_first_boot_setup()` or `auth_login_check_autologin()` → single user with `AutoLogin=1`: call `auth_login(name, "")` with empty password directly. **Profile load**: `auth_login()` loads `HKU\{name}` hive → `wallpaper_set()` reads `HKU\{name}\Software\Impossible\Wallpaper` → `desktop_load_pinned_apps()`.
+> **Multi-user**: `auth_list_users(users, 8)` → bottom-left vertical list of 48 px avatars with names (subtle-button hover, selected user with `subtle_fill_hover`). Selected username populates the username label; password field focused. **Shake animation**: on `AUTH_ERR_INVALID`: `anim_mgr_add()` tween on `x_offset` of password row; easing = `EASE_BACK` (overshoot); amplitude ±8 px; duration 400 ms; clear password field. **Incorrect password**: caption text in `caption_close_hover` below the box, auto-hide after 3 s. **Lockout**: on `AUTH_ERR_LOCKED`: disable sign-in button; show countdown "Try again in Xs" (update every second via `sched_task_add("login_unlock", ..., 1, 1)`). **Auto-login**: `auth_first_boot_setup()` or `auth_login_check_autologin()` → single user with `AutoLogin=1`: call `auth_login(name, "")` with empty password directly. **Profile load**: `auth_login()` loads `HKU\{name}` hive → `wallpaper_set()` reads `HKU\{name}\Software\Universe\Wallpaper` → `desktop_load_pinned_apps()`.
 
 - [ ] `login_screen_show()` multi-user: `auth_list_users()` → bottom-left 48 px avatar list; click sets the active user
 - [ ] Shake animation: `anim_mgr_add()` on `password_row_x_offset`; `EASE_BACK`; 400 ms; clear password field
@@ -243,7 +243,7 @@ Win+L shows the lock screen of `docs/design/shell.md#lock-and-sign-in-screens`: 
 **Files:** `src/desktop/lock_screen.c` (new), `include/desktop/lock_screen.h` (new)
 
 > [!NOTE]
-> Lock screen is different from login screen: it overlays the running desktop (blurs current back-buffer in place) and restores the same session on unlock -- no `desktop_stop()` call. `lock_screen_show()`: create full-screen overlay window with `z_order=32767`; draw the lock wallpaper unblurred with the clock and date; on key or click, slide the image up and draw the §6 sign-in view (acrylic-blurred wallpaper, avatar, password box) for the current user. The desktop behind is never shown or blurred. Win+L hotkey: registered in global hotkey table (TODO-06 §8) → `lock_screen_show()`. On correct password (`auth_verify_password()`): `lock_screen_hide()` → desktop immediately visible (no reload). On failure: shake animation (reuse login_screen shake pattern). Auto-lock: `HKLM\SOFTWARE\Impossible\Screen\LockAfterSeconds` (default 300 s idle) → `lock_screen_show()` via scheduler task.
+> Lock screen is different from login screen: it overlays the running desktop (blurs current back-buffer in place) and restores the same session on unlock -- no `desktop_stop()` call. `lock_screen_show()`: create full-screen overlay window with `z_order=32767`; draw the lock wallpaper unblurred with the clock and date; on key or click, slide the image up and draw the §6 sign-in view (acrylic-blurred wallpaper, avatar, password box) for the current user. The desktop behind is never shown or blurred. Win+L hotkey: registered in global hotkey table (TODO-06 §8) → `lock_screen_show()`. On correct password (`auth_verify_password()`): `lock_screen_hide()` → desktop immediately visible (no reload). On failure: shake animation (reuse login_screen shake pattern). Auto-lock: `HKLM\SOFTWARE\Universe\Screen\LockAfterSeconds` (default 300 s idle) → `lock_screen_show()` via scheduler task.
 
 - [ ] `void lock_screen_show(void)` -- overlay; unblurred wallpaper + 96 px clock + date + bottom-right glyphs; key/click → slide up to the sign-in view
   - Also the actuator for power-button action `4` (lock), which resolves and is refused today because nothing can lock -> XREF: `02-kernel-core/TODO-26-power-management.md` §7 (item: "`4` = lock screen")
@@ -332,7 +332,7 @@ Wire `ixfs_check_perm(inode, uid, access_type)` into `vfs_open/write/exec` paths
 
 **Inventory:** ledger:hello-enrolment
 
-Windows 11 enrols each sign-in method through its own wizard; Impossible OS uses one dialog flow behind the same four entry points on the sign-in options page (TODO-17 section 6, the `hello-enrolment` ledger entry).
+Windows 11 enrols each sign-in method through its own wizard; Universe OS uses one dialog flow behind the same four entry points on the sign-in options page (TODO-17 section 6, the `hello-enrolment` ledger entry).
 
 - [ ] One enrolment dialog with Back, the primary action and Cancel; Cancel at any step leaves nothing enrolled
 - [ ] Step 1 confirms the user with the current password or PIN, skipped only when the account has neither
@@ -348,7 +348,7 @@ Windows 11 enrols each sign-in method through its own wizard; Impossible OS uses
 ## OS Comparison
 
 
-| ⭐  | Feature          | 🪟 Win11                                          | 🐧 Linux                                                             | 🚀 Impossible OS                                     |
+| ⭐  | Feature          | 🪟 Win11                                          | 🐧 Linux                                                             | 🚀 Universe OS                                     |
 | --- | ---------------- | ------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------- |
 | ⭐  | CSPRNG           | ✅ `CryptGenRandom` / `BCryptGenRandom`; RDRAND + | ✅ `/dev/urandom`, `/dev/random`; CSPRNG in kernel                   | ⬜ §11 -- `⭐` pool seeded RDRAND +                  |
 | ⭐  | Password hashing | ✅ NTLM / Kerberos (not argon2i);                 | ✅ `shadow` with yescrypt/SHA-512/bcrypt; PAM pluggable              | ⬜ §2 -- `⭐` argon2i (2015 Password Hashing         |
@@ -358,7 +358,7 @@ Windows 11 enrols each sign-in method through its own wizard; Impossible OS uses
 | ⭐  | File permissions | ✅ NTFS ACLs (full DACL/SACL); very               | ✅ Unix `rwxrwxrwx` + ACLs (`setfacl`);                              | ⬜ §9 -- `⭐` same Unix 9-bit model                  |
 | ⭐  | UAC elevation    | ✅ UAC elevation prompt; integrity levels;        | ✅ `sudo`/`pkexec`/PolicyKit; `setuid`; `capabilities`               | ⬜ §10 -- `⭐` task-local priv token reset           |
 
-> **After §1–§11:** Impossible OS moves from single root-equivalent to a full multi-user security model. The `⭐` differentiators: argon2i password hashing is stronger than Windows NTLM and typical Linux SHA-512; IXFS permission enforcement requires zero new inode format changes (fields were already designed in); and UAC task-local elevation automatically resets on process exit -- no ambient privilege escalation possible.
+> **After §1–§11:** Universe OS moves from single root-equivalent to a full multi-user security model. The `⭐` differentiators: argon2i password hashing is stronger than Windows NTLM and typical Linux SHA-512; IXFS permission enforcement requires zero new inode format changes (fields were already designed in); and UAC task-local elevation automatically resets on process exit -- no ambient privilege escalation possible.
 
 ## Verification
 

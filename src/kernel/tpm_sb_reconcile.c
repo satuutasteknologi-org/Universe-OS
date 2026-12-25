@@ -3,12 +3,12 @@
  *
  * Decodes EV_EFI_VARIABLE_* events from the parsed TCG event log and reconciles
  * the MEASURED Secure Boot variable payloads against the LIVE UEFI variables
- * (UEFI runtime GetVariable), plus structural impossible-combination checks.
+ * (UEFI runtime GetVariable), plus structural universe-combination checks.
  *
  * STRUCTURAL, UNAUTHENTICATED diagnostic ONLY. With no in-kernel SHA yet, this
  * cannot prove the logged digest equals SHA-256(payload) or that the event was
  * extended into PCR7; it byte-compares the measured payload against the live
- * variable and runs presence/impossible-combination checks. It NEVER sets
+ * variable and runs presence/universe-combination checks. It NEVER sets
  * BOOT_INTEGRITY_VERIFIED and the report carries unauthenticated=1 until PCR
  * replay validates the log against hardware PCRs.
  *

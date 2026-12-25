@@ -3978,15 +3978,15 @@ def test_the_dispatcher_refuses_rounds_at_pass_cap_and_every_pass_past_closing_c
 
 
 def test_a_receipt_from_before_the_checkout_moved_still_counts(tmp_path, monkeypatch):
-    """Review 2026-11-29: 1,178 receipts recorded their transcript under ~/projects/impossible-os, which moved to
-    ~/impossible/OS; their published status was not found, so every one read as incomplete and a section reviewed
+    """Review 2026-11-29: 1,178 receipts recorded their transcript under ~/projects/universe-os, which moved to
+    ~/universe/OS; their published status was not found, so every one read as incomplete and a section reviewed
     before the move lost its spent passes and its start."""
     reviews = tmp_path / rp.REVIEWS_TAIL
     reviews.mkdir(parents=True)
     (reviews / "20261120-101010-1-round-direct.out").write_text("x")
     (reviews / "20261120-101010-1-round-direct.out.done").write_text("0\n")
     monkeypatch.setattr(rp, "REPO", tmp_path)
-    old = "/home/someone/projects/impossible-os/" + rp.REVIEWS_TAIL + "20261120-101010-1-round-direct.out"
+    old = "/home/someone/projects/universe-os/" + rp.REVIEWS_TAIL + "20261120-101010-1-round-direct.out"
     receipt = {"route": "codex-dispatch.sh", "pass_checked": True, "rc": 0, "head": "a" * 40, "logFile": old,
                "done_file": True}
     assert rp.resolve_log(old) == str(reviews / "20261120-101010-1-round-direct.out")
@@ -3997,7 +3997,7 @@ def test_a_receipt_from_before_the_checkout_moved_still_counts(tmp_path, monkeyp
     nested.mkdir(parents=True)
     (nested / "w-round.out").write_text("x")
     (nested / "w-round.out.done").write_text("0\n")
-    old_nested = "/home/someone/projects/impossible-os/" + rp.REVIEWS_TAIL + "imported/h1/abc-1/w-round.out"
+    old_nested = "/home/someone/projects/universe-os/" + rp.REVIEWS_TAIL + "imported/h1/abc-1/w-round.out"
     assert rp.resolve_log(old_nested) == str(nested / "w-round.out")
     assert rp.receipt_complete({**receipt, "logFile": old_nested})
     # Another checkout (a worker lane's, at import) resolves a moved path in its own reviews directory, and so

@@ -5,7 +5,7 @@
  * (selection block + sticky audit surface) and appends it to
  * X:\Boot\history.jsonl. After a successful append, ACKs any
  * sticky triggers that were consumed this boot by writing back the
- * `ImpossibleOS-BootSticky` UEFI variable with the trigger bits cleared.
+ * `UniverseOS-BootSticky` UEFI variable with the trigger bits cleared.
  *
  * Two-phase ack semantics: bootloader is read-only on the sticky var.
  * The ack happens here, AFTER the durable JSONL line lands. A reset
@@ -41,8 +41,8 @@ extern struct boot_info g_boot_info;
 
 /* UEFI variable name for the sticky record (UCS-2 NUL-terminated) and
  * its vendor GUID. Pinned to match the bootloader's reader. */
-static const uint16_t s_sticky_var_name[] = u"ImpossibleOS-BootSticky";
-static const efi_guid_t s_sticky_guid = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+static const uint16_t s_sticky_var_name[] = u"UniverseOS-BootSticky";
+static const efi_guid_t s_sticky_guid = UNIVERSE_OS_VENDOR_GUID_INIT;
 
 /* JSON line buffer. Sized for the worst-case v19/v20 ABI input:
  * 64 rejected entries (each ~120 bytes JSON-escaped: 64-byte id +

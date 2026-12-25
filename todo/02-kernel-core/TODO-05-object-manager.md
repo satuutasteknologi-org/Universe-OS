@@ -608,10 +608,10 @@ Enforce a configurable per-process handle limit to prevent resource exhaustion f
 
 **Release:** later
 
-Provide tagged reference tracking and optional per-handle event recording for diagnosing object leaks and under-references. Win11 has `ObReferenceObjectWithTag` / `ObDereferenceObjectWithTag` (Win7+) and ETW handle tracing, but ETW is complex and buffer-limited. Linux has no equivalent. Impossible OS integrates tracing directly with klog for a better developer experience.
+Provide tagged reference tracking and optional per-handle event recording for diagnosing object leaks and under-references. Win11 has `ObReferenceObjectWithTag` / `ObDereferenceObjectWithTag` (Win7+) and ETW handle tracing, but ETW is complex and buffer-limited. Linux has no equivalent. Universe OS integrates tracing directly with klog for a better developer experience.
 
 > [!TIP]
-> Neither Windows nor Linux provides built-in, always-available handle leak detection at the kernel level without external tooling (ETW requires WPR setup; Linux requires strace/lsof). Impossible OS's klog-integrated tracing means `debug=1` in `boot.conf` automatically captures handle leaks -- zero setup required.
+> Neither Windows nor Linux provides built-in, always-available handle leak detection at the kernel level without external tooling (ETW requires WPR setup; Linux requires strace/lsof). Universe OS's klog-integrated tracing means `debug=1` in `boot.conf` automatically captures handle leaks -- zero setup required.
 
 - [x] Implement `ObReferenceObjectWithTag(body, tag)` -- calls `ObReferenceObject` and records `{tag, +1, caller_rip}` in trace log via `__builtin_return_address(0)`
 - [x] Implement `ObDereferenceObjectWithTag(body, tag)` -- records `{tag, -1, caller_rip}` then `ObDereferenceObject`; leak dump fires from `ob_free_object` at true 0-refcount (race-free), not off a speculative refcount==1 read (TOCTOU)
@@ -645,7 +645,7 @@ Provide tagged reference tracking and optional per-handle event recording for di
 
 ## OS Comparison
 
-| ⭐  | Feature               | 🪟 Win11               | 🐧 Linux            | 🚀 Impossible OS              |
+| ⭐  | Feature               | 🪟 Win11               | 🐧 Linux            | 🚀 Universe OS              |
 | --- | --------------------- | ---------------------- | ------------------- | ----------------------------- |
 | 💎  | Typed object header   | ✅ OBJECT_HEADER       | ✅ kobject + kref   | ✅ §1                         |
 | 💎  | Type descriptors      | ✅ OBJECT_TYPE hooks   | ✅ kobj_type        | ✅ §1                         |
@@ -665,7 +665,7 @@ Provide tagged reference tracking and optional per-handle event recording for di
 | 💎  | Handle quota          | ✅ 16M + pool quota    | ✅ RLIMIT_NOFILE    | ✅ §14 -- 16K default, 1M max |
 | ⭐  | Handle leak detection | ⚠️ ETW (complex)       | ❌ No built-in      | ✅ §15 -- klog-integrated     |
 
-> All parity items (§1-§15) complete -- Impossible OS matches Windows NT object management, including per-type statistics (§12), handle-operation callbacks (§13), and handle quota (§14) for full NT driver compatibility.
+> All parity items (§1-§15) complete -- Universe OS matches Windows NT object management, including per-type statistics (§12), handle-operation callbacks (§13), and handle quota (§14) for full NT driver compatibility.
 > Three exclusive features (⭐): public namespace browser API (§11), unified single-header type system (§1-§7), and built-in klog-integrated handle leak detection (§15).
 
 ---

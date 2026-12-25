@@ -67,7 +67,7 @@ Done by the session over ssh, as a checked-in script (`scripts/hosts/provision.s
 - [ ] The hardware is recorded in the plan (cores, threads, disk; RAM is 12 GB)
 - [ ] The lid switch is ignored (`HandleLidSwitch=ignore`, `HandleLidSwitchExternalPower=ignore` in `/etc/systemd/logind.conf`) and the host never suspends
 - [ ] zram is on: `zram-tools` with `ALGO=zstd` and `PERCENT=50`, and `vm.swappiness=100` so pages go to zram before the disk swap
-- [ ] The repository is cloned to `~/impossible/OS`, and `bash scripts/setup.sh` then `bash scripts/setup.sh --verify` pass
+- [ ] The repository is cloned to `~/universe/OS`, and `bash scripts/setup.sh` then `bash scripts/setup.sh --verify` pass
 - [ ] `agy` and Codex are installed with the main host's model pin; Codex signs in with `codex login --device-auth`, and agy's token is copied over ssh if it has no headless sign-in
 - [ ] `python3 scripts/overnight/tests/run_all.py` passes on bosun-srv
 - [ ] `provision.sh` is idempotent: a second run changes nothing and says so
@@ -85,7 +85,7 @@ Done by the session over ssh, as a checked-in script (`scripts/hosts/provision.s
 The same provisioning as section 2, plus a limit that keeps suites off Conclave's memory. The operator grants sudo for the `venom` user (or types the password at the step).
 
 - [ ] `scripts/hosts/provision.sh conclave-srv` runs: zram on, toolchain verified, agy and Codex signed in
-- [ ] Suites run in a systemd slice (`impossible-suites.slice`) with `MemoryHigh=4G` and `MemoryMax=4.5G`, so Conclave's services keep their memory
+- [ ] Suites run in a systemd slice (`universe-suites.slice`) with `MemoryHigh=4G` and `MemoryMax=4.5G`, so Conclave's services keep their memory
 - [ ] A check reads Conclave's health (its services running and the judge answering) before and after a suite runs, and the watcher digest reports it
 
 ## 4. Suites run on a worker host through a remote runner
@@ -99,7 +99,7 @@ Phase 2 of the plan.
 
 - [ ] `scripts/remote_run.sh <host> -- <command>` pushes the commit under test to a bare repository on the host, runs the command in a scratch worktree, streams its output and returns its exit status
 - [ ] The remote side runs under `setsid` and is stopped as a group on timeout or interrupt; nothing outlives the call
-- [ ] `.githooks/pre-push` runs the control-plane suite through it when `IMPOSSIBLE_OS_REMOTE_RUN` names a host that answers within 5 s; otherwise locally, as today
+- [ ] `.githooks/pre-push` runs the control-plane suite through it when `UNIVERSE_OS_REMOTE_RUN` names a host that answers within 5 s; otherwise locally, as today
 - [ ] A remote failure blocks the push like a local one; only an unreachable host falls back
 - [ ] Tests with a fake remote (a local bare repository and an `ssh` shim) cover pass, fail, timeout and unreachable
 
@@ -111,7 +111,7 @@ Phase 2 of the plan.
 Phase 3 of the plan.
 
 - [/] `.conclave/lanes.toml` takes a `host` key per lane; absent means local
-- [/] A remote lane calls the bus through `ssh <main host> python3 scripts/lane_bus.py ...` (`IMPOSSIBLE_OS_PRIMARY_HOST`), so claims, leases and handoffs keep their file-locked implementation
+- [/] A remote lane calls the bus through `ssh <main host> python3 scripts/lane_bus.py ...` (`UNIVERSE_OS_PRIMARY_HOST`), so claims, leases and handoffs keep their file-locked implementation
 - [/] The lane's worktree lives on its host and its branch is pushed to the main host's repository, where handoff and integration read it as they read a local branch
 - [/] `lane.sh start|stop lane-N` acts on the lane's host over ssh, and the watcher's `check.sh` reads remote panes
 - [/] The lane suites run with a fake remote host (an `ssh` shim under a separate `HOME`) through claim, expand-lease, handoff and the landed reset

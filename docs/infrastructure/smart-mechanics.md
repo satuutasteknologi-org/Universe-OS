@@ -48,7 +48,7 @@ Every call that reaches the judge adds one line to `.claude/state/mechanics-repo
 
 ## What does the dispatcher record?
 
-Every pinned receipt now carries `dirty_paths` (a JSON array of what differed from HEAD at launch) and `dirty_overflow`. A plan pass may carry `design_sha256` (the dispatcher hashes the hooked design itself and points the reviewer at a snapshot of those bytes), `redesign_of` and `inherit_base`. A redesign plan, and a hooked design plan after the section's first plan, keep the section's start (`review_pin.plan_start`), so a late plan never shrinks the range the next pass reviews. Receipts written before the checkout moved to `~/impossible/OS` name their transcripts by the old path; `review_pin.resolve_log` finds them in this checkout's reviews directory.
+Every pinned receipt now carries `dirty_paths` (a JSON array of what differed from HEAD at launch) and `dirty_overflow`. A plan pass may carry `design_sha256` (the dispatcher hashes the hooked design itself and points the reviewer at a snapshot of those bytes), `redesign_of` and `inherit_base`. A redesign plan, and a hooked design plan after the section's first plan, keep the section's start (`review_pin.plan_start`), so a late plan never shrinks the range the next pass reviews. Receipts written before the checkout moved to `~/universe/OS` name their transcripts by the old path; `review_pin.resolve_log` finds them in this checkout's reviews directory.
 
 ## How does the spiral detector decide?
 

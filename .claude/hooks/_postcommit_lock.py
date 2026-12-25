@@ -14,7 +14,7 @@
 # even though HEAD compiles green on a clean rebuild.
 #
 # This helper exposes a single non-blocking flock primitive on
-# /tmp/impossible-os-postcommit.lock.  Whichever hook process
+# /tmp/universe-os-postcommit.lock.  Whichever hook process
 # acquires the lock first runs to completion; the second process
 # emits a `[smoketest] another build in progress, deferring`
 # systemMessage and exits 0 silently.  fcntl.flock() releases on
@@ -40,8 +40,8 @@ class _TerminatedBySignal(Exception):
         self.signum = signum
 
 _LOCK_PATH = os.environ.get(
-    "IMPOSSIBLE_OS_POSTCOMMIT_LOCK",
-    "/tmp/impossible-os-postcommit.lock",
+    "UNIVERSE_OS_POSTCOMMIT_LOCK",
+    "/tmp/universe-os-postcommit.lock",
 )
 
 
@@ -100,7 +100,7 @@ def run_with_group_timeout(argv, timeout_sec, env=None):
     semantics) so callers can parse `.stdout` / `.returncode` the
     same way they did with `subprocess.run`."""
     effective_timeout = float(timeout_sec)
-    raw_deadline = os.environ.get("IMPOSSIBLE_POSTCOMMIT_DEADLINE", "").strip()
+    raw_deadline = os.environ.get("UNIVERSE_POSTCOMMIT_DEADLINE", "").strip()
     if raw_deadline:
         try:
             left = float(raw_deadline) - time.time()

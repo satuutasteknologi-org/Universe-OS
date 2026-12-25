@@ -311,9 +311,9 @@ expected_events = {
     "PostInvocation": {"scripts/agy-hook-bridge.py post-invocation"},
     "Stop": {"scripts/agy-hook-bridge.py stop"},
 }
-agy_hooks_map = agy_cfg.get("impossible-os-hooks")
+agy_hooks_map = agy_cfg.get("universe-os-hooks")
 if not isinstance(agy_hooks_map, dict):
-    print("DRIFT::.agents/hooks.json missing 'impossible-os-hooks' object")
+    print("DRIFT::.agents/hooks.json missing 'universe-os-hooks' object")
 else:
     missing_evs = sorted(set(expected_events) - set(agy_hooks_map))
     extra_evs = sorted(set(agy_hooks_map) - set(expected_events))

@@ -106,7 +106,7 @@ Register built-in defaults at first boot: `.txt/.log/.ini/.c/.h/.asm/.md` → `n
 **Files:** `src/desktop/file_assoc_openwith.c` (new), `include/desktop/file_assoc.h` (extend)
 
 > [!NOTE]
-> App list: enumerate `HKCR` subkeys where key has `\shell\open\command` → extract app name + icon. Show in a `CTRL_LISTVIEW` (single-column, icon + app name, 320×280 px modal window). "Browse…" button: `dialog_file_open("*.exe;*.eif", "C:\\Impossible\\System32\\", app_path, MAX_PATH)`. "Always use" checkbox: if checked → `file_assoc_set(ext, prog_id, cmd)` when user clicks OK. "Just once" → launch without saving. Cancel → do nothing. Modal: block using `dialog_input` pattern (inner message loop from TODO-11 §6).
+> App list: enumerate `HKCR` subkeys where key has `\shell\open\command` → extract app name + icon. Show in a `CTRL_LISTVIEW` (single-column, icon + app name, 320×280 px modal window). "Browse…" button: `dialog_file_open("*.exe;*.eif", "C:\\Universe\\System32\\", app_path, MAX_PATH)`. "Always use" checkbox: if checked → `file_assoc_set(ext, prog_id, cmd)` when user clicks OK. "Just once" → launch without saving. Cancel → do nothing. Modal: block using `dialog_input` pattern (inner message loop from TODO-11 §6).
 
 - [ ] `void file_assoc_open_with_dialog(const char *filepath)` -- dialog per `docs/design/controls.md#dialog` (card within 320-548 px, radius 8, smoke scrim, 80 px footer with an accent "Always" / "Just once" pair)
   - populate `CTRL_LISTVIEW` with HKCR app scan
@@ -232,7 +232,7 @@ The shell and the Win32 icon APIs need one path that returns an application's ic
 ## OS Comparison
 
 
-| ⭐  | Feature                         | 🪟 Win11                                         | 🐧 Linux                                                          | 🚀 Impossible OS                                                        |
+| ⭐  | Feature                         | 🪟 Win11                                         | 🐧 Linux                                                          | 🚀 Universe OS                                                        |
 | --- | ------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | 💎  | Extension-to-app mapping        | ✅ Win32 HKCR; Shell `ShellExecuteEx`; prog_id   | ✅ XDG MIME types (`xdg-open`, `mimeapps.list`);                  | ⬜ §1 -- `RegGetValue(HKCR, ...)` prog_id chain; `icon_for_extension()` |
 | 💎  | First-boot default associations | ✅ Windows ships with all default                | ✅ Distro ships `mimeapps.list`; `update-mime-database` on        | ⬜ §2 -- `FileAssocsInit` guard flag; 12-entry static                   |
@@ -242,7 +242,7 @@ The shell and the Win32 icon APIs need one path that returns an application's ic
 | 💎  | System sounds                   | ✅ Sound schemes; WinMM `PlaySound`; per-event   | ✅ PulseAudio/PipeWire; sound themes; `gsettings` per-event;      | ⬜ §7 -- three original sets, chosen in Settings                        |
 | 💎  | Font manager                    | ✅ Settings → Personalization → Fonts;           | ✅ GNOME Font Viewer; KDE Font                                    | ⬜ §8 -- 640×480 px app; 4-size preview                                 |
 
-> **After §1–§8:** Impossible OS has a complete file association and resource stack. The `⭐` differentiator is the human-readable INI `.lnk` shortcut format -- unlike Windows' binary COM Shell Link structure or Linux's XDG `.desktop` (which is similar but XDG-namespaced), Impossible OS `.lnk` files can be created and edited in any text editor, lowering the barrier for system administration and making the format durable across versions.
+> **After §1–§8:** Universe OS has a complete file association and resource stack. The `⭐` differentiator is the human-readable INI `.lnk` shortcut format -- unlike Windows' binary COM Shell Link structure or Linux's XDG `.desktop` (which is similar but XDG-namespaced), Universe OS `.lnk` files can be created and edited in any text editor, lowering the barrier for system administration and making the format durable across versions.
 
 ## Verification
 
@@ -250,7 +250,7 @@ The shell and the Win32 icon APIs need one path that returns an application's ic
 - [ ] `file_assoc_open("C:\\Users\\Default\\Documents\\test.txt")` → `notepad.exe` launches with `test.txt` as arg; serial log `[assoc] open: test.txt via notepad.exe`
 - [ ] `file_assoc_has(".png")` → 1 after first-boot defaults; `file_assoc_has(".unknown_ext")` → 0 → Open With dialog appears
 - [ ] Open With dialog lists notepad.exe + imgview.exe; select imgview; check "Always use"; OK → `file_assoc_has(".unknown_ext")` now 1
-- [ ] Create `test.lnk` with `Target=C:\\Impossible\\System32\\notepad.exe`; `shortcut_execute("test.lnk")` → notepad launches
+- [ ] Create `test.lnk` with `Target=C:\\Universe\\System32\\notepad.exe`; `shortcut_execute("test.lnk")` → notepad launches
 - [ ] Desktop shows `.lnk` files with arrow overlay in lower-left corner of icon
 - [ ] `trash_delete("C:\\Users\\Default\\Documents\\test.txt")` → file in `C:\Recycle\`
   - Recycle Bin icon switches to ICON_RECYCLE_BIN_FULL; `trash_count()` → 1; right-click → "Empty Recycle Bin" → confirm → `trash_count()` → 0; icon → ICON_RECYCLE_BIN_EMPTY

@@ -46,10 +46,10 @@ EFFORT_REGEX = _cs.EFFORT_REGEX
 EFFORT_DEFAULT = _cs.EFFORT_DEFAULT
 
 
-# Repo URL for clickable mermaid nodes. Spec pins this to the Impossible OS
+# Repo URL for clickable mermaid nodes. Spec pins this to the Universe OS
 # GitHub repo; no override flag today (deferrable to a follow-up when the
 # graph ships on a fork or under a non-main default branch).
-REPO_URL_BASE = "https://github.com/rizonesoft/impossible-os/blob/main"
+REPO_URL_BASE = "https://github.com/satuutasteknologi-org/universe-os/blob/main"
 
 STATUS_STYLES = {
     "done":       {"fill": "#d4edda", "stroke": "#28a745"},

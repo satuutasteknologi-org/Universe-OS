@@ -9,7 +9,7 @@ title: "TODO-01 -- Web Browser"
 # TODO-01 -- Web Browser
 
 **Domain:** `11-apps`
-**Goal:** Deliver the flagship browser app for Impossible OS -- from a ~500-line text-only HTML fetcher to a full tab-based browser with HTML/CSS rendering, browser chrome, and settings -- demonstrating the complete networking stack end-to-end.
+**Goal:** Deliver the flagship browser app for Universe OS -- from a ~500-line text-only HTML fetcher to a full tab-based browser with HTML/CSS rendering, browser chrome, and settings -- demonstrating the complete networking stack end-to-end.
 
 > [!IMPORTANT]
 > **Depends on:** `07-networking/TODO-03-http-tls.md` -- `http_get(url, buf, max)`, `https_get()`, `http_post()`, TLS 1.2/1.3 (Mbed TLS) must be working. `ttf_draw_string()`/`ttf_measure_width()` from `include/font_mgr.h`. `image_load_mem()` from `include/kernel/image.h`. `CTRL_TABSTRIP` from `08-graphics-ui/TODO-05`.
@@ -25,7 +25,7 @@ title: "TODO-01 -- Web Browser"
 - `CTRL_TABSTRIP` (max 16 tabs) is defined in `08-graphics-ui/TODO-05`; each tab owns an independent `browser_tab_t` struct with its own URL, DOM, and scroll position.
 - The CSS parser (§4) and JavaScript engine (§5) are stretch goals -- do not let them block §1–3 or §7–8.
 - NetSurf/Dillo (§6) must be evaluated before investing in a custom HTML parser -- porting either saves ~10–15 K lines of bespoke work.
-- Browser settings are stored under `HKCU\Software\Impossible\Browser\` -- the same registry used by other OS apps.
+- Browser settings are stored under `HKCU\Software\Universe\Browser\` -- the same registry used by other OS apps.
 - No cookie jar in Phase 1; add it in §8 (settings) alongside history/cache/bookmark persistence.
 
 ---
@@ -201,7 +201,7 @@ Browser is developed in its own repository and proved on Windows. This section b
 ## OS Comparison
 
 
-| ⭐  | Feature                                     | 🪟 Win11                            | 🐧 Linux                         | 🚀 Impossible OS                        |
+| ⭐  | Feature                                     | 🪟 Win11                            | 🐧 Linux                         | 🚀 Universe OS                        |
 | --- | ------------------------------------------- | ----------------------------------- | -------------------------------- | --------------------------------------- |
 | 💎  | HTTP/HTTPS page fetch                       | ✅ Edge/WebView2                    | ✅ Firefox/Chrome                | ⬜ `https_get()`                        |
 | 💎  | HTML renderer                               | ✅ Blink engine                     | ✅ Gecko/Blink                   | ⬜ custom or NetSurf port               |
@@ -214,9 +214,9 @@ Browser is developed in its own repository and proved on Windows. This section b
 | 💎  | Find in page                                | ✅ Edge                             | ✅ Firefox                       | ⬜ highlight matching text              |
 | ⭐  | Phase 1 text browser                        | ❌ No minimal mode                  | ❌ No minimal mode               | ⬜ runs without DOM/CSS                 |
 | ⭐  | Entire browser built on OS's own HTTP stack | ❌ Chromium ships own network layer | ❌ Gecko ships own network layer | ⬜ reuses kernel `http_get`/`https_get` |
-| ⭐  | Settings, bookmarks, history in OS Registry | ❌ Separate profile format          | ❌ SQLite profile                | ⬜ `HKCU\Software\Impossible\Browser\`  |
+| ⭐  | Settings, bookmarks, history in OS Registry | ❌ Separate profile format          | ❌ SQLite profile                | ⬜ `HKCU\Software\Universe\Browser\`  |
 
-**Impossible OS advantage:** The browser is the first app that exercises every major OS subsystem simultaneously -- networking, TLS, TTF rendering, image decoding, IxUI windows, registry, and clipboard. Phase 1 delivers a working browser in ~500 lines by reusing the kernel's `https_get()` directly, with no Chromium or Firefox dependency. All state lives in the OS Registry, making profiles trivially inspectable and portable.
+**Universe OS advantage:** The browser is the first app that exercises every major OS subsystem simultaneously -- networking, TLS, TTF rendering, image decoding, IxUI windows, registry, and clipboard. Phase 1 delivers a working browser in ~500 lines by reusing the kernel's `https_get()` directly, with no Chromium or Firefox dependency. All state lives in the OS Registry, making profiles trivially inspectable and portable.
 
 ---
 
@@ -241,5 +241,5 @@ Browser is developed in its own repository and proved on Windows. This section b
 - `[★]` on a page → entry appears in bookmarks bar; click bookmark → navigates to saved URL
 
 **§8: Settings**
-- `browser://settings` URL → settings page renders; change homepage to `https://impossible-os.dev`; new `[🏠]` button navigates there
+- `browser://settings` URL → settings page renders; change homepage to `https://universe-os.dev`; new `[🏠]` button navigates there
 - `[Clear Browsing Data]` → `History` registry key cleared; new-tab page shows empty recently visited list

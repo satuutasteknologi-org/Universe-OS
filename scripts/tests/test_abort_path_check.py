@@ -36,7 +36,7 @@ def run_json(run_id=RUN, aborted=True, not_run=17, status="FAIL"):
 def abort_xml(run_id=RUN, not_run=17, fixture_failure=True):
     fx = '<failure message="exit=1"/>' if fixture_failure else ""
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="impossible-os-usermode" tests="2" failures="1" errors="1">
+<testsuite name="universe-os-usermode" tests="2" failures="1" errors="1">
   <properties>
     <property name="aborted" value="true"/>
     <property name="not_run" value="{not_run}"/>
@@ -52,7 +52,7 @@ def abort_xml(run_id=RUN, not_run=17, fixture_failure=True):
 
 # The shape of utest_xml_refusal_doc in scripts/test.sh, under this run's id.
 REFUSAL_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="impossible-os-usermode" tests="1" failures="0" skipped="0" errors="1" time="0">
+<testsuite name="universe-os-usermode" tests="1" failures="0" skipped="0" errors="1" time="0">
   <properties>
     <property name="aborted" value="true"/>
     <property name="not_run" value="0"/>

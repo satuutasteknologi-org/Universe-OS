@@ -1105,7 +1105,7 @@ def _shutdown_all_lsps(deadline: Optional[float] = None) -> list:
 # Default behavior is on-demand: the first per-language tool call goes
 # through _get_or_spawn, pays the spawn + initialize cost (clangd
 # ~2-3s, pyright ~5-8s) AND the first-index wall time (clangd ~30s on
-# the impossible-os tree). For an interactive agent that is about to
+# the universe-os tree). For an interactive agent that is about to
 # fire several tool calls in sequence, that latency is invisible and
 # the tool call appears to hang.
 #

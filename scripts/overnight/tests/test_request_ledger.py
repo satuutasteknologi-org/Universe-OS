@@ -31,7 +31,7 @@ class World:
             git(repo, "init", "-q", "-b", "main")
         self.old = self.commit("old")
         self.pin(self.old)
-        self.post(ID, "impossible/calculator", "impossible/apps", "request", "12:00")
+        self.post(ID, "universe/calculator", "universe/apps", "request", "12:00")
 
     def commit(self, text, publish=True):
         (self.base / "SDK/file").write_text(text)
@@ -58,7 +58,7 @@ class World:
     def row(self, repo, tick, order=1):
         (self.base / repo / "todo/01-x/TODO-01-y.md").write_text(
             f"| Order | Section | What | Depends | Status |\n| {order} | {SIGN}7 | it | -- | [{tick}] |\n| 7 | {SIGN}2 | other | -- | [x] |\n\n"
-            f"## 7. It\n\n> **Requested-by:** impossible/calculator {ID}\n\n## 2. Other\n")
+            f"## 7. It\n\n> **Requested-by:** universe/calculator {ID}\n\n## 2. Other\n")
 
     def stage(self):
         return rl.ledger(self.base, "2026-12-16")[0]["stage"]
@@ -112,21 +112,21 @@ def test_an_order_number_is_never_taken_for_the_section(world):
 def test_the_answer_sent_just_before_the_close_tells_the_sender(world):
     """2026-12-19: Heliograph answered, then closed the request, and was still named as not having told anyone."""
     world.row("SDK", "x")
-    world.post("1797448269313114-aaaaaa", "impossible/apps", "impossible/calculator", "answer", "11:00", ID)
+    world.post("1797448269313114-aaaaaa", "universe/apps", "universe/calculator", "answer", "11:00", ID)
     world.step("done", "13:00")
     assert "was not told" in world.stale()[0]              # two hours before: that one said it was planned
-    world.post("1797448269313114-bbbbbb", "impossible/apps", "impossible/calculator", "answer", "12:58", ID)
+    world.post("1797448269313114-bbbbbb", "universe/apps", "universe/calculator", "answer", "12:58", ID)
     assert not [a for a in world.stale() if "was not told" in a]
 
 
 def test_what_needs_a_follow_up(world):
-    assert world.stale()[0].startswith("unread 24 h: impossible/apps")
+    assert world.stale()[0].startswith("unread 24 h: universe/apps")
     world.step("taken", "11:00")
     assert world.stale()[0].startswith("taken 25 h and not closed")
     world.row("SDK", "x")
     world.step("done", "13:00")
-    assert world.stale() == [f"its row shipped and impossible/calculator was not told: impossible/apps: a symbol ({ID})"]
-    world.post("1797448269313112-aaaaaa", "impossible/apps", "impossible/calculator", "answer", "14:00", ID)
+    assert world.stale() == [f"its row shipped and universe/calculator was not told: universe/apps: a symbol ({ID})"]
+    world.post("1797448269313112-aaaaaa", "universe/apps", "universe/calculator", "answer", "14:00", ID)
     assert world.stale() == []
 
 
@@ -136,13 +136,13 @@ def test_a_program_that_never_moves_its_pin_is_named(world):
     world.row("Calculator", " ")
     reqs = rl.ledger(world.base, "2026-12-16")
     assert list(rl.stale(reqs, NOW)) == []
-    assert "impossible/calculator still pins an older SDK" in list(rl.stale(reqs, NOW + datetime.timedelta(days=4)))[0]
+    assert "universe/calculator still pins an older SDK" in list(rl.stale(reqs, NOW + datetime.timedelta(days=4)))[0]
 
 
 def test_older_requests_and_other_projects_are_left_out(world):
     world.step("done", "13:00")
     assert rl.ledger(world.base, "2026-12-17") == []
-    world.post("1797448269313113-bbbbbb", "impossible/main", "conclave-sdk/main", "request", "12:00")
+    world.post("1797448269313113-bbbbbb", "universe/main", "conclave-sdk/main", "request", "12:00")
     assert len(rl.ledger(world.base, "2026-12-16")) == 1
 
 
@@ -158,11 +158,11 @@ def test_a_taken_request_with_a_row_is_planned_and_named_once_the_row_ships(worl
     world.row("SDK", " ")
     assert (world.stage(), world.stale()) == ("planned", [])
     world.row("SDK", "x")
-    assert world.stale() == [f"its row shipped and it was never closed: impossible/apps: a symbol ({ID})"]
+    assert world.stale() == [f"its row shipped and it was never closed: universe/apps: a symbol ({ID})"]
 
 
 def test_an_unread_request_its_inbox_leaves_out_is_named_so(world):
-    """2026-12-18: 130 stale notes filled impossible/main's inbox, and an open request never appeared in it."""
+    """2026-12-18: 130 stale notes filled universe/main's inbox, and an open request never appeared in it."""
     reqs = rl.ledger(world.base, "2026-12-16")
     assert "does not show it" in list(rl.stale(reqs, NOW, lambda lane: "| old notes only"))[0]
     assert "does not show it" not in list(rl.stale(reqs, NOW, lambda lane: f"| {ID} ..."))[0]
@@ -171,8 +171,8 @@ def test_an_unread_request_its_inbox_leaves_out_is_named_so(world):
 
 def test_a_request_to_a_lane_nobody_has_is_named(world):
     world.step("done", "13:00")
-    world.post("1797448269313114-cccccc", "impossible/main", "impossible/lane-10", "handoff", "12:00")
-    assert [a for a in world.stale() if "nobody will read it: impossible/lane-10" in a]
+    world.post("1797448269313114-cccccc", "universe/main", "universe/lane-10", "handoff", "12:00")
+    assert [a for a in world.stale() if "nobody will read it: universe/lane-10" in a]
 
 
 def test_what_programs_wait_for_and_nobody_asked_for_is_named(world):
@@ -192,7 +192,7 @@ def test_what_programs_wait_for_and_nobody_asked_for_is_named(world):
             "| 1 | \u00a711 | t | -- | [x] |\n| 2 | \u00a712 | m | -- | [ ] |\n\n## 11. T\n\n## 12. Menus\n\n" + line + "\n")
         return list(rl.unasked(world.base, world.store))
     assert roadmap() == ["never asked: 1 open section(s) of Calculator wait for SDK " + sdk_ref + "12, which is not built, and no request names it"]
-    assert roadmap("**Requested-by:** impossible/calculator 1") == []
+    assert roadmap("**Requested-by:** universe/calculator 1") == []
     post = world.store / f"{ID}.post"
     post.write_text(post.read_text() + "please build D05 " + "T01 section 12\n")
     assert roadmap() == []
@@ -200,17 +200,17 @@ def test_what_programs_wait_for_and_nobody_asked_for_is_named(world):
 
 def test_the_watchers_own_address_is_read(world):
     world.step("done", "13:00")
-    world.post("1797448269313114-dddddd", "impossible/main", "impossible/watcher", "request", "12:00")
+    world.post("1797448269313114-dddddd", "universe/main", "universe/watcher", "request", "12:00")
     assert not [a for a in world.stale() if "nobody will read it" in a]
 
 
 def test_a_finding_its_lane_never_opened_is_named_once_for_each_sender(world):
-    for n, sender in ((1, "impossible/fonts"), (2, "impossible/fonts"), (3, "cadence/ryan-cooper"), (4, "conclave-sdk/main")):
-        world.post(f"179744826931312{n}-dddddd", sender, "impossible/apps", "finding", "11:00")
+    for n, sender in ((1, "universe/fonts"), (2, "universe/fonts"), (3, "cadence/ryan-cooper"), (4, "conclave-sdk/main")):
+        world.post(f"179744826931312{n}-dddddd", sender, "universe/apps", "finding", "11:00")
 
     def found(now=NOW):
         return list(rl.unread_findings(world.store, "2026-12-16", now))
-    assert len(found()) == 1 and found()[0].startswith("2 finding(s) from impossible/fonts not opened: impossible/apps")
+    assert len(found()) == 1 and found()[0].startswith("2 finding(s) from universe/fonts not opened: universe/apps")
     assert found(NOW - datetime.timedelta(hours=20)) == []                                # a day to read it
     (world.store / "1797448269313121-dddddd.seen.impossible+main+s").write_text("")       # another lane's look is not a read
     assert found()[0].startswith("2 ")
@@ -220,10 +220,10 @@ def test_a_finding_its_lane_never_opened_is_named_once_for_each_sender(world):
 
 
 def test_a_finding_a_lane_sent_to_itself_is_named_within_the_hour(world):
-    world.post("1797448269313131-eeeeee", "impossible/apps", "impossible/apps", "finding", "11:00")
+    world.post("1797448269313131-eeeeee", "universe/apps", "universe/apps", "finding", "11:00")
     sent = datetime.datetime(2026, 12, 16, 11, 0, tzinfo=datetime.timezone.utc)
     assert list(rl.unread_findings(world.store, "2026-12-16", sent + datetime.timedelta(minutes=50))) == []
-    assert "from impossible/apps not opened: impossible/apps" in \
+    assert "from universe/apps not opened: universe/apps" in \
         list(rl.unread_findings(world.store, "2026-12-16", sent + datetime.timedelta(minutes=70)))[0]
 
 
@@ -237,7 +237,7 @@ def test_a_requested_section_left_for_newer_ones_is_named(world):
     def roadmap(tick, newer, note=""):
         (world.base / "SDK/todo/01-x/TODO-01-y.md").write_text(
             f"| 1 | {SIGN}7 | it | -- | [{tick}] |\n| 2 | {SIGN}8 | next | -- | [ ] |\n\n"
-            f"## 7. It\n\n> **Started:** 2026-12-17T07:00Z\n\n**Requested-by:** impossible/calculator {ID}\n{note}\n"
+            f"## 7. It\n\n> **Started:** 2026-12-17T07:00Z\n\n**Requested-by:** universe/calculator {ID}\n{note}\n"
             f"## 8. Next\n\n" + (f"> **Started:** {newer}\n" if newer else ""))
         return list(rl.begun(world.base, NOW))
     assert "begun 5 h ago and not finished, with 1 newer" in roadmap(" ", "2026-12-17T10:00Z")[0]

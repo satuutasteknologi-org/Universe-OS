@@ -40,11 +40,11 @@ typedef struct boot_uefi_guid efi_guid_t;
     ((efi_guid_t){ 0xd719b2cb, 0x3d3a, 0x4596, \
         { 0xa3, 0xbc, 0xda, 0xd0, 0x0e, 0x67, 0x65, 0x6f } })
 
-/* Impossible OS vendor GUID: {6F35D3A4-C0E6-4A82-B5D8-7C9D2E4F8A13}
+/* Universe OS vendor GUID: {6F35D3A4-C0E6-4A82-B5D8-7C9D2E4F8A13}
  * Used for all OS-owned NVRAM variables (A/B slot state, boot counters,
  * OS-specific settings).  Reserve this namespace exclusively for
- * Impossible OS use -- never share it with third-party code. */
-#define IMPOSSIBLE_OS_VENDOR_GUID_INIT \
+ * Universe OS use -- never share it with third-party code. */
+#define UNIVERSE_OS_VENDOR_GUID_INIT \
     ((efi_guid_t){ 0x6f35d3a4, 0xc0e6, 0x4a82, \
         { 0xb5, 0xd8, 0x7c, 0x9d, 0x2e, 0x4f, 0x8a, 0x13 } })
 

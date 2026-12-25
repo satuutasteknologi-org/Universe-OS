@@ -3,7 +3,7 @@
  *
  * Today performs only the TODO-04 -18 ABI handshake: syscall
  * SYS_ABI_HANDSHAKE (47) returns the kernel's compiled-in
- * IMPOSSIBLE_OS_ABI_HASH, which we compare against the value we were
+ * UNIVERSE_OS_ABI_HASH, which we compare against the value we were
  * compiled with. Mismatch -> exit(EX_ABI_MISMATCH=0x42) BEFORE any
  * real syscall runs with potentially corrupted semantics.
  *
@@ -63,7 +63,7 @@ void crt_init(void)
      * the absence of a mismatch abort. A future verbose=1 knob could
      * log via sys_log if on-host debugging needs it. */
     uint64_t kernel_hash = crt_abi_handshake();
-    if (kernel_hash != IMPOSSIBLE_OS_ABI_HASH)
+    if (kernel_hash != UNIVERSE_OS_ABI_HASH)
         crt_exit(EX_ABI_MISMATCH);
 
     /* KUSD self-describing header validation (-18). The kernel writes
@@ -74,6 +74,6 @@ void crt_init(void)
      * cannot confuse it with a syscall-number drift. */
     volatile USER_KUSD *kusd = (volatile USER_KUSD *)(uintptr_t)USER_KUSD_VA;
     if (kusd->AbiMagic != USER_KUSD_ABI_MAGIC ||
-        kusd->AbiLayoutHash != IMPOSSIBLE_OS_ABI_HASH)
+        kusd->AbiLayoutHash != UNIVERSE_OS_ABI_HASH)
         crt_exit(EX_ABI_MISMATCH);
 }

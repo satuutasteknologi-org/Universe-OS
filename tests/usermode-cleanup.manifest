@@ -1,4 +1,4 @@
-# Impossible OS user-mode test CROSS-TEST cleanup manifest
+# Universe OS user-mode test CROSS-TEST cleanup manifest
 # ========================================================
 #
 # Deployed by `make userland` to C:\tests\usermode-cleanup.manifest.
@@ -6,7 +6,7 @@
 #   src/kernel/test/test_usermode.c -> u_cleanup_manifest_apply()
 # AFTER the per-test scratch dir + Registry subkey teardown, so any
 # entries listed here are wiped between every binary in addition to
-# the automatic C:\Temp\utest\<name>\ + HKLM\SOFTWARE\ImpossibleOS\Test\<name>
+# the automatic C:\Temp\utest\<name>\ + HKLM\SOFTWARE\UniverseOS\Test\<name>
 # scrub that every binary gets automatically.
 #
 # When to add an entry:
@@ -16,7 +16,7 @@
 #
 # When NOT to add an entry:
 #   - State inside C:\Temp\utest\<name>\ -- already isolated.
-#   - State inside HKLM\SOFTWARE\ImpossibleOS\Test\<name>\ -- already isolated.
+#   - State inside HKLM\SOFTWARE\UniverseOS\Test\<name>\ -- already isolated.
 #   - Files that live in the read-only sysroot (C:\hello.txt).
 #
 # Format: one absolute path per line. Two prefixes recognized:
@@ -25,8 +25,8 @@
 # `#` starts a line comment. Blank lines ignored.
 #
 # Example (disabled by default; uncomment when a test needs it):
-# C:\Impossible\Temp\dll-cache
-# HKLM\SOFTWARE\ImpossibleOS\NetworkState
+# C:\Universe\Temp\dll-cache
+# HKLM\SOFTWARE\UniverseOS\NetworkState
 
 # (no entries today -- the §9-§15 test binaries live inside their
 # per-test scratch roots and don't need cross-test cleanup)

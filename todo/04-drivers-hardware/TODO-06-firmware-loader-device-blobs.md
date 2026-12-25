@@ -46,7 +46,7 @@ title: "TODO-06 -- Firmware Loader & Device Blob Policy"
 
 **Release:** 1
 
-- [ ] Define `C:\Impossible\System\Firmware\vendor\device\version\blob.bin`.
+- [ ] Define `C:\Universe\System\Firmware\vendor\device\version\blob.bin`.
 - [ ] Add `firmware.toml` or compact INI with device ids, version, license, source URL, hash, and redistribution flag.
 - [ ] Define policy for blobs that cannot be redistributed.
 - [ ] Commit: `"drivers: firmware manifest and directory policy"`
@@ -128,7 +128,7 @@ title: "TODO-06 -- Firmware Loader & Device Blob Policy"
 
 ## OS Comparison
 
-| Priority  | Feature                    | Windows                | Linux                   | Impossible OS |
+| Priority  | Feature                    | Windows                | Linux                   | Universe OS |
 | --------- | -------------------------- | ---------------------- | ----------------------- | ------------- |
 | Parity    | Firmware API               | WDF/PNP package        | request_firmware        | TODO-06       |
 | Parity    | License metadata           | driver package catalog | linux-firmware licenses | TODO-06 §8    |

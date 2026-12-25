@@ -28,7 +28,7 @@ title: "TODO-01 -- ObBrowse: Object Namespace Browser"
 
 ## Outcome
 
-- `obbrowse.exe` deployed to `C:\Impossible\System32\`
+- `obbrowse.exe` deployed to `C:\Universe\System32\`
 - Launchable from shell: `C:\> obbrowse` or from Start Menu
 - Tree view of the entire object namespace
 - Click a directory → expand children via `NtQueryDirectoryObject`
@@ -122,7 +122,7 @@ Enhanced display with per-type icons and security info.
 
 ## OS Comparison
 
-| ⭐  | Feature                  | 🪟 Win11                 | 🐧 Linux             | 🚀 Impossible OS          |
+| ⭐  | Feature                  | 🪟 Win11                 | 🐧 Linux             | 🚀 Universe OS          |
 | --- | ------------------------ | ------------------------ | -------------------- | ------------------------- |
 | 💎  | Object namespace browser | ✅ WinObj (Sysinternals) | ⚠️ /proc + /sys      | ⬜ §2–§3                  |
 | 💎  | Handle viewer            | ✅ Process Explorer      | ⚠️ lsof              | ⬜ §3 detail panel        |

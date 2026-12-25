@@ -59,7 +59,7 @@ title: "TODO-01 -- Developer Tooling Stack"
 - GitHub Actions workflows aligned with the local script contract instead of duplicating behavior ad hoc.
 - Legacy docs and runner surfaces stop advertising obsolete `make test`, `run-tests.sh`, or ISO-only flows once the canonical contract is enforced.
 - Host-side tooling regression checks catch broken wrapper behavior before a developer or reviewer trips over it.
-- An operator-facing "tooling doctor" flow gives Impossible OS a cleaner bootstrap and diagnostics story than typical OS hobby repos.
+- An operator-facing "tooling doctor" flow gives Universe OS a cleaner bootstrap and diagnostics story than typical OS hobby repos.
 
 ## Implementation Order
 
@@ -86,7 +86,7 @@ title: "TODO-01 -- Developer Tooling Stack"
 | 💎  |  19   | Raw `make all` builds the whole graph                    | §3, §13        |  [x]   |
 
 > 💎 = parity work: Windows and Linux projects both rely on stable setup/build/test/CI contracts.
-> ⭐ = exclusive work: Impossible OS can provide a single operator-facing developer workflow with self-diagnosis instead of scattered scripts and tribal knowledge.
+> ⭐ = exclusive work: Universe OS can provide a single operator-facing developer workflow with self-diagnosis instead of scattered scripts and tribal knowledge.
 
 ---
 
@@ -217,7 +217,7 @@ Hooks are part of the tooling contract, not a hidden convenience script.
 
 > **Notes:**
 > - Canonical doc: [`docs/infrastructure/development-tooling.md#local-ci-hooks`](../../docs/infrastructure/development-tooling.md#local-ci-hooks) -- rewritten to reflect the new install path, lifecycle table, always-on vs opt-in split, manual re-run commands, and explicit Claude Code harness separation.
-> - `scripts/install-hooks.sh` redesigned from "symlink into `.git/hooks/`" (which was a silent no-op when `core.hooksPath=.githooks` was set -- the README/CONTRIBUTING path) to a canonical bootstrap: idempotently sets `core.hooksPath=.githooks`, toggles the opt-in pre-push gate via a `.git/.impossible-os-prepush` sentinel file, prunes legacy symlinks on `--remove`, and exposes `--status` / `--help` / `--enable-pre-push` / `--disable-pre-push` / `--with-pre-push` subcommands.
+> - `scripts/install-hooks.sh` redesigned from "symlink into `.git/hooks/`" (which was a silent no-op when `core.hooksPath=.githooks` was set -- the README/CONTRIBUTING path) to a canonical bootstrap: idempotently sets `core.hooksPath=.githooks`, toggles the opt-in pre-push gate via a `.git/.universe-os-prepush` sentinel file, prunes legacy symlinks on `--remove`, and exposes `--status` / `--help` / `--enable-pre-push` / `--disable-pre-push` / `--with-pre-push` subcommands.
 > - New [`.githooks/pre-push`](../../.githooks/pre-push) delegator: checks for the sentinel and `exec`s `scripts/hooks/pre-push` when opted in; exits 0 silently otherwise. Keeps `.githooks/` as the single canonical hook directory without forcing the heavy build/test gate on every contributor.
 > - **Decision (codified):** the repo stays on shell-managed hooks under `.githooks/` routed via `core.hooksPath`; no declarative hook manager (lefthook/husky/pre-commit) adopted. Rationale and re-visit trigger documented in the canonical doc.
 > - **Mandatory hooks:** pre-commit lint + post-commit `COUNT.md` refresh (always active once `core.hooksPath` is set). **Opt-in:** pre-push build + test gate (activated per-clone via sentinel). CI (`build.yml`) remains the mandatory PR-time gate regardless of local pre-push state.
@@ -659,7 +659,7 @@ One libFuzzer target and a checked-in seed corpus per parser, built from the ker
 
 ## OS Comparison
 
-| ⭐  | Feature                       | 🪟 Win11 projects         | 🐧 Linux projects           | 🚀 Impossible OS                                                                 |
+| ⭐  | Feature                       | 🪟 Win11 projects         | 🐧 Linux projects           | 🚀 Universe OS                                                                 |
 | --- | ----------------------------- | ------------------------- | --------------------------- | -------------------------------------------------------------------------------- |
 | 💎  | Bootstrap script              | ⚠️ WDK/HLK heavy setup    | ⚠️ Distro docs + scripts    | ✅ §1 -- setup.sh + --verify sentinel                                            |
 | 💎  | Reproducible host profiles    | ⚠️ EWDK/Dev Box or VMs    | ✅ Devcontainers common     | ✅ §2 matrix + .devcontainer + shim procedure                                    |
@@ -675,7 +675,7 @@ One libFuzzer target and a checked-in seed corpus per parser, built from the ker
 | 💎  | Min tool-version floors       | ⚠️ Build-time checks      | ✅ changes.rst + build gate | ✅ §12 -- --verify fails closed on below-floor required tools; drift-guarded     |
 | ⭐  | Defect-finding tools in-tree  | ⚠️ Driver Verifier, SDV   | ✅ KASAN, UBSAN, syzkaller  | ⚠️ §14/§16 -- 8 host fuzzers, trap UBSan, clang-tidy, ruff; no KASAN-class yet   |
 
-> **After §1-§6:** Impossible OS reaches the same baseline as well-run Windows and Linux projects for setup, reproducible environments, wrappers, hooks, and CI policy.
+> **After §1-§6:** Universe OS reaches the same baseline as well-run Windows and Linux projects for setup, reproducible environments, wrappers, hooks, and CI policy.
 > **After §7-§12:** the repo pulls ahead of either baseline with a first-class operator doctor, drift-guarded cross-references and section-refs, boot assertions that cannot silently regress when a contributor edits a printf, and a hard required-tool version-floor gate that fails closed before the build.
 
 ## Unit Tests
@@ -688,7 +688,7 @@ One libFuzzer target and a checked-in seed corpus per parser, built from the ker
   - [x] supported-host and reproducible-environment files/docs resolve to the canonical wrapper contract; unsupported-host guidance names the documented fallback path -- covered in the `[supported-host profile + repro-env]` group (7 named distros, explicit `Unsupported`/`❌` markers for Windows/macOS, WSL2-fallback naming, `.devcontainer/` presence + doc reference, Fedora/Arch shim procedure).
   - [x] `bash scripts/build.sh clean` writes `build/build.log`, and `tail -1 build/build.log` equals `=== BUILD OK ===` -- covered as a **static contract check** in the `[build / test sentinel surface]` group (grep verifies `build.sh` writes the literal `=== BUILD OK ===` sentinel and documents it in `--help`). A full build takes ~10s which exceeds the "lightweight regression" sizing; the runtime exercise runs in CI via `build.yml` on every push.
   - [x] `bash scripts/test.sh QUIET=1` keeps the summary path while suppressing per-test PASS spam -- covered as a **static contract check** (grep verifies `QUIET=1` is advertised in `--help` and the `QUIET_MODE` gate is wired in `test.sh`). The runtime per-test suppression is exercised by CI running the full suite.
-  - [x] `install-hooks.sh` lifecycle in a throwaway git repo: `core.hooksPath=.githooks`, idempotent re-install, `--enable-pre-push` creates the `.git/.impossible-os-prepush` sentinel (worktree-safe via `git rev-parse --git-path`), `--disable-pre-push` removes it, `--remove` clears `core.hooksPath` -- covered in the `[hook lifecycle]` subshell group (7 ok/fail pair assertions).
+  - [x] `install-hooks.sh` lifecycle in a throwaway git repo: `core.hooksPath=.githooks`, idempotent re-install, `--enable-pre-push` creates the `.git/.universe-os-prepush` sentinel (worktree-safe via `git rev-parse --git-path`), `--disable-pre-push` removes it, `--remove` clears `core.hooksPath` -- covered in the `[hook lifecycle]` subshell group (7 ok/fail pair assertions).
   - [x] Canonical docs reject stale primary commands (`make test`, `run-tests.sh`, `build/os-build.iso`) unless explicitly marked legacy -- covered in the `[stale-command rejection in operator docs]` group across README/CONTRIBUTING/CLAUDE/dev-tooling.md. Legacy-marker filter accepts `legacy` / `retired` / `deprecated` / `historical` / `make test*` (shorthand wildcard) / `shorthand` / `passthrough` / `delegates` so the wrapper-contract doc can legitimately explain the shorthand-to-`bash scripts/test.sh` delegation.
   - [x] Workflow sanity grep across `build.yml`, `release.yml`, `pages.yml`, `labeler.yml`, `stale.yml` -- covered in the `[workflow YAML]` group: all 5 YAMLs parse, `build.yml`/`release.yml` reference the canonical wrappers, and `pages.yml`/`labeler.yml`/`stale.yml` reject the retired ISO / `make test` / `run-tests.sh` paths.
 - [x] Wire the tooling regression pack into an existing lightweight local/CI path -- `make test-tooling` target added (Makefile line ~250) and `.github/workflows/build.yml` step 109 runs `bash scripts/test-tooling.sh --quiet` on every push/PR.

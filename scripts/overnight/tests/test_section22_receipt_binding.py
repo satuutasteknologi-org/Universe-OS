@@ -62,7 +62,7 @@ def _init_repo(tmp_path: Path) -> dict[str, Path]:
 
 
 def _env(state: Path) -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("IMPOSSIBLE_OS_", "OVERNIGHT_", "GIT_"))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("UNIVERSE_OS_", "OVERNIGHT_", "GIT_"))}
     env["XDG_STATE_HOME"] = str(state)
     return env
 

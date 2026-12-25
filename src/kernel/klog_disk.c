@@ -2,7 +2,7 @@
  * klog_disk.c -- Unified disk logging (replaces klog_flush.c + klog_live.c)
  *
  * Handles all disk-based log output:
- *   - Batch flush to C:\Impossible\System\Logs\kernel.log (IXFS, appendable)
+ *   - Batch flush to C:\Universe\System\Logs\kernel.log (IXFS, appendable)
  *   - Full buffer write to X:\Logs\Serial\Serial_YYMMDDNN.log (per boot session)
  *   - Live mode: every klog() entry appended + flushed immediately
  *
@@ -317,7 +317,7 @@ static void ensure_log_dirs(void)
     struct vfs_node *root;
 
     /* BlackBox (X:\Logs\) dirs are created by the boot skeleton.
-     * This function only creates the C:\Impossible\System\Logs\ tree
+     * This function only creates the C:\Universe\System\Logs\ tree
      * for the fallback path. */
     if (klog_using_blackbox)
         return;
@@ -1014,7 +1014,7 @@ uint8_t klog_serial_scan(struct vfs_node *dir, uint8_t day_yy, uint8_t day_mm, u
     return max_seq;
 }
 
-/* Scan C:\Impossible\System\Logs\ for log files, pick today's next sequence, enforce 100-file cap. */
+/* Scan C:\Universe\System\Logs\ for log files, pick today's next sequence, enforce 100-file cap. */
 static void pick_log_number(void)
 {
     struct vfs_node *dir;

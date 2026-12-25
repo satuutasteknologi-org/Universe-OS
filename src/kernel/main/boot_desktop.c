@@ -624,7 +624,7 @@ void boot_phase3(void)
         extern int klog_using_blackbox;
         const char *pp = klog_using_blackbox
             ? "X:\\Crash\\last-panic.txt"
-            : "C:\\Impossible\\System\\Logs\\last-panic.txt";
+            : "C:\\Universe\\System\\Logs\\last-panic.txt";
         char msg[96];
         const char *pre = "NOTICE: system shut down unexpectedly -- see ";
         int mp = 0, j;
@@ -932,7 +932,7 @@ void boot_phase3(void)
                 fnt = ttf_get(FONT_UI_BOLD, 20);
                 if (fnt)
                     ttf_draw_string(&ws, fnt, 20, 56,
-                                    "Welcome to Impossible OS!",
+                                    "Welcome to Universe OS!",
                                     0xFF60CDFF);
 
                 fnt = ttf_get(FONT_UI, 14);
@@ -961,7 +961,7 @@ void boot_phase3(void)
     }
 
     /* Firmware-update advisor: load X:\Diag\lvfs-metadata.json (offline
-     * cache), join with ESRT, populate HKLM\SOFTWARE\Impossible\
+     * cache), join with ESRT, populate HKLM\SOFTWARE\Universe\
      * FirmwareAdvisor for the desktop notification UX + sysinfo CLI.
      * Read-only -- no UpdateCapsule, no OsIndications, no ESP staging
      * (refusal enforced by firmware_capsule_refused.c sentinel).  Runs

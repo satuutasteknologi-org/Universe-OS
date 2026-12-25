@@ -2399,7 +2399,7 @@ def test_cold_guard_process_uses_small_lexer_without_commit_gate():
         "assert not arg._scan('ls')\n"
         "ms = (time.monotonic() - t0) * 1000.0\n"
         "assert 'section_commit_gate' not in sys.modules\n"
-        "assert '_impossible_os_section_commit_gate' not in sys.modules\n"
+        "assert '_universe_os_section_commit_gate' not in sys.modules\n"
         "assert '_bash_lexer' in sys.modules\n"
         "assert not any(f.endswith('section_commit_gate.py') for f in executed), executed\n"
         "assert any(f.endswith('_bash_lexer.py') for f in executed), executed\n"

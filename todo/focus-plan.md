@@ -89,12 +89,12 @@ The registry, IXFS and FAT32 sections that keep the last good state through a cu
 
 ## 3. The SDK comes in
 
-The Impossible SDK imported and wired. Its own engine and glyph work is tracked in the SDK's plan; this row completes when the import lands here. It is this early because 83 sections wait for it.
+The Universe SDK imported and wired. Its own engine and glyph work is tracked in the SDK's plan; this row completes when the import lands here. It is this early because 83 sections wait for it.
 
 | Done | Section       | Deliverable                               | Needs | Items |
 | :--: | ------------- | ----------------------------------------- | ----- | ----: |
 | [ ]  | `D11 T15 §24` | Copy Lists Take Everything a Source Needs | none  |     7 |
-| [ ]  | `D11 T15 §1`  | Import Impossible SDK                     | none  |     6 |
+| [ ]  | `D11 T15 §1`  | Import Universe SDK                     | none  |     6 |
 | [ ]  | `D00 T12 §13` | Review Follow-ups Converge                | none  |     9 |
 
 ## 4. What the critics hit first
@@ -318,7 +318,7 @@ The engines on the SDK. Sections moved to the SDK (Q123) show as such here. The 
 
 ## 10. The desktop in the picture
 
-The Start menu, taskbar, desktop icons and File Explorer of the [interactive mockup](https://impossibleos.co/design/), as specified in [the shell specification](../docs/design/shell.md) (operator, 2026-12-10).
+The Start menu, taskbar, desktop icons and File Explorer of the [interactive mockup](https://satuutasteknologi-org.github.io/universe-os/design/), as specified in [the shell specification](../docs/design/shell.md) (operator, 2026-12-10).
 
 | Done | Section       | Deliverable                                              | Needs | Items |
 | :--: | ------------- | -------------------------------------------------------- | ----- | ----: |
@@ -480,7 +480,7 @@ The system measures the machine and spends accordingly: Light, Balanced or Full 
 
 ## 15. Raspberry Pi 3, 4 and 5
 
-The ARM64 port, then the boards, one image for all of them: the Pi 4 and 5 fully, the Pi 3 last and basic, holding up neither (operator, 2026-12-22 and 2026-12-23, [issue 13](https://github.com/rizonesoft/impossible-os/issues/13)).
+The ARM64 port, then the boards, one image for all of them: the Pi 4 and 5 fully, the Pi 3 last and basic, holding up neither (operator, 2026-12-22 and 2026-12-23, [issue 13](https://github.com/satuutasteknologi-org/universe-os/issues/13)).
 
 | Done | Section       | Deliverable                               | Needs      | Items |
 | :--: | ------------- | ----------------------------------------- | ---------- | ----: |

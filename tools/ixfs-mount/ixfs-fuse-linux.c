@@ -29,7 +29,7 @@ static ixfs_vol_t *g_vol;
 
 /* --- Path resolution --- */
 
-/* Resolve a FUSE path (e.g. "/Impossible/Fonts") to an inode number.
+/* Resolve a FUSE path (e.g. "/Universe/Fonts") to an inode number.
  * Returns 0 when nothing has that name, IXFS_LOOKUP_ERROR when a folder on
  * the way could not be read. */
 static uint32_t resolve_path(const char *path)

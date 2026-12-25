@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────────
-# Impossible OS — Automated Release
+# Universe OS — Automated Release
 #
 # Triggered when a version tag (v*) is pushed.
 # Builds the OS, converts to VDI, packages everything into a versioned zip,
@@ -292,7 +292,7 @@ jobs:
         run: |
           TAG="${{ steps.version.outputs.tag }}"
           RELEASE_DIR="build/release"
-          ZIP_NAME="impossible-os-${TAG}.zip"
+          ZIP_NAME="universe-os-${TAG}.zip"
 
           mkdir -p "$RELEASE_DIR"
 
@@ -420,7 +420,7 @@ jobs:
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
           gh release create "$TAG" "$ARCHIVE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Impossible OS $TAG" --notes-file build/RELEASE_NOTES.md --prerelease="$PRERELEASE"
+            --title "Universe OS $TAG" --notes-file build/RELEASE_NOTES.md --prerelease="$PRERELEASE"
 
       # ── Keep the newest 5 demos ─────────────────────────────────────────
       - name: Delete older demos

@@ -40,8 +40,8 @@ def _repo_prefixes():
     """Absolute repo roots to strip, longest first, plus `./`.
 
     DERIVED, not hardcoded (2026-08-08). The literal here read
-    `/home/derickpayne/impossible-os/` -- one path component short of the real
-    checkout (`.../projects/impossible-os/`) -- so it stripped NOTHING, and
+    `/home/derickpayne/universe-os/` -- one path component short of the real
+    checkout (`.../projects/universe-os/`) -- so it stripped NOTHING, and
     every `norm`-based exemption below silently stopped applying to ABSOLUTE
     paths. That is the shape a hook actually receives: `tool_input.file_path` is
     absolute, so `scripts/todo-graph/`, `src/kernel/fs/ntfs/`,

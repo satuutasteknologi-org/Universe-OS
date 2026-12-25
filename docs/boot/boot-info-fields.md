@@ -91,7 +91,7 @@ See **Legacy / Multiboot2-only** block below for the full retain/deprecate break
 
 | Field | Producer | First valid | Consumer | Lifetime | Owning roadmap | Validation |
 | --- | --- | --- | --- | --- | --- | --- |
-| `config` (see nested table below) | bootx64 (parses `\EFI\ImpossibleOS\boot.conf`) | P0 | boot init, test runner, splash, debug paths | runtime | boot-entry-store-menu-policy | Size + offsets pinned at compile time; `config_found` gates fallbacks. |
+| `config` (see nested table below) | bootx64 (parses `\EFI\UniverseOS\boot.conf`) | P0 | boot init, test runner, splash, debug paths | runtime | boot-entry-store-menu-policy | Size + offsets pinned at compile time; `config_found` gates fallbacks. |
 
 ### UEFI Configuration Table
 
@@ -152,7 +152,7 @@ See **Legacy / Multiboot2-only** block below for the full retain/deprecate break
 
 | Field | Producer | First valid | Consumer | Lifetime | Owning roadmap | Validation |
 | --- | --- | --- | --- | --- | --- | --- |
-| `last_boot_error` | bootx64 (reads `ImpossibleOS-LastBootError` NVRAM var) | P0 | boot recovery UX | runtime | bootloader-error-recovery | `0` = last boot OK; otherwise panic/error code consumed by QR/BSOD path. |
+| `last_boot_error` | bootx64 (reads `UniverseOS-LastBootError` NVRAM var) | P0 | boot recovery UX | runtime | bootloader-error-recovery | `0` = last boot OK; otherwise panic/error code consumed by QR/BSOD path. |
 
 ### Boot device identity
 
@@ -236,7 +236,7 @@ Tri-word bitmask negotiation between bootloader and kernel. `caps_required` asse
 | 6 | `NETWORK_PROVENANCE` | reserved for PXE / HTTPboot / iSCSI metadata | always `degraded` today (no network-boot producer); reserved for the future PXE adapter. |
 | 7 | `RESUME_METADATA` | reserved for hibernation / S4 resume handoff | always `degraded` today (no resume producer); reserved for the future suspend-to-disk path. |
 | 8 | `ALT_PROTOCOL_ADAPTER` | -- (informational) | `present` iff the producer is a non-native-UEFI adapter (Multiboot2 GRUB, etc.); native UEFI bootloader reports it `degraded`. Used by validator to log "adapter=alternate" vs "adapter=native-UEFI" on degraded summaries. |
-| 10 | `MANIFEST_PCR_BOUND` | -- (a claim about PCR 11) | `present` when the loader extended PCR 11 with the verified kernel `.bootproto` manifest sha256 through `EFI_TCG2_PROTOCOL.HashLogExtendEvent` (EV_IPL, event data `IMPOSSIBLE_OS_KERNEL_ABI_MANIFEST`) before the jump; `degraded` with no TCG2 protocol or a failed extend. The kernel does not trust the bit alone: the attestation report sets `pcrBound` only when the event log also carries that record with the expected digest and replays to the hardware PCRs. Bit 9 is unassigned. |
+| 10 | `MANIFEST_PCR_BOUND` | -- (a claim about PCR 11) | `present` when the loader extended PCR 11 with the verified kernel `.bootproto` manifest sha256 through `EFI_TCG2_PROTOCOL.HashLogExtendEvent` (EV_IPL, event data `UNIVERSE_OS_KERNEL_ABI_MANIFEST`) before the jump; `degraded` with no TCG2 protocol or a failed extend. The kernel does not trust the bit alone: the attestation report sets `pcrBound` only when the event log also carries that record with the expected digest and replays to the hardware PCRs. Bit 9 is unassigned. |
 | 13 | `PANIC_PAGE` | -- (the page at 0x80000) | `present` when the loader claimed the crash-record page; `degraded` when it could not. The one bit that may be unclassified: the kernel then leaves the page alone. |
 
 ### Boot-path provenance
@@ -418,7 +418,7 @@ Result of the boot-entry policy ladder (boot-entry policy feature, owning TODO `
 
 ## Policy audit surface (v20)
 
-Surface for the per-decision boot policy audit trail (boot-entry audit feature, owning TODO `01-boot-platform/TODO-07`). The bootloader reads the `ImpossibleOS-BootSticky` UEFI variable (single 256-byte record, exceptional-only -- per-boot history goes to `X:\Boot\history.jsonl`) and surfaces the relevant bits here. The kernel's `boot_audit_publish()` consumes this block plus the v19 selection block to compose one JSONL line per boot, then acks consumed triggers via `uefi_var_set` post-publish. Bootloader is read-only on the sticky var.
+Surface for the per-decision boot policy audit trail (boot-entry audit feature, owning TODO `01-boot-platform/TODO-07`). The bootloader reads the `UniverseOS-BootSticky` UEFI variable (single 256-byte record, exceptional-only -- per-boot history goes to `X:\Boot\history.jsonl`) and surfaces the relevant bits here. The kernel's `boot_audit_publish()` consumes this block plus the v19 selection block to compose one JSONL line per boot, then acks consumed triggers via `uefi_var_set` post-publish. Bootloader is read-only on the sticky var.
 
 | Field | Producer | Phase | Consumer | Lifetime | Owning TODO | Notes |
 | --- | --- | --- | --- | --- | --- | --- |

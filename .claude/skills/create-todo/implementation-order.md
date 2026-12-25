@@ -18,8 +18,8 @@ Use this format:
 | 💎  |   3   | Cross-dep parity work    | §1, T11 §3   |  [ ]   |
 ```
 
-- `💎` = parity work -- this is what Windows 11 and Linux already do; Impossible OS must match it.
-- `⭐` = exclusive work -- Impossible OS is superior or first; this is a differentiating feature.
+- `💎` = parity work -- this is what Windows 11 and Linux already do; Universe OS must match it.
+- `⭐` = exclusive work -- Universe OS is superior or first; this is a differentiating feature.
 - Every row must carry one of these two markers. Never leave the first column blank or use numbers there.
 - **Every `## N.` body section MUST have a corresponding table row, and vice versa.** No orphan rows or missing rows.
 
@@ -59,14 +59,14 @@ Every TODO must include an `## OS Comparison` section. Use this format:
 ```markdown
 ## OS Comparison
 
-| ⭐ | Feature           | 🪟 Win11          | 🐧 Linux            | 🚀 Impossible OS            |
+| ⭐ | Feature           | 🪟 Win11          | 🐧 Linux            | 🚀 Universe OS            |
 |----|-------------------|--------------------|---------------------|------------------------------|
 | 💎 | Core feature      | ✅ Full support    | ✅ Full support    | ⬜ Planned -- §1            |
 | ⭐ | Exclusive feature | ❌ Not available   | ❌ Not available   | ⬜ Planned -- world-first   |
 ```
 
-- `💎` rows = parity features; Impossible OS must reach the same level as Windows and Linux.
-- `⭐` rows = exclusive features; Impossible OS goes further than either competitor.
+- `💎` rows = parity features; Universe OS must reach the same level as Windows and Linux.
+- `⭐` rows = exclusive features; Universe OS goes further than either competitor.
 - Status cells: ✅ = done/shipping, ⚠️ = partial/limited, ❌ = not available, ⬜ = planned (link the section).
 - Keep cells short: status emoji + brief phrase (add words when needed for a fair comparison). **Hard cap: 200 characters per raw markdown table row** (including pipes and alignment padding). Tighten wording, shorten header column names (`🪟 Win11 projects` -> `🪟 Win11`), or use a `§N` pointer; do not strip spaces that align columns. Exceptions require an inline HTML comment on the line above: `<!-- row-length-exempt: <reason> -->`. Pad all rows (separator uses `-` per column width, min 3).
 - **Populate from actual research** (web searches for Win11/Linux features), not guesswork.

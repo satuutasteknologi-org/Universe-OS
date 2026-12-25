@@ -93,12 +93,12 @@ title: "TODO-19 -- Fluent Component Library"
 
 **Design:** [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Control Authoring Contract"`
+- [ ] Commit: `"imports: universe-sdk brings Control Authoring Contract"`
 
 **Test checkpoint:** `python3 scripts/ui/check-control.py _template` prints `control _template: 7 of 7 points` and exits 0; removing the gallery stub makes it exit 1 naming `gallery page`. `bash scripts/lint.sh` passes.
 
@@ -108,12 +108,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#button`](../../docs/design/controls.md#button)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Button Family"`
+- [ ] Commit: `"imports: universe-sdk brings Button Family"`
 
 **Test checkpoint:** `test_ctl_button` passes: Space press then release invokes once, a pointer release outside the button invokes nothing, a repeat button held 1 second fires more than twice, and the split button's chevron opens its flyout without invoking the primary command. `check-control.py button` reports 7 of 7.
 
@@ -123,12 +123,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#toggle-switch`](../../docs/design/controls.md#toggle-switch)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Toggle Switch"`
+- [ ] Commit: `"imports: universe-sdk brings Toggle Switch"`
 
 **Test checkpoint:** `test_ctl_toggle` passes: Space toggles, a drag of 60 percent of the track toggles and a drag of 40 percent does not, and the peer reports the toggle action and the on state. `check-control.py toggle-switch` reports 7 of 7.
 
@@ -138,12 +138,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#text-box-password-box-and-search-box`](../../docs/design/controls.md#text-box-password-box-and-search-box)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Text Box Family"`
+- [ ] Commit: `"imports: universe-sdk brings Text Box Family"`
 
 **Test checkpoint:** `test_ctl_textbox` passes: typing, Shift-arrow selection and Ctrl-X then Ctrl-V round-trip the text; a 5 character limit refuses the sixth; the password box's peer never exposes its value and copy is disabled. `check-control.py text-box` reports 7 of 7.
 
@@ -153,12 +153,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#text-box-password-box-and-search-box`](../../docs/design/controls.md#text-box-password-box-and-search-box)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Number Box"`
+- [ ] Commit: `"imports: universe-sdk brings Number Box"`
 
 **Test checkpoint:** `test_ctl_numberbox` passes: Up from 9 with maximum 10 gives 10 and a second Up stays at 10, `2+3*4` commits as 14, and `abc` restores the previous value with the invalid state set. `check-control.py number-box` reports 7 of 7.
 
@@ -168,12 +168,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#text-box-password-box-and-search-box`](../../docs/design/controls.md#text-box-password-box-and-search-box), [`controls.md#combo-box-and-drop-down`](../../docs/design/controls.md#combo-box-and-drop-down)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Auto-Suggest Box"`
+- [ ] Commit: `"imports: universe-sdk brings Auto-Suggest Box"`
 
 **Test checkpoint:** `test_ctl_autosuggest` passes: typing opens the list, Down then Enter raises suggestion-chosen then query-submitted once each, and a programmatic text change opens nothing. `check-control.py auto-suggest-box` reports 7 of 7.
 
@@ -183,12 +183,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Rich Text Display and Hyperlink"`
+- [ ] Commit: `"imports: universe-sdk brings Rich Text Display and Hyperlink"`
 
 **Test checkpoint:** `test_ctl_textblock` passes: a long string in a 100 unit block with a two-line maximum ends in an ellipsis and reports trimmed, Tab reaches an inline hyperlink and Enter activates it, and selection plus copy yields the plain text. `check-control.py text-block` reports 7 of 7.
 
@@ -200,12 +200,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Inventory:** `win11.flyouts.calendar-year`, `win11.flyouts.calendar-decade`, `win11.flyouts.notifications.calendar-zoom`, `win11.flyouts.notifications.calendar-year-columns`, `win11.flyouts.notifications.calendar-year-rows`, `win11.flyouts.notifications.calendar-year-item`, `win11.flyouts.notifications.calendar-year-pitch`, `win11.flyouts.notifications.calendar-decade-columns`, `win11.flyouts.notifications.calendar-decade-rows`, `win11.flyouts.notifications.calendar-decade-item`, `win11.flyouts.notifications.calendar-decade-pitch`
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Date, Time and Calendar Pickers"`
+- [ ] Commit: `"imports: universe-sdk brings Date, Time and Calendar Pickers"`
 
 **Test checkpoint:** `test_ctl_calendar` passes: Right from the 31st moves to the 1st of the next month and changes the displayed month, a date before the minimum cannot be selected, and the time picker in a 24 hour locale has no day period column. `check-control.py calendar-view` reports 7 of 7.
 
@@ -215,12 +215,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#slider`](../../docs/design/controls.md#slider)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Colour Picker"`
+- [ ] Commit: `"imports: universe-sdk brings Colour Picker"`
 
 **Test checkpoint:** `test_ctl_colour` passes: converting 4,096 sampled colours RGB to HSV and back changes no channel by more than 1, typing a hex value moves the selector, and the peer's value is a colour name. `check-control.py colour-picker` reports 7 of 7.
 
@@ -230,12 +230,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#progress`](../../docs/design/controls.md#progress)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Progress Ring"`
+- [ ] Commit: `"imports: universe-sdk brings Progress Ring"`
 
 **Test checkpoint:** `test_ctl_progressring` passes: at 25 percent the arc spans 90 degrees, an inactive ring schedules no animation ticks, and the peer reports the range value. `check-control.py progress-ring` reports 7 of 7.
 
@@ -245,12 +245,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#status-colours`](../../docs/design/controls.md#status-colours)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Rating, Person Picture and Info Badge"`
+- [ ] Commit: `"imports: universe-sdk brings Rating, Person Picture and Info Badge"`
 
 **Test checkpoint:** `test_ctl_badges` passes: Right three times on an empty rating gives 3, a display name of two words yields two initials, and a badge value of 120 displays the capped form. `check-control.py rating` reports 7 of 7.
 
@@ -260,12 +260,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#menu-bar-and-menus`](../../docs/design/controls.md#menu-bar-and-menus), [`shell.md#context-menus`](../../docs/design/shell.md#context-menus)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Flyout and Menu Flyout"`
+- [ ] Commit: `"imports: universe-sdk brings Flyout and Menu Flyout"`
 
 **Test checkpoint:** `test_ctl_menu` passes: a three-level menu opens with Right and closes one level per Left, an access key invokes its item, a disabled command's item is skipped by arrow keys, and Shift-F10 raises one context request. `check-control.py menu-flyout` reports 7 of 7.
 
@@ -275,12 +275,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#menu-bar-and-menus`](../../docs/design/controls.md#menu-bar-and-menus), [`shell.md#file-explorer`](../../docs/design/shell.md#file-explorer)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Command Bar and Command Bar Flyout"`
+- [ ] Commit: `"imports: universe-sdk brings Command Bar and Command Bar Flyout"`
 
 **Test checkpoint:** `test_ctl_commandbar` passes: narrowing the bar from 600 to 200 units moves commands to overflow in declared order with none lost, widening restores them, and a command disabled in the group is disabled in both places. `check-control.py command-bar` reports 7 of 7.
 
@@ -290,12 +290,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#dialog`](../../docs/design/controls.md#dialog)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Content Dialog and Teaching Tip"`
+- [ ] Commit: `"imports: universe-sdk brings Content Dialog and Teaching Tip"`
 
 **Test checkpoint:** `test_ctl_dialog` passes: Enter returns the default button, Esc returns close, Tab cycles only inside the dialog, focus returns to the opener, and a message box request for each of the seven button sets renders in the one frame. `check-control.py content-dialog` reports 7 of 7.
 
@@ -305,12 +305,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`shell.md#settings-and-control-panel-frame`](../../docs/design/shell.md#settings-and-control-panel-frame)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Navigation View"`
+- [ ] Commit: `"imports: universe-sdk brings Navigation View"`
 
 **Test checkpoint:** `test_ctl_navview` passes: at a width below the first breakpoint the pane is minimal and at a width above the second it is expanded, selecting an item navigates the frame once, and back restores the previous selection. `check-control.py navigation-view` reports 7 of 7.
 
@@ -320,12 +320,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`shell.md#file-explorer`](../../docs/design/shell.md#file-explorer)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Breadcrumb Bar"`
+- [ ] Commit: `"imports: universe-sdk brings Breadcrumb Bar"`
 
 **Test checkpoint:** `test_ctl_breadcrumb` passes: six items in a width that fits three show the ellipsis plus the last three, the ellipsis menu lists the hidden items in order, and clicking the second item raises item-clicked with index 1. `check-control.py breadcrumb-bar` reports 7 of 7.
 
@@ -335,12 +335,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#tabs`](../../docs/design/controls.md#tabs)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Tab View"`
+- [ ] Commit: `"imports: universe-sdk brings Tab View"`
 
 **Test checkpoint:** `test_ctl_tabview` passes: closing the selected tab selects its right neighbour (or the left when it was last), dragging tab 1 past tab 3 reorders the bound list, and Ctrl-Tab wraps from the last tab to the first. `check-control.py tab-view` reports 7 of 7.
 
@@ -350,12 +350,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#cards-and-settings-rows`](../../docs/design/controls.md#cards-and-settings-rows)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Expander, Settings Card and Settings Expander"`
+- [ ] Commit: `"imports: universe-sdk brings Expander, Settings Card and Settings Expander"`
 
 **Test checkpoint:** `test_ctl_settingscard` passes: a toggle inside a card takes the card's title as its automation name, the expander's content is absent from the tab order while collapsed, and at the narrow width the control slot arranges below the description. `check-control.py settings-card` reports 7 of 7.
 
@@ -365,12 +365,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#list-tree-and-grid-views`](../../docs/design/controls.md#list-tree-and-grid-views)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Grid View, Items View and Flip View"`
+- [ ] Commit: `"imports: universe-sdk brings Grid View, Items View and Flip View"`
 
 **Test checkpoint:** `test_ctl_gridview` passes: Shift-click selects a contiguous range across rows, a 50,000 item grid view holds fewer than 200 live containers, and the flip view's Right key advances one item and stops at the last. `check-control.py grid-view` reports 7 of 7.
 
@@ -380,12 +380,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`shell.md#app-window-layout`](../../docs/design/shell.md#app-window-layout)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Split View and Two-Pane View"`
+- [ ] Commit: `"imports: universe-sdk brings Split View and Two-Pane View"`
 
 **Test checkpoint:** `test_ctl_splitview` passes: in overlay mode a click on the content closes the pane, in inline mode it does not, and the two-pane view shows only the priority pane below its breakpoint. `check-control.py split-view` reports 7 of 7.
 
@@ -395,12 +395,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#tabs`](../../docs/design/controls.md#tabs)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Selector Bar and Segmented Control"`
+- [ ] Commit: `"imports: universe-sdk brings Selector Bar and Segmented Control"`
 
 **Test checkpoint:** `test_ctl_selector` passes: Right moves selection and raises selection-changed once, the bar is one tab stop, and the peer of the selected item reports selected. `check-control.py selector-bar` reports 7 of 7.
 
@@ -410,12 +410,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`shell.md#window-chrome`](../../docs/design/shell.md#window-chrome)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Title Bar Control"`
+- [ ] Commit: `"imports: universe-sdk brings Title Bar Control"`
 
 **Test checkpoint:** `test_ctl_titlebar` passes: a press on the title text starts a window move while a press on the search box does not, the two heights are the only values the property accepts, and a classic window and a markup window report equal caption button rectangles. `check-control.py title-bar` reports 7 of 7.
 
@@ -425,12 +425,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#slider`](../../docs/design/controls.md#slider)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Media Transport Controls"`
+- [ ] Commit: `"imports: universe-sdk brings Media Transport Controls"`
 
 **Test checkpoint:** `test_ctl_transport` passes: Space toggles play and pause on the bound session, narrowing the row moves secondary controls to the overflow menu, and seeking by keyboard changes the session position by the small step. `check-control.py media-transport` reports 7 of 7.
 
@@ -440,12 +440,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Classic Control Parity"`
+- [ ] Commit: `"imports: universe-sdk brings Classic Control Parity"`
 
 **Test checkpoint:** `test_ctl_classic` passes: a classic push button and a markup button of the same size produce equal pixels in light and in dark, a property sheet with three pages switches pages with Ctrl-Tab, and every class in `classic-map.md` resolves to a registered element type. `check-control.py --all` exits 0.
 
@@ -455,12 +455,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`shell.md#app-window-layout`](../../docs/design/shell.md#app-window-layout)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Controls Gallery App"`
+- [ ] Commit: `"imports: universe-sdk brings Controls Gallery App"`
 
 **Test checkpoint:** booting with the gallery as the startup app shows the button page; `gallery:button/pressed` opens the button page with the pressed strip scrolled into view; the serial log shows `gallery: N control pages`. Test on: QEMU TCG and KVM.
 
@@ -470,12 +470,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings State Matrix Conformance Suite"`
+- [ ] Commit: `"imports: universe-sdk brings State Matrix Conformance Suite"`
 
 **Test checkpoint:** `python3 scripts/ui/state-matrix.py --control button` prints `matrix: 42 cells, 0 differ` (7 states by 3 themes by 2 scales) and exits 0; changing the button's corner radius resource by 1 makes it exit 1 naming every button cell. Test on: QEMU TCG with the headless compositor.
 
@@ -487,20 +487,20 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** n/a -- connects imported code, it designs nothing
 
-Impossible UI holds the controls of Impossible SDK, drawn from the values of WinUI and proved on Windows against the real one and against the inventory of `TODO-17`. The engines stay here in `TODO-18`. It arrives with `11-apps/TODO-15` §1, which is pulled again whenever a section below it needs more of it, and each of those sections then shows its own behaviour on the copy.
+Impossible UI holds the controls of Universe SDK, drawn from the values of WinUI and proved on Windows against the real one and against the inventory of `TODO-17`. The engines stay here in `TODO-18`. It arrives with `11-apps/TODO-15` §1, which is pulled again whenever a section below it needs more of it, and each of those sections then shows its own behaviour on the copy.
 
 - [ ] Build it with the flags of this kernel and of user programs, and run its tests here
 - [ ] Run its controls on the engines of `TODO-18`: element tree, layout, states, input, popups and automation; what a control needs of an engine and the engine lacks becomes an item of that engine section
 - [ ] Read the inventory ids it gives each element through the transport of `TODO-07 §6`, so that `TODO-17 §16` can compare
-- [ ] Keep what Impossible SDK builds from in step with this repository: the inventory's control records, state and metric catalogues (`docs/design/inventory/`, `TODO-17 §14`), `controls.md` and `tokens.json`, which it copies at a pinned commit
-- [ ] Propose what had to change here with `python3 scripts/imports.py --propose impossible-sdk`
+- [ ] Keep what Universe SDK builds from in step with this repository: the inventory's control records, state and metric catalogues (`docs/design/inventory/`, `TODO-17 §14`), `controls.md` and `tokens.json`, which it copies at a pinned commit
+- [ ] Propose what had to change here with `python3 scripts/imports.py --propose universe-sdk`
 - [ ] Commit: `"ui: Impossible UI runs on the engines"`
 
 ---
 
 ## OS Comparison
 
-| ⭐  | Feature                                 | 🪟 Win11                   | 🐧 Linux                 | 🚀 Impossible OS      |
+| ⭐  | Feature                                 | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe OS      |
 | --- | --------------------------------------- | -------------------------- | ------------------------ | --------------------- |
 | 💎  | Modern control set                      | ✅ WinUI controls          | ✅ GTK 4, libadwaita, Qt | ⬜ Planned -- §2-§23  |
 | 💎  | Navigation view, tab view, command bar  | ✅ Present                 | ✅ Present               | ⬜ Planned -- §13-§17 |

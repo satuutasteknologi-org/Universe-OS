@@ -17,7 +17,7 @@ fatal?" query; the ring answers "show me the attempt history."
 
 ## Storage layout
 
-Two UEFI variables under the `IMPOSSIBLE_OS_VENDOR_GUID`
+Two UEFI variables under the `UNIVERSE_OS_VENDOR_GUID`
 (`{6F35D3A4-C0E6-4A82-B5D8-7C9D2E4F8A13}`) namespace, both with
 `NV+BS+RT` attributes:
 
@@ -169,14 +169,14 @@ decode to `bl-init` / `bl-conf` / `bl-kernel` / `bl-pagetables` /
 The ring's `err_code` field reuses the `BOOT_ERR_*` namespace from the
 single-slot `BootError` channel. Operators looking up codes can scan
 the same recovery URLs that the QR-code error screen uses; the
-4-hex-digit suffix in `https://impossibleos.co/err/<NNNN>` matches the
+4-hex-digit suffix in `https://satuutasteknologi-org.github.io/universe-os/err/<NNNN>` matches the
 `err_code` value rendered here.
 
 ## Quota footprint
 
 Per-machine NVRAM quota is typically 64 KiB on Lenovo-class
 firmware; the consumer cap is much higher. Total bytes spent by this
-feature plus the related `BootError` and `ImpossibleBootProtoFault`
+feature plus the related `BootError` and `UniverseBootProtoFault`
 channels:
 
 | Variable                       | Size    |
@@ -185,7 +185,7 @@ channels:
 | `BootHistorySeq`               | 4 B     |
 | `BootErrorHistory`             | 128 B   |
 | `BootStoreReject`              | 16 B    |
-| `ImpossibleBootProtoFault`     | 112 B   |
+| `UniverseBootProtoFault`     | 112 B   |
 | **Total**                      | **264 B** |
 
 Well below any per-machine quota.

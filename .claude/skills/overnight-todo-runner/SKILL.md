@@ -1,6 +1,6 @@
 ---
 name: overnight-todo-runner
-description: Run an Impossible OS TODO file to completion overnight. One slice = one section ship through /implement-todo-section + /review-todo-section. Use when the user says "run overnight", "carry on with todo/...", "overnight implement TODO-XX", or otherwise asks to keep working a TODO file end-to-end without stopping between sections. Stop ONLY on file exhaustion, explicit pause, or blocked-with-XREF.
+description: Run an Universe OS TODO file to completion overnight. One slice = one section ship through /implement-todo-section + /review-todo-section. Use when the user says "run overnight", "carry on with todo/...", "overnight implement TODO-XX", or otherwise asks to keep working a TODO file end-to-end without stopping between sections. Stop ONLY on file exhaustion, explicit pause, or blocked-with-XREF.
 ---
 
 # Overnight TODO Runner
@@ -191,7 +191,7 @@ What does NOT work automatically:
   # crontab -e
   # Resume the overnight run at 03:00 daily IF state is active.
   # Adjust to the hour after your usage window resets.
-  0 3 * * * cd /home/derickpayne/impossible/OS \
+  0 3 * * * cd /home/derickpayne/universe/OS \
             && [ "$(python3 .claude/hooks/overnight_guard.py status | head -c 12)" != "[overnight-g" ] \
             && claude --print "resume the overnight TODO run" >> /tmp/claude-overnight.log 2>&1
   ```

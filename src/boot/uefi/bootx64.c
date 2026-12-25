@@ -1,5 +1,5 @@
 /* ============================================================================
- * bootx64.c -- Custom UEFI Boot Application for Impossible OS
+ * bootx64.c -- Custom UEFI Boot Application for Universe OS
  *
  * Entry point: efi_main(EFI_HANDLE, EFI_SYSTEM_TABLE*)
  * Compiled as a PE/COFF binary, placed at \EFI\BOOT\BOOTX64.EFI
@@ -193,9 +193,9 @@ static UINT8 *g_uki_modules_ptr;
 static UINTN  g_uki_modules_size;
 static UINT64 g_uki_modules_phys;
 
-/* Impossible OS vendor GUID: {6F35D3A4-C0E6-4A82-B5D8-7C9D2E4F8A13}
- * Must match IMPOSSIBLE_OS_VENDOR_GUID_INIT in include/kernel/uefi_vars.h. */
-EFI_GUID g_impossible_os_guid = {
+/* Universe OS vendor GUID: {6F35D3A4-C0E6-4A82-B5D8-7C9D2E4F8A13}
+ * Must match UNIVERSE_OS_VENDOR_GUID_INIT in include/kernel/uefi_vars.h. */
+EFI_GUID g_universe_os_guid = {
     0x6f35d3a4, 0xc0e6, 0x4a82,
     { 0xb5, 0xd8, 0x7c, 0x9d, 0x2e, 0x4f, 0x8a, 0x13 }
 };
@@ -1452,7 +1452,7 @@ static void nvram_write_boot_error(UINT32 code)
                    EFI_VARIABLE_BOOTSERVICE_ACCESS |
                    EFI_VARIABLE_RUNTIME_ACCESS;
     EFI_STATUS s = rt->SetVariable(
-        g_boot_error_var, &g_impossible_os_guid,
+        g_boot_error_var, &g_universe_os_guid,
         attrs, sizeof(code), &code);
     if (EFI_ERROR(s)) {
         serial_early_print("[WARN] NVRAM: write BootError failed\n");
@@ -1461,7 +1461,7 @@ static void nvram_write_boot_error(UINT32 code)
 
 /* BootError values must be a known BOOT_ERR_* code from efi.h.  Reject
  * anything else as untrusted input (a pre-OS UEFI app can write under
- * the public Impossible OS GUID).  Keep this in sync with the registry
+ * the public Universe OS GUID).  Keep this in sync with the registry
  * in efi.h: highest currently-defined code is BOOT_ERR_AB_METADATA (0x001C). */
 #define BOOT_ERR_REGISTRY_MAX 0x001C  /* highest BOOT_ERR_* in efi.h (BOOT_ERR_AB_METADATA) */
 /* Pin the duplicate to the actual highest efi.h code so a new BOOT_ERR_* that
@@ -1502,7 +1502,7 @@ static UINT32 nvram_read_boot_error(void)
     UINTN size = sizeof(code);
     UINT32 attrs = 0;
     EFI_STATUS s = rt->GetVariable(
-        g_boot_error_var, &g_impossible_os_guid,
+        g_boot_error_var, &g_universe_os_guid,
         &attrs, &size, &code);
 
     /* Per UEFI 2.10 7.2.1, GetVariable populates DataSize and
@@ -1541,7 +1541,7 @@ static UINT32 nvram_read_boot_error(void)
          * SetVariable with canonical attrs and value=0 establishes the
          * well-formed record the kernel-side clear path expects. */
         EFI_STATUS d = rt->SetVariable(g_boot_error_var,
-                                       &g_impossible_os_guid,
+                                       &g_universe_os_guid,
                                        attrs, 0, (void *)0);
         if (EFI_ERROR(d)) {
             serial_early_print("[WARN] NVRAM: BootError repair delete "
@@ -1551,7 +1551,7 @@ static UINT32 nvram_read_boot_error(void)
         }
         UINT32 zero = 0;
         EFI_STATUS w = rt->SetVariable(g_boot_error_var,
-                                       &g_impossible_os_guid,
+                                       &g_universe_os_guid,
                                        expected_attrs, sizeof(zero),
                                        &zero);
         if (EFI_ERROR(w)) {
@@ -1598,7 +1598,7 @@ static void watchdog_reset(void)
  *   - Byte mode: 1 byte per character, supports full ASCII
  *   - Alignment pattern at (22, 22)
  *
- * URL format: https://impossibleos.co/err/XXXX
+ * URL format: https://satuutasteknologi-org.github.io/universe-os/err/XXXX
  * where XXXX is the 4-digit hex error code from S13.
  * Verified module-for-module against segno (spec-compliant QR library).
  * ============================================================================ */
@@ -1905,7 +1905,7 @@ static void qr_render_to_fb(const UINT8 matrix[QR_SIZE][QR_SIZE],
 static UINTN format_recovery_url(char *buf, UINTN size, UINT32 err_code)
 {
     static const char hex_lc[] = "0123456789abcdef";
-    static const char prefix[] = "https://impossibleos.co/err/";
+    static const char prefix[] = "https://satuutasteknologi-org.github.io/universe-os/err/";
     UINTN i;
 
     if (size < RECOVERY_URL_MIN_BUF) {
@@ -2716,7 +2716,7 @@ static void boot_fatal_render_screen(UINT32 err_code, const char *title,
          * family rather than two unrelated failures. reserve_qr = 1: this
          * path DOES paint a QR immediately below. */
         truncated = bsod_render_compact(0x00, 0x33, 0x99, 1,
-                            "Impossible OS could not start",
+                            "Universe OS could not start",
                             code_line,
                             detail ? detail : "No further detail is available.",
                             action);
@@ -2901,7 +2901,7 @@ static __attribute__((noreturn)) void boot_fatal(UINT32 err_code,
         if (con->ClearScreen)
             con->ClearScreen(con);
 
-        efi_print(u"\r\n  Impossible OS -- Boot Error\r\n\r\n");
+        efi_print(u"\r\n  Universe OS -- Boot Error\r\n\r\n");
 
         /* Error code line -- 8 hex digits (UINT32 width matches the
          * boot_fatal/nvram/boot_info contract). */
@@ -3017,7 +3017,7 @@ static void rollback_floor_read_pre_ebs(void)
         g_rb_status = EFI_INVALID_PARAMETER;
     else
         g_rb_status = gST->RuntimeServices->GetVariable(
-            req_name, &g_impossible_os_guid, &g_rb_attrs, &g_rb_size, &g_rb_value);
+            req_name, &g_universe_os_guid, &g_rb_attrs, &g_rb_size, &g_rb_value);
     g_rb_read_done = RB_READ_DONE;
 }
 
@@ -3742,7 +3742,7 @@ static UINT32 ascii_atoi(const char *s)
  * ============================================================================ */
 
 /* Max length of a single ESP-relative payload path. Covers realistic
- * trees like \\EFI\\ImpossibleOS\\modules\\subdir\\name.kmod with room
+ * trees like \\EFI\\UniverseOS\\modules\\subdir\\name.kmod with room
  * for a filename that is a few times the FAT short-name limit. If a
  * future layout needs longer paths, grow this (producer_id bytes-in-path
  * are hashed for sanity logging but never truncated). */
@@ -4217,12 +4217,12 @@ static void parse_conf_kv(struct boot_config *cfg,
     else if (ascii_streq(key, "kernel")) {
         /* Recognised but ignored -- kernel path is a hardcoded 3-path
            fallback search (\boot\kernel.exe, \kernel.exe,
-           \EFI\ImpossibleOS\kernel.exe).  Accept the key so boot.conf
+           \EFI\UniverseOS\kernel.exe).  Accept the key so boot.conf
            can document the default without triggering a warning. */
     }
     else if (ascii_streq(key, "module")) {
         /* section 5 typed payload: early kernel module file. Value is
-         * an ESP-relative path like '\\EFI\\ImpossibleOS\\mod\\net.kmod'.
+         * an ESP-relative path like '\\EFI\\UniverseOS\\mod\\net.kmod'.
          * Multiple module= lines are allowed; each stages one MODULE
          * descriptor. Empty value is a hard error (test-checkpoint
          * contract: "missing or malformed entries fail"). */
@@ -4321,7 +4321,7 @@ static EFI_STATUS boot_file_open_checked(EFI_FILE_PROTOCOL *dir, EFI_FILE_PROTOC
     return s;
 }
 
-/* Read and parse \EFI\ImpossibleOS\boot.conf
+/* Read and parse \EFI\UniverseOS\boot.conf
  *
  * UKI mode: when
  * detect_uki_sections() captured a `.cmdline` PE section, the
@@ -4482,7 +4482,7 @@ static void parse_boot_conf(void)
 
     /* Open boot.conf */
     status = boot_file_open_checked(root_dir, &conf_file,
-        u"\\EFI\\ImpossibleOS\\boot.conf",
+        u"\\EFI\\UniverseOS\\boot.conf",
         EFI_FILE_MODE_READ, 0
     );
     if (EFI_ERROR(status)) {
@@ -5287,7 +5287,7 @@ static void load_staged_payloads(void)
  * Boot policy invocation -- ESP store + Boot####.OptionalData + ladder.
  *
  * Runs pre-EBS, between init_gop OK and load_kernel. Reads
- * \EFI\ImpossibleOS\bootentries.json from the boot device, decodes
+ * \EFI\UniverseOS\bootentries.json from the boot device, decodes
  * Boot####.OptionalData for the BootCurrent->internal-id mapping, runs
  * the pure-C boot_policy_decide() ladder, and copies the decision into
  * the boot_info v19 selection ABI. The chosen entry's kind is held in
@@ -5348,7 +5348,7 @@ static int bootloader_secureboot_active(void)
  * truncated Description (no NUL within max_desc_bytes) leaves
  * *out_known = 0 without dereferencing past the buffer. Same for an
  * over-long FilePathList. */
-/* The entry id an Impossible OS Boot#### option carries in its OptionalData
+/* The entry id an Universe OS Boot#### option carries in its OptionalData
  * ("IPOS" 0x01 then a kebab-case id), from `od_len` bytes at `od`. The same
  * bytes reach this image two ways: from the Boot#### variable BootCurrent
  * names, and as the loaded image's LoadOptions, which firmware sets to the
@@ -5494,7 +5494,7 @@ static void read_boot_optionaldata_id(UINT16 boot_current,
  * rather than never written. The vocabulary itself lives beside the reject
  * codes in boot_entries_parser.h so the "why is the store unusable"
  * question has exactly one answer set, testable from the kernel tests. */
-/* Read \EFI\ImpossibleOS\bootentries.json into a freshly AllocatePool'd
+/* Read \EFI\UniverseOS\bootentries.json into a freshly AllocatePool'd
  * buffer. Mirror parse_boot_conf's size-probe + AllocatePool shape.
  * Returns EFI_SUCCESS + (*out_buf, *out_len) on success; EFI_NOT_FOUND
  * when the store cannot be handed to the parser, with *out_status saying
@@ -5684,7 +5684,7 @@ static EFI_STATUS load_bootentries_json(unsigned char **out_buf, UINTN *out_len,
                                         boot_store_load_status_t *out_status,
                                         const char **out_detail)
 {
-    return load_store_file(u"\\EFI\\ImpossibleOS\\bootentries.json", BOOT_STORE_PRIMARY_NAME,
+    return load_store_file(u"\\EFI\\UniverseOS\\bootentries.json", BOOT_STORE_PRIMARY_NAME,
                            out_buf, out_len, out_status, out_detail, (int *)0);
 }
 
@@ -5703,8 +5703,8 @@ static EFI_STATUS load_bootentries_json(unsigned char **out_buf, UINTN *out_len,
 static EFI_STATUS counters_open_volume_root(EFI_FILE_PROTOCOL **out_root);
 
 static const CHAR16 *const g_store_shadow_paths[2] = {
-    u"\\EFI\\ImpossibleOS\\bootentries.lkg.json", /* BOOT_STORE_FILE_LKG */
-    u"\\EFI\\ImpossibleOS\\bootentries.lkg.tmp",  /* BOOT_STORE_FILE_TMP */
+    u"\\EFI\\UniverseOS\\bootentries.lkg.json", /* BOOT_STORE_FILE_LKG */
+    u"\\EFI\\UniverseOS\\bootentries.lkg.tmp",  /* BOOT_STORE_FILE_TMP */
 };
 static const char *const g_store_shadow_names[2] = { BOOT_STORE_LKG_NAME, BOOT_STORE_TMP_NAME };
 
@@ -5922,7 +5922,7 @@ static boot_store_source_t store_shadow_recover(int load_status, int reject_code
 
 /* Counter directory path. UEFI Open() takes a backslash-rooted path
  * relative to volume root; CHAR16 form. */
-static const CHAR16 g_counter_dir_path[] = u"\\EFI\\ImpossibleOS\\counters";
+static const CHAR16 g_counter_dir_path[] = u"\\EFI\\UniverseOS\\counters";
 
 /* Open the boot device's root volume. Returns EFI_SUCCESS + (*out_root)
  * on success; caller MUST Close *out_root when done. */
@@ -5937,7 +5937,7 @@ static EFI_STATUS counters_open_volume_root(EFI_FILE_PROTOCOL **out_root)
     return boot_open_volume_checked(fs, out_root);
 }
 
-/* Scan \EFI\ImpossibleOS\counters\ and parse each <id>+<L>-<D>
+/* Scan \EFI\UniverseOS\counters\ and parse each <id>+<L>-<D>
  * filename. Caps at BOOT_ENTRIES_MAX_ENTRIES; sets *out_overflow=1
  * if more files exist than the cap. Directory missing -> *out_count=0
  * (treated as no counters, ladder applies no gate). */
@@ -6506,7 +6506,7 @@ static void boot_store_record_sync(const boot_store_reject_record_t *wanted)
     UINTN size = sizeof(stored);
     UINT32 attrs = 0;
     boot_store_record_state_t state;
-    EFI_STATUS s = rt->GetVariable(var, &g_impossible_os_guid, &attrs, &size, &stored);
+    EFI_STATUS s = rt->GetVariable(var, &g_universe_os_guid, &attrs, &size, &stored);
     if (s == EFI_NOT_FOUND)
         state = BOOT_STORE_RECORD_ABSENT;
     else if (s == EFI_BUFFER_TOO_SMALL)
@@ -6527,7 +6527,7 @@ static void boot_store_record_sync(const boot_store_reject_record_t *wanted)
         return;
     }
     if (action == BOOT_STORE_RECORD_DELETE || action == BOOT_STORE_RECORD_REPLACE) {
-        s = rt->SetVariable(var, &g_impossible_os_guid, attrs, 0, (void *)0);
+        s = rt->SetVariable(var, &g_universe_os_guid, attrs, 0, (void *)0);
         if (EFI_ERROR(s)) {
             serial_early_print("[WARN] NVRAM: BootStoreReject delete failed\n");
             return;
@@ -6537,7 +6537,7 @@ static void boot_store_record_sync(const boot_store_reject_record_t *wanted)
             return;
         }
     }
-    s = rt->SetVariable(var, &g_impossible_os_guid, canonical,
+    s = rt->SetVariable(var, &g_universe_os_guid, canonical,
                         sizeof(*wanted), (void *)wanted);
     serial_early_print(EFI_ERROR(s) ? "[WARN] NVRAM: BootStoreReject write failed\n"
                                     : "[BOOT] store-record: written\n");
@@ -6917,7 +6917,7 @@ static void boot_menu_conout_list(const boot_entries_parse_result_t *parse,
                                   const boot_policy_decision_t *decision, int sb_active)
 {
     unsigned int visible = cand_count < BOOT_MENU_MAX_VISIBLE ? cand_count : BOOT_MENU_MAX_VISIBLE;
-    gST->ConOut->OutputString(gST->ConOut, u"\r\n=== Impossible OS Boot Menu ===\r\n");
+    gST->ConOut->OutputString(gST->ConOut, u"\r\n=== Universe OS Boot Menu ===\r\n");
     for (unsigned int i = 0; i < visible; i++) {
         const boot_entry_envelope_t *e = &parse->entries[cand_idx[i]];
         char ind[40];
@@ -6989,7 +6989,7 @@ static void boot_menu_render(const boot_entries_parse_result_t *parse,
             UINT32 ty = boot_menu_text_py(bsod_aa_TITLE, BSOD_AA_TITLE_ASCENT, BOOT_MENU_TITLE_Y,
                                           BOOT_MENU_LIST_Y0 - BOOT_MENU_TITLE_Y);
             if (ty != 0u)
-                bsod_aa_string(BOOT_MENU_COL_X, ty, "Impossible OS Boot Menu",
+                bsod_aa_string(BOOT_MENU_COL_X, ty, "Universe OS Boot Menu",
                                bsod_aa_TITLE, bsod_aa_TITLE_data, BSOD_AA_TITLE_ASCENT,
                                0xE0, 0xE0, 0xE0, 0x0A, 0x0A, 0x0A);
         }
@@ -7883,9 +7883,9 @@ static int boot_menu_enter_fw_setup(void)
 
 /* Variable names + attribute sets for the cross-boot health handoff.
  * Names mirror BOOT_HEALTH_VAR_*_ASCII in boot_health_handoff.h. */
-static const CHAR16 g_health_mark_good_var[]    = u"ImpossibleOS-MarkGood";
-static const CHAR16 g_health_cur_boot_ctr_var[] = u"ImpossibleOS-CurBootCtr";
-static const CHAR16 g_health_subset_var[]       = u"ImpossibleOS-HealthSubset";
+static const CHAR16 g_health_mark_good_var[]    = u"UniverseOS-MarkGood";
+static const CHAR16 g_health_cur_boot_ctr_var[] = u"UniverseOS-CurBootCtr";
+static const CHAR16 g_health_subset_var[]       = u"UniverseOS-HealthSubset";
 
 /* Read the MarkGood UEFI variable (NV+BS+RT) into a kernel-validated
  * record. Returns 1 if a usable record was found, 0 on absent / wrong
@@ -7906,7 +7906,7 @@ static int health_read_mark_good(struct boot_health_mark_good_record *out)
     UINTN sz = sizeof(*out);
     UINT32 attrs = 0;
     EFI_STATUS s = gST->RuntimeServices->GetVariable(
-        (CHAR16 *)g_health_mark_good_var, &g_impossible_os_guid,
+        (CHAR16 *)g_health_mark_good_var, &g_universe_os_guid,
         &attrs, &sz, (VOID *)out);
     if (s == EFI_NOT_FOUND) return 0;               /* nothing to consume */
     if (EFI_ERROR(s) || sz != sizeof(*out)) {
@@ -7938,7 +7938,7 @@ static void health_clear_mark_good(void)
                  | EFI_VARIABLE_BOOTSERVICE_ACCESS
                  | EFI_VARIABLE_RUNTIME_ACCESS;
     EFI_STATUS s = gST->RuntimeServices->SetVariable(
-        (CHAR16 *)g_health_mark_good_var, &g_impossible_os_guid,
+        (CHAR16 *)g_health_mark_good_var, &g_universe_os_guid,
         attrs, 0, (VOID *)0);
     if (EFI_ERROR(s)) {
         serial_early_print("[BOOT] policy: MarkGood clear failed\n");
@@ -8168,7 +8168,7 @@ static void policy_write_cur_boot_ctr(const char *entry_id,
     UINT32 attrs = EFI_VARIABLE_BOOTSERVICE_ACCESS
                  | EFI_VARIABLE_RUNTIME_ACCESS;
     EFI_STATUS s = gST->RuntimeServices->SetVariable(
-        (CHAR16 *)g_health_cur_boot_ctr_var, &g_impossible_os_guid,
+        (CHAR16 *)g_health_cur_boot_ctr_var, &g_universe_os_guid,
         attrs, sizeof(rec), (VOID *)&rec);
     if (EFI_ERROR(s)) {
         serial_early_print("[BOOT] policy: CurBootCtr SetVariable failed\n");
@@ -8205,7 +8205,7 @@ static void policy_write_health_subset(const boot_entry_envelope_t *env)
     UINT32 attrs = EFI_VARIABLE_BOOTSERVICE_ACCESS
                  | EFI_VARIABLE_RUNTIME_ACCESS;
     EFI_STATUS s = gST->RuntimeServices->SetVariable(
-        (CHAR16 *)g_health_subset_var, &g_impossible_os_guid,
+        (CHAR16 *)g_health_subset_var, &g_universe_os_guid,
         attrs, sizeof(rec), (VOID *)&rec);
     if (EFI_ERROR(s)) {
         serial_early_print("[BOOT] policy: HealthSubset SetVariable failed\n");
@@ -8222,7 +8222,7 @@ static int smbios_format_uuid(const UINT8 src[16], char out[37]);
  * systemd-boot defines a set of UEFI variables under vendor GUID
  * 4a67b082-0a4c-41cf-b6c7-440b29bb8c4f that Linux user-mode tools
  * (bootctl, systemctl reboot --boot-loader-entry) read to query boot
- * loader state and write to override the next boot. Impossible OS
+ * loader state and write to override the next boot. Universe OS
  * publishes the same surface so those tools work unmodified.
  *
  * Reported by the loader (volatile BS+RT, set or cleared every boot; the
@@ -8243,9 +8243,9 @@ static int smbios_format_uuid(const UINT8 src[16], char out[37]);
  * LoaderFeatures bit positions follow the upstream
  * https://systemd.io/BOOT_LOADER_INTERFACE/ spec verbatim. Advertising
  * a bit means we implement the documented semantic; not advertising
- * means the capability is absent. Impossible OS-specific extensions
+ * means the capability is absent. Universe OS-specific extensions
  * (entry kinds, audit JSONL, health gate) live in a SEPARATE variable
- * `ImpossibleOSLoaderFeaturesExt` under our own vendor GUID so we
+ * `UniverseOSLoaderFeaturesExt` under our own vendor GUID so we
  * never lie about systemd-boot capability bits.
  *
  * Failure model: a SetVariable failure sets boot_info.loader_vars_degraded
@@ -8428,20 +8428,20 @@ static int loader_write_saved_default(const char *id)
     return boot_loader_entry_default_write(&ops, &g_loader_systemd_guid, id);
 }
 
-/* Impossible-OS-specific feature bitmap (under our own vendor GUID,
+/* Universe-OS-specific feature bitmap (under our own vendor GUID,
  * NOT systemd-boot's GUID) advertising extension capabilities. Bit
  * positions are project-local; documented in docs/boot/loader-vars.md.
- * Linux tools never read this variable; Impossible-OS-aware userspace
+ * Linux tools never read this variable; Universe-OS-aware userspace
  * (bootcfg, sysinfo) does. */
-#define IMPOSSIBLE_FEATURE_AUDIT_JSONL    (1ULL << 0)
-#define IMPOSSIBLE_FEATURE_ENTRY_KINDS    (1ULL << 1)
-#define IMPOSSIBLE_FEATURE_HEALTH_GATE    (1ULL << 2)
-#define IMPOSSIBLE_FEATURE_DEMOTE_NOT_DROP (1ULL << 3)
-#define IMPOSSIBLE_FEATURES_PUBLISHED \
-    (IMPOSSIBLE_FEATURE_AUDIT_JSONL \
-     | IMPOSSIBLE_FEATURE_ENTRY_KINDS \
-     | IMPOSSIBLE_FEATURE_HEALTH_GATE \
-     | IMPOSSIBLE_FEATURE_DEMOTE_NOT_DROP)
+#define UNIVERSE_FEATURE_AUDIT_JSONL    (1ULL << 0)
+#define UNIVERSE_FEATURE_ENTRY_KINDS    (1ULL << 1)
+#define UNIVERSE_FEATURE_HEALTH_GATE    (1ULL << 2)
+#define UNIVERSE_FEATURE_DEMOTE_NOT_DROP (1ULL << 3)
+#define UNIVERSE_FEATURES_PUBLISHED \
+    (UNIVERSE_FEATURE_AUDIT_JSONL \
+     | UNIVERSE_FEATURE_ENTRY_KINDS \
+     | UNIVERSE_FEATURE_HEALTH_GATE \
+     | UNIVERSE_FEATURE_DEMOTE_NOT_DROP)
 
 /* The running loader's ESP-relative path, e.g. \EFI\BOOT\BOOTX64.EFI.
  * The device path is firmware-owned, so its length comes from
@@ -8515,7 +8515,7 @@ static void loader_vars_report(const boot_entries_parse_result_t *parse,
 
     efi_memset(&in, 0, sizeof(in));
     in.systemd_guid = &g_loader_systemd_guid;
-    in.impossible_guid = &g_impossible_os_guid;
+    in.impossible_guid = &g_universe_os_guid;
     in.scratch = s_loader_var_payload;
     in.scratch_bytes = (unsigned int)sizeof(s_loader_var_payload);
     in.have_firmware = gST != (EFI_SYSTEM_TABLE *)0;
@@ -8544,7 +8544,7 @@ static void loader_vars_report(const boot_entries_parse_result_t *parse,
         }
     }
     in.loader_features = LOADER_FEATURES_PUBLISHED;
-    in.impossible_features = IMPOSSIBLE_FEATURES_PUBLISHED;
+    in.impossible_features = UNIVERSE_FEATURES_PUBLISHED;
 
     if (mode == LOADER_VARS_CHAINLOAD) {
         ok = boot_loader_vars_clear_all(&ops, &in, &rep);
@@ -8965,7 +8965,7 @@ static void boot_policy_invoke(void)
      * the documented "no override" semantics for each axis. */
 
     /* Boot policy NVRAM sticky read. The bootloader reads
-     * `ImpossibleOS-BootSticky` and surfaces the trigger bits to the
+     * `UniverseOS-BootSticky` and surfaces the trigger bits to the
      * ladder; the kernel acks consumed triggers post-publish via
      * uefi_var_set. Bootloader is read-only -- this is what the
      * exceptional-only NVRAM contract demands. A reset between read
@@ -9819,14 +9819,14 @@ static EFI_STATUS bpp_persist_nvram_fault(
     if (!boot_fatal_may_persist(g_ebs_in_progress, g_fatal_deadline == FATAL_DEADLINE_ARMED))
         return EFI_NOT_READY;
     /* GUID matches kernel src/kernel/main/boot_version.c s_fault_guid:
-     * "IMPOSTFV-PROTOFLT" -- distinct from g_impossible_os_guid so a
+     * "IMPOSTFV-PROTOFLT" -- distinct from g_universe_os_guid so a
      * POST16 overwriter cannot alias the fault record. */
     static EFI_GUID fault_guid = {
         0x494D504F, 0x5354, 0x4656,
         { 0x50, 0x52, 0x4F, 0x54, 0x4F, 0x46, 0x4C, 0x54 }
     };
-    /* Name matches kernel s_fault_name: "ImpossibleBootProtoFault". */
-    static CHAR16 name[] = u"ImpossibleBootProtoFault";
+    /* Name matches kernel s_fault_name: "UniverseBootProtoFault". */
+    static CHAR16 name[] = u"UniverseBootProtoFault";
     UINT32 attrs = EFI_VARIABLE_NON_VOLATILE |
                    EFI_VARIABLE_BOOTSERVICE_ACCESS |
                    EFI_VARIABLE_RUNTIME_ACCESS;
@@ -9943,7 +9943,7 @@ static __attribute__((noreturn)) void bpp_render_and_reset(
         /* The first console operation carries the heading and the cause
          * together, with no clear before it: if the console then stalls,
          * the watchdog's reset comes after the cause is on screen. */
-        static const char head[] = "\r\n  Impossible OS -- Boot Protocol Mismatch: ";
+        static const char head[] = "\r\n  Universe OS -- Boot Protocol Mismatch: ";
         CHAR16 first[sizeof head + sizeof why];
         UINTN i = 0, j = 0;
 
@@ -10102,7 +10102,7 @@ static __attribute__((noreturn)) void bpp_render_rollback_and_halt(
 
     /* Persist the rollback refusal in the BootError NVRAM channel
      * too. last_boot_error consumers expect BOOT_ERR_* codes; the
-     * richer ImpossibleBootProtoFault record carries the structured
+     * richer UniverseBootProtoFault record carries the structured
      * detail (observed/expected versions + class) but the simple
      * BootError code lets next-boot diagnostics surface "rollback
      * refusal happened" without parsing the full record. */
@@ -10124,7 +10124,7 @@ static __attribute__((noreturn)) void bpp_render_rollback_and_halt(
     if (!g_ebs_in_progress && gST && gST->ConOut) {
         efi_clear_screen();
         efi_print(u"\r\n");
-        efi_print(u"  Impossible OS -- Anti-Rollback Refusal\r\n");
+        efi_print(u"  Universe OS -- Anti-Rollback Refusal\r\n");
         efi_print(u"\r\n");
         efi_print(u"  Security-version downgrade refused:\r\n");
         efi_print(u"    image    = ");
@@ -10140,7 +10140,7 @@ static __attribute__((noreturn)) void bpp_render_rollback_and_halt(
         efi_print(u"\r\n");
         if (persist_status == 0) {
             efi_print(u"  Diagnostic persisted to UEFI NVRAM "
-                      u"(ImpossibleBootProtoFault).\r\n");
+                      u"(UniverseBootProtoFault).\r\n");
         } else {
             efi_print(u"  WARNING: NVRAM persist failed; "
                       u"next boot will not have the transcript.\r\n");
@@ -11197,12 +11197,12 @@ static EFI_STATUS load_kernel(UINT64 *entry_point, UINT32 *out_err_code)
         static const CHAR16 *kernel_paths[] = {
             u"\\boot\\kernel.exe",
             u"\\kernel.exe",
-            u"\\EFI\\ImpossibleOS\\kernel.exe",
+            u"\\EFI\\UniverseOS\\kernel.exe",
         };
         static const char *kernel_path_names[] = {
             "\\boot\\kernel.exe",
             "\\kernel.exe",
-            "\\EFI\\ImpossibleOS\\kernel.exe",
+            "\\EFI\\UniverseOS\\kernel.exe",
         };
         int found = 0;
         UINT16 pi;
@@ -11459,7 +11459,7 @@ static EFI_STATUS load_kernel(UINT64 *entry_point, UINT32 *out_err_code)
                     serial_early_print(
                         "[FAIL] Kernel not found on any volume. Searched: "
                         "\\boot\\kernel.exe, \\kernel.exe, "
-                        "\\EFI\\ImpossibleOS\\kernel.exe\n");
+                        "\\EFI\\UniverseOS\\kernel.exe\n");
                 } else {
                     serial_early_print("[FAIL] Kernel load search failed status=0x");
                     serial_early_print_hex64((UINT64)search_status);
@@ -13961,7 +13961,7 @@ static void publish_headless_authz_payload(void)
     }
 
     status = boot_file_open_checked(root_dir, &file,
-                            u"\\EFI\\ImpossibleOS\\tpm-authz.bin",
+                            u"\\EFI\\UniverseOS\\tpm-authz.bin",
                             EFI_FILE_MODE_READ, 0);
     if (EFI_ERROR(status)) {
         /* Same two-location search boot.conf uses, so an authorization can be
@@ -17592,7 +17592,7 @@ static void esp_check_required_files(EFI_HANDLE part_handle)
     }
 
     /* kernel.exe: matches the existing fallback list in load_kernel
-     * (\boot\kernel.exe, \kernel.exe, \EFI\ImpossibleOS\kernel.exe).
+     * (\boot\kernel.exe, \kernel.exe, \EFI\UniverseOS\kernel.exe).
      * Any one being present satisfies the batch. */
     fh = (EFI_FILE_PROTOCOL *)0;
     status = boot_file_open_checked(root, &fh, u"\\boot\\kernel.exe",
@@ -17604,7 +17604,7 @@ static void esp_check_required_files(EFI_HANDLE part_handle)
         if (EFI_ERROR(status) || !fh) {
             fh = (EFI_FILE_PROTOCOL *)0;
             status = boot_file_open_checked(root, &fh,
-                                 u"\\EFI\\ImpossibleOS\\kernel.exe",
+                                 u"\\EFI\\UniverseOS\\kernel.exe",
                                  EFI_FILE_MODE_READ, 0);
             if (EFI_ERROR(status) || !fh) {
                 missing_kernel = 1;
@@ -17619,7 +17619,7 @@ static void esp_check_required_files(EFI_HANDLE part_handle)
     }
 
     fh = (EFI_FILE_PROTOCOL *)0;
-    status = boot_file_open_checked(root, &fh, u"\\EFI\\ImpossibleOS\\boot.conf",
+    status = boot_file_open_checked(root, &fh, u"\\EFI\\UniverseOS\\boot.conf",
                          EFI_FILE_MODE_READ, 0);
     if (EFI_ERROR(status) || !fh) {
         fh = (EFI_FILE_PROTOCOL *)0;
@@ -17673,7 +17673,7 @@ static void esp_check_required_files(EFI_HANDLE part_handle)
  * answer.
  *
  * Same-disk BlackBox identity: a label-only "BLACKBOX" lookup is unsafe --
- * on a host with both an internal Impossible OS disk and an installer USB,
+ * on a host with both an internal Universe OS disk and an installer USB,
  * label-only lookup might hit the internal disk's stale role marker. Same-
  * disk binding pins BlackBox to the partition that shares a parent BlockIO
  * handle with the ESP. */
@@ -19557,7 +19557,7 @@ static void net_tftp_probe(EFI_HANDLE dev_handle)
         serial_early_print("[NET] TFTP: no boot-NIC PXE protocol; staying local\n");
         return;
     }
-    s = net_tftp_download(pxe, "\\EFI\\ImpossibleOS\\boot.conf",
+    s = net_tftp_download(pxe, "\\EFI\\UniverseOS\\boot.conf",
                           NET_TFTP_BOOTCONF_CAP, &cbuf, &csize, &cpages);
     if (EFI_ERROR(s)) {
         serial_early_print("[NET] TFTP: boot.conf probe failed (err 0x");
@@ -19998,7 +19998,7 @@ static void net_http_probe(EFI_HANDLE dev_handle)
 
     if (!g_net_discovery.booted_from_network || !g_net_discovery.http_boot)
         return;
-    s = net_http_download(dev_handle, "http://boot/EFI/ImpossibleOS/boot.conf",
+    s = net_http_download(dev_handle, "http://boot/EFI/UniverseOS/boot.conf",
                           NET_TFTP_BOOTCONF_CAP, &cbuf, &csize, &cpages);
     if (EFI_ERROR(s)) {
         serial_early_print("[NET] HTTP: boot.conf probe failed; staying local\n");
@@ -22128,7 +22128,7 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
                    "Deliberate boot failure triggered by error_screen_test=1 in boot.conf.");
     }
 
-    /* Boot-policy invocation: read \EFI\ImpossibleOS\bootentries.json,
+    /* Boot-policy invocation: read \EFI\UniverseOS\bootentries.json,
      * decode Boot####.OptionalData, run the precedence ladder, and
      * publish the decision into boot_info v19. Pre-EBS only -- counter
      * mutation and gRT->SetVariable calls happen here while Boot
@@ -22763,7 +22763,7 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
      * before the header-magic write) so all other boot_info fields
      * are already populated for a potential post-mortem read.
      *
-     * Uses the shared g_impossible_os_guid for the NVRAM namespace.
+     * Uses the shared g_universe_os_guid for the NVRAM namespace.
      * Build-time shipped version is IPOS_KERNEL_SECURITY_VERSION
      * (defaults to 1 until a release policy raises it). */
     {

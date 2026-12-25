@@ -18,7 +18,7 @@
 - Eligibility is a marker, not a clock: the new dispatcher writes `"schedule": "effort"` on every plan receipt while the pin has an effort table. A section is on the effort schedule only when its EARLIEST checked plan receipt carries the marker; a section with a plan receipt and no marker is grandfathered for ANY kind (the Codex config value applies), and a plan retry never changes that. A section with no plan receipt (owed) is decided by its late plan pass, which the new dispatcher marks. Section 70 is grandfathered; its passes carry no `--effort`.
 - The chain position is read only through `review_pin.py`'s shared manifest reader (the one `newest_receipts` uses), `newest_receipts` and `section_chain` both call it, so the atomic-receipts section moves both call sites.
 - Claude never types `--effort`; `codex_model_flag_block.py` is unchanged and still refuses it.
-- Work happens in `../impossible-os-repair` (the run is live in the primary tree). Commit with `git -C ../impossible-os-repair commit -F <msg> -- <paths>`. Landing on `main` is done by the safe-gap monitor (Task 6).
+- Work happens in `../universe-os-repair` (the run is live in the primary tree). Commit with `git -C ../universe-os-repair commit -F <msg> -- <paths>`. Landing on `main` is done by the safe-gap monitor (Task 6).
 - No em or en dashes in anything written. No AI attribution in commits.
 - `todo/` files are edited through Bash in this session until Task 1's hook fix reaches the primary tree (WORKAROUND: the primary tree's copy of `todo_graph_auto_rewrite.py` rewrites primary TODO files on a worktree Edit).
 

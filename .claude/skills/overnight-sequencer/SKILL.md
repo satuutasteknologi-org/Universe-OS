@@ -285,7 +285,7 @@ needed, records the green stamp, and queries CI directly via `gh run list`
 ### 2. TRIAGE (`phase TRIAGE`)
 
 - Fast-forward main first: `git pull --ff-only origin main`. Another session may have pushed since your last boundary, and triage on the old checkout would pick a section that is already built.
-- Read the open requests from other projects and settle each one (the `requests` list that `sequencer_triage.py --next` prints below; `helio show <id>` gives the text, and `requests_unread` means read `helio log --as impossible/main` yourself; the plain inbox view can hide an open request behind old notes), so an open request always means nobody has dealt with it (operator, 2026-12-16). A small one (a few files, no section of its own) is done now and closed with its commit. A larger one, or one that waits on an open section, becomes a section or an item in the TODO file that owns it, with the line `> **Requested-by:** <sender> <message id>` and every detail it asks for; then close it with `helio done <id> "planned as <row>"`. Search first: work that already has a section gets the missing detail there, never a second section. When a section with that line ships, tell the sender with `helio answer <message id>` and the commit, and when the sender has to do something with it, also send `helio ask <sender> "<what> is ready: adopt <commit>"`: an open request wakes a stopped session, an answer does not (operator, 2026-12-17). A request to adopt something is done and closed, never answered with another.
+- Read the open requests from other projects and settle each one (the `requests` list that `sequencer_triage.py --next` prints below; `helio show <id>` gives the text, and `requests_unread` means read `helio log --as universe/main` yourself; the plain inbox view can hide an open request behind old notes), so an open request always means nobody has dealt with it (operator, 2026-12-16). A small one (a few files, no section of its own) is done now and closed with its commit. A larger one, or one that waits on an open section, becomes a section or an item in the TODO file that owns it, with the line `> **Requested-by:** <sender> <message id>` and every detail it asks for; then close it with `helio done <id> "planned as <row>"`. Search first: work that already has a section gets the missing detail there, never a second section. When a section with that line ships, tell the sender with `helio answer <message id>` and the commit, and when the sender has to do something with it, also send `helio ask <sender> "<what> is ready: adopt <commit>"`: an open request wakes a stopped session, an answer does not (operator, 2026-12-17). A request to adopt something is done and closed, never answered with another.
 - `python3 .claude/hooks/sequencer_triage.py --next`.
   - `{"status":"DONE"}` -> the oracle sees no NEEDS-WORK / DONE-UNSTAMPED files.
     Attempt `run_phase_guard.py fixpoint`. It is **ORACLE-VERIFIED**: it rebuilds
@@ -330,7 +330,7 @@ Deterministic JSON, no model tokens, and it NEVER waits. Sections are pushed
 individually but CI used to be read only at PREFLIGHT and at file close-out, so
 a section that broke CI stayed invisible until its file closed or the next
 night's preflight -- which is how a fork+exec panic sat in a red
-`Build Impossible OS` job. Checking here moves detection from per-file to
+`Build Universe OS` job. Checking here moves detection from per-file to
 per-section for one JSON query.
 
 This check does not wait, and since 2026-11-11 it is the second net, not the

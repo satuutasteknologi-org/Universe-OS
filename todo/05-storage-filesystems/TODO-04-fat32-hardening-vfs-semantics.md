@@ -76,7 +76,7 @@ title: "TODO-04 -- FAT32 Hardening & VFS Win32 Semantics"
 | 💎  |  27   | Names and paths as long as Windows allows                                             | §25                                                |  [ ]   |
 | 💎  |  28   | The FAT32 in-use mark is on the device before the first change                        | §26                                                |  [ ]   |
 
-> §7 (case-insensitive VFS) is `⭐` exclusive in architecture: Windows case-folds inside `NTFS.sys` / `FAT.sys` per volume type; Linux is case-sensitive by default with per-mount options. Impossible OS applies a unified case-fold in the VFS layer above all filesystem drivers -- one correct implementation that benefits NTFS, FAT32, IXFS, and any future driver equally.
+> §7 (case-insensitive VFS) is `⭐` exclusive in architecture: Windows case-folds inside `NTFS.sys` / `FAT.sys` per volume type; Linux is case-sensitive by default with per-mount options. Universe OS applies a unified case-fold in the VFS layer above all filesystem drivers -- one correct implementation that benefits NTFS, FAT32, IXFS, and any future driver equally.
 
 ---
 
@@ -1301,7 +1301,7 @@ The VFS holds a name in 256 bytes and a path in 512. Windows allows 255 UTF-16 u
 ## OS Comparison
 
 
-| ⭐  | Feature                 | 🪟 Win11                  | 🐧 Linux                       | 🚀 Impossible OS                                           |
+| ⭐  | Feature                 | 🪟 Win11                  | 🐧 Linux                       | 🚀 Universe OS                                           |
 | --- | ----------------------- | ------------------------- | ------------------------------ | ---------------------------------------------------------- |
 | 💎  | BPB validation + dirty  | ✅ fastfat strict check   | ✅ fat_fill_super + DIRTY      | ✅ §1 -- validate_bpb + dirty                              |
 | 💎  | FSInfo FreeCount        | ✅ maintained + scan      | ✅ count_free fallback         | ✅ §2 -- scan + sync                                       |
@@ -1337,7 +1337,7 @@ The VFS holds a name in 256 bytes and a path in 512. Windows allows 255 UTF-16 u
 - [ ] LFN write: create file `"Long File Name Test.txt"` → directory entry has correct LFN slots; read back name matches; delete → LFN slots zeroed (`0xE5`)
 - [ ] Timestamps: create file, check `CrtTime`; write to file, check `WrtTime` updated; read file, check `LstAccDate` updated; timestamps parse to reasonable UTC values
 - [ ] fsck: `chkdsk D: /fat32` on clean volume → `0 errors`; inject cross-link → reports cross-link; `/fix` → resolves
-- [ ] Case-insensitive: `vfs_open("c:\\impossible\\system32\\cmd.exe")` returns same node as `vfs_open("C:\\Impossible\\System32\\cmd.exe")`
+- [ ] Case-insensitive: `vfs_open("c:\\impossible\\system32\\cmd.exe")` returns same node as `vfs_open("C:\\Universe\\System32\\cmd.exe")`
 - [ ] Share-mode: open file with `WRITE, no-share`; second open with `READ` → `STATUS_SHARING_VIOLATION`; after close, second open succeeds
 - [ ] Delete-on-close: open with `DELETE_ON_CLOSE`; second open returns `STATUS_DELETE_PENDING`; close first handle → file deleted; verify directory no longer contains entry
 - [ ] Byte-range lock: lock bytes 0–1023 exclusive; second lock on bytes 512–1535 → `STATUS_FILE_LOCK_CONFLICT`; unlock → second lock succeeds

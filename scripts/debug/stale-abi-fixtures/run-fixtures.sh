@@ -201,7 +201,7 @@ boot_fixture() {
             break
         fi
         # If we see either fatal signature, stop waiting early.
-        if grep -qiE "boot_version:|ANTI-ROLLBACK|ABI MISMATCH|\[BOOT HALT\]|KERNEL PANIC|ImpossibleBootProtoFault" \
+        if grep -qiE "boot_version:|ANTI-ROLLBACK|ABI MISMATCH|\[BOOT HALT\]|KERNEL PANIC|UniverseBootProtoFault" \
                "$serial" 2>/dev/null; then
             # Give QEMU a short tail to flush remaining serial then kill.
             sleep 1
@@ -251,7 +251,7 @@ assert_fault_pattern() {
     # emits uppercase and the kernel path emits lowercase.
     local saw_banner=0
     local saw_class=0
-    if grep -qiE "boot_version: protocol mismatch|boot_version_classify|ABI MISMATCH|Boot Protocol Mismatch|BootVersionFault|ImpossibleBootProtoFault|ANTI-ROLLBACK|Anti-Rollback Refusal" \
+    if grep -qiE "boot_version: protocol mismatch|boot_version_classify|ABI MISMATCH|Boot Protocol Mismatch|BootVersionFault|UniverseBootProtoFault|ANTI-ROLLBACK|Anti-Rollback Refusal" \
            "$stripped"; then
         saw_banner=1
     fi
@@ -292,7 +292,7 @@ FAILED=0
 
 # --- NVRAM round-trip: prove producer -> consumer end-to-end -------
 # First boot: stale-kernel disk + a SHARED OVMF_VARS file. The
-# bootloader pre-jump fatal writes ImpossibleBootProtoFault to NVRAM,
+# bootloader pre-jump fatal writes UniverseBootProtoFault to NVRAM,
 # stalls 10s, then ResetSystem -- with `-no-reboot`, QEMU exits.
 # Second boot: matched-pair (real) disk + the SAME OVMF_VARS file.
 # Kernel boots, mounts X:\, runs boot_version_blackbox_transcribe(),
@@ -335,7 +335,7 @@ run_nvram_roundtrip() {
 
     # Shared OVMF_VARS: copied fresh from the firmware template so
     # the test starts from a clean NVRAM. After the first boot it
-    # carries the ImpossibleBootProtoFault record; the second boot
+    # carries the UniverseBootProtoFault record; the second boot
     # reads it.
     local shared_vars="$FIXTURES_DIR/$label.OVMF_VARS.fd"
     cp "$OVMF_VARS_SRC" "$shared_vars"
@@ -359,7 +359,7 @@ run_nvram_roundtrip() {
     local stripped1="${serial1%.log}.stripped.log"
     sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g; s/\x1b[=>]//g' "$serial1" \
         > "$stripped1" 2>/dev/null || cp "$serial1" "$stripped1"
-    if ! grep -qiE "ABI MISMATCH|Boot Protocol Mismatch|ImpossibleBootProtoFault|boot_version: protocol mismatch" \
+    if ! grep -qiE "ABI MISMATCH|Boot Protocol Mismatch|UniverseBootProtoFault|boot_version: protocol mismatch" \
               "$stripped1"; then
         say_fail "$label: boot 1 did not reach the mismatch fatal path"
         say_info "  --- last 20 lines of $stripped1 ---"

@@ -5,7 +5,7 @@
 #   ./extract-logs.sh                          Auto-detect USB drive
 #   ./extract-logs.sh build/system-disk.img    Extract from disk image
 #
-# Output: debug/logs/ directory with all log files from C:\Impossible\System\Logs\
+# Output: debug/logs/ directory with all log files from C:\Universe\System\Logs\
 
 set -uo pipefail
 
@@ -14,7 +14,7 @@ REPO_DIR="$(dirname "$(dirname "$SCRIPT_DIR")")"
 IXFS_MOUNT="$REPO_DIR/build/host-tools/ixfs-mount"
 MOUNT_POINT="/tmp/ixfs-extract-logs-$$"
 DEBUG_DIR="$REPO_DIR/debug/logs"
-LOGS_PATH="Impossible/System/Logs"
+LOGS_PATH="Universe/System/Logs"
 
 # Colors
 GREEN='\033[32m'
@@ -38,7 +38,7 @@ if [ ! -x "$IXFS_MOUNT" ]; then
 fi
 
 echo ""
-echo -e "${BOLD}  Extract Impossible OS Logs${RESET}"
+echo -e "${BOLD}  Extract Universe OS Logs${RESET}"
 echo "========================================"
 echo ""
 

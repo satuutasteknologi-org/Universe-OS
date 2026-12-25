@@ -8,7 +8,7 @@ title: "TODO-06 -- Accessibility Features"
 
 # TODO-06 -- Accessibility Features
 
-> **Goal:** Ensure Impossible OS is usable for users with visual, motor, and cognitive needs -- a requirement for any production-grade OS. The theme system, DPI layer, and animation engine are foundations; this TODO wires eight accessibility features and their unified Control Panel applet on top of them.
+> **Goal:** Ensure Universe OS is usable for users with visual, motor, and cognitive needs -- a requirement for any production-grade OS. The theme system, DPI layer, and animation engine are foundations; this TODO wires eight accessibility features and their unified Control Panel applet on top of them.
 
 > [!IMPORTANT]
 > **Already exists**: `cursor_image_t { images[CURSOR_MAX_SIZES=8] }` + `cursor_draw()` in `cursor.h` -- size struct present; no `cursor_set_size()` yet. Keyboard driver supports Shift/Ctrl/Alt modifier tracking (`keyboard.h` comment confirms). `gfx_blit()` for magnifier. `system_get_ticks()`. **Forward deps**: `theme_reload(theme_id)` + `WM_THEME_CHANGED` broadcast + `THEME_FLUENT_HIGH_CONTRAST` preset (08-graphics-ui theme system). `WM_DPI_CHANGED` + DPI scale factor broadcast (08-graphics-ui DPI). `anim_set_enabled(bool)` / `g_anim_enabled` (08-graphics-ui animation engine). `fb_get_backbuffer()` for magnifier source (framebuffer driver). **Nothing from this TODO needs a new syscall** -- all features are kernel/desktop layer. Note on color blind LUT: 3×3 color matrix applied at `fb_flush()` stage to compositor output; new function `fb_set_color_matrix()` needed in framebuffer driver.
@@ -20,7 +20,7 @@ title: "TODO-06 -- Accessibility Features"
 - `include/kernel/drivers/keyboard.h` -- modifier key tracking; extend for sticky key latch -- §3
 - `include/kernel/drivers/framebuffer.h` -- `fb_lock_compositor()`, `fb_get_backbuffer()` -- §5 magnifier source; add `fb_set_color_matrix()` for §7 LUT
 - `include/gfx.h` -- `gfx_blit()`, `gfx_fill_rect()`, `gfx_put_pixel()` -- §5 magnifier zoom blit
-- `include/registry.h` -- `HKLM\SYSTEM\Accessibility\*`, `HKCU\Software\Impossible\Display\ScaleFactor` -- §1-8 all Registry keys
+- `include/registry.h` -- `HKLM\SYSTEM\Accessibility\*`, `HKCU\Software\Universe\Display\ScaleFactor` -- §1-8 all Registry keys
 - `include/kernel/timer.h` -- `system_get_ticks()` -- §3 sticky key timing, §5 magnifier follow rate
 - `include/desktop/controls.h` (06-desktop-foundation/TODO-04) -- `CTRL_SLIDER`, `CTRL_CHECKBOX`, `CTRL_DROPDOWN` -- §8 ease.cpl
 - `include/cpl.h` (09-desktop-shell/TODO-11 §1) -- `CPlApplet_t`, `NEWCPLINFO` -- §8 ease.cpl
@@ -81,12 +81,12 @@ High contrast uses the theme system's high-contrast preset (`THEME_FLUENT_HIGH_C
 
 **Release:** 1
 
-`accessibility_set_dpi(pct)` forces scale factor (125/150/200/250/300%) via `HKCU\Software\Impossible\Display\ScaleFactor`; overrides display-detected DPI. Broadcasts `WM_DPI_CHANGED` to all open windows. `HKLM\SYSTEM\Accessibility\DPIScale`.
+`accessibility_set_dpi(pct)` forces scale factor (125/150/200/250/300%) via `HKCU\Software\Universe\Display\ScaleFactor`; overrides display-detected DPI. Broadcasts `WM_DPI_CHANGED` to all open windows. `HKLM\SYSTEM\Accessibility\DPIScale`.
 
 **Files:** extend `src/kernel/accessibility.c`
 
 > [!NOTE]
-> → XREF: `08-graphics-ui/TODO-09` -- DPI scale infrastructure lives there; `WM_DPI_CHANGED` + global `g_dpi_scale` live there. `accessibility_set_dpi(int pct)`: validate pct in `{100, 125, 150, 200, 250, 300}`; `registry_set("HKCU\\Software\\Impossible\\Display\\ScaleFactor", pct_str)` + `registry_set("HKLM\\SYSTEM\\Accessibility\\DPIScale", pct_str)`; call DPI layer's `dpi_set_scale(pct)` → broadcasts `WM_DPI_CHANGED` to all windows (each window recalculates its layout on receipt). Preset levels in `ease.cpl` shown as: 100% (Default), 125% (Medium), 150% (Large), 200% (Larger), 250% (Extra Large), 300% (Huge). **On boot**: `accessibility_init()` reads `DPIScale` → if present + non-zero → `dpi_set_scale()` before window creation.
+> → XREF: `08-graphics-ui/TODO-09` -- DPI scale infrastructure lives there; `WM_DPI_CHANGED` + global `g_dpi_scale` live there. `accessibility_set_dpi(int pct)`: validate pct in `{100, 125, 150, 200, 250, 300}`; `registry_set("HKCU\\Software\\Universe\\Display\\ScaleFactor", pct_str)` + `registry_set("HKLM\\SYSTEM\\Accessibility\\DPIScale", pct_str)`; call DPI layer's `dpi_set_scale(pct)` → broadcasts `WM_DPI_CHANGED` to all windows (each window recalculates its layout on receipt). Preset levels in `ease.cpl` shown as: 100% (Default), 125% (Medium), 150% (Large), 200% (Larger), 250% (Extra Large), 300% (Huge). **On boot**: `accessibility_init()` reads `DPIScale` → if present + non-zero → `dpi_set_scale()` before window creation.
 
 - [ ] `accessibility_set_dpi(int pct)` -- validate preset levels; `registry_set()` both keys; `dpi_set_scale(pct)` call
 - [ ] `WM_DPI_CHANGED` broadcast: all open windows receive and recalculate layout (contract from TODO-09 DPI system)
@@ -243,7 +243,7 @@ Magnifier is developed in its own repository and proved on Windows. This section
 ## OS Comparison
 
 
-| ⭐  | Feature                   | 🪟 Win11                                           | 🐧 Linux                                                                        | 🚀 Impossible OS                                                          |
+| ⭐  | Feature                   | 🪟 Win11                                           | 🐧 Linux                                                                        | 🚀 Universe OS                                                          |
 | --- | ------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 💎  | High contrast mode        | ✅ High Contrast themes (4 presets);               | ✅ GNOME/KDE high contrast theme; GTK                                           | ⬜ §1 -- `THEME_FLUENT_HIGH_CONTRAST` preset wired via `WM_THEME_CHANGED` |
 | 💎  | Large text / DPI override | ✅ Display Settings → Scale: 100–350%;             | ✅ GNOME: text-scaling-factor; KDE: Force Font                                  | ⬜ §2 -- `dpi_set_scale()` + `WM_DPI_CHANGED` broadcast; all              |
@@ -255,7 +255,7 @@ Magnifier is developed in its own repository and proved on Windows. This section
 | ⭐  | Color blind simulation    | ✅ No built-in color blind simulation;             | ✅ GNOME: Color Filters (Deuteranopia/Protanopia/Tritanopia/Desaturation); KWin | ⬜ §7 -- (stretch) -- ; `⭐` fixed-point                                  |
 | 💎  | `ease.cpl`                | ✅ Ease of Access Center; Settings                 | ✅ GNOME Accessibility Settings; KDE Accessibility;                             | ⬜ §8 -- single-page applet with all 8                                    |
 
-> **After §1–§8:** Impossible OS meets production accessibility requirements matching Windows 11 Ease of Access. The `⭐` differentiators: the screen magnifier runs as a native compositor zoom layer (no separate DWM magnification API hook, zero extra processes); the color blind simulation is applied as a fixed-point 3×3 matrix at the `fb_flush()` output stage (transforms every pixel at the hardware boundary rather than per-widget, so it is universal and cannot be bypassed by any app).
+> **After §1–§8:** Universe OS meets production accessibility requirements matching Windows 11 Ease of Access. The `⭐` differentiators: the screen magnifier runs as a native compositor zoom layer (no separate DWM magnification API hook, zero extra processes); the color blind simulation is applied as a fixed-point 3×3 matrix at the `fb_flush()` output stage (transforms every pixel at the hardware boundary rather than per-widget, so it is universal and cannot be bypassed by any app).
 
 ## Verification
 

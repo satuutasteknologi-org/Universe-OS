@@ -12,7 +12,7 @@
  *
  * Entry point execs its own file once, at the base this image has too, then
  * calls INT 0x80 with RAX = SYS_EXIT (3), RDI = 0.
- * Impossible OS's INT 0x80 handler is wired from user mode
+ * Universe OS's INT 0x80 handler is wired from user mode
  * regardless of CS selector -- both ELF-linked and PE-linked
  * binaries hit the same kernel handler. The ABI conventions for
  * the two binary formats differ on the CRT side (ELF uses SysV,
@@ -28,7 +28,7 @@
  *
  * Scope: this is format-coverage only. No user-mode Win32 API
  * surface -- that is's test_win32.exe (which ALSO happens to
- * be ELF-linked today because Impossible OS does not yet have a
+ * be ELF-linked today because Universe OS does not yet have a
  * user-mode PE32+ loader for C programs; §15's binary proves the
  * kernel PE loader works, not the Win32 API on top of it).
  *

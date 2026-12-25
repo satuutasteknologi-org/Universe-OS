@@ -8,10 +8,10 @@ title: "TODO-04 -- Raspberry Pi 3, 4 and 5"
 
 # TODO-04 -- Raspberry Pi 3, 4 and 5
 
-> **Goal:** One image on a card turns a Raspberry Pi 4 or 5 into a full Impossible OS computer, with desktop, storage, network, sound and updates, and a Pi 3 into a basic one, with a table that says plainly what each board can do.
+> **Goal:** One image on a card turns a Raspberry Pi 4 or 5 into a full Universe OS computer, with desktop, storage, network, sound and updates, and a Pi 3 into a basic one, with a table that says plainly what each board can do.
 
 > [!NOTE]
-> Asked for in [issue 13](https://github.com/rizonesoft/impossible-os/issues/13) and planned on the operator's word of 2026-12-22. It stands on the [abstraction layer](TODO-01-arch-abstraction-layer.md) and the [AArch64 port](TODO-02-aarch64-kernel-port.md): what every ARM machine needs is built there, and only what a Pi adds is built here.
+> Asked for in [issue 13](https://github.com/satuutasteknologi-org/universe-os/issues/13) and planned on the operator's word of 2026-12-22. It stands on the [abstraction layer](TODO-01-arch-abstraction-layer.md) and the [AArch64 port](TODO-02-aarch64-kernel-port.md): what every ARM machine needs is built there, and only what a Pi adds is built here.
 >
 > The operator's decision of 2026-12-23: the Pi 4 and 5 are fully supported; the Pi 3 is basic, if it works, and never holds up the other two. What only a Pi 3 needs is in §29, and no other section waits for it.
 
@@ -546,7 +546,7 @@ Programs for Windows on ARM hold ARM64 code, so they need no translation, only o
 
 - [ ] The program loader accepts ARM64 programs on ARM64 and x64 on x86-64, and says which kind it refused
 - [ ] The Windows ARM64 calling rules: `x18` holds the thread block, variable arguments, unwind data in `.pdata` and `.xdata`
-- [ ] Our system libraries and the Impossible SDK's programs built for ARM64 (the SDK's own build is `impossible-sdk` `todo/09-platform/TODO-04-arm64.md`)
+- [ ] Our system libraries and the Universe SDK's programs built for ARM64 (the SDK's own build is `universe-sdk` `todo/09-platform/TODO-04-arm64.md`)
 - [ ] ARM64EC and ARM64X files: read what they need and record what is supported
 - [ ] Add tests: exceptions through frames of a real ARM64 compiler, and a program with a thread-local variable
 - [ ] Commit: `"exec: ARM64 Windows programs"`
@@ -640,7 +640,7 @@ Everything that only a Pi 3 needs, last of all. "Basic" is a start, a screen, st
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11                     | 🐧 Linux                      | 🚀 Impossible OS          |
+| ⭐  | Feature                              | 🪟 Win11                     | 🐧 Linux                      | 🚀 Universe OS          |
 | --- | ------------------------------------ | ---------------------------- | ----------------------------- | ------------------------- |
 | 💎  | Runs on Raspberry Pi 3, 4 and 5      | ❌ Community installers only | ✅ Raspberry Pi OS and others | ⬜ Planned -- §1-§23, §29 |
 | 💎  | ARM64 Windows programs               | ✅ Native                    | ⚠️ Through Wine               | ⬜ Planned -- §25         |

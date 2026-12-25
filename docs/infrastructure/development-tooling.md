@@ -1,7 +1,7 @@
 <!-- docs: covers=todo/00-infrastructure/TODO-01-developer-tooling-stack.md sources=scripts/build.sh,scripts/hooks/heavy.sh,scripts/setup.sh,scripts/ci/check-compile-cache.py,scripts/ci/check-pinned-image.py,scripts/ci/toolchain.sh,scripts/ci/toolchain-packages.txt,scripts/ci/image/Dockerfile,scripts/ci-container.sh,tools/fuzz/run.sh,ruff.toml,scripts/release-flavor-check.py,scripts/static-analysis.sh,scripts/gen-compile-db.py,scripts/hooks/static-analysis-gate.sh,scripts/test.sh,scripts/lint.sh,scripts/debug.sh,scripts/run-qemu.sh reviewed=2026-11-27 -->
 # Development Tooling & Automation
 
-> Complete build system, test framework, asset pipeline, and development utilities for Impossible OS.
+> Complete build system, test framework, asset pipeline, and development utilities for Universe OS.
 
 This page is the canonical reference for the repo-local developer tooling contract. `README.md` and `CLAUDE.md` link here instead of restating setup commands. Roadmap ownership for this contract lives in the [Developer Tooling Stack TODO](../../todo/00-infrastructure/TODO-01-developer-tooling-stack.md) (file-path link; section anchors inside that TODO may renumber as the plan evolves).
 
@@ -93,7 +93,7 @@ Owned elsewhere. Each row links to the owning TODO *file*; section anchors insid
 
 | Capability                                    | Owner                                                                                                                           |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Application cross-compiler (`impossible-cc`)   | [Win32 API Surface TODO](../../todo/10-platform-services/TODO-08-win32-api-surface.md) -- "Developer SDK" section |
+| Application cross-compiler (`universe-cc`)   | [Win32 API Surface TODO](../../todo/10-platform-services/TODO-08-win32-api-surface.md) -- "Developer SDK" section |
 | Host tools build                              | [Host Tools Build TODO](../../todo/14-host-tools/TODO-01-host-tools-build.md)                                                   |
 | Host profile matrix + reproducible container  | [Supported Host Profiles and Reproducible Environments](#supported-host-profiles-and-reproducible-environments) (below)         |
 | Build/test/lint/run wrapper contract          | [Developer Tooling Stack TODO](../../todo/00-infrastructure/TODO-01-developer-tooling-stack.md) -- "wrapper contract" section   |
@@ -172,7 +172,7 @@ Set `ABI_CLANG=<compiler>` if your clang-19 is named differently (e.g. an unvers
 A syscall number does not fix a call's shape. Until 2026-11-13 the fingerprint hashed `SYS_*` names and numbers only, so a kernel reading `SYS_EXEC(path, argv, envp)` agreed at the crt0 handshake with a binary passing `(path, len)`. The generator now reads each INT 0x80 call's argument count from the handler itself: clang dumps the AST of `syscall_handler()` (`src/kernel/sched/syscall.c`) in all 12 build flavors, and the count of `case SYS_X:` is the highest of `arg1` to `arg3` (or `frame->rdi/rsi/rdx`) that the case reads, following C fallthrough.
 
 - **Published** as `ARGC_SYS_*` in `abi/generated/abi_contract.h`. A name that labels no case (a reserved number such as `SYS_MMAP`, or an INT 0x2E `SYS_NT_*` alias) gets no macro and hashes as `none`.
-- **Hashed**: one `ARGC` record per `SYS_*` name, so a handler that starts reading another argument changes `IMPOSSIBLE_OS_ABI_HASH`, the build gate reports the contract stale, and a binary built before the change fails the handshake.
+- **Hashed**: one `ARGC` record per `SYS_*` name, so a handler that starts reading another argument changes `UNIVERSE_OS_ABI_HASH`, the build gate reports the contract stale, and a binary built before the change fails the handshake.
 - **Enforced in ring 3**: `syscall0` to `syscall3` in `user/include/syscall.h` are macros that `_Static_assert(ARGC_SYS_X == N)`, so a wrapper passing a different count than the kernel reads, or calling a number with no handler, does not compile. `syscall_raw0` to `syscall_raw3` skip the check for a test that must send a wrong shape.
 - **Refused, not guessed**: a case labelled with a bare number, a case range, a second dispatch switch, renamed or re-ordered `argN` locals, and a count that differs between flavors each fail `--check` with a named error.
 
@@ -298,7 +298,7 @@ scripts/debug/
 
 ## Overview
 
-Impossible OS uses a single-script build system (`bash scripts/build.sh`) that wraps a Makefile-based pipeline. The toolchain is Clang-19/LLD-19 targeting `x86_64-elf` in freestanding mode. The development environment includes incremental builds with parallel compilation, automated QEMU testing, a kernel unit test framework, an asset pipeline with validation, and code intelligence via clangd (LSP).
+Universe OS uses a single-script build system (`bash scripts/build.sh`) that wraps a Makefile-based pipeline. The toolchain is Clang-19/LLD-19 targeting `x86_64-elf` in freestanding mode. The development environment includes incremental builds with parallel compilation, automated QEMU testing, a kernel unit test framework, an asset pipeline with validation, and code intelligence via clangd (LSP).
 
 ```mermaid
 graph TD
@@ -394,7 +394,7 @@ Three properties the mechanism guarantees:
 - **The guarded seams leave the image.** `KERNEL_TESTS=off` links no `src/kernel/test/`
   translation unit and no `*_for_test` / fault-injection global; `SYS_FAULT_INJECT`
   (syscall 44) loses its handler, though its ABI number stays reserved so
-  `IMPOSSIBLE_OS_ABI_HASH` does not differ between flavors. This is NOT yet full
+  `UNIVERSE_OS_ABI_HASH` does not differ between flavors. This is NOT yet full
   test-surface exclusion: test-only translation units that live outside
   `src/kernel/test/` under ordinary filenames and carry no guard (`ntfs_test.c`,
   `ixfs_test.c`, `test_threads.c`) still compile into the release flavor. Tracked by
@@ -561,7 +561,7 @@ Version is auto-generated using CalVer: `YY.M.D` (e.g., `26.3.17`).
 | `BUILD_VERSION`   | CalVer from build date            | `26.3.17`              |
 
 **Where version appears:**
-- Boot log first line: `Impossible OS v26.3.17 (build 809, main@d1016ab, ...)`
+- Boot log first line: `Universe OS v26.3.17 (build 809, main@d1016ab, ...)`
 - Shell `ver` command: same format
 - BSOD crash screen: version footer in dim color
 
@@ -620,8 +620,8 @@ Idempotent -- checks `command -v` before installing. Colored output with ✓/·/
 ### One-Command Setup
 
 ```bash
-git clone https://github.com/rizonesoft/impossible-os.git
-cd impossible-os
+git clone https://github.com/satuutasteknologi-org/universe-os.git
+cd universe-os
 bash scripts/setup.sh    # installs deps + verification build
 bash scripts/build.sh run
 ```
@@ -815,7 +815,7 @@ graph LR
     A["llvm-nm-19 -n kernel.exe"] --> B["kernel.map (text)"]
     B --> C["convert_symmap.py"]
     C --> D["kernel.sym (KSYM binary)"]
-    D --> E["Copied to C:\\Impossible\\System\\kernel.sym"]
+    D --> E["Copied to C:\\Universe\\System\\kernel.sym"]
     E --> F["symtab_init() loads at boot"]
     F --> G["symtab_resolve() -- O(log n) binary search"]
 ```
@@ -885,7 +885,7 @@ Provides deep C code intelligence for editors.
 
 ### LSP MCP Bridge
 
-A FastMCP stdio server that proxies up to five language servers (clangd, asm-lsp, bash-language-server, pyright, PowerShellEditorServices) through 17 read-only MCP tools (6 core + 8 extended + 2 type-hierarchy + 1 `_health` meta tool), giving both interchangeable writers (Claude Code via [`.mcp.json`](../../.mcp.json) and Antigravity CLI via `.agents/plugins/impossible-os-mcp/mcp_config.json`) compiler-grade code intelligence across every language the repo uses. Resolves the LSP/MCP protocol incompatibility called out above. Other MCP-aware clients (Cursor, Aider) can also consume the surface technically -- the bridge is read-only by design -- but the repo's [autonomous-agent boundary](ai-system.md#autonomous-agent-boundary-policy) applies regardless of client: no MCP server in this repo, including the bridge, enables autonomous commit / push / PR workflows.
+A FastMCP stdio server that proxies up to five language servers (clangd, asm-lsp, bash-language-server, pyright, PowerShellEditorServices) through 17 read-only MCP tools (6 core + 8 extended + 2 type-hierarchy + 1 `_health` meta tool), giving both interchangeable writers (Claude Code via [`.mcp.json`](../../.mcp.json) and Antigravity CLI via `.agents/plugins/universe-os-mcp/mcp_config.json`) compiler-grade code intelligence across every language the repo uses. Resolves the LSP/MCP protocol incompatibility called out above. Other MCP-aware clients (Cursor, Aider) can also consume the surface technically -- the bridge is read-only by design -- but the repo's [autonomous-agent boundary](ai-system.md#autonomous-agent-boundary-policy) applies regardless of client: no MCP server in this repo, including the bridge, enables autonomous commit / push / PR workflows.
 
 Owner: [TODO-07 in 00-infrastructure](../../todo/00-infrastructure/TODO-07-lsp-mcp-bridge.md). Repo-tracked under [`scripts/lsp-mcp/`](../../scripts/lsp-mcp/) (~3500 LOC + 118-test harness).
 
@@ -1012,10 +1012,10 @@ In normal operation Claude Code launches the bridge as a subprocess via the `lsp
 | `os-logo`            | `resources/icons/color/*.png`          | `include/os_logo.h` (BGRA C array)    |
 | `bsod-icon`          | `resources/icons/bsod/bsod_icon.png`   | `include/bsod_icon.h`                 |
 | `boot-font`          | Font data                              | `include/boot_splash_font_data.h`     |
-| `sysroot-fonts`      | `resources/fonts/*.ttf` (11 files)     | `sysroot/Impossible/Fonts/`           |
-| `sysroot-wallpapers` | `resources/backgrounds/background.jpg` | `sysroot/Impossible/Wallpapers/`      |
-| `sysroot-cursors`    | `resources/cursors/` (Adwaita XCursor) | `sysroot/Impossible/System/Cursors/`  |
-| `sysroot-icons`      | `resources/icons/color/`               | `sysroot/Impossible/Icons/icons.ires` |
+| `sysroot-fonts`      | `resources/fonts/*.ttf` (11 files)     | `sysroot/Universe/Fonts/`           |
+| `sysroot-wallpapers` | `resources/backgrounds/background.jpg` | `sysroot/Universe/Wallpapers/`      |
+| `sysroot-cursors`    | `resources/cursors/` (Adwaita XCursor) | `sysroot/Universe/System/Cursors/`  |
+| `sysroot-icons`      | `resources/icons/color/`               | `sysroot/Universe/Icons/icons.ires` |
 
 > [!NOTE]
 > Cursors are Adwaita XCursor format (not BMP) -- the kernel's cursor driver reads XCursor natively. Icon packing uses the `irespack` host tool to create IRES bundles.
@@ -1072,7 +1072,7 @@ bash scripts/install-hooks.sh --remove       # unset core.hooksPath + drop pre-p
 | `commit-msg` | [`.githooks/commit-msg`](../../.githooks/commit-msg) | **always on** | a merge, committed by `git merge` itself or by `git commit` after a conflict, whose files gain a Unicode dash over every parent (`pre-merge-commit` runs before `MERGE_HEAD` is written, so it cannot judge the merge) | `python3 scripts/staged_dash_check.py --merge-head "$(git rev-parse --git-path MERGE_HEAD)"` |
 | `prepare-commit-msg` | [`.githooks/prepare-commit-msg`](../../.githooks/prepare-commit-msg) | **always on** | a `git commit` that skipped `pre-commit` (`--no-verify`, `-n`, in any spelling) | runs on every commit |
 | `post-commit` | [`.githooks/post-commit`](../../.githooks/post-commit) | **always on** | nothing (amends commit with `COUNT.md`) | `bash .githooks/post-commit` (refreshes the files; only git's own run amends) |
-| `pre-push` | [`.githooks/pre-push`](../../.githooks/pre-push) -> [`scripts/hooks/pre-push`](../../scripts/hooks/pre-push) | **always on** for the dash check; the build/test gate is **opt-in** via `.git/.impossible-os-prepush` sentinel | push, on an outgoing commit whose files gain a Unicode dash, or (opt-in) build or test failure | `python3 scripts/staged_dash_check.py --push "$(git remote get-url --push origin)" < records` with the push's ref records on stdin, one `<local ref> <local oid> <remote ref> <remote oid>` a line, as the hook judges them against what that URL advertises (a single update is a one-line record on the same `--push` call; `--range OLD NEW` judges exactly that range by hand) |
+| `pre-push` | [`.githooks/pre-push`](../../.githooks/pre-push) -> [`scripts/hooks/pre-push`](../../scripts/hooks/pre-push) | **always on** for the dash check; the build/test gate is **opt-in** via `.git/.universe-os-prepush` sentinel | push, on an outgoing commit whose files gain a Unicode dash, or (opt-in) build or test failure | `python3 scripts/staged_dash_check.py --push "$(git remote get-url --push origin)" < records` with the push's ref records on stdin, one `<local ref> <local oid> <remote ref> <remote oid>` a line, as the hook judges them against what that URL advertises (a single update is a one-line record on the same `--push` call; `--range OLD NEW` judges exactly that range by hand) |
 
 Mandatory (`always on`) vs opt-in matters because wall-clock cost differs:
 - `pre-commit` does nothing for an empty staged change. For any other it runs `scripts/lint.sh` (the repository checks CI runs, with the TODO checks scoped to the staged change; its C checks read only staged `.c`/`.h` files) and the dash check (one diff and one `cat-file` stream, tens of milliseconds).
@@ -1198,7 +1198,7 @@ Every build/test workflow must invoke the canonical wrappers. Inline `apt-get`, 
 | --- | --- | --- | --- |
 | `build.yml` | `system-disk.img` | 1 day, manual `workflow_dispatch` only | Exact built image for one-off debugging when a maintainer explicitly requests it. |
 | `build.yml` | `build.log` + `test.log` (failure only) | 3 days | Failure diagnosis from CI without re-running locally. |
-| `release.yml` | `impossible-os-{tag}.zip` (attached to GitHub Release) | Permanent | Public release -- `system-disk.img` + `.vdi` + guides + `CHANGELOG.md`. |
+| `release.yml` | `universe-os-{tag}.zip` (attached to GitHub Release) | Permanent | Public release -- `system-disk.img` + `.vdi` + guides + `CHANGELOG.md`. |
 | `pages.yml` | Pages deployment | (managed by `actions/deploy-pages`) | Docs site. |
 
 Retention rules: normal push/PR CI stays artifact-light to avoid exhausting GitHub's shared quota. The large raw disk image is no longer uploaded on every run; it is an explicit manual-debug artifact only. Failure logs stay available for **3 days**, which is long enough to triage a broken run without paying permanent quota for every green build. Release zips are attached to the release and live as long as the release does.
@@ -1343,7 +1343,7 @@ scripts/
 
 ## Claude Code MCP Servers
 
-The repo ships two Model Context Protocol (MCP) servers -- `todo-graph` ([`scripts/todo-graph/mcp_server.py`](../../scripts/todo-graph/mcp_server.py)) and `lsp-bridge` ([`scripts/lsp-mcp/bridge.py`](../../scripts/lsp-mcp/bridge.py)) -- registered identically for Claude Code via [`.mcp.json`](../../.mcp.json) (verify with `claude mcp list`) and for Antigravity CLI via `.agents/plugins/impossible-os-mcp/mcp_config.json` (plus `docs/infrastructure/codex-mcp.config.toml` for Codex CLI; three-way drift checked by `scripts/test-tooling.sh` and `scripts/audit-ai-system.sh`). `todo-graph` exposes the read-only [`query.py`](../../scripts/todo-graph/query.py) surface (15 tools: the section-level readiness trio `section-ready`, `section-blocked`, `section-blocking`, plus the file-level `ready`, `blocked`, `blocking`, `by-domain`, `backlinks`, `deferred`, `deferred-by`, `orphans`, `stale`, `stats`, `code`, `code-by`) as MCP tools so agents can answer "what can I work on?" and "what references this?" without shelling out.
+The repo ships two Model Context Protocol (MCP) servers -- `todo-graph` ([`scripts/todo-graph/mcp_server.py`](../../scripts/todo-graph/mcp_server.py)) and `lsp-bridge` ([`scripts/lsp-mcp/bridge.py`](../../scripts/lsp-mcp/bridge.py)) -- registered identically for Claude Code via [`.mcp.json`](../../.mcp.json) (verify with `claude mcp list`) and for Antigravity CLI via `.agents/plugins/universe-os-mcp/mcp_config.json` (plus `docs/infrastructure/codex-mcp.config.toml` for Codex CLI; three-way drift checked by `scripts/test-tooling.sh` and `scripts/audit-ai-system.sh`). `todo-graph` exposes the read-only [`query.py`](../../scripts/todo-graph/query.py) surface (15 tools: the section-level readiness trio `section-ready`, `section-blocked`, `section-blocking`, plus the file-level `ready`, `blocked`, `blocking`, `by-domain`, `backlinks`, `deferred`, `deferred-by`, `orphans`, `stale`, `stats`, `code`, `code-by`) as MCP tools so agents can answer "what can I work on?" and "what references this?" without shelling out.
 
 **Install:**
 
@@ -1376,7 +1376,7 @@ The MCP SDK is OPTIONAL per [`scripts/setup-deps.sh`](../../scripts/setup-deps.s
 
 ## OS Comparison
 
-| Feature                        | 🪟 Windows 11 (WDK/VS)       | 🐧 Linux Kernel                 | 🚀 Impossible OS                                           |
+| Feature                        | 🪟 Windows 11 (WDK/VS)       | 🐧 Linux Kernel                 | 🚀 Universe OS                                           |
 | ------------------------------ | --------------------------- | ------------------------------- | ---------------------------------------------------------- |
 | Build system                   | ✅ MSBuild / WDK            | ✅ Kbuild (make)                 | ✅ Make + `scripts/build.sh` wrapper                        |
 | Incremental builds             | ✅ MSBuild deps             | ✅ `.d` dependency files          | ✅ `-MMD -MP` + `.d` includes                               |

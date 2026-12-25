@@ -8,7 +8,7 @@ title: "TODO-09 -- Win32 IPC Extensions & Async I/O"
 
 # TODO-09 -- Win32 IPC Extensions & Async I/O
 
-> **Goal:** Implement the Win32 IPC layer required before the Win32 subsystem (CSRSS, Win32k) can function: named pipes (NPFS), mailslots (MSFS), I/O completion ports (IOCP) with a DMA-backed worker pool, Object Manager–backed named sync objects, LPC/ALPC ports, and `ImpossibleRing` -- a two-ring async submission interface providing io_uring parity.
+> **Goal:** Implement the Win32 IPC layer required before the Win32 subsystem (CSRSS, Win32k) can function: named pipes (NPFS), mailslots (MSFS), I/O completion ports (IOCP) with a DMA-backed worker pool, Object Manager–backed named sync objects, LPC/ALPC ports, and `UniverseRing` -- a two-ring async submission interface providing io_uring parity.
 
 > [!IMPORTANT]
 > **Already complete:** Anonymous pipes (`pipe.c`), POSIX signals (`signal.c`), and shared memory (`shmem.c`) are done and are the baseline this TODO extends. Ob namespace (→ XREF `02-kernel-core/TODO-32 §4`) must exist before §6 named sync objects and §7 LPC ports can register names; implement §6–§8 only after the Object Manager is up.
@@ -22,7 +22,7 @@ title: "TODO-09 -- Win32 IPC Extensions & Async I/O"
 - → XREF: `02-kernel-core/TODO-12-native-api-ssdt.md` -- all `Nt*` function stubs (`NtCreateNamedPipeFile`, `NtCreateIoCompletion`, `NtCreateEvent`, `NtCreatePort`, `NtAlpcSendWaitReceivePort`, `NtSubmitRing`) are registered as Native API dispatch entries here
 - → XREF: `03-memory-concurrency/TODO-08-advanced-sync.md §2` -- `FUTEX_WAIT`/`WAKE` underlies IOCP wait in §2 and ALPC blocking in §8
 - → XREF: `03-memory-concurrency/TODO-08-advanced-sync.md §8` -- `waitable_t` vtable used by IOCP completion port and Ob sync objects to integrate with `WaitForMultipleObjects`
-- → XREF: `03-memory-concurrency/TODO-05-advanced-virtual-memory.md §5` -- Section Object `NtMapViewOfSection` used by §8 ALPC view attribute and §9 `ImpossibleRing` shared ring buffer
+- → XREF: `03-memory-concurrency/TODO-05-advanced-virtual-memory.md §5` -- Section Object `NtMapViewOfSection` used by §8 ALPC view attribute and §9 `UniverseRing` shared ring buffer
 - → XREF: `02-kernel-core/TODO-24-alpc-message-ports.md` -- core ALPC subsystem (`ALPC_PORT`, connection handshake, `NtAlpc*` syscall surface); §8 of this TODO adds only incremental Win32 extensions (handle attribute, direct/indirect mode) on top
 
 ## Outcome
@@ -34,7 +34,7 @@ title: "TODO-09 -- Win32 IPC Extensions & Async I/O"
 - All Win32 named sync objects (`CreateEvent`, `CreateMutex`, `CreateSemaphore`) are Object Manager–backed, cross-process accessible by name, and integrate with `WaitForMultipleObjects`.
 - LPC ports under `\RPC Control\` enable CSRSS ↔ client 256-byte synchronous request/reply.
 - ALPC upgrades LPC with variable-length messages via shared section views, handle marshalling, and direct/indirect message modes.
-- `ImpossibleRing` shared SQ+CQ rings allow user-mode programs to submit I/O without a syscall per operation, matching Linux io_uring throughput.
+- `UniverseRing` shared SQ+CQ rings allow user-mode programs to submit I/O without a syscall per operation, matching Linux io_uring throughput.
 
 ## Implementation Order
 
@@ -48,12 +48,12 @@ title: "TODO-09 -- Win32 IPC Extensions & Async I/O"
 | 💎  |   6   | §6 Win32 Ob-backed sync objects -- Event, Mutant, Semaphore     | Ob namespace, TODO-08 §8 (`waitable_t`) |  [ ]   |
 | 💎  |   7   | §7 LPC basic -- `NtCreatePort`, request/reply, `PORT_MESSAGE`   | §6, Ob `\RPC Control\`                  |  [ ]   |
 | 💎  |   8   | §8 ALPC extensions -- shared section, handle attrs, direct mode | §7, TODO-05 §5 (Section Object)         |  [ ]   |
-| ⭐  |   9   | §9 `ImpossibleRing` SQ+CQ async submission rings                | §4, §5, TODO-05 §5 (NtMapViewOfSection) |  [ ]   |
+| ⭐  |   9   | §9 `UniverseRing` SQ+CQ async submission rings                | §4, §5, TODO-05 §5 (NtMapViewOfSection) |  [ ]   |
 | 💎  |  10   | IPC syscalls wired to SSDT                                      | §1–§4, D02 T12 §4                       |  [ ]   |
 | 💎  |  11   | Anonymous-pipe hardening: SMP-safe slots, error codes, capacity | `pipe.c` baseline                       |  [ ]   |
 
-> 💎 = parity -- named pipes, IOCP, named sync objects, LPC, and ALPC are Windows NT core IPC primitives; Impossible OS must match for Win32 compatibility. Mailslots are a Windows-exclusive feature Linux lacks.
-> ⭐ = exclusive -- `ImpossibleRing` provides io_uring–style zero-syscall async submission, going beyond classic Windows I/O models.
+> 💎 = parity -- named pipes, IOCP, named sync objects, LPC, and ALPC are Windows NT core IPC primitives; Universe OS must match for Win32 compatibility. Mailslots are a Windows-exclusive feature Linux lacks.
+> ⭐ = exclusive -- `UniverseRing` provides io_uring–style zero-syscall async submission, going beyond classic Windows I/O models.
 
 ---
 
@@ -219,13 +219,13 @@ ALPC handle-attribute marshalling and direct/indirect mode selection -- the incr
 - [ ] Indirect mode: messages > 256 bytes auto-select view attribute; kernel sets `DataLength = 0`, populates `ALPC_DATA_VIEW_ATTR` from the registered port section
 - [ ] Commit: `"ipc/alpc: ALPC extensions -- handle-attribute marshalling, direct/indirect mode selection"`
 
-## 9. `ImpossibleRing` -- Async Submission Rings
+## 9. `UniverseRing` -- Async Submission Rings
 
 **Release:** later
 
 Two memory-mapped rings (submission queue SQ + completion queue CQ) shared between user and kernel via `NtMapViewOfSection`. User writes SQEs (submission queue entries) directly into the SQ ring without a syscall; calls `NtSubmitRing(count)` to notify the kernel; kernel drains SQEs in a workqueue and posts CQEs (completion queue entries) to the CQ ring. Provides io_uring–style zero-per-operation-syscall async I/O.
 
-**Files:** `src/kernel/ipc/impossiblering.c` (new), `include/kernel/ipc/impossiblering.h` (new)
+**Files:** `src/kernel/ipc/universering.c` (new), `include/kernel/ipc/universering.h` (new)
 
 > [!IMPORTANT]
 > The SQ head and CQ tail are written by the kernel; SQ tail and CQ head are written by the user. Each must be a single atomic `uint32_t` -- no other synchronisation between kernel and user on the ring indices. Use `WRITE_ONCE`/`READ_ONCE` (→ XREF `TODO-07 §8`) on all index reads/writes to prevent compiler reordering across the ring boundary.
@@ -239,8 +239,8 @@ Two memory-mapped rings (submission queue SQ + completion queue CQ) shared betwe
 - [ ] Supported opcodes (initial): `RING_OP_READ`, `RING_OP_WRITE`, `RING_OP_FSYNC`, `RING_OP_NOP`
 - [ ] CQ polling: user spins on `READ_ONCE(cq.tail)` -- no syscall needed for polling completions
 - [ ] `NtCloseRing(handle)` -- unmap both sections; drain pending SQEs before return
-- [ ] Boot log: `[RING] ImpossibleRing subsystem active (SQ+CQ rings, io_uring compatible)`
-- [ ] Commit: `"ipc: ImpossibleRing -- SQ+CQ shared rings, NtSubmitRing, zero-syscall I/O submission"`
+- [ ] Boot log: `[RING] UniverseRing subsystem active (SQ+CQ rings, io_uring compatible)`
+- [ ] Commit: `"ipc: UniverseRing -- SQ+CQ shared rings, NtSubmitRing, zero-syscall I/O submission"`
 
 ---
 
@@ -303,7 +303,7 @@ This file's preamble records anonymous pipes as "already complete" and the basel
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                             | 🚀 Impossible OS                                                         |
+| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                             | 🚀 Universe OS                                                         |
 | --- | -------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------ |
 | 💎  | Named pipes -- byte/message, duplex                | ✅ NPFS; `CreateNamedPipe`; message + byte                         | ✅ `mkfifo(3)` / `open(O_RDWR)`; byte only;          | ⬜ §1 -- NPFS, `NtCreateNamedPipeFile`, byte + message,                  |
 | 💎  | Overlapped I/O + multiple pipe instances           | ✅ `dwMaxInstances`; `FILE_FLAG_OVERLAPPED`; `GetOverlappedResult` | ❌ No named pipe instances; `O_NONBLOCK`             | ⬜ §2 -- `dwMaxInstances`, `irp_t`, `FILE_FLAG_OVERLAPPED`               |
@@ -313,9 +313,9 @@ This file's preamble records anonymous pipes as "already complete" and the basel
 | 💎  | Named cross-process sync objects                   | ✅ `CreateEvent(name)` / `OpenEvent(name)` via Ob                  | ❌ No named kernel sync objects;                     | ⬜ §6 -- Ob-backed, `NtCreateEvent/Mutant/Semaphore`, cross-process name |
 | 💎  | LPC -- synchronous request/reply 256-byte messages | ✅ `NtRequestWaitReplyPort`; used by CSRSS, Win32k                 | ❌ No equivalent kernel rendezvous IPC;              | ⬜ §7 -- `NtCreatePort`, rendezvous, `PORT_MESSAGE`, `\RPC Control\`     |
 | 💎  | ALPC                                               | ✅ ALPC in Vista+; `NtAlpcSendWaitReceivePort`                     | ❌ No equivalent; D-Bus operates in                  | ⬜ §8 -- view + handle attributes, direct/indirect,                      |
-| ⭐  | `ImpossibleRing` zero-syscall async submission     | ❌ IOCP still requires one `GetQueuedCompletionStatus`             | ✅ `io_uring` SQ+CQ rings; `io_uring_enter` doorbell | ⬜ §9 -- SQ+CQ `NtMapViewOfSection`, `NtSubmitRing` batch doorbell       |
+| ⭐  | `UniverseRing` zero-syscall async submission     | ❌ IOCP still requires one `GetQueuedCompletionStatus`             | ✅ `io_uring` SQ+CQ rings; `io_uring_enter` doorbell | ⬜ §9 -- SQ+CQ `NtMapViewOfSection`, `NtSubmitRing` batch doorbell       |
 
-> **After §1–8:** Impossible OS achieves full Win32 IPC parity required for CSRSS and Win32k -- named pipes, mailslots, IOCP, named sync objects, LPC, and ALPC all present. Mailslots and named sync objects fill gaps that Linux never addressed at the kernel level. `ImpossibleRing` (§9) then surpasses classic Windows IOCP by providing io_uring–style zero-per-operation-syscall async I/O with a shared ring buffer -- the same architecture that made io_uring the Linux storage throughput benchmark leader.
+> **After §1–8:** Universe OS achieves full Win32 IPC parity required for CSRSS and Win32k -- named pipes, mailslots, IOCP, named sync objects, LPC, and ALPC all present. Mailslots and named sync objects fill gaps that Linux never addressed at the kernel level. `UniverseRing` (§9) then surpasses classic Windows IOCP by providing io_uring–style zero-per-operation-syscall async I/O with a shared ring buffer -- the same architecture that made io_uring the Linux storage throughput benchmark leader.
 
 ## Verification
 
@@ -328,5 +328,5 @@ This file's preamble records anonymous pipes as "already complete" and the basel
 - [ ] Named event: `CreateEvent("TestEvent")`; second process `OpenEvent("TestEvent")` + `WaitForSingleObject`; first process `SetEvent` -- second wakes
 - [ ] LPC: mock CSRSS server creates port; client `NtConnectPort` + `NtRequestWaitReplyPort` with test payload; server echoes; client receives correct reply
 - [ ] ALPC: >256-byte message (512 B); kernel selects indirect mode; section view mapped into server; server reads data without copy
-- [ ] `ImpossibleRing`: user writes 64 SQEs to SQ ring without syscall; single `NtSubmitRing(64)`; reads 64 CQEs from CQ ring; verifies all completions present
-- [ ] Commit: `"ipc: Win32 IPC extensions -- NPFS, MSFS, IOCP, ob-sync, LPC, ALPC, ImpossibleRing"`
+- [ ] `UniverseRing`: user writes 64 SQEs to SQ ring without syscall; single `NtSubmitRing(64)`; reads 64 CQEs from CQ ring; verifies all completions present
+- [ ] Commit: `"ipc: Win32 IPC extensions -- NPFS, MSFS, IOCP, ob-sync, LPC, ALPC, UniverseRing"`

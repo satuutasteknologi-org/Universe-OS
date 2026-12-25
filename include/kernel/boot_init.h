@@ -593,7 +593,7 @@ void boot_progress(uint8_t phase, const char *step, uint16_t postcode);
     } while (0)
 
 /*
- * BOOT_ASSERT(condition, msg) -- impossible-state check
+ * BOOT_ASSERT(condition, msg) -- universe-state check
  *
  * If condition is false, logs the message and halts. Use for invariants
  * that should never be violated (e.g., "IDT must be ready before timer").

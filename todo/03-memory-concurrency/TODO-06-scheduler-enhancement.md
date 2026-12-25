@@ -66,7 +66,7 @@ title: "TODO-06 -- Scheduler Enhancement"
 | 💎  |  18   |   §18   | Review follow-up: Cancellation-safe last-handle close and process termination lifecycle                                                                     | §1                                                                          |  [ ]   |
 | 💎  |  19   |   §19   | Review follow-up: Move XSAVE / FPU State Ownership from `struct task` to `struct thread` -- 1 implemented in §16 awaiting Orchestrator runtime verification | §16                                                                         |  [/]   |
 
-> 💎 = parity -- Windows and Linux both implement priority queues, aging, CFS-equivalent, RT classes, affinity, tick calibration, and cpufreq; Impossible OS must match.
+> 💎 = parity -- Windows and Linux both implement priority queues, aging, CFS-equivalent, RT classes, affinity, tick calibration, and cpufreq; Universe OS must match.
 > ⭐ = exclusive -- `SCHED_DEADLINE` with GRUB bandwidth reclaim and the unified `/sys/sched` all-threads snapshot are differentiators over the base Windows NT scheduler.
 
 ---
@@ -1487,7 +1487,7 @@ Two shipped sections are already blocked on this and neither owns it, which is w
 - `02-kernel-core/TODO-09-x86-64-architecture.md` §17 (AMX tile state + XFD): AMX tile data would leak between sibling threads, so the section is parked rather than shipped -> XREF: `02-kernel-core/TODO-09-x86-64-architecture.md` §17 (item: "PREREQUISITE (blocker) -- per-thread XSAVE")
 - `02-kernel-core/TODO-10-kernel-security-hardening.md` §9 (CET shadow stack): `IA32_XSS`-backed CET state would corrupt `PL0_SSP` across same-process thread switches, so the MVP saves `PL0_SSP` per thread by hand instead of using `XSAVES` -> XREF: `02-kernel-core/TODO-10-kernel-security-hardening.md` §9 (item: "CET xstate reservation: set `IA32_XSS` bits 11/12")
 
-A third need comes from programs, not from a section: Impossible SDK programs that run threaded on this OS (Office, Isotone, Recto) need the SSE2 baseline kept per user thread; the approved design `impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` files this as an OS need, and the last three items below are it -> XREF: `11-apps/TODO-16-office.md` §4, `11-apps/TODO-17-isotone.md` §4, `11-apps/TODO-05-pdf-viewer.md` §21
+A third need comes from programs, not from a section: Universe SDK programs that run threaded on this OS (Office, Isotone, Recto) need the SSE2 baseline kept per user thread; the approved design `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` files this as an OS need, and the last three items below are it -> XREF: `11-apps/TODO-16-office.md` §4, `11-apps/TODO-17-isotone.md` §4, `11-apps/TODO-05-pdf-viewer.md` §21
 
 - [/] Move `xsave_area` and `fpu_used` from `struct task` to `struct thread`, and audit every reader of both fields rather than only the scheduler's
   - Implemented in `include/kernel/sched/task.h` and `src/kernel/sched/task.c` (`xsave_area`, `xsave_pages`, `pkru`, `fpu_used` moved to `struct thread`; zero remaining `struct task` FPU readers; awaits Orchestrator full build/test stamp).
@@ -1630,7 +1630,7 @@ Section 16 (Move XSAVE / FPU State Ownership from `struct task` to `struct threa
 ## OS Comparison
 
 
-| ⭐  | Feature                      | 🪟 Win11              | 🐧 Linux                   | 🚀 Impossible OS          |
+| ⭐  | Feature                      | 🪟 Win11              | 🐧 Linux                   | 🚀 Universe OS          |
 | --- | ---------------------------- | --------------------- | -------------------------- | ------------------------- |
 | 💎  | O(1) priority queues         | ✅ 32 levels          | ✅ 40 nice levels          | ⬜ §1 40-level bsf        |
 | 💎  | Starvation prevention        | ✅ priority boost     | ✅ priority decay          | ⬜ §2 ticks_waiting aging |

@@ -6,290 +6,290 @@
 
 [[project]]
 name = "Brand"
-lane = "impossible/brand"
+lane = "universe/brand"
 repository = "../Brand"
 enabled = true
 
 [[project]]
 name = "Fonts"
-lane = "impossible/fonts"
+lane = "universe/fonts"
 repository = "../Fonts"
 enabled = true
 
 [[project]]
 name = "SDK"
-lane = "impossible/apps"
+lane = "universe/apps"
 repository = "../SDK"
 enabled = true
 
 [[project]]
 name = "Calculator"
-lane = "impossible/calculator"
+lane = "universe/calculator"
 repository = "../Calculator"
 enabled = true
 
 [[project]]
 name = "Minesweeper"
-lane = "impossible/minesweeper"
+lane = "universe/minesweeper"
 repository = "../Minesweeper"
 enabled = true
 
 [[project]]
 name = "Screensavers"
-lane = "impossible/screensavers"
+lane = "universe/screensavers"
 repository = "../Screensavers"
 enabled = true
 
 [[project]]
 name = "Sudoku"
-lane = "impossible/sudoku"
+lane = "universe/sudoku"
 repository = "../Sudoku"
 enabled = true
 
 # Programs the operator has not started yet: told about, never started. Switch one on when its runner is first started.
 [[project]]
 name = "Calendar"
-lane = "impossible/calendar"
+lane = "universe/calendar"
 repository = "../Calendar"
 enabled = false
 
 [[project]]
 name = "CharacterMap"
-lane = "impossible/charactermap"
+lane = "universe/charactermap"
 repository = "../CharacterMap"
 enabled = false
 
 [[project]]
 name = "Chat"
-lane = "impossible/chat"
+lane = "universe/chat"
 repository = "../Chat"
 enabled = false
 
 [[project]]
 name = "Chess"
-lane = "impossible/chess"
+lane = "universe/chess"
 repository = "../Chess"
 enabled = false
 
 [[project]]
 name = "Clock"
-lane = "impossible/clock"
+lane = "universe/clock"
 repository = "../Clock"
 enabled = false
 
 [[project]]
 name = "Colophon"
-lane = "impossible/colophon"
+lane = "universe/colophon"
 repository = "../Colophon"
 enabled = false
 
 [[project]]
 name = "ColorPicker"
-lane = "impossible/colorpicker"
+lane = "universe/colorpicker"
 repository = "../ColorPicker"
 enabled = false
 
 [[project]]
 name = "Command"
-lane = "impossible/command"
+lane = "universe/command"
 repository = "../Command"
 enabled = false
 
 [[project]]
 name = "Compare"
-lane = "impossible/compare"
+lane = "universe/compare"
 repository = "../Compare"
 enabled = false
 
 [[project]]
 name = "DiskMap"
-lane = "impossible/diskmap"
+lane = "universe/diskmap"
 repository = "../DiskMap"
 enabled = false
 
 [[project]]
 name = "FTP"
-lane = "impossible/ftp"
+lane = "universe/ftp"
 repository = "../FTP"
 enabled = false
 
 [[project]]
 name = "Heliograph"
-lane = "impossible/heliograph"
+lane = "universe/heliograph"
 repository = "../Heliograph"
 enabled = true
 
 [[project]]
 name = "IconEditor"
-lane = "impossible/iconeditor"
+lane = "universe/iconeditor"
 repository = "../IconEditor"
 enabled = false
 
 [[project]]
 name = "Imprint"
-lane = "impossible/imprint"
+lane = "universe/imprint"
 repository = "../Imprint"
 enabled = false
 
 [[project]]
 name = "Iodine"
-lane = "impossible/iodine"
+lane = "universe/iodine"
 repository = "../Iodine"
 enabled = true
 
 [[project]]
 name = "Magnifier"
-lane = "impossible/magnifier"
+lane = "universe/magnifier"
 repository = "../Magnifier"
 enabled = false
 
 [[project]]
 name = "Mail"
-lane = "impossible/mail"
+lane = "universe/mail"
 repository = "../Mail"
 enabled = false
 
 [[project]]
 name = "MediaPlayer"
-lane = "impossible/mediaplayer"
+lane = "universe/mediaplayer"
 repository = "../MediaPlayer"
 enabled = false
 
 [[project]]
 name = "Music"
-lane = "impossible/music"
+lane = "universe/music"
 repository = "../Music"
 enabled = false
 
 [[project]]
 name = "NewsReader"
-lane = "impossible/newsreader"
+lane = "universe/newsreader"
 repository = "../NewsReader"
 enabled = false
 
 [[project]]
 name = "Nibble"
-lane = "impossible/nibble"
+lane = "universe/nibble"
 repository = "../Nibble"
 enabled = false
 
 [[project]]
 name = "Notepad"
-lane = "impossible/notepad"
+lane = "universe/notepad"
 repository = "../Notepad"
 enabled = false
 
 [[project]]
 name = "OnScreenKeyboard"
-lane = "impossible/onscreenkeyboard"
+lane = "universe/onscreenkeyboard"
 repository = "../OnScreenKeyboard"
 enabled = false
 
 [[project]]
 name = "Paint"
-lane = "impossible/paint"
+lane = "universe/paint"
 repository = "../Paint"
 enabled = false
 
 [[project]]
 name = "Perihelion"
-lane = "impossible/perihelion"
+lane = "universe/perihelion"
 repository = "../Perihelion"
 enabled = false
 
 [[project]]
 name = "Photos"
-lane = "impossible/photos"
+lane = "universe/photos"
 repository = "../Photos"
 enabled = false
 
 [[project]]
 name = "RemoteDesktop"
-lane = "impossible/remotedesktop"
+lane = "universe/remotedesktop"
 repository = "../RemoteDesktop"
 enabled = false
 
 [[project]]
 name = "Rename"
-lane = "impossible/rename"
+lane = "universe/rename"
 repository = "../Rename"
 enabled = false
 
 [[project]]
 name = "SSH"
-lane = "impossible/ssh"
+lane = "universe/ssh"
 repository = "../SSH"
 enabled = false
 
 [[project]]
 name = "Solitaire"
-lane = "impossible/solitaire"
+lane = "universe/solitaire"
 repository = "../Solitaire"
 enabled = false
 
 [[project]]
 name = "SoundRecorder"
-lane = "impossible/soundrecorder"
+lane = "universe/soundrecorder"
 repository = "../SoundRecorder"
 enabled = false
 
 [[project]]
 name = "StickyNotes"
-lane = "impossible/stickynotes"
+lane = "universe/stickynotes"
 repository = "../StickyNotes"
 enabled = false
 
 [[project]]
 name = "Stillframe"
-lane = "impossible/stillframe"
+lane = "universe/stillframe"
 repository = "../Stillframe"
 enabled = false
 
 [[project]]
 name = "Weather"
-lane = "impossible/weather"
+lane = "universe/weather"
 repository = "../Weather"
 enabled = false
 
 [[project]]
 name = "WordPad"
-lane = "impossible/wordpad"
+lane = "universe/wordpad"
 repository = "../WordPad"
 enabled = false
 
 [[project]]
 name = "Zip"
-lane = "impossible/zip"
+lane = "universe/zip"
 repository = "../Zip"
 enabled = false
 
 # Told about requests that wait too long, never started.
 [[project]]
 name = "OS"
-lane = "impossible/main"
+lane = "universe/main"
 repository = "."
 enabled = false
 
 [[project]]
 name = "Icons"
-lane = "impossible/icons"
+lane = "universe/icons"
 repository = "../Icons"
 enabled = false
 
 [[project]]
 name = "Cursors"
-lane = "impossible/cursors"
+lane = "universe/cursors"
 repository = "../Cursors"
 enabled = false
 
 [[project]]
 name = "Wallpapers"
-lane = "impossible/wallpapers"
+lane = "universe/wallpapers"
 repository = "../Wallpapers"
 enabled = true
 
 [[project]]
 name = "Sounds"
-lane = "impossible/sounds"
+lane = "universe/sounds"
 repository = "../Sounds"
 enabled = true

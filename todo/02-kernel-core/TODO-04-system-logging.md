@@ -291,7 +291,7 @@ Reserve a physical memory region at boot so the ring buffer survives a kernel pa
 > [!WARNING]
 > **High-risk:** Modifies `panic_screen()` (boot-critical path) and `klog_early_init()` (Phase 0). If this breaks, revert the `klog_crash_persist()` call in `panic_screen()` -- the BSOD still renders without crash log persistence. Verify `panic_screen()` still works after adding the call.
 
-- [x] Reserve 128 KiB physical region via `pmm_alloc_contiguous(32)` in `klog_crash_recover()` for crash log persistence; physical address stored in UEFI NVRAM `ImpossibleCrashLog` variable so next boot can find it
+- [x] Reserve 128 KiB physical region via `pmm_alloc_contiguous(32)` in `klog_crash_recover()` for crash log persistence; physical address stored in UEFI NVRAM `UniverseCrashLog` variable so next boot can find it
 - [x] Define `klog_crash_header_t`: magic `0x4B4C4F47` ("KLOG"), entry_count, crc32, ring_head, boot_timestamp
 - [x] `klog_crash_persist()`: serializes ring entries (no pointers -- subsystem copied as char[16]) + CRC32 to reserved region; called from `panic_screen()` after crash dump write
 - [x] No `kmalloc` or VFS in crash persist path -- direct physical memory write only
@@ -321,7 +321,7 @@ Reserve a physical memory region at boot so the ring buffer survives a kernel pa
 > **Test runner:** `scripts\debug\kernel\run-boot-tests.bat` (SUITE=boot) | test_klog crash suite, 0 failures
 > **Notes:**
 > - Crash-persistent ring capture in `src/kernel/klog.c`: `klog_crash_persist` (panic path, no kmalloc/VFS, phys write + CRC32), `klog_crash_recover` (Phase 0 NVRAM+magic+CRC32 validate + replay), `klog_crash_write_to_disk` (Phase 2 -> `X:\Crash`).
-> - 128 KiB region from `pmm_alloc_contiguous`, addr in UEFI NVRAM `ImpossibleCrashLog`; 164-byte fixed entries (`_Static_assert`-pinned); recover bounds entry_count by region capacity + checks the phys addr in `[USER_ELF_END, 4 GiB)` before deref.
+> - 128 KiB region from `pmm_alloc_contiguous`, addr in UEFI NVRAM `UniverseCrashLog`; 164-byte fixed entries (`_Static_assert`-pinned); recover bounds entry_count by region capacity + checks the phys addr in `[USER_ELF_END, 4 GiB)` before deref.
 > - Complementary to TODO-27 binary crash dumps; this captures the human-readable text ring for first-pass triage.
 > - Scope: `POST16_KLOG_DISK_OK` real-persistence gating deferred ([/] above) -- needs a verification-flush flow, not crash-persist correctness.
 > **Verified:** 2026-06-21 | ship `62f0a171` + review fixes | 9/10 items | build OK | smoke PASS (TCG 2.69s); 6800 kernel + 16 user PASS
@@ -332,7 +332,7 @@ Reserve a physical memory region at boot so the ring buffer survives a kernel pa
 
 ## 9. Per-Entry Context Metadata
 
-Add CPU number, process ID, and thread ID to every klog entry. Windows ETW includes `ProcessId`, `ThreadId`, `ProcessorNumber` on every event. Linux journald stores `_PID`, `_UID`, `_COMM`, `_SYSTEMD_UNIT`. Impossible OS's `klog_entry_t` currently has only `level`, `subsystem`, `timestamp`, `message` -- no process/CPU context. This metadata is essential for diagnosing SMP races and multi-process issues.
+Add CPU number, process ID, and thread ID to every klog entry. Windows ETW includes `ProcessId`, `ThreadId`, `ProcessorNumber` on every event. Linux journald stores `_PID`, `_UID`, `_COMM`, `_SYSTEMD_UNIT`. Universe OS's `klog_entry_t` currently has only `level`, `subsystem`, `timestamp`, `message` -- no process/CPU context. This metadata is essential for diagnosing SMP races and multi-process issues.
 
 > [!WARNING]
 > **High-risk:** Changes `klog_entry_t` struct layout -- affects `klog.c`, `klog_disk.c`, `test_klog.c`, and any code reading the ring buffer. If this breaks, revert the struct change and the `klog()` population code. Test incrementally: extend struct first, verify build, then add population logic.
@@ -367,10 +367,10 @@ Add CPU number, process ID, and thread ID to every klog entry. Windows ETW inclu
 
 **Release:** later
 
-HMAC-chain `events.jsonl` entries so tampering is mathematically detectable. Linux journald has optional Forward Secure Sealing (FSS) but it's rarely enabled and uses a binary format unreadable by standard tools. Windows Event Log has no built-in cryptographic integrity. Impossible OS can be the first OS with kernel-level tamper-evident structured logging in a human-readable format.
+HMAC-chain `events.jsonl` entries so tampering is mathematically detectable. Linux journald has optional Forward Secure Sealing (FSS) but it's rarely enabled and uses a binary format unreadable by standard tools. Windows Event Log has no built-in cryptographic integrity. Universe OS can be the first OS with kernel-level tamper-evident structured logging in a human-readable format.
 
 > [!TIP]
-> Neither Win11 nor Linux provides out-of-the-box tamper-evident text-format logging. Win11 Event Log is binary XML with no cryptographic sealing. Linux journald's FSS is optional, complex to set up, and uses a binary journal format. Impossible OS's HMAC-chained JSON Lines is human-readable AND cryptographically verifiable -- readable by `jq`, verifiable by `klog_verify_chain()`.
+> Neither Win11 nor Linux provides out-of-the-box tamper-evident text-format logging. Win11 Event Log is binary XML with no cryptographic sealing. Linux journald's FSS is optional, complex to set up, and uses a binary journal format. Universe OS's HMAC-chained JSON Lines is human-readable AND cryptographically verifiable -- readable by `jq`, verifiable by `klog_verify_chain()`.
 
 > [!IMPORTANT]
 > **Unblocked (2026-06-20):** Requires `crypto_blake2b_keyed()` (keyed MAC, like `seed_file.c`) and `csprng_fill()` + `csprng_crypto_ok()` (key generation) from TODO-03 §5 (Monocypher + kernel CSPRNG), now shipped (`src/libs/monocypher/` + `src/kernel/csprng.c`). CRC32 in `gpt.c`/`ixfs_core.c` is NOT cryptographically secure and must not be used for integrity sealing -- use the keyed `crypto_blake2b_keyed` MAC.
@@ -445,7 +445,7 @@ Deepen ETW to match Win11's diagnostic surface: per-event call-stack capture (us
 
 ## 13. Rotated-Log Compression
 
-The OS Comparison row "Rotated log compress" is listed as planned (LZ4) but no section owns the wiring. Linux logrotate gzip-compresses rotated logs and journald LZ4-compresses its journal; Win11 does not compress rotated logs. Impossible OS has none yet. Compress rotated `.N` files so long-running systems keep more history in the same disk budget. (→ XREF: TODO-03 §3 LZ4 block compression primitive.)
+The OS Comparison row "Rotated log compress" is listed as planned (LZ4) but no section owns the wiring. Linux logrotate gzip-compresses rotated logs and journald LZ4-compresses its journal; Win11 does not compress rotated logs. Universe OS has none yet. Compress rotated `.N` files so long-running systems keep more history in the same disk budget. (→ XREF: TODO-03 §3 LZ4 block compression primitive.)
 
 - [x] `klog_compress_archive()` (klog_disk.c): LZ4-compresses the staged log behind a 20-byte `klog_lz4_hdr_t`, atomic `.1.lz4.tmp`->`.1.lz4`; any failure falls back to plain `.1`. Pure half factored as `klog_compress_buffer()` (→ XREF: TODO-03 §3)
 - [x] LZ4 in/out buffers via `pmm_alloc_contiguous()` (TODO-03 memory rule, sized from `lz4_compress_bound`); staged size validated `>0 && <= LZ4_BLOCK_INPUT_MAX` before the uint32 narrow (no silent truncation)
@@ -515,7 +515,7 @@ From `02-kernel-core/TODO-33` section 12 (recovered-entry pool conversion, 2026-
 From `01-boot-platform/TODO-24` sections 5 and 10 (BlackBox klog follow-ups, 2026-08-29) -- both sat as bare `- [ ]` inside Deferred sections of a file the oracle classes DONE, so nothing would ever revisit them:
 - [ ] **klog_disk_flush re-entrancy guard on the C: fallback path** <- XREF: 01-boot-platform/TODO-24 §5
       - BLOCKER, named in the item itself: do not land it until the sole-`C:\` (BlackBox-mount-failed) boot is reproduced under fault injection. XREF: `00-infrastructure/TODO-03-kernel-test-harness.md` §6.
-  - `klog()` calls `klog_disk_flush()`, which calls `vfs_open()`/`vfs_write()` against `klog_dir`. On the `C:\Impossible\System\Logs\` (IXFS) fallback, a `klog()` from inside an IXFS read/write path re-enters VFS/IXFS synchronously.
+  - `klog()` calls `klog_disk_flush()`, which calls `vfs_open()`/`vfs_write()` against `klog_dir`. On the `C:\Universe\System\Logs\` (IXFS) fallback, a `klog()` from inside an IXFS read/write path re-enters VFS/IXFS synchronously.
   - Fix shape: a per-CPU `klog_in_disk_flush` flag in `src/kernel/klog_disk.c`, or a `klog_no_flush()` variant used from fs-layer emitters.
   - Do not land it until the sole-C:\ (BlackBox-mount-failed) boot is reproduced under fault injection -- the hazard is latent while X:\ mounts, which is why the original 2026-04-18 review could not exercise it. Regression test builds on `00-infrastructure/TODO-03` §1 `test_add_fault` + §6.
 - [ ] **`klog_disk_append` mutates the shared FAT32 staging buffer with no lock** (`src/kernel/klog_disk.c`) <- XREF: 02-kernel-core/TODO-26 §1 review, 2026-09-03
@@ -639,7 +639,7 @@ A caller can ask klog what the current sequence is (`klog_get_seq`), how much of
 
 ## OS Comparison
 
-| ⭐  | Feature                | 🪟 Win11           | 🐧 Linux             | 🚀 Impossible OS           |
+| ⭐  | Feature                | 🪟 Win11           | 🐧 Linux             | 🚀 Universe OS           |
 | --- | ---------------------- | ------------------ | -------------------- | -------------------------- |
 | 💎  | Unified kernel log     | ✅ Event Log       | ✅ journald/syslog   | ✅ klog ring buffer        |
 | 💎  | Log levels             | ✅ 5 levels        | ✅ 8 POSIX levels    | ✅ 5 levels                |
@@ -666,7 +666,7 @@ A caller can ask klog what the current sequence is (`klog_get_seq`), how much of
 | ⭐  | Tamper-evident log     | ❌ No integrity    | ⚠️ FSS optional      | ⬜ §10 -- HMAC-chain       |
 | 💎  | Rotated log compress   | ❌ Not built-in    | ✅ logrotate gzip    | ✅ §13 -- LZ4, atomic+CRC  |
 
-> After §1-§9, Impossible OS matches or exceeds Windows and Linux on all core logging features.
+> After §1-§9, Universe OS matches or exceeds Windows and Linux on all core logging features.
 > §6 (JSON Lines), per-boot files, and serial timestamps are exclusive edges. §7 wires 7 ETW syscalls. §9 closes the per-entry context parity gap.
 > §10 (HMAC-chain) is a unique competitive advantage -- no other OS ships tamper-evident text-format logging out of the box.
 

@@ -4,7 +4,7 @@
 #
 # Owner: TODO-07 asm-lsp Integration (NASM) in 00-infrastructure.
 #
-# Spawns bergercookie/asm-lsp with two pieces of Impossible-OS-specific
+# Spawns bergercookie/asm-lsp with two pieces of Universe-OS-specific
 # wiring:
 #
 #   1. Repo-root `.asm-lsp.toml` pins `assembler = "nasm"` +

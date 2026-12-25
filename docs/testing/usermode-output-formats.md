@@ -231,7 +231,7 @@ harvests both streams and regenerates a valid file at
 `build/test-results.xml`.
 
 ```
-[UTEST-XML] <testsuite name="impossible-os-usermode" tests="0" failures="0" skipped="0" errors="0" time="0">
+[UTEST-XML] <testsuite name="universe-os-usermode" tests="0" failures="0" skipped="0" errors="0" time="0">
 [UTEST-XML] <testcase name="test_harness_smoke.exe" classname="correctness" time="0.080"/>
 [UTEST-XML] <testcase name="test_leaky.exe" classname="correctness" time="0.090"><failure message="1 handle(s) leaked"/></testcase>
 [UTEST-XML] <testcase name="test_skip_me.exe" classname="correctness" time="0.010"><skipped message="exit=77"/></testcase>
@@ -266,7 +266,7 @@ completeness fields.
 
 ```xml
 <testsuite
-    name="impossible-os-usermode"
+    name="universe-os-usermode"
     tests="N"              <!-- every binary testcase record, INCLUDING the
                                  never-ran ones, plus skip-block records and
                                  the synthetic abort record when aborted -->

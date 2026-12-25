@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What Impossible OS imports from the repositories beside it (todo/imports.json).
+"""What Universe OS imports from the repositories beside it (todo/imports.json).
 
     python3 scripts/imports.py --check    lint Check 42: judges the git index
     python3 scripts/imports.py --list     every source and where it is imported
@@ -10,7 +10,7 @@
     python3 scripts/imports.py --propose <source> --title <text>
                                           send the staged change to its repository as a pull request
 
-A source is a part or a program developed in its own repository (Impossible SDK,
+A source is a part or a program developed in its own repository (Universe SDK,
 Calculator and so on). One roadmap section imports it and carries the line
 `**Import:** <source>`. A section that is built elsewhere keeps its address,
 carries `**Moved:** <source>` and has a row in the ledger. The check refuses:
@@ -499,19 +499,19 @@ def unanswered(root, *, ref="", sdk_ref="HEAD", strict_sdk=False, sdk_only=False
         resolved_sdk_dir = Path(sdk_dir)
     else:
         allow_scan = explicit_repos or beside.resolve() != Path(tempfile.gettempdir()).resolve()
-        sdk_index = get_index() if (strict_sdk or (allow_scan and not (Path(beside) / "ImpossibleSDK").is_dir())) else {}
-        sdk_matches = find_checkouts(beside, "ImpossibleSDK", allow_tempdir=explicit_repos, strict=strict_sdk, index=sdk_index)
+        sdk_index = get_index() if (strict_sdk or (allow_scan and not (Path(beside) / "UniverseSDK").is_dir())) else {}
+        sdk_matches = find_checkouts(beside, "UniverseSDK", allow_tempdir=explicit_repos, strict=strict_sdk, index=sdk_index)
         if strict_sdk:
             if not sdk_matches:
-                raise SystemExit(f"imports: impossible-sdk: checkout not found in {beside}")
+                raise SystemExit(f"imports: universe-sdk: checkout not found in {beside}")
             if len(sdk_matches) > 1:
                 names = ", ".join(m.name for m in sdk_matches)
-                raise SystemExit(f"imports: impossible-sdk: ambiguous checkouts in {beside}: {names}")
-        resolved_sdk_dir = sdk_matches[0] if len(sdk_matches) == 1 else Path(beside) / "ImpossibleSDK"
+                raise SystemExit(f"imports: universe-sdk: ambiguous checkouts in {beside}: {names}")
+        resolved_sdk_dir = sdk_matches[0] if len(sdk_matches) == 1 else Path(beside) / "UniverseSDK"
     tiers = git(resolved_sdk_dir, "show", f"{sdk_ref}:abi/tiers.json", check=False, env=clean())
     if tiers.returncode != 0:
         if strict_sdk:
-            raise SystemExit(f"imports: impossible-sdk: {sdk_ref}:abi/tiers.json cannot be read in {resolved_sdk_dir}")
+            raise SystemExit(f"imports: universe-sdk: {sdk_ref}:abi/tiers.json cannot be read in {resolved_sdk_dir}")
     else:
         try:
             raw_tiers = json.loads(tiers.stdout)
@@ -535,7 +535,7 @@ def unanswered(root, *, ref="", sdk_ref="HEAD", strict_sdk=False, sdk_only=False
                     if not all(isinstance(fn, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", fn.strip()) for fn in names_list):
                         raise TypeError("function name")
         except (ValueError, KeyError, TypeError, RecursionError):
-            raise SystemExit("imports: impossible-sdk: abi/tiers.json cannot be read") from None
+            raise SystemExit("imports: universe-sdk: abi/tiers.json cannot be read") from None
         def read_roadmap_items(doc_path):
             shown = git(root, "show", f"{prefix}{doc_path}", check=False)
             if shown.returncode != 0:
@@ -554,7 +554,7 @@ def unanswered(root, *, ref="", sdk_ref="HEAD", strict_sdk=False, sdk_only=False
             # whether in TODO-13 or in another owning roadmap file named in the ledger.
             own = []
             for row in ledger["needs"]:
-                if not re.match(rf"impossible-sdk-tier-{tier['tier']}(-|$)", row["id"]):
+                if not re.match(rf"universe-sdk-tier-{tier['tier']}(-|$)", row["id"]):
                     continue
                 match = ADDRESS.match(row["section"])
                 if not match:
@@ -571,7 +571,7 @@ def unanswered(root, *, ref="", sdk_ref="HEAD", strict_sdk=False, sdk_only=False
             new = [(dll, f) for dll, found in sorted(normalized.items()) for f in sorted(found) if (dll, f) not in answered]
             if new:
                 first = re.sub(r"[^a-z0-9]", "", new[0][1].lower()) or "fn"
-                base_id = f"impossible-sdk-tier-{tier['tier']}-{first}"
+                base_id = f"universe-sdk-tier-{tier['tier']}-{first}"
                 need_id = base_id
                 if need_id in used_ids:
                     dll_slug = re.sub(r"[^a-z0-9]", "", new[0][0].removesuffix(".dll")) or "dll"
@@ -581,7 +581,7 @@ def unanswered(root, *, ref="", sdk_ref="HEAD", strict_sdk=False, sdk_only=False
                         need_id = f"{base_id}-{dll_slug}-{suffix}"
                         suffix += 1
                 used_ids.add(need_id)
-                missing.append(("impossible-sdk", need_id, f"{len(new)} more Windows function(s) of tier {tier['tier']}", new))
+                missing.append(("universe-sdk", need_id, f"{len(new)} more Windows function(s) of tier {tier['tier']}", new))
     return missing
 
 
@@ -765,8 +765,8 @@ def _file_needs_locked(root, found):
     needs_rel = re.sub(r"^todo/([^/]+/TODO-\d\d).*$", r"\1", NEEDS)
     for source, name, what, new in found:
         number = max(sections(text)) + 1
-        tier = re.match(r"impossible-sdk-tier-(\d+)-", name)
-        home_match = next((ADDRESS.match(n["section"]) for n in ledger["needs"] if tier and n["id"] == f"impossible-sdk-tier-{tier[1]}"), None)
+        tier = re.match(r"universe-sdk-tier-(\d+)-", name)
+        home_match = next((ADDRESS.match(n["section"]) for n in ledger["needs"] if tier and n["id"] == f"universe-sdk-tier-{tier[1]}"), None)
         home_file = home_match[1] if home_match else None
         home_num = int(home_match[4]) if home_match else None
         own = [f"{SIGN}1"] if not (home_file == NEEDS and home_num == 1) else []
@@ -1029,7 +1029,7 @@ def _propose_locked(root, name, title, *, gdir):
         rec_url = loaded_prop.get("proposal")
         rec_branch = loaded_prop.get("branch") if is_current else None
         pr_url_re = re.compile(re.escape(f"{REMOTE}/{source['repository']}/pull/") + r"[1-9]\d*")
-        branch_re = re.compile(re.escape(f"impossible-os/{name}-{copy[:12]}-") + r"[0-9a-f]{8}")
+        branch_re = re.compile(re.escape(f"universe-os/{name}-{copy[:12]}-") + r"[0-9a-f]{8}")
         if (not isinstance(rec_head, str) or not HASH.fullmatch(rec_head)
                 or not isinstance(rec_tree, str) or not HASH.fullmatch(rec_tree)
                 or (rec_url is not None and (not isinstance(rec_url, str) or not pr_url_re.fullmatch(rec_url)))
@@ -1113,13 +1113,13 @@ def _propose_locked(root, name, title, *, gdir):
                         proposal = outside(
                             "gh", "pr", "create", "--repo", f"rizonesoft/{source['repository']}",
                             "--head", resumed["branch"], "--base", "main", "--title", title,
-                            "--body", f"Changed in Impossible OS ({source['path']}), from {source['commit'][:12]}.",
+                            "--body", f"Changed in Universe OS ({source['path']}), from {source['commit'][:12]}.",
                             cwd=root,
                         ).splitlines()[-1]
                         _save_pending_proposal({**resumed, "proposal": proposal})
         if proposal is None:
             branch = (resumed["branch"] if resumed is not None
-                      else f"impossible-os/{name}-{copy[:12]}-{secrets.token_hex(4)}")
+                      else f"universe-os/{name}-{copy[:12]}-{secrets.token_hex(4)}")
             if there is None:
                 there = cloned(source, folder)
             # Reads this repository's objects beside its own, for as long as the branch is made and pushed.
@@ -1145,7 +1145,7 @@ def _propose_locked(root, name, title, *, gdir):
             _save_pending_proposal(pending_rec)
             outside("git", "-C", there, "push", "-q", "origin", branch, env=here)
             proposal = outside("gh", "pr", "create", "--repo", f"rizonesoft/{source['repository']}", "--head", branch, "--base", "main", "--title", title,
-                               "--body", f"Changed in Impossible OS ({source['path']}), from {source['commit'][:12]}.", cwd=there).splitlines()[-1]
+                               "--body", f"Changed in Universe OS ({source['path']}), from {source['commit'][:12]}.", cwd=there).splitlines()[-1]
             _save_pending_proposal({**pending_rec, "proposal": proposal})
         # Re-acquire short ledger lock to reload the latest effective ledger and merge ONLY this source's open entry.
         with _ledger_tx_lock(root, gdir=gdir):

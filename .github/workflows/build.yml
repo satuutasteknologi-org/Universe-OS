@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────────────────────
-# Impossible OS — Build & Smoke Test
+# Universe OS — Build & Smoke Test
 #
 # Runs on every push to main and on pull requests.
 # Builds the full OS disk image using the project's build.sh wrapper.
@@ -369,7 +369,7 @@ jobs:
   # a skipped or failed dependency would otherwise skip this job, and a skipped required
   # check reads as passed.
   required-check:
-    name: Build Impossible OS
+    name: Build Universe OS
     needs: [build, tooling-pack]
     if: always()
     runs-on: ubuntu-26.04

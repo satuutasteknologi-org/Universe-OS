@@ -47,8 +47,8 @@ def test_agents_json_configs_are_valid_and_point_at_canonical_skills():
     for rel in (
         ".agents/skills.json",
         ".agents/hooks.json",
-        ".agents/plugins/impossible-os-mcp/plugin.json",
-        ".agents/plugins/impossible-os-mcp/mcp_config.json",
+        ".agents/plugins/universe-os-mcp/plugin.json",
+        ".agents/plugins/universe-os-mcp/mcp_config.json",
     ):
         p = REPO / rel
         assert p.is_file(), f"missing {rel}"
@@ -58,7 +58,7 @@ def test_agents_json_configs_are_valid_and_point_at_canonical_skills():
     assert not (REPO / ".agents/skills").exists(), "parallel skill tree forbidden"
 
     hooks_cfg = json.loads((REPO / ".agents/hooks.json").read_text(encoding="utf-8"))
-    pre_matchers = "|".join(h.get("matcher", "") for h in hooks_cfg["impossible-os-hooks"]["PreToolUse"])
+    pre_matchers = "|".join(h.get("matcher", "") for h in hooks_cfg["universe-os-hooks"]["PreToolUse"])
     for tool_name in (
         "edit_file",
         "write_file",
@@ -835,7 +835,7 @@ def test_pre_tool_budget_and_workspace_paths_relative_resolution(tmp_path, monke
 
 
 def test_postcommit_lock_deadline_and_sigterm_cleanup(tmp_path, monkeypatch):
-    """Expired IMPOSSIBLE_POSTCOMMIT_DEADLINE aborts before spawning and SIGTERM reaps the child group."""
+    """Expired UNIVERSE_POSTCOMMIT_DEADLINE aborts before spawning and SIGTERM reaps the child group."""
     import fcntl
     import importlib
     import inspect
@@ -849,12 +849,12 @@ def test_postcommit_lock_deadline_and_sigterm_cleanup(tmp_path, monkeypatch):
 
     # 1. Expired external deadline raises TimeoutExpired without spawning the child command.
     marker = tmp_path / "should_not_exist"
-    monkeypatch.setenv("IMPOSSIBLE_POSTCOMMIT_DEADLINE", str(time.time() - 5.0))
+    monkeypatch.setenv("UNIVERSE_POSTCOMMIT_DEADLINE", str(time.time() - 5.0))
     with pytest.raises(subprocess.TimeoutExpired):
         pclock.run_with_group_timeout(
             [sys.executable, "-c", f"open({str(marker)!r}, 'w').write('ran')"], 30,
         )
-    monkeypatch.delenv("IMPOSSIBLE_POSTCOMMIT_DEADLINE", raising=False)
+    monkeypatch.delenv("UNIVERSE_POSTCOMMIT_DEADLINE", raising=False)
     assert not marker.exists()
 
     def _pid_is_live(pid: int) -> bool:
@@ -894,7 +894,7 @@ def test_postcommit_lock_deadline_and_sigterm_cleanup(tmp_path, monkeypatch):
     )
     proc = subprocess.Popen(
         [sys.executable, "-c", runner_code],
-        env={**os.environ, "IMPOSSIBLE_OS_POSTCOMMIT_LOCK": str(lock_file)},
+        env={**os.environ, "UNIVERSE_OS_POSTCOMMIT_LOCK": str(lock_file)},
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     part2_clean = False

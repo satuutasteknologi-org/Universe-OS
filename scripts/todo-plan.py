@@ -823,7 +823,7 @@ def seed_text(sections: dict, root: Path) -> str:
         if d.is_dir() and m:
             names[int(m.group(1))] = m.group(2).replace("-", " ").capitalize()
     head = [
-        "# Impossible OS -- Implementation Plan",
+        "# Universe OS -- Implementation Plan",
         "",
         "The order to build every roadmap section in, from today to the release.",
         "",

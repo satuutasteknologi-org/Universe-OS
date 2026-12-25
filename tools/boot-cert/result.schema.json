@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://impossible-os/tools/boot-cert/result.schema.json",
+  "$id": "https://universe-os/tools/boot-cert/result.schema.json",
   "title": "Boot Certification Result",
   "description": "Boot certification matrix (TODO-28 boot validation). A single certification-run result produced by the §2-§8 suites and consumed by the §9 release gate. One object per (row, platform_class, run).",
   "type": "object",

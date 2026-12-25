@@ -96,7 +96,7 @@ RESET='\033[0m'
 
 print_help() {
     cat <<'EOF'
-Impossible OS -- kernel unit test wrapper
+Universe OS -- kernel unit test wrapper
 
 Usage:
   bash scripts/test.sh              Build, boot QEMU headless, run all test suites
@@ -3998,7 +3998,7 @@ utest_finalize_record() {
 utest_xml_refusal_doc() {
     local case_name="$1" message="$2"
     echo '<?xml version="1.0" encoding="UTF-8"?>'
-    printf '<testsuite name="impossible-os-usermode" tests="1" failures="0" skipped="0" errors="1" time="0"%s>\n' \
+    printf '<testsuite name="universe-os-usermode" tests="1" failures="0" skipped="0" errors="1" time="0"%s>\n' \
         "$(utest_xml_identity_attrs)"
     echo '  <properties>'
     echo '    <property name="aborted" value="true"/>'
@@ -5969,7 +5969,7 @@ fi
 if [ "$HAS_XML" -eq 1 ] && [ "$XML_SUMMARY_OK" -eq 1 ] && [ "${CAPTURE_OK:-1}" -eq 1 ]; then
     {
         echo '<?xml version="1.0" encoding="UTF-8"?>'
-        printf '<testsuite name="impossible-os-usermode" tests="%s" failures="%s" skipped="%s" errors="%s" time="%s"%s>\n' \
+        printf '<testsuite name="universe-os-usermode" tests="%s" failures="%s" skipped="%s" errors="%s" time="%s"%s>\n' \
             "${XML_TESTS}" "${XML_FAIL}" "${XML_SKIP}" "${XML_ERRORS}" "${XML_TIME}" \
             "$(utest_xml_identity_attrs)"
         # <properties> must be the first child of <testsuite> per the JUnit

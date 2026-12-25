@@ -82,9 +82,9 @@ struct task;
  * (env_searchpath.c) derives its trusted system/Windows search legs from these
  * compile-time constants -- NEVER from the caller-mutable %SYSTEMROOT% env var,
  * which NtSetEnvironmentVariable lets a process rewrite (a DLL-hijack vector if
- * it steered a trusted search leg). Impossible OS roots at C:\Impossible, not
+ * it steered a trusted search leg). Universe OS roots at C:\Universe, not
  * C:\Windows (deliberate branding divergence). */
-#define ENV_SYSTEMROOT_DIR  "C:\\Impossible"
+#define ENV_SYSTEMROOT_DIR  "C:\\Universe"
 #define ENV_SYSTEM32_DIR    ENV_SYSTEMROOT_DIR "\\System32"
 
 /* Return codes: 0 on success, negative on error. */
@@ -172,7 +172,7 @@ int env_unset(struct task *t, const char *name);
  * A privilege-sensitive variable is one an elevated (High/System integrity)
  * process must never observe or export: LD_PRELOAD, LD_LIBRARY_PATH (loader
  * hijack vectors honored only for NORMAL processes by the Linux compat layer),
- * and any name beginning "_IMPOSSIBLE_DEBUG_" (debug knobs). The blocklist match
+ * and any name beginning "_UNIVERSE_DEBUG_" (debug knobs). The blocklist match
  * is case-INSENSITIVE (the env store is), so a mixed-case spelling cannot bypass.
  *
  * The gate has two layers. (1) READ gate, active now: env_get_copy and

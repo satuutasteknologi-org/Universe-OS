@@ -58,7 +58,7 @@ struct task;   /* sched/task.h -- only the test-flavor decls below need it */
                              * the test flavor; `make KERNEL_TESTS=off` drops
                              * it and syscall 44 returns -1 as an unknown
                              * syscall. The NUMBER stays reserved in both
-                             * flavors (ABI promise + IMPOSSIBLE_OS_ABI_HASH
+                             * flavors (ABI promise + UNIVERSE_OS_ABI_HASH
                              * input), so the fingerprint does not differ. */
 #define SYS_WRITEHANDLE  45 /* sys_writehandle(handle, buf, size) → bytes / -1
                              * mirror of SYS_READHANDLE; routes through
@@ -91,10 +91,10 @@ struct task;   /* sched/task.h -- only the test-flavor decls below need it */
                              * exit-code-only path (state NONE).
                              * KERNEL_TESTS-gated exactly like SYS_FAULT_INJECT:
                              * the NUMBER stays reserved in both flavors (ABI
-                             * promise + IMPOSSIBLE_OS_ABI_HASH input) but the
+                             * promise + UNIVERSE_OS_ABI_HASH input) but the
                              * release flavor drops the case, so syscall 48
                              * returns -1 as an unknown syscall. */
-#define SYS_ABI_HANDSHAKE 47 /* sys_abi_handshake() -> IMPOSSIBLE_OS_ABI_HASH
+#define SYS_ABI_HANDSHAKE 47 /* sys_abi_handshake() -> UNIVERSE_OS_ABI_HASH
                               * Returns the kernel's 64-bit ABI fingerprint
                               * FNV-1a over the SYS_ SSDT_ TEB KUSD layout.
                               * User crt0 compares the returned value against

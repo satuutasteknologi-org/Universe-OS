@@ -51,7 +51,7 @@ class RunDesktopIconsTest(unittest.TestCase):
             self.assertEqual(done.returncode, 0, "make_icons failed (124: timed out)")
             fills = {}
             for verb, badge in EXPECTED.items():
-                path = Path(tmp) / f"impossible-os-{verb}.ico"
+                path = Path(tmp) / f"universe-os-{verb}.ico"
                 self.assertTrue(path.is_file(), f"no icon for {verb}")
                 want = icon.hex_colour(icon.BADGES[badge][0])
                 got = badge_fill(path)
@@ -59,9 +59,9 @@ class RunDesktopIconsTest(unittest.TestCase):
                                 f"{verb}: badge colour {got}, expected {want} ({badge})")
                 fills[verb] = got
             self.assertEqual(len(set(fills.values())), 3, "the three shortcuts must look different")
-            terminals = {e: (Path(tmp) / f"impossible-os-terminal-{e}.ico").read_bytes() for e in ("claude", "codex", "agy")}
+            terminals = {e: (Path(tmp) / f"universe-os-terminal-{e}.ico").read_bytes() for e in ("claude", "codex", "agy")}
             self.assertEqual(len(set(terminals.values())), 3, "the three terminals must look different")
-            self.assertNotEqual(terminals["claude"], (Path(tmp) / "impossible-os-start.ico").read_bytes())
+            self.assertNotEqual(terminals["claude"], (Path(tmp) / "universe-os-start.ico").read_bytes())
 
 
 # A terminal opened on a scratch repository: git is real, the writer and tmux are stubs that only record their call.
@@ -110,22 +110,22 @@ class TerminalTest(unittest.TestCase):
         self.env["TMUX_TMPDIR"] = str(self.tmp)
         # This launcher's own: a hand-run session of another repository (the SDK's glyph design) has its own launcher.
         listed = {e["session"]: sessions.socket_of(e.get("server", "")) for e in sessions.load(ROOT)
-                  if e["kind"] == "manual" and e["repository"].startswith("../impossible-os-terminal-")}
-        self.assertEqual(listed, {f"impossible-os-terminal-{e}": sock for e in ("claude", "codex", "agy")})
+                  if e["kind"] == "manual" and e["repository"].startswith("../universe-os-terminal-")}
+        self.assertEqual(listed, {f"universe-os-terminal-{e}": sock for e in ("claude", "codex", "agy")})
         for engine, launched in (("claude", "claude"), ("codex", "codex --no-daemon"), ("agy", "agy")):
             done = self.open(engine)
             self.assertEqual(done.returncode, 0, done.stderr)
-            wt = self.tmp / f"impossible-os-terminal-{engine}"
+            wt = self.tmp / f"universe-os-terminal-{engine}"
             self.assertEqual(self.git(wt, "rev-parse", "HEAD"), self.git(self.root, "rev-parse", "origin/main"))
             made = [c for c in self.calls.read_text().splitlines() if c.startswith(f"-S {sock} new-session")][-1]
             self.assertIn(f"-c {wt} ", made)
-            self.assertIn(f" {launched} ; set-environment -t =impossible-os-terminal-{engine} -F IMPOSSIBLE_OS_WRITER_PANE", made)
+            self.assertIn(f" {launched} ; set-environment -t =universe-os-terminal-{engine} -F UNIVERSE_OS_WRITER_PANE", made)
         # Every call names the one socket the watcher reads, whatever the run recorded and TMUX_TMPDIR says.
         self.assertTrue(all(c.startswith(f"-S {sock} ") for c in self.calls.read_text().splitlines()))
         self.assertNotEqual(self.open("lane-1").returncode, 0)
 
     def test_a_clean_worktree_follows_main_and_one_with_work_is_left_alone(self):
-        wt = self.tmp / "impossible-os-terminal-claude"
+        wt = self.tmp / "universe-os-terminal-claude"
         self.open("claude")
         newer = self.commit("two")
         self.open("claude")

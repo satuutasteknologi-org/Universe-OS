@@ -9,7 +9,7 @@
 #     This is the net for a control-plane change committed with --no-verify (the
 #     pre-commit suite gate bypassed) -- it must not reach origin unproven.
 #  2. OPT-IN: the heavy full build + test.sh gate, delegated to
-#     scripts/hooks/pre-push, only when the sentinel .git/.impossible-os-prepush
+#     scripts/hooks/pre-push, only when the sentinel .git/.universe-os-prepush
 #     exists. Toggle with:
 #       bash scripts/install-hooks.sh --enable-pre-push
 #       bash scripts/install-hooks.sh --disable-pre-push
@@ -25,7 +25,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 isolate_git_env
 # Worktree-safe: rev-parse --git-path resolves .git whether it's a directory
 # (main checkout) or a file (linked worktree).
-SENTINEL="$(git -C "$REPO_ROOT" rev-parse --git-path .impossible-os-prepush 2>/dev/null || echo "$REPO_ROOT/.git/.impossible-os-prepush")"
+SENTINEL="$(git -C "$REPO_ROOT" rev-parse --git-path .universe-os-prepush 2>/dev/null || echo "$REPO_ROOT/.git/.universe-os-prepush")"
 
 # pre-push receives the ref updates on stdin. Capture verbatim so we can both
 # inspect the pushed range AND re-feed it to the delegated opt-in gate below.
@@ -71,7 +71,7 @@ fi
 # work on 2026-07-27 began on a stale `overnight-runner-improvements-2026-07-13`
 # that an earlier session created and nobody noticed until it needed cleaning up.
 #
-# gh-pages is the one legitimate exception: it serves impossibleos.co and must
+# gh-pages is the one legitimate exception: it serves satuutasteknologi-org.github.io/universe-os and must
 # never be deleted or blocked.
 #
 # Scope is honest about its limits. A local hook only governs pushes from THIS
@@ -85,7 +85,7 @@ while IFS=' ' read -r _lref _lsha rref _rsha; do
     refs/heads/*)
       branch="${rref#refs/heads/}"
       echo -e "\033[31m[pre-push] BLOCKED: pushing branch '$branch'.\033[0m"
-      echo "  This repo is main-only (gh-pages excepted, it serves impossibleos.co)."
+      echo "  This repo is main-only (gh-pages excepted, it serves satuutasteknologi-org.github.io/universe-os)."
       echo "  Land the work on main instead:  git switch main && git merge $branch"
       echo "  Deliberate exception (rare):    SKIP_BRANCH_GUARD=1 git push ..."
       [ "${SKIP_BRANCH_GUARD:-}" = "1" ] || exit 1
@@ -578,7 +578,7 @@ else
   # tests"): with the 60 s default a loaded host failed a suite that passed in full,
   # which CI would not have reported (test_ci_parity_timeout.py holds the two equal).
   CI_PARITY_TIMEOUT=300
-  CI_PARITY_LOCK="${IMPOSSIBLE_OS_POSTCOMMIT_LOCK:-/tmp/impossible-os-postcommit.lock}"
+  CI_PARITY_LOCK="${UNIVERSE_OS_POSTCOMMIT_LOCK:-/tmp/universe-os-postcommit.lock}"
   CI_PARITY_LOCKED=()
   if command -v flock >/dev/null 2>&1; then
     CI_PARITY_LOCKED=(flock -E 75 -w 600 "$CI_PARITY_LOCK")

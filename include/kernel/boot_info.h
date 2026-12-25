@@ -93,7 +93,7 @@
  * (kernel TUs, bootloader mirror, manifest dumpers) read these
  * macros at compile time, so the override flows transparently. */
 #ifndef BOOT_INFO_MAGIC
-#define BOOT_INFO_MAGIC    0x49504F53  /* "IPOS" (Impossible OS) */
+#define BOOT_INFO_MAGIC    0x49504F53  /* "IPOS" (Universe OS) */
 #endif
 /* Bootloader build identity (v13). 64-byte struct populated by the
  * UEFI bootloader from compile-time constants emitted by
@@ -129,7 +129,7 @@ _Static_assert(__builtin_offsetof(struct boot_loader_identity, _pad) == 52,
  * v9 added flags + os_loader/required_security_version */
 /* v20 adds policy audit surface: audit_degraded (1 if NVRAM sticky
  *     read failed or BlackBox publish path is unavailable), plus a
- *     6-byte snapshot of the ImpossibleOS-BootSticky NVRAM record
+ *     6-byte snapshot of the UniverseOS-BootSticky NVRAM record
  *     consumed pre-policy (recovery_trigger, watchdog_rollback_request,
  *     last_outcome, audit_degraded_last_boot, last_event_code). The
  *     kernel's boot_audit_publish() composes a JSONL line from the
@@ -485,7 +485,7 @@ int boot_payload_budget_admits(uint64_t reserved_total, uint64_t length);
 /* Anti-rollback and security-version binding (v9).
  *
  * Windows 11 ships `OsLoaderSecurityVersion` in its Loader Parameter
- * Block; Linux uses shim+SBAT revocation vectors. Impossible OS binds
+ * Block; Linux uses shim+SBAT revocation vectors. Universe OS binds
  * a monotonic counter in UEFI NVRAM: the bootloader reads
  * `IPOSRequiredSecVersion` early, the kernel ships with a build-time
  * `os_loader_security_version`, and the bootloader refuses to jump
@@ -1409,7 +1409,7 @@ struct boot_gop_handle {
 _Static_assert(sizeof(struct boot_gop_handle) == 32,
     "boot_gop_handle must be 32 bytes -- kernel + bootloader mirror ABI");
 
-/* Boot configuration from \EFI\ImpossibleOS\boot.conf */
+/* Boot configuration from \EFI\UniverseOS\boot.conf */
 #define BOOT_CONF_CMDLINE_MAX 256
 
 /* boot_config.cmdline_source values. */
@@ -2153,7 +2153,7 @@ struct boot_info {
     uint32_t rejected_entry_overflow;     /* 1 if more than 64 rejects observed */
 
     /* v20: Policy audit surface. The bootloader reads
-     * `ImpossibleOS-BootSticky` (256-byte UEFI variable) pre-policy
+     * `UniverseOS-BootSticky` (256-byte UEFI variable) pre-policy
      * and surfaces the relevant bits here. NVRAM is exceptional-only:
      * the bootloader NEVER writes the sticky var; the kernel's
      * boot_audit_publish() acks consumed triggers post-publish so a
@@ -2566,7 +2566,7 @@ void boot_decision_populate_registry(void);
  * EBS-success (sentinel 0xFFFE), kernel boot_phase3 entry (sentinel 0xFFFF).
  *
  * Storage: a single `BootErrorHistory` UEFI variable (128 bytes, NV+BS+RT
- * attrs) under IMPOSSIBLE_OS_VENDOR_GUID, plus a `BootHistorySeq` u32
+ * attrs) under UNIVERSE_OS_VENDOR_GUID, plus a `BootHistorySeq` u32
  * cookie under the same GUID.  Sequence numbers live in [1 .. 0xFFFFFFFF]
  * (0 is the empty-slot sentinel; 0xFFFFFFFF wraps directly to 1).  Slot
  * placement prefers `new_seq % BOOT_HIST_RING_LEN` when empty or expired

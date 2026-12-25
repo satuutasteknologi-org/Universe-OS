@@ -481,7 +481,7 @@ class SpiralAlerts(unittest.TestCase):
 
 
 class IdleAlerts(unittest.TestCase):
-    COMPOSER = "› Ask Codex to do anything\n  GPT-6.3-Astra medium · ~/impossible/x · lane prompt\n"
+    COMPOSER = "› Ask Codex to do anything\n  GPT-6.3-Astra medium · ~/universe/x · lane prompt\n"
 
     def test_a_codex_writer_at_rest_alerts_with_its_end_time(self):
         screen = "• The URL parser section is stamped.\n▸ Worked for 1h 25m 22s • 10:01\n" + self.COMPOSER

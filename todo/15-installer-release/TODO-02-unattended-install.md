@@ -47,7 +47,7 @@ title: "TODO-02 -- Unattended Installation & Deployment"
 
 ## Outcome
 
-A machine booted from the release ISO with an `answer.ini` on the same media installs Impossible OS fully unattended -- partitions, formats, copies files, creates user, sets hostname, reboots -- without a single keypress. `sysprep /generalize` creates a clean deployment image. OEM partners place `$OEM$\` content on the media and it flows into the install. `pxesrv start` serves netboot images over TFTP to diskless clients.
+A machine booted from the release ISO with an `answer.ini` on the same media installs Universe OS fully unattended -- partitions, formats, copies files, creates user, sets hostname, reboots -- without a single keypress. `sysprep /generalize` creates a clean deployment image. OEM partners place `$OEM$\` content on the media and it flows into the install. `pxesrv start` serves netboot images over TFTP to diskless clients.
 
 ---
 
@@ -135,7 +135,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
   4. Copy files: `installer_copy_files(manifest, unattended_progress_cb)` where `unattended_progress_cb` logs `"[setup] Copying: {file} ({pct}%)"` to `setup.log` every 5%
   5. User creation: `auth_create_user(answer.user.username, answer.user.password_hash, answer.user.privilege)` -- passes pre-hashed password directly (skip re-hash if `PasswordHash=` key present)
   6. Network: if `DHCP=0`: write static IP to `HKLM\SYSTEM\Network\StaticIP` etc.; if `DHCP=1`: write `HKLM\SYSTEM\Network\DHCP=1` (DHCP configured at next boot)
-  7. AutoLogin: if `AutoLogin=1`: `reg_set_string(HKLM, "SOFTWARE\\Impossible\\AutoLogin", answer.user.username)`
+  7. AutoLogin: if `AutoLogin=1`: `reg_set_string(HKLM, "SOFTWARE\\Universe\\AutoLogin", answer.user.username)`
   8. OEM setup: call `oem_apply(answer)` (§4)
   9. Packages: for each path in `InstallList`: `ipkg_install(path)` (calls `ipkg_create.exe` extract logic)
   10. Set `HKLM\SYSTEM\FirstBoot=0` (unattended already configured user -- skip OOBE); or `=1` if `[User]` section absent
@@ -151,7 +151,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 
 **Design:** [`controls.md#dialog`](../../docs/design/controls.md#dialog); the OOBE it seals the image for is [`shell.md#first-run-setup`](../../docs/design/shell.md#first-run-setup)
 
-> Novel: machine SID generation and hardware-specific data removal. No prior Impossible
+> Novel: machine SID generation and hardware-specific data removal. No prior Universe
 > OS sysprep. Security-sensitive: SID uniqueness must be guaranteed across cloned VMs.
 
 **Source:** `src/tools/sysprep/sysprep.c`
@@ -161,7 +161,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
   - Require Administrator privilege: check `HKCU\...\Privilege == Admin`; refuse with error if not
 - [ ] **`/generalize` -- machine-specific data removal**:
   - **Machine SID**: generate new 96-bit random SID via `csprng_fill(sid_bytes, 12)`; encode as `S-1-5-21-{rand1}-{rand2}-{rand3}`; write to `HKLM\SYSTEM\MachineGUID` (GUID format) + `HKLM\SAM\SID`; old SID is discarded
-  - **Hostname**: clear `HKLM\SYSTEM\ComputerName` → set to `"IMPOSSIBLEOS"` (default); will be set at OOBE or by admin after install
+  - **Hostname**: clear `HKLM\SYSTEM\ComputerName` → set to `"UNIVERSEOS"` (default); will be set at OOBE or by admin after install
   - **Hardware fingerprint**: clear `HKLM\SYSTEM\HardwareID` (computed from SMBIOS UUID + disk serial at first boot); regenerated on next boot
   - **Network adapter GUIDs**: clear `HKLM\SYSTEM\Network\Adapters\*` -- regenerated at next boot when NICs are re-enumerated
   - **Cached credentials**: `auth_clear_all_sessions()`; clear `HKCU\Security\SessionTokens\*`
@@ -187,13 +187,13 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
   ├── Drivers\          ← *.kmod files → auto-loaded by installer via kmod_load()
   ├── $1\               ← copies to C:\ on target (mirrors drive root)
   │   ├── registry.reg  ← Registry tweaks applied post-install
-  │   └── Wallpaper\    ← extra wallpapers copied to C:\Impossible\Web\Wallpaper\
+  │   └── Wallpaper\    ← extra wallpapers copied to C:\Universe\Web\Wallpaper\
   └── Packages\         ← *.ipkg files → ipkg_install() called for each
   ```
 - [ ] **`oem_apply(answer_t *answer, const char *media_root)`**:
   1. Check `[OEM] CompanyName` → `reg_set_string(HKLM, "SYSTEM\\OEM\\Name", company_name)`
   2. Check `[OEM] SupportURL` → `reg_set_string(HKLM, "SYSTEM\\OEM\\SupportURL", url)`
-  3. Check `[OEM] WallpaperPath` → `vfs_copy(media_root + wallpaper_path, "C:\\Impossible\\Web\\Wallpaper\\oem-default.jpg")`; `reg_set_string(HKLM, "SOFTWARE\\Impossible\\Wallpaper", "oem-default.jpg")`
+  3. Check `[OEM] WallpaperPath` → `vfs_copy(media_root + wallpaper_path, "C:\\Universe\\Web\\Wallpaper\\oem-default.jpg")`; `reg_set_string(HKLM, "SOFTWARE\\Universe\\Wallpaper", "oem-default.jpg")`
   4. Scan `\$OEM$\Drivers\*.kmod` → `kmod_load(path)` for each; log loaded driver names
   5. Copy `\$OEM$\$1\` tree to `C:\` (mirrors recursively via `vfs_copy_tree`)
   6. Apply `\$OEM$\$1\registry.reg` if present: parse `.reg` text format (lines: `[KEY]`, `"Name"="Value"`, `"Name"=dword:XXXXXXXX`); call `reg_set_string/dword` for each entry
@@ -206,7 +206,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 
 **Release:** later
 
-> Novel: WIM single-instancing (SHA-1 hash deduplication). No prior Impossible OS file
+> Novel: WIM single-instancing (SHA-1 hash deduplication). No prior Universe OS file
 > archive with per-file identity-based deduplication. Custom `.iim` format if full WIM
 > compatibility is not feasible.
 
@@ -217,7 +217,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
   - Directory tree stored separately (metadata only); file data in deduplicated blob pool
   - Header: magic `"IIMF"` (4 bytes), version, image count, metadata offset, blob pool offset
   - Metadata: recursive directory tree (dir entries with file hash + size + attributes)
-  - Blob pool: SHA-1 (via `cng_sha256` fallback using BLAKE2b truncated -- note: true SHA-1 needs adding to `TODO-07 §2` if WIM compatibility required; use BLAKE2b-160 as Impossible OS native)
+  - Blob pool: SHA-1 (via `cng_sha256` fallback using BLAKE2b truncated -- note: true SHA-1 needs adding to `TODO-07 §2` if WIM compatibility required; use BLAKE2b-160 as Universe OS native)
 - [ ] **`imagex.exe /capture <src> <dst.iim> <name> [/compress fast|max|none]`**:
   1. Walk `src` directory tree via `vfs_readdir_entry` recursively; build in-memory dir tree
   2. For each file: read content; compute BLAKE2b-160 hash; check blob pool map for existing entry
@@ -239,14 +239,14 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 
 **Release:** later
 
-> Novel: DHCP proxy + TFTP server. No prior Impossible OS network boot infrastructure.
+> Novel: DHCP proxy + TFTP server. No prior Universe OS network boot infrastructure.
 > Requires UDP raw sockets and correct DHCP option parsing.
 
 **Source:** `src/apps/pxeserver/pxeserver.c`
 
 - [ ] **TFTP server** (`RFC 1350`):
   - Listen on UDP port 69; handle `RRQ` (read request) packets only (TFTP read)
-  - Serve files from TFTP root directory (configurable: `HKLM\SOFTWARE\Impossible\PXE\TFTPRoot`, default `C:\Impossible\PXE\`)
+  - Serve files from TFTP root directory (configurable: `HKLM\SOFTWARE\Universe\PXE\TFTPRoot`, default `C:\Universe\PXE\`)
   - Transfer in 512-byte blocks; send `DATA` packets; wait for `ACK` per block; retransmit on timeout (3s, 3 retries)
   - Support `octet` mode only (binary); reject `netascii`/`mail`
   - Serve: `EFI/BOOT/BOOTX64.EFI`, `boot/kernel.exe`, `answer.ini` (from TFTP root)
@@ -262,12 +262,12 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 - [ ] **Kernel cmdline injection**: BOOTX64.EFI receives `answer=\answer.ini` in kernel cmdline field via DHCP option or a separate TFTP-fetched `pxe-config.txt` file; unattended install proceeds automatically
 - [ ] **TFTP root layout** for PXE boot:
   ```
-  C:\Impossible\PXE\
+  C:\Universe\PXE\
   ├── EFI\BOOT\BOOTX64.EFI
   ├── boot\kernel.exe
   └── answer.ini              ← optional; triggers unattended install
   ```
-- [ ] **Registry config**: `HKLM\SOFTWARE\Impossible\PXE\TFTPRoot`, `TFTPPort` (default 69), `DHCPProxyEnabled` (default 1), `ServerIP` (blank = auto-detect from NIC)
+- [ ] **Registry config**: `HKLM\SOFTWARE\Universe\PXE\TFTPRoot`, `TFTPPort` (default 69), `DHCPProxyEnabled` (default 1), `ServerIP` (blank = auto-detect from NIC)
 
 ---
 
@@ -281,7 +281,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 
 - [ ] **`scripts/provision-qemu.sh <answer.ini> [--disk-size 8G] [--name vm1]`**:
   1. Create QCOW2 disk: `qemu-img create -f qcow2 "${name}.qcow2" "${disk_size}"`
-  2. Build QEMU command: `-drive file=${name}.qcow2,if=virtio -cdrom impossible-os-{ver}.iso -m 512 -cpu qemu64 -bios OVMF.fd -display none -serial stdio -append "answer=/answer.ini"`
+  2. Build QEMU command: `-drive file=${name}.qcow2,if=virtio -cdrom universe-os-{ver}.iso -m 512 -cpu qemu64 -bios OVMF.fd -display none -serial stdio -append "answer=/answer.ini"`
   3. Copy `answer.ini` into ISO (via loop mount + `mcopy`) OR pass via `-smbios type=11,value=answer=<base64>` (stretch)
   4. Run QEMU; tail `-serial stdio` output; wait for `PendingReboot=1` registry write signal (detected via QEMU serial `"[setup] Unattended install complete"` string)
   5. `pkill qemu`; print `"Provisioned: ${name}.qcow2 ready"`
@@ -289,7 +289,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
   - `New-VHD -Path "${VMName}.vhdx" -SizeBytes ${DiskSize} -Dynamic`
   - `New-VM -Name $VMName -Generation 2 -MemoryStartupBytes 512MB -VHDPath "${VMName}.vhdx"`
   - `Set-VMFirmware -VMName $VMName -EnableSecureBoot Off`
-  - `Add-VMDvdDrive -VMName $VMName -Path "impossible-os-{ver}.iso"`
+  - `Add-VMDvdDrive -VMName $VMName -Path "universe-os-{ver}.iso"`
   - `Start-VM $VMName`; `Wait-VM -State Off -Timeout 600` (10 min timeout)
   - Print `"Provisioned: ${VMName}.vhdx ready"`
 - [ ] **Provisioning validation**: after QEMU/Hyper-V boots provisioned disk (without ISO): `run_tier.sh 1 tier1_exit.exe` passes (confirms OS booted correctly)
@@ -320,7 +320,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 ## OS Comparison
 
 
-| ⭐  | Feature                                  | 🪟 Win11                                            | 🐧 Linux                                          | 🚀 Impossible OS                                                               |
+| ⭐  | Feature                                  | 🪟 Win11                                            | 🐧 Linux                                          | 🚀 Universe OS                                                               |
 | --- | ---------------------------------------- | --------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 💎  | Unattended install via answer file       | ✅ `unattend.xml`; Windows SIM; WDS                 | ✅ Kickstart (RHEL); `preseed` (Debian); AutoYaST | ⬜ §1 -- §2; `answer.ini` INI format; auto-proceed                             |
 | 💎  | `sysprep /generalize`                    | ✅ `sysprep.exe /generalize`; full SID regeneration | ✅ `virt-sysprep`; cloud-init; `cloud-utils`      | ⬜ §3 -- CSPRNG 96-bit SID; hostname/GUID/credential/log clear                 |
@@ -330,7 +330,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 | ⭐  | VM provisioning scripts                  | ✅ Hyper-V PowerShell; Azure ARM templates          | ✅ `virt-install`; Vagrant; Packer                | ⬜ §7 `provision-qemu.sh` + `provision-hyperv.ps1`; CI-ready `ci-provision.sh` |
 | 💎  | Enterprise deployment documentation      | ✅ MSDN WDS/MDT/SCCM docs                           | ✅ Anaconda/Kickstart/AutoYaST docs               | ⬜ §8 -- `docs/guides/enterprise-deployment.md`; full answer file reference    |
 
-Impossible OS's `⭐` advantage: the entire deployment pipeline -- answer file, sysprep, OEM customization, PXE, and VM provisioning -- is built into the OS itself with no external tools (no MDT, no WDS, no Packer). The `$OEM$` layout directly mirrors Windows OEM conventions so hardware partners need zero re-training, and BLAKE2b-160 single-instancing in `.iim` is faster than SHA-1 WIM while using the same monocypher library already in the kernel.
+Universe OS's `⭐` advantage: the entire deployment pipeline -- answer file, sysprep, OEM customization, PXE, and VM provisioning -- is built into the OS itself with no external tools (no MDT, no WDS, no Packer). The `$OEM$` layout directly mirrors Windows OEM conventions so hardware partners need zero re-training, and BLAKE2b-160 single-instancing in `.iim` is faster than SHA-1 WIM while using the same monocypher library already in the kernel.
 
 ---
 
@@ -341,9 +341,9 @@ Run `bash scripts/build.sh run` for each verification step.
 - [ ] **Answer file parse**: valid `answer.ini` → `answer_parse` returns 0; check all fields populated; invalid key → graceful default (not crash); missing required section → `-EINVAL` + log
 - [ ] **Unattended install (QEMU)**: `scripts/provision-qemu.sh ci-answer.ini` → QEMU boots ISO, serial shows `[setup] Unattended mode: answer file`, each step logged; boot from provisioned disk → kernel boots, user from answer file exists, OOBE skipped
 - [ ] **Unattended install error**: answer file with `DiskIndex=99` → serial shows `[setup] FATAL: no disk at index 99` + system halts (does not reboot)
-- [ ] **sysprep**: `sysprep.exe /generalize /oobe /shutdown` → `setup.log` shows all cleared items; reboot → OOBE triggers (`FirstBoot=1`); `HKLM\SYSTEM\MachineGUID` has new value; `HKLM\SYSTEM\ComputerName == "IMPOSSIBLEOS"`; two sysprep runs produce different `MachineGUID` values (CSPRNG uniqueness)
+- [ ] **sysprep**: `sysprep.exe /generalize /oobe /shutdown` → `setup.log` shows all cleared items; reboot → OOBE triggers (`FirstBoot=1`); `HKLM\SYSTEM\MachineGUID` has new value; `HKLM\SYSTEM\ComputerName == "UNIVERSEOS"`; two sysprep runs produce different `MachineGUID` values (CSPRNG uniqueness)
 - [ ] **OEM customization**: create `$OEM$\Drivers\test.kmod` on media; run installer → driver loads; `lsmod` shows `test`; `HKLM\SYSTEM\OEM\Name` populated from `[OEM] CompanyName`
 - [ ] **imagex capture+apply**: `imagex /capture C:\ test.iim "Test"` → file created; duplicate files stored once (verify blob pool size < raw size); `imagex /apply test.iim D:\` → files restored with matching sizes + hashes
-- [ ] **PXE boot**: start `pxesrv start`; boot another QEMU VM with `-netdev user,bootfile=EFI/BOOT/BOOTX64.EFI,tftp=C:\Impossible\PXE`; UEFI loads `BOOTX64.EFI` from TFTP; kernel starts; `pxesrv status` shows 1 active transfer
+- [ ] **PXE boot**: start `pxesrv start`; boot another QEMU VM with `-netdev user,bootfile=EFI/BOOT/BOOTX64.EFI,tftp=C:\Universe\PXE`; UEFI loads `BOOTX64.EFI` from TFTP; kernel starts; `pxesrv status` shows 1 active transfer
 - [ ] **VM provisioning**: `scripts/provision-qemu.sh ci-answer.ini` completes; `.qcow2` file exists; boot provisioned VM without ISO → OS boots to desktop
 - [ ] Commit: `"installer: answer file, unattended install, sysprep, OEM customization, imagex, PXE netboot, VM provisioning"`

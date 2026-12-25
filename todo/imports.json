@@ -380,8 +380,8 @@
       "tree": null,
       "open": null
     },
-    "impossible-sdk": {
-      "repository": "ImpossibleSDK",
+    "universe-sdk": {
+      "repository": "UniverseSDK",
       "from": [
         "CMakeLists.txt",
         "LICENSE",
@@ -398,7 +398,7 @@
         "ui"
       ],
       "kind": "part",
-      "path": "src/libs/impossible-sdk",
+      "path": "src/libs/universe-sdk",
       "section": "todo/11-apps/TODO-15-imported-programs.md §1",
       "commit": null,
       "tree": null,
@@ -1281,243 +1281,243 @@
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §1",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §2",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §3",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §4",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §5",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §6",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §7",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §8",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §9",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §10",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §11",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §12",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §13",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §14",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §15",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §16",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §17",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §18",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §19",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §20",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §21",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §22",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §23",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §24",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §25",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §26",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §1",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §2",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §3",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §4",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §5",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §6",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §7",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §8",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §9",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §1",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §2",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §3",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §4",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §5",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §6",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §7",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §8",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §9",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/10-platform-services/TODO-01-audio-system.md §3",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: parts/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: parts/"
     },
     {
       "section": "todo/10-platform-services/TODO-01-audio-system.md §4",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: parts/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: parts/"
     },
     {
       "section": "todo/10-platform-services/TODO-01-audio-system.md §5",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: parts/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: parts/"
     },
     {
       "section": "todo/10-platform-services/TODO-01-audio-system.md §6",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: parts/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: parts/"
     },
     {
       "section": "todo/10-platform-services/TODO-01-audio-system.md §8",
@@ -1526,127 +1526,127 @@
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §1",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §2",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §3",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §5",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §6",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §7",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §11",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     },
     {
       "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §12",
-      "source": "impossible-sdk",
-      "to": "ImpossibleSDK: ui/"
+      "source": "universe-sdk",
+      "to": "UniverseSDK: ui/"
     }
   ],
   "needs": [
     {
-      "id": "impossible-sdk-tier-0",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-0",
+      "source": "universe-sdk",
       "what": "the Windows functions of tier 0",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §1"
     },
     {
-      "id": "impossible-sdk-tier-1",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1",
+      "source": "universe-sdk",
       "what": "the Windows functions of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §2"
     },
     {
-      "id": "impossible-sdk-tier-2",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-2",
+      "source": "universe-sdk",
       "what": "the Windows functions of tier 2",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §3"
     },
     {
-      "id": "impossible-sdk-tier-3",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-3",
+      "source": "universe-sdk",
       "what": "the Windows functions of tier 3",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §4"
     },
     {
-      "id": "impossible-sdk-tier-4",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-4",
+      "source": "universe-sdk",
       "what": "the Windows functions of tier 4",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §5"
     },
     {
-      "id": "impossible-sdk-tier-5",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-5",
+      "source": "universe-sdk",
       "what": "the Windows functions of tier 5",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §6"
     },
     {
-      "id": "impossible-sdk-tier-0-flsalloc",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-0-flsalloc",
+      "source": "universe-sdk",
       "what": "11 more Windows function(s) of tier 0",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §10"
     },
     {
-      "id": "impossible-sdk-tier-0-formatmessagea",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-0-formatmessagea",
+      "source": "universe-sdk",
       "what": "9 more Windows function(s) of tier 0",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §11"
     },
     {
-      "id": "impossible-sdk-tier-6-getprocaddress",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-6-getprocaddress",
+      "source": "universe-sdk",
       "what": "2 more Windows function(s) of tier 6",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §12"
     },
     {
-      "id": "impossible-sdk-tier-1-createbitmap",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-createbitmap",
+      "source": "universe-sdk",
       "what": "9 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §13"
     },
     {
-      "id": "impossible-sdk-tier-1-enumdisplaymonitors",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-enumdisplaymonitors",
+      "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §14"
     },
     {
-      "id": "impossible-sdk-tier-2-globalfree",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-2-globalfree",
+      "source": "universe-sdk",
       "what": "7 more Windows function(s) of tier 2",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §15"
     },
     {
-      "id": "impossible-sdk-tier-1-getcaretblinktime",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-getcaretblinktime",
+      "source": "universe-sdk",
       "what": "3 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §16"
     },
     {
-      "id": "impossible-sdk-tier-1-getpointerinfo",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-getpointerinfo",
+      "source": "universe-sdk",
       "what": "4 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §17"
     },
@@ -1657,44 +1657,44 @@
       "section": "todo/10-platform-services/TODO-05-screensaver-widgets-display.md §8"
     },
     {
-      "id": "impossible-sdk-tier-0-removedirectoryw",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-0-removedirectoryw",
+      "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 0",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §18"
     },
     {
-      "id": "impossible-sdk-tier-1-getcapture",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-getcapture",
+      "source": "universe-sdk",
       "what": "3 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §19"
     },
     {
-      "id": "impossible-sdk-tier-0-filetimetosystemtime",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-0-filetimetosystemtime",
+      "source": "universe-sdk",
       "what": "2 more Windows function(s) of tier 0",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §20"
     },
     {
-      "id": "impossible-sdk-tier-1-enumdisplaysettingsw",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-enumdisplaysettingsw",
+      "source": "universe-sdk",
       "what": "6 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §21"
     },
     {
-      "id": "impossible-sdk-tier-1-adjustwindowrectexfordpi",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-adjustwindowrectexfordpi",
+      "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §22"
     },
     {
-      "id": "impossible-sdk-tier-3-waveoutgetposition",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-3-waveoutgetposition",
+      "source": "universe-sdk",
       "what": "3 more Windows function(s) of tier 3",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §23"
     },
     {
-      "id": "impossible-sdk-tier-1-updatewindow",
-      "source": "impossible-sdk",
+      "id": "universe-sdk-tier-1-updatewindow",
+      "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 1",
       "section": "todo/10-platform-services/TODO-13-program-needs.md §25"
     }

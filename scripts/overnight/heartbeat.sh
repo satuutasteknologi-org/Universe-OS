@@ -110,9 +110,9 @@ someone_attached() {
 # The writer pane a nudge goes to, or nothing: the session's recorded pane, else its only pane.
 writer_pane() {
   local env_pane="" target_pane="" panes="" pane_cnt=0
-  if env_pane="$(tmuxq show-environment -t "$RUN_T" IMPOSSIBLE_OS_WRITER_PANE 2>/dev/null || true)" \
-     && [[ "$env_pane" == IMPOSSIBLE_OS_WRITER_PANE=* ]]; then
-    target_pane="${env_pane#IMPOSSIBLE_OS_WRITER_PANE=}"
+  if env_pane="$(tmuxq show-environment -t "$RUN_T" UNIVERSE_OS_WRITER_PANE 2>/dev/null || true)" \
+     && [[ "$env_pane" == UNIVERSE_OS_WRITER_PANE=* ]]; then
+    target_pane="${env_pane#UNIVERSE_OS_WRITER_PANE=}"
   fi
   if [ -z "$target_pane" ] && [ -s .claude/state/run-pane-id ]; then
     target_pane="$(tr -d '[:space:]' < .claude/state/run-pane-id 2>/dev/null || true)"

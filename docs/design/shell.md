@@ -3,7 +3,7 @@
 
 This page specifies the desktop shell pixel by pixel: the desktop, taskbar, Start menu, quick settings, notifications and calendar, context menus, window chrome and File Explorer. Every number is a token in [`tokens.json`](tokens.json) and a `THEME_*` constant in the generated `include/desktop/theme_tokens.h`; the token name is given in `code`. All sizes are at 100% scale and multiply by the display scale factor once DPI scaling lands.
 
-The [interactive mockup](https://impossibleos.co/design/) is the visual reference for everything below. Each surface opens directly by URL hash (`#start`, `#quick`, `#cal`, `#ctx`, `#toast`, `#alttab`, `#snap`, `#taskview`, `#lock`, `#signin`, `#boot`, `#oobe`, `#settings`, `#osd`); add `?shot` for a deterministic render and `?theme=light` for the light theme. Those renders are the references the shell verification items compare against.
+The [interactive mockup](https://satuutasteknologi-org.github.io/universe-os/design/) is the visual reference for everything below. Each surface opens directly by URL hash (`#start`, `#quick`, `#cal`, `#ctx`, `#toast`, `#alttab`, `#snap`, `#taskview`, `#lock`, `#signin`, `#boot`, `#oobe`, `#settings`, `#osd`); add `?shot` for a deterministic render and `?theme=light` for the light theme. Those renders are the references the shell verification items compare against.
 
 ## Materials
 
@@ -25,7 +25,7 @@ The values below are written by `python3 scripts/site/build.py --sync` from [`to
 
 The edge highlight is a one-pixel white line along the top inside edge at the stated opacity; the other three inside edges take 45 percent of it. Saturation is applied to the blurred backdrop before the tint. An inactive window's frame draws `window_bg_inactive` at full opacity: only the active window is glass, which also bounds the blur work to one window.
 
-**Glass strength is a setting.** Personalization, on the colours page directly under "Transparency effects", has a "Glass strength" choice of Light, Balanced and Rich. Balanced is the default and is the table above; Light and Rich adjust it by the `glass` block of `tokens.json`. The choice is stored as `GlassStrength` (a DWORD) under `HKCU\Software\Impossible\Theme`, applies at once to every surface, and is greyed out while transparency is off. This setting has no Windows 11 counterpart; it is ours.
+**Glass strength is a setting.** Personalization, on the colours page directly under "Transparency effects", has a "Glass strength" choice of Light, Balanced and Rich. Balanced is the default and is the table above; Light and Rich adjust it by the `glass` block of `tokens.json`. The choice is stored as `GlassStrength` (a DWORD) under `HKCU\Software\Universe\Theme`, applies at once to every surface, and is greyed out while transparency is off. This setting has no Windows 11 counterpart; it is ours.
 
 | Strength | `GlassStrength` | Window frame | Taskbar | Saturation | Edge highlight |
 | --- | --- | --- | --- | --- | --- |
@@ -152,7 +152,7 @@ Every size in this specification is at 100% and multiplies by the display scale.
 
 The boot menu is drawn by the UEFI loader, before the kernel and its theme exist, so its numbers are constants in `include/boot/boot_menu_layout.h` rather than tokens. It has three forms that show the same content: the GOP screen, a ConOut text list when no usable framebuffer exists, and a serial line for every state change.
 
-- **Screen:** background `#0A0A0A`. The title "Impossible OS Boot Menu" sits at x 80, y 60, with entry rows starting at y 130, each 32 px tall. The highlighted row is an 808 px bar in `#4080C0` with white text; other rows are `#C8C8C8`. At most 16 rows are visible; more entries scroll. The footer sits 30 px below the last visible row, in `#808080`. `boot_menu_fit()` shrinks the visible row count so the footer stays on screen at any height that fits one row.
+- **Screen:** background `#0A0A0A`. The title "Universe OS Boot Menu" sits at x 80, y 60, with entry rows starting at y 130, each 32 px tall. The highlighted row is an 808 px bar in `#4080C0` with white text; other rows are `#C8C8C8`. At most 16 rows are visible; more entries scroll. The footer sits 30 px below the last visible row, in `#808080`. `boot_menu_fit()` shrinks the visible row count so the footer stays on screen at any height that fits one row.
 - **Footer:** "Auto-boot in Ns. Use arrows + Enter. F1 help." while counting down, and "Use arrows + Enter to boot. F1 help." once a key stops the countdown. A scrolling list adds "Entry X of Y." After a key that changes a setting, the footer shows the result instead (for example "Default saved: smoke-alt."). A result that carries a warning puts the warning first and the entry id last, so a long id is what the fit cuts: "Saved, but a firmware boot option still wins: <id>". A discovered entry (another OS found on disk) cannot be saved: "Not saved: this entry is found again on every boot." The next navigation key restores the normal text.
 - **Help:** h, ? or F1 replaces the title with "Boot Menu Help" and the rows with one key per row in the same row geometry: movement keys, 1-9, Enter or Esc, d, t and T, e, F8, F10, Shift+B, Shift+O and the help keys themselves. The footer reads "Press any key to return." When the mode shows fewer rows than the list has, help pages: the footer reads "Press any key for more." and the last page returns to the menu. ConOut prints the whole list at once, and serial logs that help opened and closed.
 - **Keys:** Up, Down, PgUp, PgDn, Home, End and 1-9 move the highlight. Enter or Esc boots it. d makes the highlighted entry the saved default, or clears the saved default when it already is. t or + makes the menu wait one step longer from the next boot, T or - one step less; e edits the highlighted entry's options for this boot. F8 boots in safe mode, F10 restarts into firmware setup, Shift+B restarts and Shift+O powers off. Any action key stops the countdown. Other keys are ignored and leave it running.
@@ -174,7 +174,7 @@ The boot menu is drawn by the UEFI loader, before the kernel and its theme exist
 
 ## Sign-in method enrolment
 
-Windows 11 enrols a PIN, a face, a fingerprint and a security key through four different wizards. Impossible OS has one flow behind the same four entry points on the sign-in options page, which keep their captured names, places and order.
+Windows 11 enrols a PIN, a face, a fingerprint and a security key through four different wizards. Universe OS has one flow behind the same four entry points on the sign-in options page, which keep their captured names, places and order.
 
 - **Frame.** One [dialog](controls.md#dialog) for every method: the title names the method, the content area holds the current step, and the button row is always Back, then the primary action, then Cancel. Cancel at any step leaves nothing enrolled.
 - **Step 1, confirm it is you.** The current password or PIN, in a password box. Skipped only when the account has neither.

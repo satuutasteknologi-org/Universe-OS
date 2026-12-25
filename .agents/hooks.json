@@ -1,5 +1,5 @@
 {
-  "impossible-os-hooks": {
+  "universe-os-hooks": {
     "SessionStart": [
       {
         "type": "command",

@@ -56,13 +56,13 @@ def test_the_build_step_sentinel_does_not_depend_on_the_callers_directory(tmp_pa
     run = subprocess.run(["bash", "../scripts/install-hooks.sh", "--enable-pre-push"], cwd=root / "docs",
                          capture_output=True, text=True, timeout=60, env=env)
     assert run.returncode == 0, run
-    assert (root / ".git/.impossible-os-prepush").is_file() and not (root / "docs/.git").exists()
+    assert (root / ".git/.universe-os-prepush").is_file() and not (root / "docs/.git").exists()
     status = subprocess.run(["bash", "scripts/install-hooks.sh", "--status"], cwd=root, capture_output=True,
                             text=True, timeout=60, env=env)
     assert "Pre-push build/test step: ENABLED" in status.stdout, status.stdout
     shutil.copy(REPO / "scripts/tooling-doctor.sh", root / "scripts/tooling-doctor.sh")
     step = _hooks(root)["pre-push build/test step"]
-    assert step["detail"] == f"ENABLED (sentinel: {root / '.git/.impossible-os-prepush'})", step
+    assert step["detail"] == f"ENABLED (sentinel: {root / '.git/.universe-os-prepush'})", step
 
 
 def test_remove_prunes_a_legacy_symlink_while_hooks_path_is_set(tmp_path):
@@ -309,14 +309,14 @@ def test_install_refuses_a_command_line_githooks_over_an_unset_value(tmp_path):
                        text=True, timeout=60, env=env)
     assert r.returncode != 0 and "outranks every config file" in r.stderr, r
     assert _cfg(root, "--local", "--get", "core.hooksPath", check=False).returncode == 1
-    assert not list(root.joinpath(".git").glob(".impossible-os-prepush"))          # no sentinel either
+    assert not list(root.joinpath(".git").glob(".universe-os-prepush"))          # no sentinel either
 
 
 def test_remove_under_a_command_line_value_changes_nothing(tmp_path):
     root = _plain_repo(tmp_path)
     assert subprocess.run(["bash", "scripts/install-hooks.sh", "--with-pre-push"], cwd=root, capture_output=True,
                           text=True, timeout=60, env=_env()).returncode == 0
-    sentinel = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-path", ".impossible-os-prepush"],
+    sentinel = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-path", ".universe-os-prepush"],
                               cwd=root, capture_output=True, text=True, timeout=30, env=_env()).stdout.strip()
     env = {**_env(), "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.hooksPath", "GIT_CONFIG_VALUE_0": "/custom"}
     r = subprocess.run(["bash", "scripts/install-hooks.sh", "--remove"], cwd=root, capture_output=True, text=True,

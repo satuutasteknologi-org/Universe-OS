@@ -70,7 +70,7 @@ enum boot_audit_seq_result boot_audit_sequence_advance(const struct boot_audit_s
 
 /* ---- Sticky record writes outside the Phase-3 ack -------------------------
  *
- * Every kernel write of ImpossibleOS-BootSticky is a read-modify-write of the
+ * Every kernel write of UniverseOS-BootSticky is a read-modify-write of the
  * record now in NVRAM, so a writer changes only the field it owns. A fresh
  * record is built ONLY when the read says the variable does not exist; any
  * other read failure, or a record that fails validation, refuses the write,

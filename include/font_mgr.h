@@ -1,7 +1,7 @@
 /* ============================================================================
  * font_mgr.h -- TrueType Font Manager API
  *
- * Loads TrueType fonts from C:\Impossible\Fonts\ at boot time and provides
+ * Loads TrueType fonts from C:\Universe\Fonts\ at boot time and provides
  * a simple API for text rendering on gfx_surface_t.
  *
  * Bundled fonts:
@@ -85,7 +85,7 @@ typedef struct ttf_font {
 
 /* --- API --- */
 
-/* Initialize the font manager -- load fonts from C:\Impossible\Fonts\
+/* Initialize the font manager -- load fonts from C:\Universe\Fonts\
  * and pre-rasterize glyph cache for common sizes. */
 void ttf_mgr_init(void);
 

@@ -19,7 +19,7 @@
 #define LOADER_READBACK_ATTRS \
     (EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS)
 
-/* LoaderInfo is "Impossible OS bootloader 1.0"; any readback longer than this
+/* LoaderInfo is "Universe OS bootloader 1.0"; any readback longer than this
  * many UCS-2 units is not ours. */
 #define LOADER_READBACK_INFO_CHARS 128u
 

@@ -69,7 +69,7 @@ void boot_history_kernel_mark_phase3(void)
     if (s_phase3_marked)
         return;
 
-    efi_guid_t guid = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+    efi_guid_t guid = UNIVERSE_OS_VENDOR_GUID_INIT;
 
     /* Canonical attribute set the writer side ALWAYS uses (matches
      * UEFI_VAR_NV_BOOT_RUNTIME).  Reads carrying any other shape are
@@ -350,7 +350,7 @@ static size_t boot_history_read_raw(
         out_ring[i]._pad = 0;
     }
 
-    efi_guid_t guid = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+    efi_guid_t guid = UNIVERSE_OS_VENDOR_GUID_INIT;
     const uint32_t expected_attrs = UEFI_VAR_NV_BOOT_RUNTIME;
 
     /* Read the cookie FIRST. The producer writes the ring first then
@@ -537,7 +537,7 @@ void boot_store_reject_render(void)
     static const uint16_t var[] = {
         'B','o','o','t','S','t','o','r','e','R','e','j','e','c','t', 0
     };
-    efi_guid_t guid = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+    efi_guid_t guid = UNIVERSE_OS_VENDOR_GUID_INIT;
     boot_store_reject_record_t rec;
     size_t size = sizeof(rec);
     uint32_t attrs = 0;
@@ -560,7 +560,7 @@ void boot_store_reject_render(void)
         return;
     }
     klog(LOG_WARN, "BOOT",
-         "Boot entry store unusable: %s: %s. Fix \\EFI\\ImpossibleOS\\bootentries.json "
+         "Boot entry store unusable: %s: %s. Fix \\EFI\\UniverseOS\\bootentries.json "
          "or restore its last good copy (bootcfg restore)",
          token, cause);
 }

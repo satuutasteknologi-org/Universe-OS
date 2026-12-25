@@ -94,12 +94,12 @@ title: "TODO-18 -- UI Framework Engines"
 
 **Design:** n/a -- an engine, it draws nothing by itself
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §3 Element tree and layout), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §3 Element tree and layout), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Element Tree and Property System"`
+- [ ] Commit: `"imports: universe-sdk brings Element Tree and Property System"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -126,12 +126,12 @@ The base type every control and surface is made of, and the one way a value gets
 
 **Design:** [`shell.md#display-scaling`](../../docs/design/shell.md#display-scaling)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §3 Element tree and layout), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §3 Element tree and layout), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Layout Engine: Measure and Arrange"`
+- [ ] Commit: `"imports: universe-sdk brings Layout Engine: Measure and Arrange"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -154,12 +154,12 @@ Two passes: each element says how big it wants to be given what is available, th
 
 **Design:** [`shell.md#app-window-layout`](../../docs/design/shell.md#app-window-layout)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §16 Remaining panels), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §16 Remaining panels), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Layout Panels"`
+- [ ] Commit: `"imports: universe-sdk brings Layout Panels"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -201,12 +201,12 @@ Long lists stay fast because only what is visible exists.
 
 **Design:** [`controls.md#which-rules-apply-to-every-control`](../../docs/design/controls.md#which-rules-apply-to-every-control)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §2 Template compiler and §4 Visual states and animation), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §2 Template compiler and §4 Visual states and animation), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Style, Template and Visual State Engine"`
+- [ ] Commit: `"imports: universe-sdk brings Style, Template and Visual State Engine"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -229,12 +229,12 @@ How a control looks is data: a style sets properties, a template builds the part
 
 **Design:** [`shell.md#materials`](../../docs/design/shell.md#materials), [`shell.md#accessibility`](../../docs/design/shell.md#accessibility)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §14 Theme, accent and contrast changes), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §14 Theme, accent and contrast changes), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Theme Resource Resolution"`
+- [ ] Commit: `"imports: universe-sdk brings Theme Resource Resolution"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -257,12 +257,12 @@ Every colour, size and duration in a style is a name, resolved for the current t
 
 **Design:** [`shell.md#accessibility`](../../docs/design/shell.md#accessibility)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §6 Input, focus and the Windows layer), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §6 Input, focus and the Windows layer), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Routed Input, Focus and Keyboard Navigation"`
+- [ ] Commit: `"imports: universe-sdk brings Routed Input, Focus and Keyboard Navigation"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -346,12 +346,12 @@ The link between data and elements, so a page never copies values by hand.
 
 **Design:** n/a -- a build tool and a file format, it draws nothing
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §2 Template compiler), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §2 Template compiler), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings UI Markup Compiler"`
+- [ ] Commit: `"imports: universe-sdk brings UI Markup Compiler"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -378,12 +378,12 @@ Pages and templates are declared in a markup file and compiled to C tables at bu
 
 **Design:** [`shell.md#materials`](../../docs/design/shell.md#materials)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK by its interface engine (SDK `01-interface/TODO-01` §9 Dirty rectangles, §10 Clips, opacity and layers, §11 Transforms), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
+Built in Universe SDK by its interface engine (SDK `01-interface/TODO-01` §9 Dirty rectangles, §10 Clips, opacity and layers, §11 Transforms), so the OS does not build a second one (operator, 2026-12-09, `todo/answers.md` Q123). What the shell needs from it is listed below for the check on the imported copy; the section keeps its place here and stays open until `11-apps/TODO-15` §1 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §1 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Composition Visual Tree"`
+- [ ] Commit: `"imports: universe-sdk brings Composition Visual Tree"`
 
 What the shell relies on (kept from the original section; built in the SDK):
 
@@ -648,7 +648,7 @@ Every element describes itself, so assistive tools work everywhere and the built
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11                   | 🐧 Linux                | 🚀 Impossible OS    |
+| ⭐  | Feature                              | 🪟 Win11                   | 🐧 Linux                | 🚀 Universe OS    |
 | --- | ------------------------------------ | -------------------------- | ----------------------- | ------------------- |
 | 💎  | Element tree and layout              | ✅ WinUI, XAML             | ✅ GTK, Qt              | ⬜ Planned -- §1-§4 |
 | 💎  | Styles and visual states             | ✅ Styles, state manager   | ✅ CSS in GTK, QSS      | ⬜ Planned -- §5    |

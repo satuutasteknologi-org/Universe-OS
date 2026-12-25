@@ -3,7 +3,7 @@
 
 ## What is it?
 
-This roadmap is the protocol half of the Impossible OS mail client: a message and MIME parser, SMTP for sending, POP3 and IMAP for receiving, an account manager with server autodiscovery, contacts and search. The mail window, compose window and new-mail notifications are built by the [Email Client app roadmap](../../todo/11-apps/TODO-04-email-client.md), which calls into this code. Nothing here exists yet, and every protocol needs TCP and TLS first. Seven sections are unstarted; the three GUI sections are marked in progress only because their visible parts moved to the app roadmap, leaving small hooks here.
+This roadmap is the protocol half of the Universe OS mail client: a message and MIME parser, SMTP for sending, POP3 and IMAP for receiving, an account manager with server autodiscovery, contacts and search. The mail window, compose window and new-mail notifications are built by the [Email Client app roadmap](../../todo/11-apps/TODO-04-email-client.md), which calls into this code. Nothing here exists yet, and every protocol needs TCP and TLS first. Seven sections are unstarted; the three GUI sections are marked in progress only because their visible parts moved to the app roadmap, leaving small hooks here.
 
 ## How does it work?
 
@@ -17,7 +17,7 @@ Mail cannot be sent or fetched until [HTTP, HTTPS and TLS](http-tls.md) delivers
 2. **SMTP.** Port 587 with STARTTLS, `EHLO`, `AUTH LOGIN`, `MAIL FROM`, `RCPT TO` and `DATA`, sending UTF-8 MIME messages.
 3. **POP3.** Port 995 over TLS with `STAT`, `LIST`, `RETR` and `DELE`, storing messages as `.eml` files.
 4. **IMAP.** Port 993 over TLS with the usual folder and message commands and `IDLE` for push.
-5. **Accounts.** Up to eight accounts under `HKCU\Software\Impossible\Mail\Accounts`, and a setup wizard that finds the server from the address's domain.
+5. **Accounts.** Up to eight accounts under `HKCU\Software\Universe\Mail\Accounts`, and a setup wizard that finds the server from the address's domain.
 6. **Notifications.** A five-minute poll and an unread counter; the toast and taskbar badge are drawn by the app.
 7. **Mail window** and 8. **Compose window**, both drawn by the app.
 9. **Contacts** in a JSON file, filled from addresses you receive mail from, with autocomplete.

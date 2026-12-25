@@ -187,7 +187,7 @@ title: "TODO-12 -- Early Entropy & Random Seed Handoff"
 > - **TPM NV fallback NOT available.** Only `TPM2_GetRandom` exists today (no `TPM2_NV_Read/Write`); the token is UEFI-NVRAM-only. TPM NV fallback is a tracked follow-up (`04-drivers-hardware/TODO-13` TPM stack, or a new item when TPM NV ops land).
 
 - [x] Seed-file format + pure helpers (`src/kernel/seed_file.c` + `.h`): 80-byte blob (magic/version/counter/payload/keyed-Blake2b MAC), `seed_file_encode()`/`seed_file_accept()` in fixed check order; rejections write no outputs.
-- [x] Per-machine anti-clone token: `IPOSSeedToken` NVRAM record (secret[32] + last_seen u64) under `IMPOSSIBLE_OS_VENDOR_GUID`, minted from `csprng_fill()` only with `seed_file_hw_provenance()` (degraded boots defer); copied seeds fail closed.
+- [x] Per-machine anti-clone token: `IPOSSeedToken` NVRAM record (secret[32] + last_seen u64) under `UNIVERSE_OS_VENDOR_GUID`, minted from `csprng_fill()` only with `seed_file_hw_provenance()` (degraded boots defer); copied seeds fail closed.
 - [x] Phase-3 read lifecycle (`seed_file_phase3()` in `boot_desktop.c`): both names read, highest fresh counter wins; NVRAM last_seen persist is the commit point -- HIGH credit only after persist, persist failure mixes uncredited (LOW).
 - [x] Provenance-gated rotation (HIGH hardware source this boot OR freshly credited carryover -- degraded CSPRNG output is never persisted): rename-free double write; durable `vfs_flush()` boundary fixed at root (FAT32 `blkdev_sync`); wrap guard.
 - [x] Degrade without blocking boot: unmounted X: / absent file / NVRAM-less firmware / write failure all WARN + continue; `boot.conf seed_file=off` knob (mirror + manifest + docs synced).
@@ -381,7 +381,7 @@ VERIFIED 2026-08-19 while adding the same gate to the TPM headless-authorization
 
 ## OS Comparison
 
-| ⭐  | Feature                        | 🪟 Win11                                 | 🐧 Linux                        | 🚀 Impossible OS                   |
+| ⭐  | Feature                        | 🪟 Win11                                 | 🐧 Linux                        | 🚀 Universe OS                   |
 | --- | ------------------------------ | ---------------------------------------- | ------------------------------- | ---------------------------------- |
 | 💎  | Entropy quality/credit model   | ✅ internal pool credit                  | ✅ credit accounting            | ✅ §1 mask+class+policy            |
 | 💎  | Firmware RNG collection        | ✅ boot entropy via CNG                  | ✅ EFI RNG seeds random         | ✅ §2 + OEM0, framed seed          |

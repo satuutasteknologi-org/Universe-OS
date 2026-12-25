@@ -58,12 +58,12 @@ title: "TODO-05 -- Extended Widget Library: Core Controls"
 
 **Design:** [`controls.md#check-box-and-radio-button`](../../docs/design/controls.md#check-box-and-radio-button)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Checkbox"`
+- [ ] Commit: `"imports: universe-sdk brings Checkbox"`
 
 ## 2. Radio Button
 
@@ -71,12 +71,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#check-box-and-radio-button`](../../docs/design/controls.md#check-box-and-radio-button)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Radio Button"`
+- [ ] Commit: `"imports: universe-sdk brings Radio Button"`
 
 ## 3. Slider / TrackBar
 
@@ -84,12 +84,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#slider`](../../docs/design/controls.md#slider)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Slider / TrackBar"`
+- [ ] Commit: `"imports: universe-sdk brings Slider / TrackBar"`
 
 ## 4. Progress Bar
 
@@ -97,12 +97,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#progress`](../../docs/design/controls.md#progress)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Progress Bar"`
+- [ ] Commit: `"imports: universe-sdk brings Progress Bar"`
 
 ## 5. Dropdown / ComboBox
 
@@ -110,12 +110,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#combo-box-and-drop-down`](../../docs/design/controls.md#combo-box-and-drop-down)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Dropdown / ComboBox"`
+- [ ] Commit: `"imports: universe-sdk brings Dropdown / ComboBox"`
 
 ## 6. Tab Strip
 
@@ -123,12 +123,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#tabs`](../../docs/design/controls.md#tabs)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Tab Strip"`
+- [ ] Commit: `"imports: universe-sdk brings Tab Strip"`
 
 ## 7. Theming
 
@@ -136,12 +136,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`index.md#how-does-this-relate-to-the-theme-system`](../../docs/design/index.md#how-does-this-relate-to-the-theme-system), [`shell.md#materials`](../../docs/design/shell.md#materials)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Theming"`
+- [ ] Commit: `"imports: universe-sdk brings Theming"`
 
 ## 8. Accessibility Stubs
 
@@ -149,12 +149,12 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`shell.md#accessibility`](../../docs/design/shell.md#accessibility)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Accessibility Stubs"`
+- [ ] Commit: `"imports: universe-sdk brings Accessibility Stubs"`
 
 ---
 
@@ -166,19 +166,19 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 
 **Design:** [`controls.md#scroll-bar`](../../docs/design/controls.md#scroll-bar)
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `TODO-19` §27 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `TODO-19` §27 brings it
-- [ ] Commit: `"imports: impossible-sdk brings Overlay Scroll Bar (Collapse and Expand on Hover)"`
+- [ ] Commit: `"imports: universe-sdk brings Overlay Scroll Bar (Collapse and Expand on Hover)"`
 
 **Test checkpoint:** in the controls gallery a long list shows no bar at rest, a 2 px line while scrolling, and a 6 px bar with arrows on hover; the list's text never reflows. Test on: QEMU TCG, VirtualBox.
 
 ## OS Comparison
 
 
-| ⭐  | Feature             | 🪟 Win11                                                 | 🐧 Linux                                                                | 🚀 Impossible OS                                                                |
+| ⭐  | Feature             | 🪟 Win11                                                 | 🐧 Linux                                                                | 🚀 Universe OS                                                                |
 | --- | ------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | 💎  | Checkbox            | ✅ WinUI3 `CheckBox`; BS_CHECKBOX; full state            | ✅ GTK `GtkCheckButton`; Qt `QCheckBox`; full                           | ⬜ §1 -- `gfx_fill_rounded_rect` + Fluent checkmark glyph                       |
 | 💎  | Radio button        | ✅ WinUI3 `RadioButton`; BS_RADIOBUTTON; `WM_COMMAND` on | ✅ GTK `GtkRadioButton`; `..._from_widget` group link                   | ⬜ §2 -- `gfx_fill_circle` outer ring + inner                                   |
@@ -189,7 +189,7 @@ Built in Impossible SDK, where the items of this section are kept in `docs/os-ro
 | ⭐  | Theming             | ✅ WinUI3 resource brush system; Win32                   | ⚠️ GTK CSS variables per widget;                                        | ⬜ §7 -- `⭐` new controls never had                                            |
 | 💎  | Accessibility stubs | ✅ UIA (UI Automation); `IUIAutomationElement`; full     | ✅ ATK/AT-SPI2; `AtkObject::get_name/get_role`; full accessibility tree | ⬜ §8 -- plain-text name/role stubs; ARIA role                                  |
 
-> **After §1–§8:** Impossible OS has the complete set of controls needed for every settings applet, dialog box, and app panel. The `⭐` theming advantage is that all 6 new controls are written against `theme_get()` natively -- they never had hardcoded hex colors, unlike Win32 legacy controls which require a `WM_CTLCOLOR*` redirection chain to theme, and unlike GTK which has a parallel CSS variable system alongside older hardcoded GDK colors.
+> **After §1–§8:** Universe OS has the complete set of controls needed for every settings applet, dialog box, and app panel. The `⭐` theming advantage is that all 6 new controls are written against `theme_get()` natively -- they never had hardcoded hex colors, unlike Win32 legacy controls which require a `WM_CTLCOLOR*` redirection chain to theme, and unlike GTK which has a parallel CSS variable system alongside older hardcoded GDK colors.
 
 ## Verification
 

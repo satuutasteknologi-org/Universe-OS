@@ -7,7 +7,7 @@
 #   bash scripts/run-desktop.sh terminal <claude|codex|agy>   open or attach to a hands-on session
 #   bash scripts/run-desktop.sh install   create the six shortcuts on the Windows desktop
 #
-# A terminal is the operator's own session beside the run, in its own worktree (../impossible-os-terminal-<engine>,
+# A terminal is the operator's own session beside the run, in its own worktree (../universe-os-terminal-<engine>,
 # detached at origin/main, moved to the newest main when it opens clean). It commits there and pushes to main through
 # scripts/push_lock.py. One session an engine: opening the shortcut again attaches to it.
 #
@@ -67,7 +67,7 @@ term_tmux() { command tmux -S "$TERM_SOCKET" "$@"; }
 open_terminal() {
   local engine="$1" session wt cmd
   terminal_label "$engine" >/dev/null || { echo "usage: run-desktop.sh terminal <claude|codex|agy>" >&2; return 2; }
-  session="impossible-os-terminal-$engine"; wt="${ROOT%/*}/impossible-os-terminal-$engine"; cmd=("$engine")
+  session="universe-os-terminal-$engine"; wt="${ROOT%/*}/universe-os-terminal-$engine"; cmd=("$engine")
   # Codex without its shared daemon: that one runs commands in whichever session's environment started it first.
   [ "$engine" = codex ] && cmd+=(--no-daemon)
   if ! term_tmux has-session -t "=$session" 2>/dev/null; then
@@ -77,7 +77,7 @@ open_terminal() {
     # The run's own variables may sit in the tmux server's environment; a hands-on session is never the run.
     term_tmux new-session -d -s "$session" -c "$wt" -- env -u OVERNIGHT_SEQUENCER_RUN -u RUN_ENGINE -u RUN_MODEL \
       -u RUN_MAIN_LOCK -u CLAUDE_PROJECT_DIR "${cmd[@]}" \
-      \; set-environment -t "=$session" -F IMPOSSIBLE_OS_WRITER_PANE '#{pane_id}' || return 1   # the watcher reads it
+      \; set-environment -t "=$session" -F UNIVERSE_OS_WRITER_PANE '#{pane_id}' || return 1   # the watcher reads it
   fi
   exec tmux -S "$TERM_SOCKET" attach -t "=$session"
 }
@@ -96,24 +96,24 @@ badge_for() {
   esac
 }
 
-# Render the logo (resources/brand/logo.svg) to impossible-os.ico in directory $1, then one badged
-# impossible-os-<verb>.ico per shortcut. Returns 1 when any of them cannot be made.
+# Render the logo (resources/brand/logo.svg) to universe-os.ico in directory $1, then one badged
+# universe-os-<verb>.ico per shortcut. Returns 1 when any of them cannot be made.
 make_icons() {
   local dir="$1" svg="$ROOT/resources/brand/logo.svg" icon="$ROOT/scripts/campaign-icon.py" tmp verb
   command -v rsvg-convert >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1 && [ -f "$svg" ] || return 1
   tmp="$(mktemp -d)" || return 1
   # One large render, area-averaged down to every frame size; the badge step reads these PNG frames.
   if ! { rsvg-convert -w 512 -h 512 "$svg" -o "$tmp/logo.png" && mkdir -p "$dir" \
-         && python3 "$icon" frames "$tmp/logo.png" "$tmp/logo.png" "$dir/impossible-os.ico"; }; then
+         && python3 "$icon" frames "$tmp/logo.png" "$tmp/logo.png" "$dir/universe-os.ico"; }; then
     rm -rf "$tmp"; return 1
   fi
   rm -rf "$tmp"
   for verb in start watch stop; do
-    python3 "$icon" badge "$dir/impossible-os.ico" "$(badge_for "$verb")" \
-      "$dir/impossible-os-$verb.ico" || return 1
+    python3 "$icon" badge "$dir/universe-os.ico" "$(badge_for "$verb")" \
+      "$dir/universe-os-$verb.ico" || return 1
   done
   for verb in "${TERMINAL_ENGINES[@]}"; do
-    python3 "$icon" overlay "$dir/impossible-os.ico" "$verb" "$dir/impossible-os-terminal-$verb.ico" || return 1
+    python3 "$icon" overlay "$dir/universe-os.ico" "$verb" "$dir/universe-os-terminal-$verb.ico" || return 1
   done
 }
 
@@ -124,9 +124,9 @@ install_icons() {
   local appdata dir
   appdata="$(powershell.exe -NoProfile -Command '[Environment]::GetFolderPath("LocalApplicationData")' | tr -d '\r')"
   [ -n "$appdata" ] || return 1
-  dir="$(wslpath -u "$appdata\\ImpossibleOS")" || return 1
+  dir="$(wslpath -u "$appdata\\UniverseOS")" || return 1
   make_icons "$dir" || return 1
-  printf '%s\n' "$appdata\\ImpossibleOS"
+  printf '%s\n' "$appdata\\UniverseOS"
 }
 
 install_shortcuts() {
@@ -141,19 +141,19 @@ install_shortcuts() {
   [ -n "$desktop" ] || { echo "could not find the Windows desktop folder" >&2; return 1; }
   if ! icons="$(install_icons)"; then
     icons=""
-    echo "the Impossible OS icons could not be made (needs rsvg-convert and python3): using the WSL icon" >&2
+    echo "the Universe OS icons could not be made (needs rsvg-convert and python3): using the WSL icon" >&2
   fi
   local verb name tip args
   for verb in watch start stop "${TERMINAL_ENGINES[@]/#/terminal-}"; do
     args="$verb"
     case "$verb" in
-      watch) name="Impossible OS - Watch run"; tip="Attach to the Impossible OS run (detach: Ctrl-b d)" ;;
-      start) name="Impossible OS - Start run"; tip="Start or resume the Impossible OS run, then attach" ;;
-      stop)  name="Impossible OS - Stop run";  tip="Stop the Impossible OS run (asks first)" ;;
-      terminal-*) args="terminal ${verb#terminal-}"; name="Impossible OS Terminal ($(terminal_label "${verb#terminal-}"))"
+      watch) name="Universe OS - Watch run"; tip="Attach to the Universe OS run (detach: Ctrl-b d)" ;;
+      start) name="Universe OS - Start run"; tip="Start or resume the Universe OS run, then attach" ;;
+      stop)  name="Universe OS - Stop run";  tip="Stop the Universe OS run (asks first)" ;;
+      terminal-*) args="terminal ${verb#terminal-}"; name="Universe OS Terminal ($(terminal_label "${verb#terminal-}"))"
                   tip="Open or attach to your own session beside the run (detach: Ctrl-b d)" ;;
     esac
-    if [ -n "$icons" ]; then icon="$icons\\impossible-os-$verb.ico,0"; else icon='%SystemRoot%\System32\wsl.exe,0'; fi
+    if [ -n "$icons" ]; then icon="$icons\\universe-os-$verb.ico,0"; else icon='%SystemRoot%\System32\wsl.exe,0'; fi
     # Values reach PowerShell as environment variables, never spliced into its source.
     # shellcheck disable=SC2016  # PowerShell source: its $env: names are PowerShell's, not the shell's
     SC_PATH="$desktop\\$name.lnk" SC_TARGET="$wt" SC_TIP="$tip" SC_ICON="$icon" \

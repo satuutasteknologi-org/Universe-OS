@@ -23,7 +23,7 @@ title: "TODO-11 -- Control Panel & Settings"
 - `include/kernel/acpi.h` -- `acpi_get_cpu_count()` -- `sysdm.cpl` CPU count
 - `include/kernel/timer.h` -- `uptime()` seconds -- `sysdm.cpl` system uptime
 - `include/registry.h` -- all Registry read/write for applet settings persistence
-- `include/kernel/fs/vfs.h` -- `vfs_readdir_entry()` for `.cpl` file scanning in `C:\Impossible\System32\`
+- `include/kernel/fs/vfs.h` -- `vfs_readdir_entry()` for `.cpl` file scanning in `C:\Universe\System32\`
 - `include/icon_store.h` -- `icon_draw_scaled()` -- sidebar applet icons
 - `include/gfx.h` -- `gfx_fill_rect()`, `gfx_draw_circle()`, accent color wheel in `desk.cpl`
 - `include/font_mgr.h` -- `ttf_draw_string()`, `ttf_measure_width()` -- all applet labels
@@ -42,7 +42,7 @@ title: "TODO-11 -- Control Panel & Settings"
 ## Outcome
 
 - Win32-compatible `include/cpl.h` with `CPL_*` messages, `NEWCPLINFO`, `CPlApplet` function pointer.
-- Control Panel host app (`src/apps/control/`) in the Settings frame (280 px nav pane + settings rows, `docs/design/shell.md#settings-and-control-panel-frame`); scans `C:\Impossible\System32\` for `.cpl` files; Win+I shortcut.
+- Control Panel host app (`src/apps/control/`) in the Settings frame (280 px nav pane + settings rows, `docs/design/shell.md#settings-and-control-panel-frame`); scans `C:\Universe\System32\` for `.cpl` files; Win+I shortcut.
 - 9 core applets: `sysdm`, `desk`, `ncpa`, `mmsys`, `timedate`, `powercfg`, `main` (mouse), `intl`, `taskbar.cpl`.
 - 4 additional applets: `nusrmgr`, `appwiz`, `firewall`, `datetime` alias.
 - Settings search bar: in-process name+description match, Enter opens first result.
@@ -71,7 +71,7 @@ title: "TODO-11 -- Control Panel & Settings"
 **Files:** `include/cpl.h` (new), `include/apps/control.h` (new)
 
 > [!NOTE]
-> Exact Windows CPL message values: `CPL_INIT=1`, `CPL_GETCOUNT=2`, `CPL_INQUIRE=3`, `CPL_DBLCLK=5`, `CPL_STOP=6`, `CPL_EXIT=7`, `CPL_NEWINQUIRE=8`. `NEWCPLINFO` struct: `{ DWORD dwSize; DWORD dwFlags; DWORD dwHelpContext; LONG lData; HICON hIcon; char szName[32]; char szInfo[64]; char szHelpFile[128]; }` -- use Impossible OS types (`uint32_t` etc.) but keep layout compatible. `CPlApplet` type: `LONG (CALLBACK *APPLET_PROC)(HWND hwndCPl, UINT uMsg, LPARAM lParam1, LPARAM lParam2)` -- in Impossible OS: `typedef int (*CPlApplet_t)(uint32_t hwnd, uint32_t msg, uintptr_t lParam1, uintptr_t lParam2)`. Win32 apps calling `ShellExecute("desk.cpl")` will route through `shell_execute()` (TODO-02 §5) → `cpl_load_and_run(path)`. CPL lifecycle: `CPlApplet(hwnd, CPL_INIT, 0, 0)` → non-zero = success; `CPlApplet(hwnd, CPL_GETCOUNT, 0, 0)` → number of applets in this DLL; `CPlApplet(hwnd, CPL_NEWINQUIRE, idx, &info)` → fills `NEWCPLINFO`; `CPlApplet(hwnd, CPL_DBLCLK, idx, lData)` → open applet UI; `CPlApplet(hwnd, CPL_STOP, idx, lData)` → cleanup; `CPlApplet(hwnd, CPL_EXIT, 0, 0)` → unload.
+> Exact Windows CPL message values: `CPL_INIT=1`, `CPL_GETCOUNT=2`, `CPL_INQUIRE=3`, `CPL_DBLCLK=5`, `CPL_STOP=6`, `CPL_EXIT=7`, `CPL_NEWINQUIRE=8`. `NEWCPLINFO` struct: `{ DWORD dwSize; DWORD dwFlags; DWORD dwHelpContext; LONG lData; HICON hIcon; char szName[32]; char szInfo[64]; char szHelpFile[128]; }` -- use Universe OS types (`uint32_t` etc.) but keep layout compatible. `CPlApplet` type: `LONG (CALLBACK *APPLET_PROC)(HWND hwndCPl, UINT uMsg, LPARAM lParam1, LPARAM lParam2)` -- in Universe OS: `typedef int (*CPlApplet_t)(uint32_t hwnd, uint32_t msg, uintptr_t lParam1, uintptr_t lParam2)`. Win32 apps calling `ShellExecute("desk.cpl")` will route through `shell_execute()` (TODO-02 §5) → `cpl_load_and_run(path)`. CPL lifecycle: `CPlApplet(hwnd, CPL_INIT, 0, 0)` → non-zero = success; `CPlApplet(hwnd, CPL_GETCOUNT, 0, 0)` → number of applets in this DLL; `CPlApplet(hwnd, CPL_NEWINQUIRE, idx, &info)` → fills `NEWCPLINFO`; `CPlApplet(hwnd, CPL_DBLCLK, idx, lData)` → open applet UI; `CPlApplet(hwnd, CPL_STOP, idx, lData)` → cleanup; `CPlApplet(hwnd, CPL_EXIT, 0, 0)` → unload.
 
 - [ ] `include/cpl.h` -- `#define CPL_INIT 1`, ..., `CPL_NEWINQUIRE 8`; `NEWCPLINFO` struct; `typedef int (*CPlApplet_t)(...)`;
 - [ ] `#define CPL_OK 0`, `CPL_ERR -1` return values
@@ -87,12 +87,12 @@ title: "TODO-11 -- Control Panel & Settings"
 
 **Inventory:** ledger:settings-home
 
-`src/apps/control/control.c`; the Settings and Control Panel frame of `docs/design/shell.md#settings-and-control-panel-frame`: a `THEME_SIZE_NAV_PANE_WIDTH` (280) navigation pane (user card, search box, `THEME_SIZE_NAV_ITEM_HEIGHT` (36) category items with the 3 x 16 accent pill on the selected one) beside the content (page title in the title style, then applets as settings rows per `controls.md#cards-and-settings-rows`). Scan `C:\Impossible\System32\` for `.cpl` files + compiled-in applets. Group by category. `CPL_DBLCLK` → render UI. Win+I opens.
+`src/apps/control/control.c`; the Settings and Control Panel frame of `docs/design/shell.md#settings-and-control-panel-frame`: a `THEME_SIZE_NAV_PANE_WIDTH` (280) navigation pane (user card, search box, `THEME_SIZE_NAV_ITEM_HEIGHT` (36) category items with the 3 x 16 accent pill on the selected one) beside the content (page title in the title style, then applets as settings rows per `controls.md#cards-and-settings-rows`). Scan `C:\Universe\System32\` for `.cpl` files + compiled-in applets. Group by category. `CPL_DBLCLK` → render UI. Win+I opens.
 
 **Files:** `src/apps/control/control.c` (new), `include/apps/control.h` (extend)
 
 > [!NOTE]
-> Window: 980×640 px with the standard chrome. Left: 280 px navigation pane -- user card (avatar + name), search box, then 36 px category items (16 px glyph + label, `radius.control` hover). Right: the category title (28/36), then one settings row per applet (at least `THEME_SIZE_SETTINGS_CARD_MIN_HEIGHT` 64 px: 20 px glyph, name, caption description in `text_secondary`, chevron at the right), rows 4 px apart within a group and 24 px between groups. **Categories**: "System", "Personalization", "Network and Internet", "Hardware and Sound", "User Accounts", "Date and Time", "Programs". **Back button**: when an applet is open (showing its UI full-right-panel): click Back (the arrow left of the page title) → close the applet page; return to the category rows. **CPL dispatch**: `control_open_applet(idx)`: `applet->fn(hwnd, CPL_DBLCLK, 0, applet->lData)` -- applet renders its own UI into the right panel sub-surface. Each applet gets a `gfx_surface_t *sub` passed as hwnd (cast); it renders to this surface. **Win+I hotkey**: global hotkey table entry (TODO-06 §8) → `control_open()`. **Compiled-in applets**: `g_cpl_entries[]` static array populated at init; `control_scan_cpl_dir()` adds any `.cpl` files found in `C:\Impossible\System32\` by calling `cpl_load_and_run()`. **Keyboard nav**: arrow keys move focus between applet cells; Enter = open; Escape = Back.
+> Window: 980×640 px with the standard chrome. Left: 280 px navigation pane -- user card (avatar + name), search box, then 36 px category items (16 px glyph + label, `radius.control` hover). Right: the category title (28/36), then one settings row per applet (at least `THEME_SIZE_SETTINGS_CARD_MIN_HEIGHT` 64 px: 20 px glyph, name, caption description in `text_secondary`, chevron at the right), rows 4 px apart within a group and 24 px between groups. **Categories**: "System", "Personalization", "Network and Internet", "Hardware and Sound", "User Accounts", "Date and Time", "Programs". **Back button**: when an applet is open (showing its UI full-right-panel): click Back (the arrow left of the page title) → close the applet page; return to the category rows. **CPL dispatch**: `control_open_applet(idx)`: `applet->fn(hwnd, CPL_DBLCLK, 0, applet->lData)` -- applet renders its own UI into the right panel sub-surface. Each applet gets a `gfx_surface_t *sub` passed as hwnd (cast); it renders to this surface. **Win+I hotkey**: global hotkey table entry (TODO-06 §8) → `control_open()`. **Compiled-in applets**: `g_cpl_entries[]` static array populated at init; `control_scan_cpl_dir()` adds any `.cpl` files found in `C:\Universe\System32\` by calling `cpl_load_and_run()`. **Keyboard nav**: arrow keys move focus between applet cells; Enter = open; Escape = Back.
 
 - [ ] `cpl_entry_t g_cpl_entries[32]` + `g_cpl_count` -- compiled-in + scanned
 - [ ] `void control_init(void)` -- populate `g_cpl_entries` with compiled-in applets + scan dir
@@ -118,7 +118,7 @@ Nine applets: `sysdm.cpl` (System), `desk.cpl` (Display), `ncpa.cpl` (Network), 
 > [!NOTE]
 > Each applet is a `.c` file exposing a `CPlApplet_t` function registered in `g_cpl_entries[]`. All use `CTRL_SLIDER`/`CTRL_CHECKBOX`/`CTRL_DROPDOWN` (08-graphics-ui/TODO-05 forward deps) and `registry_get/set` for persistence. Details per applet:
 >
-> **`sysdm.cpl` -- System Properties**: render OS version (`"Impossible OS 1.0"`), CPU brand (`cpuid_get()->brand`), CPU count (`acpi_get_cpu_count()`), installed RAM (`pmm_get_total_frames() * 4096 / (1024*1024)` MiB), system uptime (`uptime()` → `"Xd Xh Xm"`), hostname (Registry `HKLM\SYSTEM\ComputerName`); "Computer Name" editable text field + Apply.
+> **`sysdm.cpl` -- System Properties**: render OS version (`"Universe OS 1.0"`), CPU brand (`cpuid_get()->brand`), CPU count (`acpi_get_cpu_count()`), installed RAM (`pmm_get_total_frames() * 4096 / (1024*1024)` MiB), system uptime (`uptime()` → `"Xd Xh Xm"`), hostname (Registry `HKLM\SYSTEM\ComputerName`); "Computer Name" editable text field + Apply.
 >
 > **`desk.cpl` -- Display**: resolution picker (`CTRL_DROPDOWN` listing available GOP modes via `gop_get_mode_list()`); DPI scale dropdown (100/125/150/200% → `g_dpi_pct`; calls `DPI_CHANGED` broadcast); wallpaper picker (thumbnail strip + Browse button → `dialog_file_open()` for image → `wallpaper_set(path, fit_mode)`); accent color picker (8 preset swatches + "Custom" → hue/saturation wheel via `gfx_draw_hue_ring()`); Dark/Light mode toggle → `HKCU\...\Theme\Mode` + `WM_THEME_CHANGED` broadcast.
 >
@@ -130,7 +130,7 @@ Nine applets: `sysdm.cpl` (System), `desk.cpl` (Display), `ncpa.cpl` (Network), 
 >
 > **`powercfg.cpl` -- Power Options**: screen timeout `CTRL_SLIDER` (1–60 min); sleep timeout `CTRL_SLIDER`; Shutdown/Restart/Sleep action buttons wired to `sys_shutdown()/sys_reboot()/sys_sleep()` (TODO-15 power management); battery indicator if `acpi_battery_present()`.
 >
-> **`main.cpl` -- Mouse Properties**: cursor theme picker (scan `C:\Impossible\System\Cursors\` for themes); cursor size `CTRL_SLIDER` (16–64 px); pointer speed sensitivity `CTRL_SLIDER` (1–10); left/right hand swap `CTRL_CHECKBOX`; cursor preview area.
+> **`main.cpl` -- Mouse Properties**: cursor theme picker (scan `C:\Universe\System\Cursors\` for themes); cursor size `CTRL_SLIDER` (16–64 px); pointer speed sensitivity `CTRL_SLIDER` (1–10); left/right hand swap `CTRL_CHECKBOX`; cursor preview area.
 >
 > **`intl.cpl` -- Region**: date format dropdown (MM/DD/YYYY, DD/MM/YYYY, YYYY/MM/DD); time format dropdown (12h/24h); decimal separator text field (`.` or `,`); thousands separator; currency symbol field; all persist to `HKCU\Control Panel\International\*`.
 >
@@ -164,7 +164,7 @@ Nine applets: `sysdm.cpl` (System), `desk.cpl` (Display), `ncpa.cpl` (Network), 
 **Files:** `src/apps/control/applets/` (extend)
 
 > [!NOTE]
-> **`nusrmgr.cpl` -- User Accounts**: `auth_list_users()` → `CTRL_LISTVIEW` table (Username, Display Name, Privilege); Add User button → sub-form (name/password/privilege); Remove → `auth_delete_user()` (admin-only prompt); Change Password → `auth_change_password()`; Avatar picker: scan `C:\Impossible\System\Cursors\..` → no, scan `C:\Users\{name}\AppData\Avatar.*` for image file or show solid-color circle; privilege dropdown (`PRIV_ADMIN/USER/GUEST`). All admin operations: check `auth_is_admin()`; if not: `privilege_request("Manage user accounts")`.
+> **`nusrmgr.cpl` -- User Accounts**: `auth_list_users()` → `CTRL_LISTVIEW` table (Username, Display Name, Privilege); Add User button → sub-form (name/password/privilege); Remove → `auth_delete_user()` (admin-only prompt); Change Password → `auth_change_password()`; Avatar picker: scan `C:\Universe\System\Cursors\..` → no, scan `C:\Users\{name}\AppData\Avatar.*` for image file or show solid-color circle; privilege dropdown (`PRIV_ADMIN/USER/GUEST`). All admin operations: check `auth_is_admin()`; if not: `privilege_request("Manage user accounts")`.
 >
 > **`appwiz.cpl` -- Programs and Features**: scan `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*` subkeys for `DisplayName`, `DisplayVersion`, `Publisher`, `UninstallString`; also scan `C:\Users\Default\AppData\Startup\*.lnk`; render `CTRL_LISTVIEW` table; "Uninstall" button → `shortcut_execute(uninstall_string)` or `file_assoc_open(path)`; "Repair" stub (if `RepairString` key exists).
 >
@@ -227,7 +227,7 @@ Personalization, Fonts, on the same catalog and the same service as the Fonts fo
 ## OS Comparison
 
 
-| ⭐  | Feature                                          | 🪟 Win11                                              | 🐧 Linux                                        | 🚀 Impossible OS                                                              |
+| ⭐  | Feature                                          | 🪟 Win11                                              | 🐧 Linux                                        | 🚀 Universe OS                                                              |
 | --- | ------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
 | 💎  | CPL framework                                    | ✅ Full Win32 CPL ABI; `.cpl`                         | ❌ No CPL equivalent; GNOME uses                | ⬜ §1 -- `⭐` Win32-identical message IDs and                                 |
 | 💎  | Host app                                         | ✅ Control Panel + Settings app                       | ✅ GNOME Control Center; KDE System             | ⬜ §2 -- Settings frame, 980×640; `.cpl` scan                                 |
@@ -238,7 +238,7 @@ Personalization, Fonts, on the same catalog and the same service as the Fonts fo
 | 💎  | Programs applet -- installed app list, Uninstall | ✅ `appwiz.cpl`; full uninstaller list; size;         | ✅ GNOME Software; `apt`/`dnf`; no single       | ⬜ §4 `appwiz.cpl`; `HKLM\...\Uninstall\*` scan; `shortcut_execute`           |
 | ⭐  | Settings search                                  | ✅ Settings search: full indexed search               | ✅ GNOME Control Center: search bar             | ⬜ §5 -- `⭐` zero-overhead in-process substring scan                         |
 
-> **After §1–§5:** Impossible OS has a full Control Panel with Win32 CPL compatibility. The `⭐` differentiators: `ShellExecute("desk.cpl")` routes to the same compiled-in applet that the host app uses (no fake stub); settings search has zero latency because it's an in-process substring match over < 32 applet entries -- no indexer, no delay; and the CPL ABI is identical to Windows so future Win32 `.cpl` files can be loaded directly.
+> **After §1–§5:** Universe OS has a full Control Panel with Win32 CPL compatibility. The `⭐` differentiators: `ShellExecute("desk.cpl")` routes to the same compiled-in applet that the host app uses (no fake stub); settings search has zero latency because it's an in-process substring match over < 32 applet entries -- no indexer, no delay; and the CPL ABI is identical to Windows so future Win32 `.cpl` files can be loaded directly.
 
 ## Verification
 

@@ -172,11 +172,11 @@ System File Checker. Build-time: generate a manifest of system files (path, CRC3
 **Files:** `src/shell/cmd_sfc.c` (new), `src/desktop/dlg_sfc.c` (new), `scripts/gen_sfc_manifest.sh` (new)
 
 > [!NOTE]
-> Build-time manifest: `scripts/gen_sfc_manifest.sh` runs during `bash scripts/build.sh`; walks `build/sysroot/C:/Impossible/System32/` and `build/sysroot/C:/Impossible/System/`; for each file: computes CRC32C + size + version string (from PE optional header or ELF note); writes `build/sfc_manifest.bin` (binary: `{path_len(2), path[path_len], crc32c(4), size(8), version(4)}`); embeds `sfc_manifest.bin` into the disk image at `C:\Impossible\System\sfc_manifest.bin`. Recovery image: `C:\Impossible\System\recovery.img` (small compressed archive of system files from build); `sfc_repair()` mounts it and copies verified originals. The runtime checker uses `gpt_crc32()` for CRC32C (same polynomial as the filesystem checkers).
+> Build-time manifest: `scripts/gen_sfc_manifest.sh` runs during `bash scripts/build.sh`; walks `build/sysroot/C:/Universe/System32/` and `build/sysroot/C:/Universe/System/`; for each file: computes CRC32C + size + version string (from PE optional header or ELF note); writes `build/sfc_manifest.bin` (binary: `{path_len(2), path[path_len], crc32c(4), size(8), version(4)}`); embeds `sfc_manifest.bin` into the disk image at `C:\Universe\System\sfc_manifest.bin`. Recovery image: `C:\Universe\System\recovery.img` (small compressed archive of system files from build); `sfc_repair()` mounts it and copies verified originals. The runtime checker uses `gpt_crc32()` for CRC32C (same polynomial as the filesystem checkers).
 
 - [ ] `scripts/gen_sfc_manifest.sh`: walk build sysroot; CRC32C each file; write binary manifest; emit count of scanned files to stdout
 - [ ] `Makefile` integration: add `gen_sfc_manifest` step before disk image assembly; embed `sfc_manifest.bin` into IXFS partition
-- [ ] `sfc_scan(progress_cb, &results)`: read `C:\Impossible\System\sfc_manifest.bin`; for each entry: open file, compute CRC32C, compare; collect mismatches into `sfc_result_t[]`; return mismatch count
+- [ ] `sfc_scan(progress_cb, &results)`: read `C:\Universe\System\sfc_manifest.bin`; for each entry: open file, compute CRC32C, compare; collect mismatches into `sfc_result_t[]`; return mismatch count
 - [ ] `sfc_repair(results, count)`: for each mismatch: extract original from `recovery.img`; overwrite; verify CRC32C after repair; log `[SFC] Repaired %s`
 - [ ] CLI: `sfc [/scannow] [/verifyonly] [/scanonce] [/log=<path>]`; `/scannow` → scan + repair; `/verifyonly` → report only; real-time per-file progress; write detailed log to `X:\Logs\CBS.log`
 - [ ] GUI dialog `dlg_sfc_open()`: `Scan Now` / `Verify Only` buttons; progress bar; results table (path, status: OK/MODIFIED/MISSING/REPAIRED); `Export Log` button; `Close`
@@ -193,7 +193,7 @@ Deleted file recovery: IXFS (scan inode table for `i_links == 0`), FAT32 (scan `
 **Files:** `src/shell/cmd_recover.c` (new), `src/desktop/dlg_recover.c` (new)
 
 > [!NOTE]
-> This is `[Opus]` because data carving is a novel feature with no prior Impossible OS precedent -- it requires scanning raw block data for file header signatures without filesystem metadata, maintaining a state machine for each file type, handling fragmented files (best-effort), and avoiding false positives from partial overwrites. IXFS recovery: walk the inode table; for each inode where `i_links == 0` and extent chain is still intact (blocks not yet reallocated): reconstruct the file. FAT32 recovery: scan directory entries for `0xE5` first byte; reconstruct the filename (first char lost); follow the FAT chain from the stored start cluster (may be partially overwritten). Data carving: read all unallocated sectors; scan for: JPEG (`FF D8 FF`), PNG (`89 50 4E 47`), PDF (`25 50 44 46`), ZIP (`50 4B 03 04`); carve until end-of-file marker or max size.
+> This is `[Opus]` because data carving is a novel feature with no prior Universe OS precedent -- it requires scanning raw block data for file header signatures without filesystem metadata, maintaining a state machine for each file type, handling fragmented files (best-effort), and avoiding false positives from partial overwrites. IXFS recovery: walk the inode table; for each inode where `i_links == 0` and extent chain is still intact (blocks not yet reallocated): reconstruct the file. FAT32 recovery: scan directory entries for `0xE5` first byte; reconstruct the filename (first char lost); follow the FAT chain from the stored start cluster (may be partially overwritten). Data carving: read all unallocated sectors; scan for: JPEG (`FF D8 FF`), PNG (`89 50 4E 47`), PDF (`25 50 44 46`), ZIP (`50 4B 03 04`); carve until end-of-file marker or max size.
 
 - [ ] `recover_scan_ixfs(vol, &results, progress_cb)`: walk inode table; `i_links == 0`: check extent chain validity; compute recovery confidence (100% if extents intact, 0% if blocks reallocated)
 - [ ] `recover_scan_fat32(vol, &results, progress_cb)`: walk all directory sectors for `0xE5` entries; recover name (first char → `?`); follow FAT chain; confidence = % of chain blocks not yet reallocated
@@ -275,7 +275,7 @@ CRUD wrapper over the IXFS snapshot API. CLI: `snapshot create|list|restore|dele
 ## OS Comparison
 
 
-| ⭐  | Feature                                                     | 🪟 Win11                                                      | 🐧 Linux                                               | 🚀 Impossible OS                                                          |
+| ⭐  | Feature                                                     | 🪟 Win11                                                      | 🐧 Linux                                               | 🚀 Universe OS                                                          |
 | --- | ----------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------- |
 | 💎  | GPT partition write                                         | ✅ `diskpart.exe`; kernel-level GPT write via                 | ✅ `fdisk`/`gdisk`/`parted`; GPT write via kernel      | ⬜ §1 -- `gpt_partition_create/delete/resize` + atomic backup-first write |
 | 💎  | MBR partition write -- CHS saturation, active flag          | ✅ `diskpart.exe`; `IOCTL_DISK_SET_DRIVE_LAYOUT_EX`           | ✅ `fdisk`; direct MBR sector write                    | ⬜ §2 -- saturated CHS for large disks                                    |
@@ -288,7 +288,7 @@ CRUD wrapper over the IXFS snapshot API. CLI: `snapshot create|list|restore|dele
 | ⭐  | `diskuse` squarified treemap                                | ❌ No built-in treemap; `WinDirStat` /                        | ❌ `du` CLI only; `baobab` is                          | ⬜ §9 -- first-class in-kernel recursive walker; squarified               |
 | ⭐  | Snapshot manager GUI                                        | ✅ VSS Shadow Copies GUI (Previous                            | ✅ Btrfs snapshots via `snapper`; no                   | ⬜ §10 -- IXFS-native; timeline GUI; file-level diff                      |
 
-> **After §1–§10:** Impossible OS delivers a storage management suite that exceeds Windows 11 in three areas: (1) built-in deleted file recovery without third-party tools (§7); (2) a first-class in-kernel disk usage treemap GUI (§9); (3) a snapshot manager with file-level diff visibility integrated directly into the FS layer (§10). The `diskpart`/`chkdsk`/`defrag`/`sfc` commands achieve full parity with Windows 11 equivalents in a unified native implementation.
+> **After §1–§10:** Universe OS delivers a storage management suite that exceeds Windows 11 in three areas: (1) built-in deleted file recovery without third-party tools (§7); (2) a first-class in-kernel disk usage treemap GUI (§9); (3) a snapshot manager with file-level diff visibility integrated directly into the FS layer (§10). The `diskpart`/`chkdsk`/`defrag`/`sfc` commands achieve full parity with Windows 11 equivalents in a unified native implementation.
 
 ## Verification
 
@@ -303,6 +303,6 @@ CRUD wrapper over the IXFS snapshot API. CLI: `snapshot create|list|restore|dele
 - [ ] `sfc`: `sfc /scannow` → reads manifest; all system files match; modify one system file; `sfc /scannow` → detects mismatch; `sfc /scannow` (repair) → file restored from recovery image; `CBS.log` contains entry
 - [ ] `recover`: `recover D: /scan` after deleting files on FAT32 volume → finds deleted entries; `recover D: /dest=E:\recovered` → files extracted; GUI wizard walks through all pages correctly
 - [ ] Disk Management GUI: opens with all disks + proportional partition bars; right-click partition → Format → selects FS → formats; SMART temperature reads from AHCI SMART READ DATA command
-- [ ] `diskuse C:\Impossible` → tree with sizes; GUI treemap shows proportional rectangles; "Largest Files" tab sorts by size; right-click + Delete on a file → file removed + treemap refreshes
+- [ ] `diskuse C:\Universe` → tree with sizes; GUI treemap shows proportional rectangles; "Largest Files" tab sorts by size; right-click + Delete on a file → file removed + treemap refreshes
 - [ ] Snapshot manager: `snapshot create C: before-update` → listed in `snapshot list C:`; modify files; `snapshot diff C: <id>` → diff shows changed files; GUI timeline shows snapshot; Restore with confirmation works
 - [ ] Commit: `"shell: complete storage tool suite -- GPT/MBR write, diskpart, chkdsk, defrag, sfc, recover, diskmgmt, diskuse, snapshot"`

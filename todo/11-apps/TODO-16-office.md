@@ -8,27 +8,27 @@ title: "TODO-16 -- Rizonesoft Office"
 
 # TODO-16 -- Rizonesoft Office
 
-> **Goal:** Bundle Rizonesoft Office (`github.com/rizonesoft/Office`, public) as a permanent app of Impossible OS. Office runs as an Impossible SDK program: it is built from imported source with the pinned SDK toolchain, calls the operating system only through the functions listed in the SDK's `abi/tiers.json`, and has no backend of its own on this OS. Impossible OS imports its source at a pinned commit, builds it, and compares each executable it built with the hash the Office release recorded for it.
+> **Goal:** Bundle Rizonesoft Office (`github.com/rizonesoft/Office`, public) as a permanent app of Universe OS. Office runs as an Universe SDK program: it is built from imported source with the pinned SDK toolchain, calls the operating system only through the functions listed in the SDK's `abi/tiers.json`, and has no backend of its own on this OS. Universe OS imports its source at a pinned commit, builds it, and compares each executable it built with the hash the Office release recorded for it.
 
 > [!IMPORTANT]
-> **Current state:** Measured 2026-11-27. Nothing in this file is built, and Office has no code yet: its tech stack record plans C++23 with its own toolkit. Under the approved design (`impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`), Office's toolkit is built on Impossible SDK from its first line, with `sdk.json` and `app.json` in its first program. Impossible OS user mode has a C library and no C++ runtime (the SDK's `cxx` part arrives through `11-apps/TODO-15-imported-programs.md` §22). So §1 and §2 are ours now, §3 waits for Office's first program, and §4 and §5 follow.
+> **Current state:** Measured 2026-11-27. Nothing in this file is built, and Office has no code yet: its tech stack record plans C++23 with its own toolkit. Under the approved design (`universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`), Office's toolkit is built on Universe SDK from its first line, with `sdk.json` and `app.json` in its first program. Universe OS user mode has a C library and no C++ runtime (the SDK's `cxx` part arrives through `11-apps/TODO-15-imported-programs.md` §22). So §1 and §2 are ours now, §3 waits for Office's first program, and §4 and §5 follow.
 
 > [!NOTE]
-> **Owner direction, 2026-11-22:** Office is a permanent part of Impossible OS, like Recto, Inkeys and Isotone. Each is made to work on Windows first, then Impossible OS is made compatible with it. **Owner decisions, 2026-11-27:** one shared seam, built into Impossible SDK; no double work, so Impossible OS builds no per-app backend and no drawing library, text engine, control set or C++ runtime for Office. **Approach decision (this file):** Office runs as an Impossible SDK program built from imported source with the pinned SDK toolchain; it gets no Impossible OS backend (Recto's §12 seam model of `11-apps/TODO-05-pdf-viewer.md` is not used here), and its build is reproducible, so what this repository builds is the executable the release shipped. Why: every call Office makes is a listed SDK call, and each listed call is already a roadmap section here (`10-platform-services/TODO-13-program-needs.md`, with the GPU tier at §7 and §8). Reversal cost: medium; a backend would add a section between §3 and §4. **Vendor verdict:** Office's licence is read from its `LICENSE` at the pinned commit by §1 and recorded before anything is copied.
+> **Owner direction, 2026-11-22:** Office is a permanent part of Universe OS, like Recto, Inkeys and Isotone. Each is made to work on Windows first, then Universe OS is made compatible with it. **Owner decisions, 2026-11-27:** one shared seam, built into Universe SDK; no double work, so Universe OS builds no per-app backend and no drawing library, text engine, control set or C++ runtime for Office. **Approach decision (this file):** Office runs as an Universe SDK program built from imported source with the pinned SDK toolchain; it gets no Universe OS backend (Recto's §12 seam model of `11-apps/TODO-05-pdf-viewer.md` is not used here), and its build is reproducible, so what this repository builds is the executable the release shipped. Why: every call Office makes is a listed SDK call, and each listed call is already a roadmap section here (`10-platform-services/TODO-13-program-needs.md`, with the GPU tier at §7 and §8). Reversal cost: medium; a backend would add a section between §3 and §4. **Vendor verdict:** Office's licence is read from its `LICENSE` at the pinned commit by §1 and recorded before anything is copied.
 
 ---
 
 ## Inputs
 
 - `github.com/rizonesoft/Office` -- the source, its `sdk.json`, `app.json`, tech stack record and release record -- imported by §1
-- `impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` -- the approved design: the boundary rules, the `cxx` part, the GPU tier and who builds what
+- `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` -- the approved design: the boundary rules, the `cxx` part, the GPU tier and who builds what
 - -> XREF: `11-apps/TODO-15-imported-programs.md §1,§2,§22,§23` -- the SDK import, its parts, the `cxx` part here and the reproducible build check this file's §3 uses; one copy of each, never repeated in this file
 - -> XREF: `10-platform-services/TODO-13-program-needs.md §1,§2,§3` -- the Windows functions of tiers 0 to 2 that a CPU screen calls (§4)
 - -> XREF: `03-memory-concurrency/TODO-06-scheduler-enhancement.md §16` -- per-thread vector state, which must be in place before Office runs threaded here (§4)
 - -> XREF: `11-apps/TODO-14-inkeys.md` -- the other bundled app that follows the Windows-first rule; Inkeys keeps its own Win32 approach and does not use the SDK seam
 - `src/libs/PROVENANCE.md`, `CREDITS.md` -- vendoring records (§1)
 - Office `todo/03-architecture/TODO-01-tech-stack.md` -- the 2026-11-27 decision and the sections that build Office on the SDK
-- `impossible-sdk` `todo/09-platform/` -- the SDK sections Office waits for (C++ `TODO-01`, boundary `TODO-02`)
+- `universe-sdk` `todo/09-platform/` -- the SDK sections Office waits for (C++ `TODO-01`, boundary `TODO-02`)
 
 ---
 
@@ -45,7 +45,7 @@ title: "TODO-16 -- Rizonesoft Office"
 | 1    | Office Source Import and Provenance | ⭐    | --                                |
 | 2    | Office Boundary Check on Import     | ⭐    | §1, D11 T15 §1                    |
 | 3    | Office Build with the SDK Toolchain | 💎    | §2, D11 T15 §2,§22,§23            |
-| 4    | Office App on Impossible OS         | 💎    | §3, D10 T13 §1,§2,§3, D03 T06 §16 |
+| 4    | Office App on Universe OS         | 💎    | §3, D10 T13 §1,§2,§3, D03 T06 §16 |
 | 5    | Office Conformance and Performance  | ⭐    | §4                                |
 
 ---
@@ -82,7 +82,7 @@ Office is developed in its own repository and proved on Windows first. It is imp
 
 **Design:** n/a -- a check over source and a built file, it draws nothing
 
-An Office program may call Windows only through Impossible SDK. The SDK checks that in Office's own CI; this section runs the same checks again when Office is imported, with the SDK's own tools, and writes no second checker.
+An Office program may call Windows only through Universe SDK. The SDK checks that in Office's own CI; this section runs the same checks again when Office is imported, with the SDK's own tools, and writes no second checker.
 
 - [ ] Run the SDK's source check (no Windows, COM or DirectX header in Office or its dependencies) over `src/apps/office/` on import, using the tool imported by `11-apps/TODO-15-imported-programs.md` §1
 - [ ] Measure the tier of Office's programs with the SDK's effective-tier calculation (imports, plus the tiers its linked parts declare in `parts.json`) and list every Windows function it can reach
@@ -112,7 +112,7 @@ Office is built from the imported tree with the pinned SDK toolchain (`toolchain
 
 **Test checkpoint:** `bash scripts/build.sh` ends with `=== BUILD OK ===`; the log prints `office: <exe> hash matches the release` for each executable; changing one byte of an imported source file makes the hash comparison fail.
 
-## 4. Office App on Impossible OS
+## 4. Office App on Universe OS
 
 **Release:** later
 
@@ -120,14 +120,14 @@ Office is built from the imported tree with the pinned SDK toolchain (`toolchain
 
 **Needs:** third-party
 
-**Design:** n/a -- Office draws its own interface with its own toolkit; Impossible OS supplies the window, input and files it runs on
+**Design:** n/a -- Office draws its own interface with its own toolkit; Universe OS supplies the window, input and files it runs on
 
 - [ ] Ship Office in the image at `C:\Program Files\Rizonesoft Office\` with a Start menu entry for each program
 - [ ] Each program opens its window, draws its first screen and takes mouse and keyboard input
 - [ ] Open, edit, save and reopen a document, with the save atomic (a simulated power cut leaves the original intact)
 - [ ] Threaded work runs only after per-thread vector state is in place: `03-memory-concurrency/TODO-06-scheduler-enhancement.md` §16 is done and its SSE2 isolation test passes
 - [ ] A fault inside an Office program ends that program only and is logged with its module and offset
-- [ ] Commit: `"apps: Office runs on Impossible OS"`
+- [ ] Commit: `"apps: Office runs on Universe OS"`
 
 **Test checkpoint:** the serial log contains `office: started` for each program and `office: document saved` after a scripted save; the desktop stays responsive throughout. Test on: QEMU TCG and KVM at 1 and 2 CPUs, QEMU WHPX.
 
@@ -150,13 +150,13 @@ Office is built from the imported tree with the pinned SDK toolchain (`toolchain
 
 ## OS Comparison
 
-| ⭐  | Feature                                | 🪟 Win11                 | 🐧 Linux                   | 🚀 Impossible OS |
+| ⭐  | Feature                                | 🪟 Win11                 | 🐧 Linux                   | 🚀 Universe OS |
 | --- | -------------------------------------- | ------------------------ | -------------------------- | ---------------- |
 | 💎  | Office suite bundled in the image      | ❌ Store or subscription | ⚠️ LibreOffice, per distro | ⬜ Planned -- §4 |
 | ⭐  | Same source and hash on Windows and OS | ❌ Separate builds       | ❌ Per distro build        | ⬜ Planned -- §3 |
 | ⭐  | Bundled app measured by CI             | ❌ No                    | ❌ No                      | ⬜ Planned -- §5 |
 
-> **After §1-§2:** Office's source is in the tree and every call it makes is checked against the list. **After §3-§4:** Impossible OS ships Office built from the same source and toolchain as the Windows release. **After §5:** every Office update and every OS change is measured against the same session.
+> **After §1-§2:** Office's source is in the tree and every call it makes is checked against the list. **After §3-§4:** Universe OS ships Office built from the same source and toolchain as the Windows release. **After §5:** every Office update and every OS change is measured against the same session.
 
 ---
 
@@ -164,8 +164,8 @@ Office is built from the imported tree with the pinned SDK toolchain (`toolchain
 
 > Office's own tests at the pinned commit are the unit tests: they run on Windows first and inside the OS. No kernel test category is needed.
 
-- [ ] Office's automated test suite at the pinned commit builds and passes on Impossible OS under the user-mode test launcher
-- [ ] Commit: `"test: Office suites on Impossible OS"`
+- [ ] Office's automated test suite at the pinned commit builds and passes on Universe OS under the user-mode test launcher
+- [ ] Commit: `"test: Office suites on Universe OS"`
 
 ## Verification
 

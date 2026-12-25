@@ -411,7 +411,7 @@ def test_the_operator_note_uses_a_verb_heliograph_has(tmp_path, monkeypatch):
                         lambda argv, **kw: calls.append((argv, kw)) or subprocess.CompletedProcess(argv, 0))
     assert m._tell_operator("judge moved\x00 to the fallback")
     argv, kw = calls[0]
-    assert argv[:3] == ["helio", "tell", "impossible/main"] and argv[3] == "judge moved  to the fallback"
+    assert argv[:3] == ["helio", "tell", "universe/main"] and argv[3] == "judge moved  to the fallback"
     assert argv[4:6] == ["--key", "mechanics:judge moved  to the fallback"] and argv[-1] == "--"
     assert kw["input"] == b"judge moved  to the fallback"           # helio refuses an empty body
     if shutil.which("helio"):

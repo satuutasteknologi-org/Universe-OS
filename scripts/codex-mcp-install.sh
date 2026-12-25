@@ -2,7 +2,7 @@
 # =====================================================================
 # scripts/codex-mcp-install.sh
 #
-# Install (or re-install) the impossible-os MCP server blocks into
+# Install (or re-install) the universe-os MCP server blocks into
 # `~/.codex/config.toml`. Idempotent: running twice is a no-op.
 #
 # The canonical block content lives in

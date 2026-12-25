@@ -244,7 +244,7 @@ const char *mbr_type_name(uint8_t type)
     case MBR_TYPE_HFS_PLUS:        return "HFS+";
     case MBR_TYPE_SOLARIS:         return "Solaris";
 
-    /* Impossible OS */
+    /* Universe OS */
     case MBR_TYPE_IXFS:            return "IXFS";
 
     /* Special */

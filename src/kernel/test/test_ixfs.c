@@ -8857,7 +8857,7 @@ static void test_hive_facts_are_volatile(void)
     static const char *const facts[] = {
         "HARDWARE\\CPU", "SYSTEM\\Boot\\Device", "SYSTEM\\Boot\\Decision", "SYSTEM\\Boot\\Firmware",
         "SYSTEM\\Boot\\Trust", "SYSTEM\\Boot\\Entropy\\Diagnostics", "SYSTEM\\SecureBoot\\State",
-        "SOFTWARE\\Impossible\\FirmwareAdvisor\\_Header",
+        "SOFTWARE\\Universe\\FirmwareAdvisor\\_Header",
     };
     uint8_t marks[REG_HIVE_COUNT] = {0};
     HKEY key;

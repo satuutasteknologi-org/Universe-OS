@@ -75,7 +75,7 @@ def test_an_option_is_answered_without_the_lock(monkeypatch, capsys):
 
 def test_the_lock_file_is_where_sessions_on_an_older_checkout_take_it(lock, tmp_path):
     """The run and the operator's sessions pull at different times: a moved file would let two pushes run at once."""
-    assert lock == tmp_path / "xdg/impossible-os/lanes/bus/push.lock"
+    assert lock == tmp_path / "xdg/universe-os/lanes/bus/push.lock"
 
 
 def test_a_stalled_command_and_its_group_stop_at_the_deadline(tmp_path, monkeypatch):
@@ -207,7 +207,7 @@ def test_held_is_true_only_inside_the_locked_command(lock):
     assert subprocess.run(ask, timeout=20).returncode == 1
     assert subprocess.run([sys.executable, str(SCRIPT), "--", *ask], timeout=60).returncode == 0
     holder, other = os.open(lock, os.O_RDWR), os.open(lock, os.O_RDONLY)
-    env = {**os.environ, "IMPOSSIBLE_OS_PUSH_LOCK_HELD": "1", "IMPOSSIBLE_OS_PUSH_LOCK_FD": str(other)}
+    env = {**os.environ, "UNIVERSE_OS_PUSH_LOCK_HELD": "1", "UNIVERSE_OS_PUSH_LOCK_FD": str(other)}
     try:
         for op in (fcntl.LOCK_EX | fcntl.LOCK_NB, fcntl.LOCK_UN):
             fcntl.flock(holder, op)
@@ -249,7 +249,7 @@ def test_held_sees_the_lock_its_supervisor_keeps_and_nothing_else(lock):
     assert under.returncode == 0
     with open(lock, "a+") as elsewhere:                        # another session holds it: this one only claims to
         fcntl.flock(elsewhere.fileno(), fcntl.LOCK_EX)
-        env = dict(os.environ, IMPOSSIBLE_OS_PUSH_LOCK_HELD="1", IMPOSSIBLE_OS_PUSH_LOCK_FD="200")
+        env = dict(os.environ, UNIVERSE_OS_PUSH_LOCK_HELD="1", UNIVERSE_OS_PUSH_LOCK_FD="200")
         assert subprocess.run([sys.executable, "-c", ask], env=env, timeout=60).returncode == 1
 
 

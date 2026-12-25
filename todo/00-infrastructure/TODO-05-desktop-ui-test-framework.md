@@ -543,7 +543,7 @@ Per-test fresh-desktop isolation and automatic artifact bundles on failure, so a
 
 ## OS Comparison
 
-| ⭐  | Feature                         | 🪟 Win11                       | 🐧 Linux                      | 🚀 Impossible OS                   |
+| ⭐  | Feature                         | 🪟 Win11                       | 🐧 Linux                      | 🚀 Universe OS                   |
 | --- | ------------------------------- | ------------------------------ | ----------------------------- | ---------------------------------- |
 | 💎  | UI automation framework         | ✅ UI Automation + WACK        | ⚠️ dogtail/LDTP               | ✅ §4 inject + §5 readback         |
 | 💎  | Automated boot UI test          | ✅ Internal CI                 | ⚠️ openQA (SUSE)              | ✅ D§3 smoke + GHA wired           |

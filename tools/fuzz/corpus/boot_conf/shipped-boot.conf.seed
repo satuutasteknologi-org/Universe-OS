@@ -1,5 +1,5 @@
-# Impossible OS Boot Configuration
-# Location: \EFI\ImpossibleOS\boot.conf
+# Universe OS Boot Configuration
+# Location: \EFI\UniverseOS\boot.conf
 
 # --- Core ---
 kernel=\boot\kernel.exe

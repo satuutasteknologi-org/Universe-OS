@@ -57,11 +57,11 @@ static void test_uefi_var_get_secureboot(void)
 
 static void test_uefi_var_u32_roundtrip(void)
 {
-    /* Use the Impossible OS vendor GUID to avoid touching firmware variables */
+    /* Use the Universe OS vendor GUID to avoid touching firmware variables */
     static const uint16_t test_name[] = {
         'T','e','s','t','V','a','r','3','2', 0
     };
-    efi_guid_t vendor = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+    efi_guid_t vendor = UNIVERSE_OS_VENDOR_GUID_INIT;
     uint32_t write_val = 0xDEADBEEF;
     uint32_t read_val = 0;
     NTSTATUS s_set, s_get;
@@ -875,11 +875,11 @@ static void test_esp_registry_uuid_format(void)
 static void __attribute__((minsize)) test_uefi_reserved_vars(void)
 {
     struct boot_uefi_guid g = BOOT_CRASH_LOG_GUID;
-    static const struct boot_uefi_guid vendor = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
-    static const uint16_t unset[] = u"ImpossibleUnset";
+    static const struct boot_uefi_guid vendor = UNIVERSE_OS_VENDOR_GUID_INIT;
+    static const uint16_t unset[] = u"UniverseUnset";
 
     TEST_ASSERT(uefi_var_is_reserved(&g, BOOT_CRASH_LOG_VAR), "the crash-log pointer");
-    TEST_ASSERT(uefi_var_is_reserved(&vendor, u"ImpossibleOS-MarkGood"), "MarkGood");
+    TEST_ASSERT(uefi_var_is_reserved(&vendor, u"UniverseOS-MarkGood"), "MarkGood");
     TEST_ASSERT(!uefi_var_is_reserved(&vendor, unset), "another name of the vendor's");
     /* A delete through the syscall, of a name nothing uses: refused before the firmware
      * could say that it does not exist. */
@@ -1695,7 +1695,7 @@ static void test_loader_readback_selected_classify(void)
 
 static void test_loader_readback_info_classify(void)
 {
-    static const uint16_t info[] = u"Impossible OS bootloader 1.0";
+    static const uint16_t info[] = u"Universe OS bootloader 1.0";
     static const uint16_t empty[] = { 0 };
     unsigned int ok = 0;
 

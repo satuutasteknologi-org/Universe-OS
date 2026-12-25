@@ -92,7 +92,7 @@ def git(*args):
 def repair_tree_choice():
     """(linked worktree repaired there, unrelated or unregistered tree left alone). The hook runs with the session's
     primary tree as its cwd. An edit in a linked worktree must be repaired in THAT worktree (on 2026-11-23 an edit
-    in ../impossible-os-gh rewrote 22 primary-tree TODO files under a live run), and an edit in an unrelated
+    in ../universe-os-gh rewrote 22 primary-tree TODO files under a live run), and an edit in an unrelated
     checkout must run no code from it, and neither must a tree that points at this repository's git metadata
     without being one of its registered worktrees (plan review, 2026-11-23)."""
     with tempfile.TemporaryDirectory() as tmp:

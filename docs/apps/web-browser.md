@@ -20,7 +20,7 @@ The Web Browser app is the planned `browser.exe`: the window, tab strip, command
 3. **CSS** (a stretch) and a **JavaScript engine** (a long-term stretch, a QuickJS or Duktape port).
 4. **Port evaluation.** Before writing a custom parser, evaluate porting NetSurf or Dillo. The project is GPL-3.0-only, so a GPL-2.0-only upstream cannot be taken; the licence file decides.
 5. **Browser chrome**: up to 16 tabs, the command bar, a Registry-backed bookmarks bar, a right-click menu and a new-tab page.
-6. **Settings, history and cookies** under `HKCU\Software\Impossible\Browser\`, a download manager and find-in-page.
+6. **Settings, history and cookies** under `HKCU\Software\Universe\Browser\`, a download manager and find-in-page.
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ flowchart LR
 | `http_get()`, `https_get()` | Planned in the [HTTP and TLS](../networking/http-tls.md) roadmap |
 | `dom_parse()`, layout boxes, CSS cascade | Planned in this roadmap, sections 2 to 4 |
 | `CTRL_TABSTRIP`, progress bar | Planned in the [widget library](../graphics/widget-library.md) roadmap |
-| Registry keys under `HKCU\Software\Impossible\Browser\` | Planned; the Registry API itself ships ([`registry.h`](../../include/registry.h)) |
+| Registry keys under `HKCU\Software\Universe\Browser\` | Planned; the Registry API itself ships ([`registry.h`](../../include/registry.h)) |
 
 ## How do I use it?
 
@@ -62,7 +62,7 @@ Nothing in this roadmap has started:
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 ships Edge, built on Blink and V8, with WebView2 for other apps. Linux distributions ship Firefox (Gecko and SpiderMonkey) or Chromium (Blink and V8). Both are full engines with decades of work behind them. The Impossible OS plan is deliberately smaller: a browser built entirely on the OS's own HTTP, TLS, font and Registry code, starting as a text browser and adding HTML layout, with CSS and JavaScript as stretch goals. It does not exist yet.
+Windows 11 ships Edge, built on Blink and V8, with WebView2 for other apps. Linux distributions ship Firefox (Gecko and SpiderMonkey) or Chromium (Blink and V8). Both are full engines with decades of work behind them. The Universe OS plan is deliberately smaller: a browser built entirely on the OS's own HTTP, TLS, font and Registry code, starting as a text browser and adding HTML layout, with CSS and JavaScript as stretch goals. It does not exist yet.
 
 ## See also
 

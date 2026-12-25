@@ -183,7 +183,7 @@ int main(void)
                      "sys_readhandle reads > 0 bytes from C:\\hello.txt");
 
         /* Content sanity: first byte should be 'H' for the standard
-         * payload "Hello from Impossible OS!\n". Only dereference
+         * payload "Hello from Universe OS!\n". Only dereference
          * fbuf[0] when nread proved the buffer was written. */
         if (nread > 0) {
             UTEST_ASSERT(fbuf[0] == 'H',

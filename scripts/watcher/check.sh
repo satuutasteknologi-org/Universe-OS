@@ -6,7 +6,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 ROOT=$(cd "$HERE" && git rev-parse --path-format=absolute --git-common-dir); ROOT=${ROOT%/.git}
 D=$ROOT/.claude/overnight/watcher
 cd "$ROOT" || exit 1
-systemctl --user is-active -q impossible-os-recorder.service || { systemctl --user restart impossible-os-recorder.service; echo "RESTARTED recorder (was $(systemctl --user is-active impossible-os-recorder.service))"; }
+systemctl --user is-active -q universe-os-recorder.service || { systemctl --user restart universe-os-recorder.service; echo "RESTARTED recorder (was $(systemctl --user is-active universe-os-recorder.service))"; }
 n=$(cat "$D/.seen" 2>/dev/null || echo 0); t=$(wc -l < "$D/alerts.log" 2>/dev/null || echo 0)
 [ "$t" -gt "$n" ] && sed -n "$((n+1)),${t}p" "$D/alerts.log" | cut -c27- | sort | uniq -c | cut -c1-200
 echo "$t" > "$D/.seen"

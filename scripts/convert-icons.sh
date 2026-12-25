@@ -5,7 +5,7 @@
 # Usage:
 #   bash scripts/convert-icons.sh [svg_dir]
 #
-# Default svg_dir: resources/icons/src/ (the original Impossible OS icon
+# Default svg_dir: resources/icons/src/ (the original Universe OS icon
 # sources, GPL-3.0-only; spec in docs/design/icons.md).
 # Output: resources/icons/color/{size}/*.png, which are COMMITTED so a build
 # never needs rsvg-convert. Re-run this after editing any source SVG and commit

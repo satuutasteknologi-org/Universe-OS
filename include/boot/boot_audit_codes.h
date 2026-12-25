@@ -5,7 +5,7 @@
  * BlackBox JSONL (`X:\Boot\history.jsonl` for per-boot history,
  * `X:\Boot\mutations.jsonl` for entry-store mutations). The
  * NVRAM half is a single 256-byte UEFI variable named
- * `ImpossibleOS-BootSticky` and is EXCEPTIONAL-ONLY -- it carries
+ * `UniverseOS-BootSticky` and is EXCEPTIONAL-ONLY -- it carries
  * cross-boot triggers (recovery request, watchdog rollback request) and
  * the most recent boot outcome bit, NOT per-boot history. Per-boot writes
  * to NVRAM wear flash; BLS rationale at uapi-group.org rejects EFI vars
@@ -26,8 +26,8 @@
  * kernel build agree on the wire format.
  * ============================================================================ */
 
-#ifndef IMPOSSIBLEOS_BOOT_AUDIT_CODES_H
-#define IMPOSSIBLEOS_BOOT_AUDIT_CODES_H
+#ifndef UNIVERSEOS_BOOT_AUDIT_CODES_H
+#define UNIVERSEOS_BOOT_AUDIT_CODES_H
 
 _Static_assert(sizeof(unsigned char)  == 1, "boot_audit_codes.h assumes 8-bit char");
 _Static_assert(sizeof(unsigned short) == 2, "boot_audit_codes.h assumes 16-bit short");
@@ -64,7 +64,7 @@ enum boot_audit_event_code {
 #define BOOT_STICKY_RECORD_VERSION  1u
 #define BOOT_STICKY_VAR_SIZE        256u
 
-#define BOOT_STICKY_VAR_NAME_ASCII  "ImpossibleOS-BootSticky"
+#define BOOT_STICKY_VAR_NAME_ASCII  "UniverseOS-BootSticky"
 
 struct boot_sticky_record {
     unsigned int   magic;                        /* BOOT_STICKY_RECORD_MAGIC */
@@ -206,4 +206,4 @@ boot_audit_event_name(unsigned short code)
 }
 #endif
 
-#endif /* IMPOSSIBLEOS_BOOT_AUDIT_CODES_H */
+#endif /* UNIVERSEOS_BOOT_AUDIT_CODES_H */

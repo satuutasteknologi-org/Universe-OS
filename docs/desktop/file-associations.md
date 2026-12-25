@@ -12,7 +12,7 @@ File associations decide which program opens a file, shortcuts are small files t
 - **File-type icons.** `icon_for_extension()` in [`icon_store.c`](../../src/kernel/icon_store.c) compares the extension against eight entries: `.exe` to the program icon, `.dll` and `.sys` to the library icon, and `.txt`, `.md`, `.log`, `.cfg` and `.ini` to the text file icon. Everything else, including an extension written without its dot or in capitals, gets the generic file icon. It chooses a picture only; it does not say which program opens the file.
 - **Registry.** `HKEY_CLASSES_ROOT` is an alias for `HKLM\SOFTWARE\Classes`, which [`registry.c`](../../src/kernel/registry.c) creates empty at boot. No association is written into it.
 - **Desktop.** The desktop draws three fixed icons, and the Recycle Bin always shows its empty picture ([`desktop.c`](../../src/desktop/desktop.c)); see [Desktop Icons](desktop-icons.md).
-- **Fonts.** The font manager loads five fixed font slots from fixed file names under `C:\Impossible\Fonts\`, with Inter as a fallback ([`gfx_text.c`](../../src/kernel/gfx/gfx_text.c)). There is no directory scan and no way to reload fonts ([`font_mgr.h`](../../include/font_mgr.h)).
+- **Fonts.** The font manager loads five fixed font slots from fixed file names under `C:\Universe\Fonts\`, with Inter as a fallback ([`gfx_text.c`](../../src/kernel/gfx/gfx_text.c)). There is no directory scan and no way to reload fonts ([`font_mgr.h`](../../include/font_mgr.h)).
 - **Sounds.** There is no audio playback path and no sound files.
 
 **Planned design.**
@@ -23,7 +23,7 @@ File associations decide which program opens a file, shortcuts are small files t
 4. **Shortcuts.** A plain-text `.lnk` format (target, arguments, working folder, icon), readable in any editor. It is not the Windows binary Shell Link format, so Windows shortcut files will not work as shortcuts.
 5. **Desktop and Start menu.** Shortcut arrow overlays and Start menu entries built from shortcut folders.
 6. **Recycle Bin states.** The empty and full icons driven by the Recycle Bin's item count.
-7. **System sounds.** The chosen set of [Impossible Sounds](https://sounds.impossibleos.co/) on its events (startup, shutdown, notification, error, Recycle Bin, click), through the audio mixer.
+7. **System sounds.** The chosen set of [Impossible Sounds](https://satuutasteknologi-org.github.io/universe-os/sounds/) on its events (startup, shutdown, notification, error, Recycle Bin, click), through the audio mixer.
 8. **Font manager.** A window to list, preview, install and remove TrueType fonts.
 9. **Icon extraction.** Icons read from EIF and PE program resources at any size.
 
@@ -53,7 +53,7 @@ The desktop icon roadmap also plans a `.lnk` format and file-type icons ([Deskto
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 resolves a file through `HKCR` and `ShellExecuteEx`, ships default associations, offers Open With and "Always use", uses binary Shell Link `.lnk` files, and has sound schemes and a Fonts page in Settings. Linux desktops use the XDG MIME database (`xdg-open`, `mimeapps.list`), `.desktop` launcher files, freedesktop sound themes and GNOME or KDE font viewers. Impossible OS has only file-type icons today. The plan copies the Windows Registry layout so Windows tools find what they expect, and chooses a human-editable shortcut format instead of the binary one.
+Windows 11 resolves a file through `HKCR` and `ShellExecuteEx`, ships default associations, offers Open With and "Always use", uses binary Shell Link `.lnk` files, and has sound schemes and a Fonts page in Settings. Linux desktops use the XDG MIME database (`xdg-open`, `mimeapps.list`), `.desktop` launcher files, freedesktop sound themes and GNOME or KDE font viewers. Universe OS has only file-type icons today. The plan copies the Windows Registry layout so Windows tools find what they expect, and chooses a human-editable shortcut format instead of the binary one.
 
 ## See also
 

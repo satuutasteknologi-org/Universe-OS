@@ -27,8 +27,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imports
 
-SERVICE_NAME = "impossible-os-needs.service"
-TIMER_NAME = "impossible-os-needs.timer"
+SERVICE_NAME = "universe-os-needs.service"
+TIMER_NAME = "universe-os-needs.timer"
 LOCK_NAME = "imports-needs-job.lock"
 OWNED_WORKTREES_NAME = "imports-needs-job.worktrees.json"
 LOCKED_BUDGET = 3500  # 100s inside push_lock.py PUSH_SECS (3600s) so subgroups and worktree unwind before lock release
@@ -47,7 +47,7 @@ def _resolved_state_home() -> Path:
 
 
 def _push_lock_path() -> Path:
-    return _resolved_state_home() / "impossible-os" / "lanes" / "bus" / "push.lock"
+    return _resolved_state_home() / "universe-os" / "lanes" / "bus" / "push.lock"
 
 
 def _verify_push_lock_held() -> None:
@@ -505,7 +505,7 @@ def _remaining_or_fail(deadline: float | None, cap: float) -> float:
 def _fetch_commit(repo_dir: Path, remote: str, branch: str, tag: str, *, deadline: float | None = None) -> str:
     """Fetch remote branch into a private job-owned ref without touching FETCH_HEAD or HEAD."""
     src = branch if branch.startswith("refs/") else f"refs/heads/{branch}"
-    dst = f"refs/impossible-os/needs-job/{tag}-{os.getpid()}-{secrets.token_hex(4)}"
+    dst = f"refs/universe-os/needs-job/{tag}-{os.getpid()}-{secrets.token_hex(4)}"
     env = imports.clean()
     try:
         fetched = _run_group(
@@ -537,17 +537,17 @@ def resolve_sdk_commit(
     fetch: bool,
     deadline: float | None = None,
 ) -> tuple[Path, str]:
-    """Locate the authoritative ImpossibleSDK checkout and resolve the commit to inspect.
+    """Locate the authoritative UniverseSDK checkout and resolve the commit to inspect.
 
     When fetch is True, fetches <sdk_remote> <sdk_branch> into a private temporary ref without
     modifying the SDK working tree, local HEAD or FETCH_HEAD, and returns the commit SHA.
     """
-    matches = imports.find_checkouts(repos_dir, "ImpossibleSDK", allow_tempdir=True, strict=True)
+    matches = imports.find_checkouts(repos_dir, "UniverseSDK", allow_tempdir=True, strict=True)
     if not matches:
-        raise SystemExit(f"needs-job: impossible-sdk checkout not found in {repos_dir}")
+        raise SystemExit(f"needs-job: universe-sdk checkout not found in {repos_dir}")
     if len(matches) > 1:
         names = ", ".join(m.name for m in matches)
-        raise SystemExit(f"needs-job: ambiguous impossible-sdk checkouts in {repos_dir}: {names}")
+        raise SystemExit(f"needs-job: ambiguous universe-sdk checkouts in {repos_dir}: {names}")
     sdk_dir = matches[0]
     if fetch:
         return sdk_dir, _fetch_commit(sdk_dir, sdk_remote, sdk_branch, "sdk", deadline=deadline)
@@ -895,7 +895,7 @@ def render_units(
     path_line = f"Environment={_escape_systemd_env_value(f'PATH={Path.home()}/.local/bin:{Path.home()}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin')}"
     service = "\n".join([
         "[Unit]",
-        "Description=Impossible OS automatic program and SDK needs filing job",
+        "Description=Universe OS automatic program and SDK needs filing job",
         "",
         "[Service]",
         "Type=oneshot",
@@ -906,7 +906,7 @@ def render_units(
     ])
     timer = "\n".join([
         "[Unit]",
-        "Description=Run Impossible OS needs filing job every 3 minutes",
+        "Description=Run Universe OS needs filing job every 3 minutes",
         "",
         "[Timer]",
         "OnBootSec=1min",

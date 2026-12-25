@@ -137,7 +137,7 @@ title: "TODO-01 -- PCI/PCIe, PnP & Resource Manager"
 
 ## OS Comparison
 
-| Priority  | Feature         | Windows              | Linux       | Impossible OS |
+| Priority  | Feature         | Windows              | Linux       | Universe OS |
 | --------- | --------------- | -------------------- | ----------- | ------------- |
 | Parity    | PnP device tree | PnP Manager          | driver core | TODO-01       |
 | Parity    | PCI resources   | PnP/ACPI arbiter     | pci core    | TODO-01 §3    |

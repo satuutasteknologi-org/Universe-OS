@@ -291,7 +291,7 @@ BOOT_ABSENT_PATTERNS=(
 )
 
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}  Impossible OS -- Smoke Test${NC}"
+echo -e "${CYAN}  Universe OS -- Smoke Test${NC}"
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
 echo ""
 
@@ -875,7 +875,7 @@ if [ "${SMOKE_MENU:-0}" = "saved" ]; then
     fi
     prev_off=$(. "$BUILD/system-disk.img.info"; echo "$EFI_OFFSET")
     PREVIOUS_COUNTERS="$(mktemp -d "${TMPDIR:-/tmp}/smoke-previous-counters.XXXXXX")"
-    if ! mcopy -s -n -i "$prev_disk@@$prev_off" ::EFI/ImpossibleOS/counters "$PREVIOUS_COUNTERS/" 2>/dev/null \
+    if ! mcopy -s -n -i "$prev_disk@@$prev_off" ::EFI/UniverseOS/counters "$PREVIOUS_COUNTERS/" 2>/dev/null \
         || [ -z "$(ls -A "$PREVIOUS_COUNTERS/counters" 2>/dev/null)" ]; then
         echo -e "${RED}SMOKE TEST FAILED: the previous boot left no try counter to carry over${NC}"
         rm -rf "$PREVIOUS_COUNTERS"
@@ -979,7 +979,7 @@ else
 fi
 
 # ---- Optional crash log of a previous boot (SMOKE_CRASH_NVRAM=<address>) ----
-# Plants ImpossibleCrashLog, the NVRAM pointer to the previous boot's klog
+# Plants UniverseCrashLog, the NVRAM pointer to the previous boot's klog
 # crash region, and in guest memory the log it names. Every other leg boots a
 # fresh store, so no gate saw the pointer an update inherits: on 2026-11-13 one
 # named the new heap guard page and the first boot faulted in Phase 0.
@@ -997,9 +997,9 @@ CRASH_LOG_ENTRIES=120               # several pages of them
 plant_crash_nvram() {
     local le
     le="$(python3 -c 'import struct, sys; print(struct.pack("<Q", int(sys.argv[1], 0)).hex())' "$1")"
-    if ! python3 "$REPO_ROOT/tools/uefi-varstore/plant.py" "$OVMF_VARS_CP" ImpossibleCrashLog \
+    if ! python3 "$REPO_ROOT/tools/uefi-varstore/plant.py" "$OVMF_VARS_CP" UniverseCrashLog \
             494d504f-5354-4f53-504f-535447554944 "$le$2" --attrs "$CRASH_NVRAM_ATTRS"; then
-        echo -e "${RED}SMOKE TEST FAILED: could not plant ImpossibleCrashLog in $OVMF_VARS_CP${NC}"; exit 1
+        echo -e "${RED}SMOKE TEST FAILED: could not plant UniverseCrashLog in $OVMF_VARS_CP${NC}"; exit 1
     fi
 }
 # Write a crash log of $2 entries to $1; $3 is added to its CRC.
@@ -1030,7 +1030,7 @@ if [ -n "$CRASH_NVRAM" ]; then
             echo -e "${RED}SMOKE TEST FAILED: could not write $CRASH_LOG_IMG${NC}"; exit 1
         fi
     fi
-    echo -e "  ${DIM}planted ImpossibleCrashLog = $CRASH_NVRAM_HEX (expect: $CRASH_NVRAM_EXPECT)${NC}"
+    echo -e "  ${DIM}planted UniverseCrashLog = $CRASH_NVRAM_HEX (expect: $CRASH_NVRAM_EXPECT)${NC}"
 fi
 
 # ---- Optional corrupt-boot-entry-store fixture ----------------------------
@@ -1236,9 +1236,9 @@ if [ "$CORRUPT_STORE" = "1" ] || [ "$VALID_STORE" = "1" ] || [ "$SHADOW_STORE" !
     fi
     DISK="$FIXTURE_DISK"
     IMAGE_MODIFIED=1
-    mmd -i "$FIXTURE_DISK@@$EFI_OFFSET" ::EFI/ImpossibleOS 2>/dev/null || true
+    mmd -i "$FIXTURE_DISK@@$EFI_OFFSET" ::EFI/UniverseOS 2>/dev/null || true
     if [ -n "$PREVIOUS_COUNTERS" ]; then
-        if ! mcopy -s -o -i "$FIXTURE_DISK@@$EFI_OFFSET" "$PREVIOUS_COUNTERS/counters" ::EFI/ImpossibleOS/; then
+        if ! mcopy -s -o -i "$FIXTURE_DISK@@$EFI_OFFSET" "$PREVIOUS_COUNTERS/counters" ::EFI/UniverseOS/; then
             echo -e "${RED}SMOKE TEST FAILED: could not carry the try counters onto the fixture disk${NC}"
             rm -rf "$PREVIOUS_COUNTERS"
             exit 1
@@ -1272,22 +1272,22 @@ open(sys.argv[1], "wb").write(body.replace(b"0x00000000", b"0x%08X" % crc, 1))
 PYEOF
     if [ "$VALID_STORE" = "1" ]; then
         mcopy -i "$DISK@@$EFI_OFFSET" -o "$VALID_JSON" \
-              ::EFI/ImpossibleOS/bootentries.json
+              ::EFI/UniverseOS/bootentries.json
         echo -e "  ${DIM}valid-store fixture staged into $(basename "$DISK")${NC}"
     fi
     if [ "$SHADOW_STORE" = "empty" ]; then
         : > "$BUILD/bootentries.lkg.empty"
         mcopy -i "$DISK@@$EFI_OFFSET" -o "$BUILD/bootentries.lkg.empty" \
-              "::EFI/ImpossibleOS/$SHADOW_NAME"
+              "::EFI/UniverseOS/$SHADOW_NAME"
         echo -e "  ${DIM}empty staging-copy fixture staged into $(basename "$DISK")${NC}"
     elif [ "$SHADOW_STORE" != "0" ]; then
         mcopy -i "$DISK@@$EFI_OFFSET" -o "$VALID_JSON" \
-              "::EFI/ImpossibleOS/$SHADOW_NAME"
+              "::EFI/UniverseOS/$SHADOW_NAME"
         if [ "$SHADOW_STORE" = "tmp" ]; then
             # The published copy is torn: a valid prefix, no closing bytes.
             head -c 40 "$VALID_JSON" > "$BUILD/bootentries.lkg.torn.json"
             mcopy -i "$DISK@@$EFI_OFFSET" -o "$BUILD/bootentries.lkg.torn.json" \
-                  ::EFI/ImpossibleOS/bootentries.lkg.json
+                  ::EFI/UniverseOS/bootentries.lkg.json
         fi
         echo -e "  ${DIM}last-good-copy fixture ($SHADOW_NAME) staged into $(basename "$DISK")${NC}"
     fi
@@ -1300,7 +1300,7 @@ if [ "$CORRUPT_STORE" = "1" ]; then
     # fixture that removed the store would assert nothing.
     printf '%s\n' '{ "schema_version": 1, "entries": [ { "id": ' > "$CORRUPT_JSON"
     mcopy -i "$DISK@@$EFI_OFFSET" -o "$CORRUPT_JSON" \
-          ::EFI/ImpossibleOS/bootentries.json
+          ::EFI/UniverseOS/bootentries.json
     echo -e "  ${DIM}corrupt-store fixture staged into $(basename "$DISK")${NC}"
 fi
 if [ -n "$FORCE_MODE" ] || [ "$ERROR_SCREEN" = "1" ] || [ "$EBS_FAIL" = "1" ] || [ -n "$DEGRADE" ] || [ -n "$CRASH_TEST" ] \
@@ -1309,7 +1309,7 @@ if [ -n "$FORCE_MODE" ] || [ "$ERROR_SCREEN" = "1" ] || [ "$EBS_FAIL" = "1" ] ||
         echo -e "${RED}SMOKE TEST FAILED: ${AP_INJECT%%=*} and SMOKE_DEGRADE both own cmdline=${NC}"; exit 1
     fi
     CONF_FIXTURE="$BUILD/boot.conf.fixture"
-    if ! mcopy -i "$DISK@@$EFI_OFFSET" -o ::EFI/ImpossibleOS/boot.conf \
+    if ! mcopy -i "$DISK@@$EFI_OFFSET" -o ::EFI/UniverseOS/boot.conf \
                "$CONF_FIXTURE" 2>/dev/null; then
         echo -e "${RED}SMOKE TEST FAILED: no boot.conf on the ESP to patch${NC}"
         exit 1
@@ -1353,7 +1353,7 @@ if [ -n "$FORCE_MODE" ] || [ "$ERROR_SCREEN" = "1" ] || [ "$EBS_FAIL" = "1" ] ||
         sed -i -E '/^[[:space:]]*crash_test[[:space:]]*=/d' "$CONF_FIXTURE"
         printf 'crash_test=%s\n' "$CT_VAL" >> "$CONF_FIXTURE"
     fi
-    mcopy -i "$DISK@@$EFI_OFFSET" -o "$CONF_FIXTURE" ::EFI/ImpossibleOS/boot.conf
+    mcopy -i "$DISK@@$EFI_OFFSET" -o "$CONF_FIXTURE" ::EFI/UniverseOS/boot.conf
     echo -e "  ${DIM}boot.conf fixture: $(tr '\n' ' ' < "$CONF_FIXTURE" | tail -c 60)${NC}"
 fi
 
@@ -1410,7 +1410,7 @@ if [ -n "$UKI_MODE" ]; then
     rm -rf "$UKI_FIX_DIR"; mkdir -p "$UKI_FIX_DIR/payloads"
     # The .cmdline is this image's own boot.conf, so the leg boots the same
     # configuration as every other leg; the override leg appends its token.
-    if ! mcopy -i "$DISK@@$EFI_OFFSET" -o ::EFI/ImpossibleOS/boot.conf \
+    if ! mcopy -i "$DISK@@$EFI_OFFSET" -o ::EFI/UniverseOS/boot.conf \
                "$UKI_FIX_DIR/cmdline.txt" 2>/dev/null; then
         echo -e "${RED}SMOKE TEST FAILED: no boot.conf on the ESP to pack as .cmdline${NC}"
         exit 1
@@ -1490,7 +1490,7 @@ if [ -n "$CT_MODE" ]; then
     PASS_PATTERNS_ALL=(
         "crash_test=$CT_VAL -- NMI to CPU"
         "owns the crash"
-        'Crash dump saved to C:\Impossible\System\crashdump.log'
+        'Crash dump saved to C:\Universe\System\crashdump.log'
     )
     FAIL_PATTERNS=(
         "ASSERT FAILED"
@@ -1513,7 +1513,7 @@ elif [ "$CRASH_TEST" = stack-guard ]; then
     PASS_PATTERNS_ALL=(
         "crash_test=9 -- overflowing the BSP entry stack into its guard"
         "Description: $CT_GUARD"
-        'Crash dump saved to C:\Impossible\System\crashdump.log'
+        'Crash dump saved to C:\Universe\System\crashdump.log'
     )
     FAIL_PATTERNS=(
         "ASSERT FAILED"
@@ -1527,7 +1527,7 @@ elif [ -n "$CRASH_TEST" ]; then
         "crash_test=3 -- triggering deliberate BSOD with unreadable panic strings"
         "Description: $CT_PLACEHOLDER"
         "Source:  $CT_PLACEHOLDER:"
-        'Crash dump saved to C:\Impossible\System\crashdump.log'
+        'Crash dump saved to C:\Universe\System\crashdump.log'
     )
     FAIL_PATTERNS=(
         "ASSERT FAILED"
@@ -1595,7 +1595,7 @@ fi
 # The saving thread runs a few seconds after the prompt. A leg that ends with the
 # power button does not wait for it: the last save at shutdown is what it proves.
 if [ -n "$BOOT_NUMBER" ] && [ "$SHUTDOWN" != "1" ]; then
-    PASS_PATTERNS_ALL+=("hive: Saved 'C:\\Impossible\\System\\Config\\Registry\\SYSTEM.hive'")
+    PASS_PATTERNS_ALL+=("hive: Saved 'C:\\Universe\\System\\Config\\Registry\\SYSTEM.hive'")
 fi
 
 # Boot the canonical GPT image via AHCI (matches Makefile run: target).

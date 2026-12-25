@@ -9,7 +9,7 @@
  *
  * Scope vs: test_syscall.exe smoke-tests one [PASS] per syscall
  * along a representative happy path. pushes further -- it asserts
- *   (a) the read buffer EQUALS the canonical "Hello from Impossible OS!"
+ *   (a) the read buffer EQUALS the canonical "Hello from Universe OS!"
  *       payload (length + byte-for-byte), catching any partial-read or
  *       truncation regression that "starts with 'H'" would miss; and
  *   (b) sys_readhandle on a just-closed HANDLE returns -1, catching the
@@ -22,9 +22,9 @@
  * it separate lets the launcher timeline show file-I/O regressions
  * distinct from general-syscall regressions.
  *
- * hello.txt content: the 25-byte literal "Hello from Impossible OS!"
+ * hello.txt content: the 25-byte literal "Hello from Universe OS!"
  * (no trailing newline). Written by the Makefile `userland:` rule at
- * `echo -n "Hello from Impossible OS!" > $(SYSROOT)/hello.txt`, which
+ * `echo -n "Hello from Universe OS!" > $(SYSROOT)/hello.txt`, which
  * then ships to `C:\hello.txt` via the IXFS sysroot. If that literal
  * ever changes, update HELLO_EXPECTED + HELLO_EXPECTED_LEN below.
  * ============================================================================ */
@@ -62,7 +62,7 @@ UTEST_DEFINE_STATE();
  * 25 bytes, no NUL, no newline. sizeof-1 shaves the compiler's implicit
  * NUL -- we want the literal byte count, not a string length that an
  * overzealous optimizer could confuse with strlen(). */
-#define HELLO_EXPECTED     "Hello from Impossible OS!"
+#define HELLO_EXPECTED     "Hello from Universe OS!"
 #define HELLO_EXPECTED_LEN (sizeof(HELLO_EXPECTED) - 1)
 
 /* Bounded buffer for sys_readhandle. Sized to 2x the expected payload
@@ -169,7 +169,7 @@ int main(void)
                 }
             }
             UTEST_ASSERT(match == 1,
-                         "hello.txt content matches 'Hello from Impossible OS!'");
+                         "hello.txt content matches 'Hello from Universe OS!'");
         }
 
         /* ---- 1b. The native NtReadFile: nine arguments from ring 3 -- *

@@ -1,5 +1,5 @@
 # =============================================================================
-# Impossible OS -- Visual Regression
+# Universe OS -- Visual Regression
 #
 # Implements TODO-05-desktop-ui-test-framework.md the visual regression CI
 # pipeline section. Builds the OS, boots QEMU headless (TCG on

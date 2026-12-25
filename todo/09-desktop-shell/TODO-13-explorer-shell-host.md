@@ -51,7 +51,7 @@ title: "TODO-13 -- Explorer Shell Host (`explorer.exe`)"
 - [ ] Place built `explorer.exe` on the image at `C:\Windows\explorer.exe` (same leaf name as Windows; parent may be `Impossible` vs `Windows` only where the image policy already standardizes, document in commit if parent path differs).
 - [ ] Desktop init: if not installer mode, `pe_exec("C:\\Windows\\explorer.exe")` (or documented canonical path) after compositor ready.
 - [ ] Resolve the ownership split before wiring: the desktop, taskbar and window manager run in the kernel today, so say what `explorer.exe` owns
-  - Today `boot_desktop.c` calls `wm_init()` and `desktop_init()`, starts `C:\cmd.exe` through `shell_loader_func()` and enters `compositor_run()`; `src/desktop/` draws the taskbar and Start menu. Also choose `C:\Windows\explorer.exe` versus the canonical `C:\Impossible\System32\` and record why.
+  - Today `boot_desktop.c` calls `wm_init()` and `desktop_init()`, starts `C:\cmd.exe` through `shell_loader_func()` and enters `compositor_run()`; `src/desktop/` draws the taskbar and Start menu. Also choose `C:\Windows\explorer.exe` versus the canonical `C:\Universe\System32\` and record why.
 - [ ] Commit: `"desktop: explorer shell host PE on disk + boot wire"`
 
 ## 2. Shell32 dependency gate
@@ -105,7 +105,7 @@ Sets `explorer.exe` as the default shell on boot unless the installer override f
 
 ## OS Comparison
 
-| ⭐  | Feature            | 🪟 Win11                 | 🐧 Linux                                | 🚀 Impossible OS                             |
+| ⭐  | Feature            | 🪟 Win11                 | 🐧 Linux                                | 🚀 Universe OS                             |
 | --- | ------------------ | ------------------------ | --------------------------------------- | -------------------------------------------- |
 | 💎  | Shell host process | explorer.exe + DWM stack | DE-specific entry (`gnome-shell`, etc.) | explorer.exe PE + TODO-C Tier 1 export gates |
 

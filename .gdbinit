@@ -1,4 +1,4 @@
-# Impossible OS — GDB Init File
+# Universe OS — GDB Init File
 # Auto-loaded when GDB starts in the project root
 
 # Connect to QEMU debug port

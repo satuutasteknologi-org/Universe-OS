@@ -1,6 +1,6 @@
 name: Live site drift
 
-# Detect AND repair drift between the deployed site (impossibleos.co) and main.
+# Detect AND repair drift between the deployed site (satuutasteknologi-org.github.io/universe-os) and main.
 # pages.yml verifies right after each deploy; this catches what happens later or
 # without a push: a failed deploy nobody noticed, a stale CDN edge, a Pages
 # outage that restored an old build. On drift it redeploys main and fails, so

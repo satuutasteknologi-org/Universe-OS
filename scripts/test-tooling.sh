@@ -230,7 +230,7 @@ tt_install_lint() {                     # $1 = scratch repo root
 # run and serialising them is what the caller wants; refuse only after the
 # timeout, loudly, rather than proceeding into a knowingly-poisoned run.
 _TT_LOCK_DIR="${TMPDIR:-/tmp}"
-_TT_LOCK="$_TT_LOCK_DIR/impossible-os-test-tooling.$(printf '%s' "$REPO_ROOT" | cksum | cut -d' ' -f1).lock"
+_TT_LOCK="$_TT_LOCK_DIR/universe-os-test-tooling.$(printf '%s' "$REPO_ROOT" | cksum | cut -d' ' -f1).lock"
 _TT_LOCK_WAIT="${TT_LOCK_TIMEOUT:-900}"
 #
 # NOTE the brace group around `exec`: `exec 9>f 2>/dev/null` would apply BOTH
@@ -420,7 +420,7 @@ fi
 # do not stomp on a shared /tmp file.
 TMPDIR_BASE="${TMPDIR:-/tmp}"
 TMPDIR_HOOK=""
-if ! TMPDIR_HOOK="$(mktemp -d "$TMPDIR_BASE/impossible-tooling-XXXXXX" 2>/dev/null)"; then
+if ! TMPDIR_HOOK="$(mktemp -d "$TMPDIR_BASE/universe-tooling-XXXXXX" 2>/dev/null)"; then
     t_fail "hook lifecycle setup" "mktemp -d failed under $TMPDIR_BASE (read-only FS, quota, or /tmp unavailable?)"
     TMPDIR_HOOK=""
 fi
@@ -429,7 +429,7 @@ fi
 # path under the expected base. Prevents rm -rf against an empty or wrong
 # variable if mktemp partially succeeded.
 if [ -n "$TMPDIR_HOOK" ] && [ -d "$TMPDIR_HOOK" ] && \
-   case "$TMPDIR_HOOK" in "$TMPDIR_BASE"/impossible-tooling-*) true ;; *) false ;; esac
+   case "$TMPDIR_HOOK" in "$TMPDIR_BASE"/universe-tooling-*) true ;; *) false ;; esac
 then
     trap 'rm -rf "$TMPDIR_HOOK"' EXIT INT TERM
     HOOK_RESULTS="$TMPDIR_HOOK/results.txt"
@@ -467,7 +467,7 @@ then
 
         # Enable pre-push -> sentinel exists -> status reports ENABLED.
         bash scripts/install-hooks.sh --enable-pre-push >/dev/null 2>&1 || true
-        sentinel="$(git rev-parse --git-path .impossible-os-prepush 2>/dev/null || echo "")"
+        sentinel="$(git rev-parse --git-path .universe-os-prepush 2>/dev/null || echo "")"
         if [ -n "$sentinel" ] && [ -f "$sentinel" ]; then
             echo "ok pre-push sentinel present"
         else
@@ -722,7 +722,7 @@ fi
 # heavy.sh: a heavy hook job goes through bosun when it is installed and runs
 # directly when it is not, with the command's own exit status either way.
 HV="$REPO_ROOT/scripts/hooks/heavy.sh"
-unset IMPOSSIBLE_OS_PUSH_WAIT_DIR          # set when a push runs this pack: the fixture below is not the push's job
+unset UNIVERSE_OS_PUSH_WAIT_DIR          # set when a push runs this pack: the fixture below is not the push's job
 HV_DIR="$(mktemp -d -t heavy-test.XXXXXX)"
 cat > "$HV_DIR/bosun" <<'HVEOF'
 #!/usr/bin/env bash
@@ -875,7 +875,7 @@ SA_ACPI="$(sa_fixture 100644 "$SA_ACPI_FILE" 'int sa_gate_acpica_fixture(void) {
 SA_ACPI_OK="$(sa_fixture 100644 "$SA_ACPI_FILE" '/* static-analysis gate fixture: a comment changes nothing */')"
 # A header only release code includes: no source changes, and the test build
 # never compiles an includer, so only the release units that include it can fail.
-SA_VHDR_FILE="src/kernel/acpica/include/platform/acimpossible.h"
+SA_VHDR_FILE="src/kernel/acpica/include/platform/acuniverse.h"
 SA_VHDR="$(sa_fixture 100644 "$SA_VHDR_FILE" 'extern int sa_gate_header_fixture[sa_gate_header_undeclared];')"
 SA_VHDR_OK="$(sa_fixture 100644 "$SA_VHDR_FILE" '/* static-analysis gate fixture: a comment changes nothing */')"
 # A deleted header its includers name by a short spelling ("acpixf.h" through an
@@ -2010,7 +2010,7 @@ eval "${_TT_SAVED_TERM:-trap - TERM}"
 
 MCP_FIXTURE="$REPO_ROOT/docs/infrastructure/codex-mcp.config.toml"
 CLAUDE_MCP_JSON="$REPO_ROOT/.mcp.json"
-AGY_MCP_JSON="$REPO_ROOT/.agents/plugins/impossible-os-mcp/mcp_config.json"
+AGY_MCP_JSON="$REPO_ROOT/.agents/plugins/universe-os-mcp/mcp_config.json"
 CODEX_MCP_INSTALL="$REPO_ROOT/scripts/codex-mcp-install.sh"
 
 if [ ! -f "$MCP_FIXTURE" ]; then
@@ -2027,7 +2027,7 @@ else
     # name-only diff as insufficient: a .mcp.json command/args
     # change for an existing server name silently passed. The
     # parity script now compares command + args + cwd between
-    # .mcp.json, .agents/plugins/impossible-os-mcp/mcp_config.json,
+    # .mcp.json, .agents/plugins/universe-os-mcp/mcp_config.json,
     # and the repo fixture for each named server, on top of the
     # server-name set check.
     MCP_PARITY_PY="$(mktemp)"
@@ -5530,13 +5530,13 @@ if command -v mkfs.fat >/dev/null 2>&1 && command -v mtype >/dev/null 2>&1; then
     cp "$REPO_ROOT/resources/boot/boot.conf" "$_bc_d/repo/resources/boot/"
     _bc_img="$_bc_d/repo/build/system-disk.img"
     mkfs.fat -C "$_bc_img" 4096 >/dev/null 2>&1 \
-        && mmd -i "$_bc_img" ::/EFI ::/EFI/ImpossibleOS \
-        && mcopy -i "$_bc_img" "$REPO_ROOT/resources/boot/boot.conf" ::/EFI/ImpossibleOS/boot.conf
+        && mmd -i "$_bc_img" ::/EFI ::/EFI/UniverseOS \
+        && mcopy -i "$_bc_img" "$REPO_ROOT/resources/boot/boot.conf" ::/EFI/UniverseOS/boot.conf
     echo "EFI_OFFSET=0" > "$_bc_img.info"
-    printf '#!/bin/sh\nmtype -i "%s" ::/EFI/ImpossibleOS/boot.conf > "%s"\nexit 3\n' "$_bc_img" "$_bc_d/during" > "$_bc_d/bin/make"
+    printf '#!/bin/sh\nmtype -i "%s" ::/EFI/UniverseOS/boot.conf > "%s"\nexit 3\n' "$_bc_img" "$_bc_d/during" > "$_bc_d/bin/make"
     chmod +x "$_bc_d/bin/make"
     PATH="$_bc_d/bin:$PATH" timeout 60 bash "$_bc_d/repo/scripts/run-with-boot-conf.sh" test 1 >/dev/null 2>&1; _bc_rc=$?
-    _bc_after=$(mtype -i "$_bc_img" ::/EFI/ImpossibleOS/boot.conf 2>/dev/null)
+    _bc_after=$(mtype -i "$_bc_img" ::/EFI/UniverseOS/boot.conf 2>/dev/null)
     _bc_def=$(cat "$REPO_ROOT/resources/boot/boot.conf")
     # deadline: the lock holder sleeps at most 30 s and is killed below.
     bash "$_bc_d/repo/scripts/patch-boot-conf.sh" debug 7 >/dev/null 2>&1 || true
@@ -5553,7 +5553,7 @@ if command -v mkfs.fat >/dev/null 2>&1 && command -v mtype >/dev/null 2>&1; then
     # holds the lock too: a patch during it is refused, and the boot itself is
     # refused while a patching run holds the lock.
     bash "$_bc_d/repo/scripts/with-boot-conf-lock.sh" true >/dev/null 2>&1; _bc_rc7=$?
-    _bc_held=$(mtype -i "$_bc_img" ::/EFI/ImpossibleOS/boot.conf 2>/dev/null | grep -cE '^debug=7')
+    _bc_held=$(mtype -i "$_bc_img" ::/EFI/UniverseOS/boot.conf 2>/dev/null | grep -cE '^debug=7')
     kill "$_bc_hold" 2>/dev/null; wait "$_bc_hold" 2>/dev/null
     # ...and held, with the env its own patch calls need, once free.
     _bc_rc6=$(bash -c '. "$1/scripts/lib/boot-conf-lock.sh"; boot_conf_lock_hold "$1" 7 && echo "0$BOOT_CONF_LOCK_HELD"' _ "$_bc_d/repo")
@@ -6928,7 +6928,7 @@ STUB
     # Case 17: a self-built MOK-dev shim carries no MS CA. Default ms-ca mode
     # must reject it, and SHIM_TRUST_MODE=mok-dev must verify it against MOK.cer
     # -- otherwise the one restoration path available today cannot pass.
-    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Impossible OS Secure Boot Key")"
+    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe OS Secure Boot Key")"
     if grep -q "shim/shimx64.efi present but no recognized MS UEFI CA generation" <<<"$SBS_OUT" \
        && grep -q "SHIM_TRUST_MODE=mok-dev" <<<"$SBS_OUT" \
        && grep -q "shim chain NOT COVERED" <<<"$SBS_OUT" \
@@ -6938,7 +6938,7 @@ STUB
         t_fail "secureboot_smoke: mokdev-in-msca-mode" "out: $(echo "$SBS_OUT" | tail -8)"
     fi
 
-    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Impossible OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev)"
+    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev)"
     if grep -q "MOK-dev shim/shimx64.efi verifies against keys/MOK.cer" <<<"$SBS_OUT" \
        && grep -q "MOK-dev shim/mmx64.efi verifies against keys/MOK.cer" <<<"$SBS_OUT" \
        && grep -q "shim chain COVERED" <<<"$SBS_OUT" \
@@ -6949,7 +6949,7 @@ STUB
     fi
 
     # Case 18: mok-dev mode where the shim does NOT verify against MOK.cer.
-    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Impossible OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev \
+    SBS_OUT="$(_sbs_run SHIM_CA_FIXTURE="CN=Universe OS Secure Boot Key" SHIM_TRUST_MODE=mok-dev \
                         SBVERIFY_CERT_OK="BOOTX64.signed.efi BOOTX64.UKI.signed.efi")"
     if grep -q "MOK-dev shim/shimx64.efi carries no signature" <<<"$SBS_OUT" \
        && grep -q "build-shim.sh does not sign its output" <<<"$SBS_OUT" \
@@ -7021,7 +7021,7 @@ sec_no_notes = (
 )
 os_table_shipped = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Impossible OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | done {SECT}1 (sample)     |\n"
 )
@@ -7070,7 +7070,7 @@ sec_full = (
 )
 os_table = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Impossible OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | {chr(0x2705)} {SECT}1 (sample)     |\n"
 )
@@ -7115,7 +7115,7 @@ sec = (
 )
 os_table = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Impossible OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | {chr(0x2705)} {SECT}1 (sample)     |\n"
 )
@@ -7161,7 +7161,7 @@ sec_full = (
 # Not-shipped marker (U+2B1C white square).
 os_table = (
     "## OS Comparison\n\n"
-    "| Feature       | Win11    | Linux    | Impossible OS  |\n"
+    "| Feature       | Win11    | Linux    | Universe OS  |\n"
     "|---------------|----------|----------|----------------|\n"
     f"| Sample feature| N/A     | N/A     | {chr(0x2B1C)} {SECT}1 (planned)    |\n"
 )
@@ -10562,8 +10562,8 @@ def case(label, setup, want_needle):
 def corrupt_contract(d):
     p = pathlib.Path(gua.OUT_CONTRACT)
     t = p.read_text()
-    c = t.replace('#define IMPOSSIBLE_OS_ABI_HASH   0x',
-                  '#define IMPOSSIBLE_OS_ABI_HASH   0xDEADBEEF')
+    c = t.replace('#define UNIVERSE_OS_ABI_HASH   0x',
+                  '#define UNIVERSE_OS_ABI_HASH   0xDEADBEEF')
     if c == t:
         problems.append('corrupted-contract: literal not found; the template '
                         'was renamed and this fixture stopped asserting')
@@ -10986,12 +10986,12 @@ expect(gua.SHIM_USER_H, True,
        lambda t: t + '#undef SYS_WRITE\n# define SYS_WRITE 999\n',
        'resolves SYS_WRITE', 'undef-then-spaced-redefine')
 expect(gua.SHIM_KERNEL_H, False,
-       lambda t: t + '#undef IMPOSSIBLE_OS_ABI_HASH\n',
+       lambda t: t + '#undef UNIVERSE_OS_ABI_HASH\n',
        'does not resolve', 'undef-the-fingerprint')
 expect(gua.SHIM_KERNEL_H, False,
-       lambda t: t + '#undef IMPOSSIBLE_OS_ABI_HASH\n'
-                     '#  define IMPOSSIBLE_OS_ABI_HASH 0xBADULL\n',
-       'resolves IMPOSSIBLE_OS_ABI_HASH', 'hand-defined-hash')
+       lambda t: t + '#undef UNIVERSE_OS_ABI_HASH\n'
+                     '#  define UNIVERSE_OS_ABI_HASH 0xBADULL\n',
+       'resolves UNIVERSE_OS_ABI_HASH', 'hand-defined-hash')
 # The FLAG-GUARDED shapes: invisible to any minimal preprocessing context, live
 # in the real build. -O2 puts __OPTIMIZE__ in both production vectors, and the
 # kernel adds flavor macros -- either would carry a wrong ABI value into real
@@ -11001,9 +11001,9 @@ expect(gua.SHIM_USER_H, True,
                      '# define SYS_WRITE 999\n#endif\n',
        'resolves SYS_WRITE', 'optimize-guarded-redefine')
 expect(gua.SHIM_KERNEL_H, False,
-       lambda t: t + '#ifdef KERNEL_TESTS\n#undef IMPOSSIBLE_OS_ABI_HASH\n'
-                     '#define IMPOSSIBLE_OS_ABI_HASH 0xBADULL\n#endif\n',
-       'resolves IMPOSSIBLE_OS_ABI_HASH', 'flavor-guarded-fingerprint-swap')
+       lambda t: t + '#ifdef KERNEL_TESTS\n#undef UNIVERSE_OS_ABI_HASH\n'
+                     '#define UNIVERSE_OS_ABI_HASH 0xBADULL\n#endif\n',
+       'resolves UNIVERSE_OS_ABI_HASH', 'flavor-guarded-fingerprint-swap')
 
 # --- FACADE TEXT-PINNING --------------------------------------------------
 # Four parsing designs were bypassed here in succession -- a `#define `-prefix
@@ -11160,9 +11160,9 @@ _GUA_ORDER_OK=1
 for _order in "kernel_first" "user_first"; do
     _GUA_TU=$(mktemp -p "$REPO_ROOT/user/include" --suffix=.c abi-order-XXXXXX)
     if [ "$_order" = "kernel_first" ]; then
-        printf '#include "../../include/kernel/abi_hash.h"\n#include "abi_numbers.h"\nint probe = SYS_WRITE;\nlong h = IMPOSSIBLE_OS_ABI_HASH;\n' > "$_GUA_TU"
+        printf '#include "../../include/kernel/abi_hash.h"\n#include "abi_numbers.h"\nint probe = SYS_WRITE;\nlong h = UNIVERSE_OS_ABI_HASH;\n' > "$_GUA_TU"
     else
-        printf '#include "abi_numbers.h"\n#include "../../include/kernel/abi_hash.h"\nint probe = SYS_WRITE;\nlong h = IMPOSSIBLE_OS_ABI_HASH;\n' > "$_GUA_TU"
+        printf '#include "abi_numbers.h"\n#include "../../include/kernel/abi_hash.h"\nint probe = SYS_WRITE;\nlong h = UNIVERSE_OS_ABI_HASH;\n' > "$_GUA_TU"
     fi
     if ! (cd "$REPO_ROOT" && clang-19 --target=x86_64-elf -ffreestanding -nostdlib \
             -nostdinc -fsyntax-only "$_GUA_TU" >/dev/null 2>&1); then
@@ -11228,14 +11228,14 @@ except OSError as exc:
 tu = None
 try:
     with os.fdopen(fd, 'w') as f:
-        f.write('#define IMPOSSIBLE_OS_ABI_HASH 0xDEADBEEFDEADBEEFULL\n')
+        f.write('#define UNIVERSE_OS_ABI_HASH 0xDEADBEEFDEADBEEFULL\n')
     # The TU must EXPAND the macro: -E drops #define lines, so a header-only
     # translation unit preprocesses to nothing and the comparison below would
     # see an empty string and "fail" for the wrong reason.
     tu = pathlib.Path(tempfile.mkstemp(suffix='.c', prefix='abi-shadow-',
                                        dir=str(root))[1])
     tu.write_text('#include "include/kernel/abi_hash.h"\n'
-                  'unsigned long long probe = IMPOSSIBLE_OS_ABI_HASH;\n')
+                  'unsigned long long probe = UNIVERSE_OS_ABI_HASH;\n')
     out = subprocess.run(
         ['clang-19', '--target=x86_64-elf', '-ffreestanding', '-nostdinc',
          '-Iinclude', '-Isrc/kernel', '-Ibuild/generated', '-Isrc', '-Ibuild',

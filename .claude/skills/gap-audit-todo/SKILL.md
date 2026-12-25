@@ -63,7 +63,7 @@ Then choose the dispatch by verdict:
    - Use WebSearch with queries like: `"Windows 11 <topic> internals"`, `"Windows NT <topic> architecture"`, `"Win32 <topic> API"`, `"Windows <topic> features 2025 2026"`.
    - Run at least 3 targeted searches. Follow promising results with WebFetch to read documentation pages, blog posts, and Microsoft Learn articles.
    - Build a feature inventory: list every distinct feature, API, behavior, or capability that Win11 provides in this domain.
-   - Note implementation details that affect how Impossible OS should implement the same feature.
+   - Note implementation details that affect how Universe OS should implement the same feature.
    - **Save URLs** for key findings -- cite them in the final **report to the user** (schema item 22), not in the TODO file.
 
 8. **Research Linux features in this domain.**
@@ -75,7 +75,7 @@ Then choose the dispatch by verdict:
 
 9. **Research emerging and state-of-art features.**
     - Use WebSearch for: `"modern OS <topic> best practices"`, `"<topic> innovations operating system"`, `"<topic> security hardening OS"`.
-    - Look for features that NEITHER Win11 nor Linux implements well -- these are competitive edge opportunities for Impossible OS.
+    - Look for features that NEITHER Win11 nor Linux implements well -- these are competitive edge opportunities for Universe OS.
     - Look for common pain points developers/users have with Win11 and Linux in this domain.
     - Build a **refinement inventory**: cleaner APIs, better defaults, reduced wiring friction, stronger safety checks, simpler deployment, better observability, or less legacy complexity than either baseline.
 
@@ -95,14 +95,14 @@ Then choose the dispatch by verdict:
        - If covered by an existing section: mark as covered, verify the section is adequate (not just a stub).
        - If covered by a sibling TODO: note with `-> XREF:` and mark as covered-elsewhere.
        - If NOT covered anywhere: this is a **gap**. Classify it:
-        - **Parity gap (💎):** Both Win11 and Linux have it. Impossible OS MUST implement it.
+        - **Parity gap (💎):** Both Win11 and Linux have it. Universe OS MUST implement it.
         - **Win11-only gap:** Only Win11 has it. Evaluate whether it's important for Win32 API compatibility.
-        - **Linux-only gap:** Only Linux has it. Evaluate whether it's relevant for Impossible OS's target audience.
-         - **Competitive edge (⭐):** Neither OS does it well. Impossible OS can be first or best.
+        - **Linux-only gap:** Only Linux has it. Evaluate whether it's relevant for Universe OS's target audience.
+         - **Competitive edge (⭐):** Neither OS does it well. Universe OS can be first or best.
          - **False-completeness gap:** The TODO lists the happy-path work, but still omits an adjacent piece needed for the feature to feel real, integrated, or properly owned.
          - **Wiring gap:** Implementation work is listed, but exports, registrations, tables, tests, docs, or reciprocal XREFs are missing.
          - **Refinement gap:** The TODO reaches parity but misses an obvious cleaner/faster/safer/more elegant design the project should pursue.
-         - **Not applicable:** The feature doesn't fit Impossible OS's architecture or goals. Note why.
+         - **Not applicable:** The feature doesn't fit Universe OS's architecture or goals. Note why.
          - **Blocked by gotcha:** The feature hits a documented CLAUDE.md bare-metal gotcha. Note the blocker.
 
 12. **Cross-TODO overlap check.**
@@ -134,7 +134,7 @@ Then choose the dispatch by verdict:
        2. **Completeness:** what nearby piece is still missing for the feature to feel real?
        3. **Wiring:** exports, registrations, tables, tests, docs, TODO/XREF sync?
        4. **Parity:** what does Win11/Linux do here that the TODO still does not cover?
-       5. **Superiority:** what cleaner, faster, safer, or more elegant design should Impossible OS claim?
+       5. **Superiority:** what cleaner, faster, safer, or more elegant design should Universe OS claim?
        6. **Ownership:** if any work is deferred, where is the exact tracked item that closes it?
      - If a section is marked complete but has gaps, add missing unchecked items in that same section in prerequisite-first logical order.
      - **Strict evidence gate (non-optional):** every status change or newly added TODO item must cite proof in `path:line + symbol + reason` form.
@@ -250,7 +250,7 @@ Then choose the dispatch by verdict:
 18. **Update the OS Comparison table.**
     - Add rows for each new feature discovered during research.
     - Use the standard five-column layout with icon labels.
-    - Header format: `⭐ | Feature | 🪟 Win11 | 🐧 Linux | 🚀 Impossible OS`
+    - Header format: `⭐ | Feature | 🪟 Win11 | 🐧 Linux | 🚀 Universe OS`
     - Keep cells short: status emoji + max 5 words.
     - **Source alignment:** pad columns so pipes line up in the raw file; separator row uses `-` per column (min 3) matching column widths. If you edit one row, re-pad the entire table. Do not strip trailing spaces to shorten lines.
     - Add the summary paragraph after the table noting competitive position.

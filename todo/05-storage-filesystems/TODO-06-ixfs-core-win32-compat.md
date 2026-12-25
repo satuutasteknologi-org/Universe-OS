@@ -381,7 +381,7 @@ What is left of the pass over the subsystems that is neither crash safety, exten
 A file or folder is refused its fifth run of blocks, so a fragmented one stops growing.
 
 - [ ] **Extent engine**: block mapping, overflow extents, inline data ≤48 B, extent merging; commit `"ixfs: verify extent engine -- block map, overflow, inline data, merge"`
-    - Known gap (2026-12-15, font planning): `src/kernel/fs/ixfs/ixfs_extent.c` refuses a fifth run of blocks, so a fragmented folder or file stops growing. Write the overflow extents, and test a folder that grows to 4,000 entries on a fragmented volume (`C:\Impossible\Fonts`, `08-graphics-ui/TODO-02` §15)
+    - Known gap (2026-12-15, font planning): `src/kernel/fs/ixfs/ixfs_extent.c` refuses a fifth run of blocks, so a fragmented folder or file stops growing. Write the overflow extents, and test a folder that grows to 4,000 entries on a fragmented volume (`C:\Universe\Fonts`, `08-graphics-ui/TODO-02` §15)
 - [ ] Commit: `"ixfs: a file grows past four extents"`
 
 **Test checkpoint:** a folder grows to 4,000 entries and a file to 100 runs on a fragmented volume; both read back whole after a remount and after a cut at each write of the growth. Test on: QEMU TCG, QEMU KVM, bare metal.
@@ -426,7 +426,7 @@ A volume written before the redo journal can hold space nothing owns.
 ## OS Comparison
 
 
-| ⭐  | Feature                                                                      | 🪟 Win11                                                              | 🐧 Linux                                            | 🚀 Impossible OS                                                              |
+| ⭐  | Feature                                                                      | 🪟 Win11                                                              | 🐧 Linux                                            | 🚀 Universe OS                                                              |
 | --- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------- |
 | 💎  | In-kernel CRC32C per-block checksums + `scrub` scan                          | ❌ NTFS has no per-block checksum;                                    | ✅ Btrfs per-block CRC32C; `btrfs scrub`;           | ⚠️ §1 -- Partial -- `ixfs_scrub()` exists; verifies                           |
 | ⭐  | v3 256-byte inode with all Win32+Linux fields in one struct                  | ❌ NTFS `$STANDARD_INFORMATION` + `$DATA` +                           | ❌ `ext4_inode` has separate inode +                | ⬜ §2 -- single 256B struct: `i_win32_attrs`, `i_crtime`,                     |
@@ -447,11 +447,11 @@ A volume written before the redo journal can hold space nothing owns.
 - [ ] Doc bugs fixed: `ixfs.h` line ~14 shows "extent tree"; line ~163 shows "256 bytes each, 16 per block"; `_Static_assert(IXFS_INODES_PER_BLOCK == 16)` passes
 - [ ] v3 inode: `_Static_assert(sizeof(struct ixfs_inode) == 256)` passes at compile time
 - [ ] v2 mount: format v2 volume, attempt mount → serial log shows `[IXFS] v2 volume mounted read-only`; write attempt returns error
-- [ ] Case-insensitive: `vfs_open("C:\\Impossible\\Fonts\\INTER.TTF")` returns same node as `vfs_open("C:\\impossible\\fonts\\inter.ttf")`
+- [ ] Case-insensitive: `vfs_open("C:\\Universe\\Fonts\\INTER.TTF")` returns same node as `vfs_open("C:\\impossible\\fonts\\inter.ttf")`
 - [ ] ADS: create `test.txt:Zone.Identifier`; read back correct; `FindFirstStreamW` returns both `::$DATA` and `:Zone.Identifier:$DATA`; delete `test.txt` → stream inode freed
 - [ ] Security: new file has `sd_id = 0` (Everyone:Full-Control); `SetFileSecurity` with custom SD → `sd_id` updated; `GetFileSecurity` reads back correctly
 - [ ] Hard links: `CreateHardLink("C:\\link.txt", "C:\\orig.txt")` → `i_links == 2`; delete `orig.txt` → `i_links == 1`, data intact; delete `link.txt` → `i_links == 0`, inode freed
-- [ ] Symlink: `CreateSymbolicLinkW("C:\\link", "C:\\Impossible\\System32")` → `vfs_open("C:\\link\\cmd.exe")` resolves correctly; circular symlink (A→B→A) → `STATUS_REPARSE_LOOP`
+- [ ] Symlink: `CreateSymbolicLinkW("C:\\link", "C:\\Universe\\System32")` → `vfs_open("C:\\link\\cmd.exe")` resolves correctly; circular symlink (A→B→A) → `STATUS_REPARSE_LOOP`
 - [ ] EAs: `NtSetEaFile` writes `"LXUID"` value 1000; `NtQueryEaFile` reads it back; `ixfs_ea_delete` removes it
 - [ ] Object IDs: `FSCTL_CREATE_OR_GET_OBJECT_ID` returns 16-byte UUID; `rename` same volume → UUID unchanged; `OpenFileById` opens correct file
 - [ ] Format v3: `ixfs_format_v3(ramdisk, "TEST", ...)` → mount succeeds; SD table inode at inode 8; backup superblock at last block; `inode_size == 256`

@@ -357,8 +357,8 @@ _Static_assert(__builtin_offsetof(EXCEPTION_POINTERS, ContextRecord)   == 0x08, 
 typedef int32_t (__attribute__((ms_abi)) *PVECTORED_EXCEPTION_HANDLER)(
     EXCEPTION_POINTERS *ExceptionInfo);
 
-/* VEH / VCH list node -- the IMPOSSIBLE OS shared ABI, agreed between the kernel
- * (publisher) and Impossible OS's own ntdll (consumer). Impossible OS's ntdll
+/* VEH / VCH list node -- the UNIVERSE OS shared ABI, agreed between the kernel
+ * (publisher) and Universe OS's own ntdll (consumer). Universe OS's ntdll
  * allocates these from its process heap and links them into its process-global
  * VEH list.
  *
@@ -374,9 +374,9 @@ typedef int32_t (__attribute__((ms_abi)) *PVECTORED_EXCEPTION_HANDLER)(
  * This is the CURRENT minimal shape and is NOT byte-for-byte with Microsoft's
  * ntdll (a modern Microsoft entry is a ~0x28 node carrying reference/lock
  * metadata and an EncodePointer-obfuscated handler so it can safely defer
- * freeing a node whose handler is mid-dispatch). Impossible OS does not load
+ * freeing a node whose handler is mid-dispatch). Universe OS does not load
  * Microsoft's ntdll, so the byte layout is a private contract between the kernel
- * (publisher) and Impossible OS's own ntdll (consumer). The kernel defines the
+ * (publisher) and Universe OS's own ntdll (consumer). The kernel defines the
  * canonical layout so the two sides cannot drift; it never allocates or walks a
  * node, and this _Static_assert fires if either side extends the node.
  *
@@ -393,7 +393,7 @@ typedef struct _VECTORED_HANDLER_ENTRY {
 } VECTORED_HANDLER_ENTRY;                /* total: 0x18 = 24 bytes */
 
 /* Layer 1 -- pin the shared VEH node ABI so the kernel and ntdll cannot drift. */
-_Static_assert(sizeof(VECTORED_HANDLER_ENTRY) == 24, "VECTORED_HANDLER_ENTRY must be 24 bytes (Impossible OS VEH ABI)");
+_Static_assert(sizeof(VECTORED_HANDLER_ENTRY) == 24, "VECTORED_HANDLER_ENTRY must be 24 bytes (Universe OS VEH ABI)");
 _Static_assert(_Alignof(VECTORED_HANDLER_ENTRY) == 8, "VECTORED_HANDLER_ENTRY must be 8-byte aligned");
 _Static_assert(__builtin_offsetof(VECTORED_HANDLER_ENTRY, List)    == 0x00, "VEH node List at 0x00");
 _Static_assert(__builtin_offsetof(VECTORED_HANDLER_ENTRY, Handler) == 0x10, "VEH node Handler at 0x10");

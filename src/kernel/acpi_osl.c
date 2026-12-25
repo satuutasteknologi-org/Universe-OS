@@ -1,9 +1,9 @@
 /* ============================================================================
- * acpi_osl.c -- ACPICA OS Services Layer for Impossible OS
+ * acpi_osl.c -- ACPICA OS Services Layer for Universe OS
  *
  * The AcpiOs* interface ACPICA calls out through (acpiosxf.h). This is the
  * ONLY file that knows both ACPICA's types and the kernel's; the platform
- * header src/kernel/acpica/include/platform/acimpossible.h keeps ACPICA's
+ * header src/kernel/acpica/include/platform/acuniverse.h keeps ACPICA's
  * 164 translation units free of kernel headers by declaring its handle types
  * as void pointers, and every cast back happens here.
  *
@@ -920,12 +920,12 @@ ACPI_STATUS AcpiOsEnterSleep (UINT8 SleepState, UINT32 RegaValue, UINT32 RegbVal
  * acpi_global_lock.c. The algorithm lives there, not here, so the unit suite
  * can cover it in the default build where ACPICA is not linked at all.
  */
-int AcpiOsImpossibleAcquireGlobalLock (volatile unsigned int *Lock)
+int AcpiOsUniverseAcquireGlobalLock (volatile unsigned int *Lock)
 {
     return (acpi_global_lock_acquire ((volatile uint32_t *)Lock));
 }
 
-int AcpiOsImpossibleReleaseGlobalLock (volatile unsigned int *Lock)
+int AcpiOsUniverseReleaseGlobalLock (volatile unsigned int *Lock)
 {
     return (acpi_global_lock_release ((volatile uint32_t *)Lock));
 }

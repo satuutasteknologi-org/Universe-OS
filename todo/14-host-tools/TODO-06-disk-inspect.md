@@ -8,7 +8,7 @@ title: "TODO-06 -- disk-inspect (Disk Image Browser)"
 
 # TODO-06 -- disk-inspect (Disk Image Browser)
 
-> **Goal:** Interactively browse GPT partition tables, IXFS superblocks, inode tables, extent maps, and raw sectors from a disk image or physical drive. The `fdisk -l` + `debugfs` equivalent for Impossible OS formats.
+> **Goal:** Interactively browse GPT partition tables, IXFS superblocks, inode tables, extent maps, and raw sectors from a disk image or physical drive. The `fdisk -l` + `debugfs` equivalent for Universe OS formats.
 
 ## Outcome
 
@@ -20,13 +20,13 @@ $ disk-inspect build/system-disk.img
   Partition 3: IXFS          430 MiB IXFS    LBA 165888-1046527
 
 > inspect 3
-  IXFS v2 "Impossible OS"
+  IXFS v2 "Universe OS"
   Block size: 4096, Total: 110331, Free: 105382
   Inodes: 128, Used: 55
 
 > ls /
   .                   (dir,  inode 1)
-  Impossible/         (dir,  inode 2)
+  Universe/         (dir,  inode 2)
   cmd.exe             (file, inode 53, 44968 bytes)
   hello.txt           (file, inode 54, 25 bytes, inline)
 

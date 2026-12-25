@@ -80,7 +80,7 @@ The roadmap's Implementation Order runs in a different order from its section nu
 
 ## How does it compare with Windows 11 and Linux?
 
-Microsoft certifies with the Windows Hardware Lab Kit and runs its own test labs and private performance tracking before each release. The Linux kernel relies on kselftest, KUnit, the Linux Test Project, KASAN builds and a public release-candidate cycle, with distributions certifying hardware separately. Impossible OS runs its unit suites in CI on every push and a single-configuration smoke boot after boot-path changes, with a four-leg boot matrix at section boundaries and a CI-parity run before each push; this roadmap adds the release-level pieces, and publishes the checklist rather than keeping it internal.
+Microsoft certifies with the Windows Hardware Lab Kit and runs its own test labs and private performance tracking before each release. The Linux kernel relies on kselftest, KUnit, the Linux Test Project, KASAN builds and a public release-candidate cycle, with distributions certifying hardware separately. Universe OS runs its unit suites in CI on every push and a single-configuration smoke boot after boot-path changes, with a four-leg boot matrix at section boundaries and a CI-parity run before each push; this roadmap adds the release-level pieces, and publishes the checklist rather than keeping it internal.
 
 ## See also
 

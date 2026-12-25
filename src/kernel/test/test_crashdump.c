@@ -343,8 +343,8 @@ static void test_mdmp_stream_types(void)
     TEST_ASSERT_EQ(ExceptionStream, 6, "ExceptionStream == 6");
     TEST_ASSERT_EQ(SystemInfoStream, 7, "SystemInfoStream == 7");
     TEST_ASSERT_EQ(Memory64ListStream, 9, "Memory64ListStream == 9");
-    TEST_ASSERT_EQ(ImpossibleOSInfoStream, 0x8001,
-                   "ImpossibleOSInfoStream == 0x8001");
+    TEST_ASSERT_EQ(UniverseOSInfoStream, 0x8001,
+                   "UniverseOSInfoStream == 0x8001");
 }
 
 static void test_mdmp_exception_stream_size(void)
@@ -416,10 +416,10 @@ static void test_mdmp_system_info_size(void)
                    "MINIDUMP_SYSTEM_INFO is 56 bytes");
 }
 
-static void test_impossible_os_info(void)
+static void test_universe_os_info(void)
 {
-    TEST_ASSERT_EQ(sizeof(IMPOSSIBLE_OS_INFO), 436,
-                   "IMPOSSIBLE_OS_INFO is 436 bytes");
+    TEST_ASSERT_EQ(sizeof(UNIVERSE_OS_INFO), 436,
+                   "UNIVERSE_OS_INFO is 436 bytes");
 }
 
 static void test_mdmp_format_post_code(void)
@@ -510,8 +510,8 @@ void test_register_crashdump(void)
                             test_mdmp_memory_descriptor_size, TEST_CAT_BOOT);
     test_suite_register_cat("Crash: system info size",
                             test_mdmp_system_info_size, TEST_CAT_BOOT);
-    test_suite_register_cat("Crash: ImpossibleOSInfo",
-                            test_impossible_os_info, TEST_CAT_BOOT);
+    test_suite_register_cat("Crash: UniverseOSInfo",
+                            test_universe_os_info, TEST_CAT_BOOT);
     test_suite_register_cat("Crash: MDMP format POST code",
                             test_mdmp_format_post_code, TEST_CAT_BOOT);
     test_suite_register_cat("Crash: MINIDUMP_TYPE flags",

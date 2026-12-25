@@ -88,11 +88,11 @@ int boot_health_check_register(const char *name,
  * wanted). Idempotent: second call is a no-op. */
 void boot_health_check_register_defaults(void);
 
-/* Run the gate. Reads ImpossibleOS-CurBootCtr + (optional) ImpossibleOS-
+/* Run the gate. Reads UniverseOS-CurBootCtr + (optional) UniverseOS-
  * HealthSubset UEFI vars, executes every relevant registered check, and
  * writes a one-line JSONL report to X:\Boot\health.jsonl. On
  * BOOT_HEALTH_AGG_PASS it records the verdict via boot_status_note_health_pass()
- * but does NOT write the ImpossibleOS-MarkGood handoff itself -- the boot-status
+ * but does NOT write the UniverseOS-MarkGood handoff itself -- the boot-status
  * acceptance ledger owns the single bless: its accepted transition performs the
  * per-entry MarkGood (only when health passed) alongside the A/B mark-good and
  * durable record. A health PASS alone is therefore necessary but not sufficient

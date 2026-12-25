@@ -439,7 +439,7 @@ function Restore-Pending {
 # One host at a time on this machine, the Python lock or not, across Windows
 # sessions too (the restore journal is one file for the account): released when
 # the process ends, so a killed run frees it.
-$Mutex = New-Object System.Threading.Mutex($false, 'Global\impossible-os-operator-host')
+$Mutex = New-Object System.Threading.Mutex($false, 'Global\universe-os-operator-host')
 try { $held = $Mutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $held = $true }
 if (-not $held) { $Mutex.Dispose(); throw 'another operator-host.ps1 is running; run one at a time' }
 # Released at the end whichever way the script ends, also when it ran inside a

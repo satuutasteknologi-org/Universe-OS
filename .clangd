@@ -1,4 +1,4 @@
-# Impossible OS — clangd configuration for kernel freestanding environment
+# Universe OS — clangd configuration for kernel freestanding environment
 # This file ensures clangd understands our cross-compilation target
 # and does not inject host standard library headers.
 

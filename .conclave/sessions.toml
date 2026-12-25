@@ -11,7 +11,7 @@ name = "watcher"
 kind = "watcher"
 engine = "claude"
 repository = "."
-session = "impossible-os-watcher"
+session = "universe-os-watcher"
 
 # Their launchers run plain tmux, whose default socket follows $TMUX_TMPDIR: "-L default" resolves the same way.
 [[session]]
@@ -19,7 +19,7 @@ name = "sdk"
 kind = "campaign"
 engine = "claude"
 repository = "../SDK"
-session = "impossible-sdk-run"
+session = "universe-sdk-run"
 server = "-L default"
 
 [[session]]
@@ -27,14 +27,14 @@ name = "sdk-codex"
 kind = "session"
 engine = "codex"
 repository = "../SDK"
-session = "impossible-sdk-codex"
+session = "universe-sdk-codex"
 
 [[session]]
 name = "brand"
 kind = "campaign"
 engine = "claude"
 repository = "../Brand"
-session = "impossible-brand-run"
+session = "universe-brand-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -42,14 +42,14 @@ name = "brand-codex"
 kind = "session"
 engine = "codex"
 repository = "../Brand"
-session = "impossible-brand-codex"
+session = "universe-brand-codex"
 
 [[session]]
 name = "fonts"
 kind = "campaign"
 engine = "claude"
 repository = "../Fonts"
-session = "impossible-fonts-run"
+session = "universe-fonts-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -57,14 +57,14 @@ name = "fonts-codex"
 kind = "session"
 engine = "codex"
 repository = "../Fonts"
-session = "impossible-fonts-codex"
+session = "universe-fonts-codex"
 
 [[session]]
 name = "calculator"
 kind = "campaign"
 engine = "claude"
 repository = "../Calculator"
-session = "impossible-calculator-run"
+session = "universe-calculator-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -72,14 +72,14 @@ name = "calculator-codex"
 kind = "session"
 engine = "codex"
 repository = "../Calculator"
-session = "impossible-calculator-codex"
+session = "universe-calculator-codex"
 
 [[session]]
 name = "minesweeper"
 kind = "campaign"
 engine = "claude"
 repository = "../Minesweeper"
-session = "impossible-minesweeper-run"
+session = "universe-minesweeper-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -87,14 +87,14 @@ name = "minesweeper-codex"
 kind = "session"
 engine = "codex"
 repository = "../Minesweeper"
-session = "impossible-minesweeper-codex"
+session = "universe-minesweeper-codex"
 
 [[session]]
 name = "screensavers"
 kind = "campaign"
 engine = "claude"
 repository = "../Screensavers"
-session = "impossible-screensavers-run"
+session = "universe-screensavers-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -102,14 +102,14 @@ name = "screensavers-codex"
 kind = "session"
 engine = "codex"
 repository = "../Screensavers"
-session = "impossible-screensavers-codex"
+session = "universe-screensavers-codex"
 
 [[session]]
 name = "sudoku"
 kind = "campaign"
 engine = "claude"
 repository = "../Sudoku"
-session = "impossible-sudoku-run"
+session = "universe-sudoku-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -117,14 +117,14 @@ name = "sudoku-codex"
 kind = "session"
 engine = "codex"
 repository = "../Sudoku"
-session = "impossible-sudoku-codex"
+session = "universe-sudoku-codex"
 
 [[session]]
 name = "calendar"
 kind = "campaign"
 engine = "claude"
 repository = "../Calendar"
-session = "impossible-calendar-run"
+session = "universe-calendar-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -132,14 +132,14 @@ name = "calendar-codex"
 kind = "session"
 engine = "codex"
 repository = "../Calendar"
-session = "impossible-calendar-codex"
+session = "universe-calendar-codex"
 
 [[session]]
 name = "charactermap"
 kind = "campaign"
 engine = "claude"
 repository = "../CharacterMap"
-session = "impossible-charactermap-run"
+session = "universe-charactermap-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -147,14 +147,14 @@ name = "charactermap-codex"
 kind = "session"
 engine = "codex"
 repository = "../CharacterMap"
-session = "impossible-charactermap-codex"
+session = "universe-charactermap-codex"
 
 [[session]]
 name = "chat"
 kind = "campaign"
 engine = "claude"
 repository = "../Chat"
-session = "impossible-chat-run"
+session = "universe-chat-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -162,14 +162,14 @@ name = "chat-codex"
 kind = "session"
 engine = "codex"
 repository = "../Chat"
-session = "impossible-chat-codex"
+session = "universe-chat-codex"
 
 [[session]]
 name = "chess"
 kind = "campaign"
 engine = "claude"
 repository = "../Chess"
-session = "impossible-chess-run"
+session = "universe-chess-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -177,14 +177,14 @@ name = "chess-codex"
 kind = "session"
 engine = "codex"
 repository = "../Chess"
-session = "impossible-chess-codex"
+session = "universe-chess-codex"
 
 [[session]]
 name = "clock"
 kind = "campaign"
 engine = "claude"
 repository = "../Clock"
-session = "impossible-clock-run"
+session = "universe-clock-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -192,14 +192,14 @@ name = "clock-codex"
 kind = "session"
 engine = "codex"
 repository = "../Clock"
-session = "impossible-clock-codex"
+session = "universe-clock-codex"
 
 [[session]]
 name = "colophon"
 kind = "campaign"
 engine = "claude"
 repository = "../Colophon"
-session = "impossible-colophon-run"
+session = "universe-colophon-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -207,14 +207,14 @@ name = "colophon-codex"
 kind = "session"
 engine = "codex"
 repository = "../Colophon"
-session = "impossible-colophon-codex"
+session = "universe-colophon-codex"
 
 [[session]]
 name = "colorpicker"
 kind = "campaign"
 engine = "claude"
 repository = "../ColorPicker"
-session = "impossible-colorpicker-run"
+session = "universe-colorpicker-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -222,14 +222,14 @@ name = "colorpicker-codex"
 kind = "session"
 engine = "codex"
 repository = "../ColorPicker"
-session = "impossible-colorpicker-codex"
+session = "universe-colorpicker-codex"
 
 [[session]]
 name = "command"
 kind = "campaign"
 engine = "claude"
 repository = "../Command"
-session = "impossible-command-run"
+session = "universe-command-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -237,14 +237,14 @@ name = "command-codex"
 kind = "session"
 engine = "codex"
 repository = "../Command"
-session = "impossible-command-codex"
+session = "universe-command-codex"
 
 [[session]]
 name = "compare"
 kind = "campaign"
 engine = "claude"
 repository = "../Compare"
-session = "impossible-compare-run"
+session = "universe-compare-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -252,14 +252,14 @@ name = "compare-codex"
 kind = "session"
 engine = "codex"
 repository = "../Compare"
-session = "impossible-compare-codex"
+session = "universe-compare-codex"
 
 [[session]]
 name = "diskmap"
 kind = "campaign"
 engine = "claude"
 repository = "../DiskMap"
-session = "impossible-diskmap-run"
+session = "universe-diskmap-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -267,14 +267,14 @@ name = "diskmap-codex"
 kind = "session"
 engine = "codex"
 repository = "../DiskMap"
-session = "impossible-diskmap-codex"
+session = "universe-diskmap-codex"
 
 [[session]]
 name = "ftp"
 kind = "campaign"
 engine = "claude"
 repository = "../FTP"
-session = "impossible-ftp-run"
+session = "universe-ftp-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -282,14 +282,14 @@ name = "ftp-codex"
 kind = "session"
 engine = "codex"
 repository = "../FTP"
-session = "impossible-ftp-codex"
+session = "universe-ftp-codex"
 
 [[session]]
 name = "heliograph"
 kind = "campaign"
 engine = "claude"
 repository = "../Heliograph"
-session = "impossible-heliograph-run"
+session = "universe-heliograph-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -297,14 +297,14 @@ name = "heliograph-codex"
 kind = "session"
 engine = "codex"
 repository = "../Heliograph"
-session = "impossible-heliograph-codex"
+session = "universe-heliograph-codex"
 
 [[session]]
 name = "iconeditor"
 kind = "campaign"
 engine = "claude"
 repository = "../IconEditor"
-session = "impossible-iconeditor-run"
+session = "universe-iconeditor-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -312,14 +312,14 @@ name = "iconeditor-codex"
 kind = "session"
 engine = "codex"
 repository = "../IconEditor"
-session = "impossible-iconeditor-codex"
+session = "universe-iconeditor-codex"
 
 [[session]]
 name = "imprint"
 kind = "campaign"
 engine = "claude"
 repository = "../Imprint"
-session = "impossible-imprint-run"
+session = "universe-imprint-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -327,14 +327,14 @@ name = "imprint-codex"
 kind = "session"
 engine = "codex"
 repository = "../Imprint"
-session = "impossible-imprint-codex"
+session = "universe-imprint-codex"
 
 [[session]]
 name = "iodine"
 kind = "campaign"
 engine = "claude"
 repository = "../Iodine"
-session = "impossible-iodine-run"
+session = "universe-iodine-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -342,14 +342,14 @@ name = "iodine-codex"
 kind = "session"
 engine = "codex"
 repository = "../Iodine"
-session = "impossible-iodine-codex"
+session = "universe-iodine-codex"
 
 [[session]]
 name = "magnifier"
 kind = "campaign"
 engine = "claude"
 repository = "../Magnifier"
-session = "impossible-magnifier-run"
+session = "universe-magnifier-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -357,14 +357,14 @@ name = "magnifier-codex"
 kind = "session"
 engine = "codex"
 repository = "../Magnifier"
-session = "impossible-magnifier-codex"
+session = "universe-magnifier-codex"
 
 [[session]]
 name = "mail"
 kind = "campaign"
 engine = "claude"
 repository = "../Mail"
-session = "impossible-mail-run"
+session = "universe-mail-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -372,14 +372,14 @@ name = "mail-codex"
 kind = "session"
 engine = "codex"
 repository = "../Mail"
-session = "impossible-mail-codex"
+session = "universe-mail-codex"
 
 [[session]]
 name = "mediaplayer"
 kind = "campaign"
 engine = "claude"
 repository = "../MediaPlayer"
-session = "impossible-mediaplayer-run"
+session = "universe-mediaplayer-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -387,14 +387,14 @@ name = "mediaplayer-codex"
 kind = "session"
 engine = "codex"
 repository = "../MediaPlayer"
-session = "impossible-mediaplayer-codex"
+session = "universe-mediaplayer-codex"
 
 [[session]]
 name = "music"
 kind = "campaign"
 engine = "claude"
 repository = "../Music"
-session = "impossible-music-run"
+session = "universe-music-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -402,14 +402,14 @@ name = "music-codex"
 kind = "session"
 engine = "codex"
 repository = "../Music"
-session = "impossible-music-codex"
+session = "universe-music-codex"
 
 [[session]]
 name = "newsreader"
 kind = "campaign"
 engine = "claude"
 repository = "../NewsReader"
-session = "impossible-newsreader-run"
+session = "universe-newsreader-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -417,14 +417,14 @@ name = "newsreader-codex"
 kind = "session"
 engine = "codex"
 repository = "../NewsReader"
-session = "impossible-newsreader-codex"
+session = "universe-newsreader-codex"
 
 [[session]]
 name = "nibble"
 kind = "campaign"
 engine = "claude"
 repository = "../Nibble"
-session = "impossible-nibble-run"
+session = "universe-nibble-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -432,14 +432,14 @@ name = "nibble-codex"
 kind = "session"
 engine = "codex"
 repository = "../Nibble"
-session = "impossible-nibble-codex"
+session = "universe-nibble-codex"
 
 [[session]]
 name = "notepad"
 kind = "campaign"
 engine = "claude"
 repository = "../Notepad"
-session = "impossible-notepad-run"
+session = "universe-notepad-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -447,14 +447,14 @@ name = "notepad-codex"
 kind = "session"
 engine = "codex"
 repository = "../Notepad"
-session = "impossible-notepad-codex"
+session = "universe-notepad-codex"
 
 [[session]]
 name = "onscreenkeyboard"
 kind = "campaign"
 engine = "claude"
 repository = "../OnScreenKeyboard"
-session = "impossible-onscreenkeyboard-run"
+session = "universe-onscreenkeyboard-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -462,14 +462,14 @@ name = "onscreenkeyboard-codex"
 kind = "session"
 engine = "codex"
 repository = "../OnScreenKeyboard"
-session = "impossible-onscreenkeyboard-codex"
+session = "universe-onscreenkeyboard-codex"
 
 [[session]]
 name = "paint"
 kind = "campaign"
 engine = "claude"
 repository = "../Paint"
-session = "impossible-paint-run"
+session = "universe-paint-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -477,14 +477,14 @@ name = "paint-codex"
 kind = "session"
 engine = "codex"
 repository = "../Paint"
-session = "impossible-paint-codex"
+session = "universe-paint-codex"
 
 [[session]]
 name = "perihelion"
 kind = "campaign"
 engine = "claude"
 repository = "../Perihelion"
-session = "impossible-perihelion-run"
+session = "universe-perihelion-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -492,14 +492,14 @@ name = "perihelion-codex"
 kind = "session"
 engine = "codex"
 repository = "../Perihelion"
-session = "impossible-perihelion-codex"
+session = "universe-perihelion-codex"
 
 [[session]]
 name = "photos"
 kind = "campaign"
 engine = "claude"
 repository = "../Photos"
-session = "impossible-photos-run"
+session = "universe-photos-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -507,14 +507,14 @@ name = "photos-codex"
 kind = "session"
 engine = "codex"
 repository = "../Photos"
-session = "impossible-photos-codex"
+session = "universe-photos-codex"
 
 [[session]]
 name = "remotedesktop"
 kind = "campaign"
 engine = "claude"
 repository = "../RemoteDesktop"
-session = "impossible-remotedesktop-run"
+session = "universe-remotedesktop-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -522,14 +522,14 @@ name = "remotedesktop-codex"
 kind = "session"
 engine = "codex"
 repository = "../RemoteDesktop"
-session = "impossible-remotedesktop-codex"
+session = "universe-remotedesktop-codex"
 
 [[session]]
 name = "rename"
 kind = "campaign"
 engine = "claude"
 repository = "../Rename"
-session = "impossible-rename-run"
+session = "universe-rename-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -537,14 +537,14 @@ name = "rename-codex"
 kind = "session"
 engine = "codex"
 repository = "../Rename"
-session = "impossible-rename-codex"
+session = "universe-rename-codex"
 
 [[session]]
 name = "ssh"
 kind = "campaign"
 engine = "claude"
 repository = "../SSH"
-session = "impossible-ssh-run"
+session = "universe-ssh-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -552,14 +552,14 @@ name = "ssh-codex"
 kind = "session"
 engine = "codex"
 repository = "../SSH"
-session = "impossible-ssh-codex"
+session = "universe-ssh-codex"
 
 [[session]]
 name = "solitaire"
 kind = "campaign"
 engine = "claude"
 repository = "../Solitaire"
-session = "impossible-solitaire-run"
+session = "universe-solitaire-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -567,14 +567,14 @@ name = "solitaire-codex"
 kind = "session"
 engine = "codex"
 repository = "../Solitaire"
-session = "impossible-solitaire-codex"
+session = "universe-solitaire-codex"
 
 [[session]]
 name = "soundrecorder"
 kind = "campaign"
 engine = "claude"
 repository = "../SoundRecorder"
-session = "impossible-soundrecorder-run"
+session = "universe-soundrecorder-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -582,14 +582,14 @@ name = "soundrecorder-codex"
 kind = "session"
 engine = "codex"
 repository = "../SoundRecorder"
-session = "impossible-soundrecorder-codex"
+session = "universe-soundrecorder-codex"
 
 [[session]]
 name = "stickynotes"
 kind = "campaign"
 engine = "claude"
 repository = "../StickyNotes"
-session = "impossible-stickynotes-run"
+session = "universe-stickynotes-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -597,14 +597,14 @@ name = "stickynotes-codex"
 kind = "session"
 engine = "codex"
 repository = "../StickyNotes"
-session = "impossible-stickynotes-codex"
+session = "universe-stickynotes-codex"
 
 [[session]]
 name = "stillframe"
 kind = "campaign"
 engine = "claude"
 repository = "../Stillframe"
-session = "impossible-stillframe-run"
+session = "universe-stillframe-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -612,14 +612,14 @@ name = "stillframe-codex"
 kind = "session"
 engine = "codex"
 repository = "../Stillframe"
-session = "impossible-stillframe-codex"
+session = "universe-stillframe-codex"
 
 [[session]]
 name = "weather"
 kind = "campaign"
 engine = "claude"
 repository = "../Weather"
-session = "impossible-weather-run"
+session = "universe-weather-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -627,14 +627,14 @@ name = "weather-codex"
 kind = "session"
 engine = "codex"
 repository = "../Weather"
-session = "impossible-weather-codex"
+session = "universe-weather-codex"
 
 [[session]]
 name = "wordpad"
 kind = "campaign"
 engine = "claude"
 repository = "../WordPad"
-session = "impossible-wordpad-run"
+session = "universe-wordpad-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -642,14 +642,14 @@ name = "wordpad-codex"
 kind = "session"
 engine = "codex"
 repository = "../WordPad"
-session = "impossible-wordpad-codex"
+session = "universe-wordpad-codex"
 
 [[session]]
 name = "zip"
 kind = "campaign"
 engine = "claude"
 repository = "../Zip"
-session = "impossible-zip-run"
+session = "universe-zip-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -657,7 +657,7 @@ name = "zip-codex"
 kind = "session"
 engine = "codex"
 repository = "../Zip"
-session = "impossible-zip-codex"
+session = "universe-zip-codex"
 
 # The operator's own Claude session for drawing Impossible Symbols (the SDK's scripts/glyph-terminal.sh).
 [[session]]
@@ -665,36 +665,36 @@ name = "glyphs"
 kind = "manual"
 engine = "claude"
 repository = "../SDK-glyphs"
-session = "impossible-sdk-glyphs"
+session = "universe-sdk-glyphs"
 
 # The operator's own terminals (scripts/run-desktop.sh terminal <engine>).
 [[session]]
 name = "terminal-claude"
 kind = "manual"
 engine = "claude"
-repository = "../impossible-os-terminal-claude"
-session = "impossible-os-terminal-claude"
+repository = "../universe-os-terminal-claude"
+session = "universe-os-terminal-claude"
 
 [[session]]
 name = "terminal-codex"
 kind = "manual"
 engine = "codex"
-repository = "../impossible-os-terminal-codex"
-session = "impossible-os-terminal-codex"
+repository = "../universe-os-terminal-codex"
+session = "universe-os-terminal-codex"
 
 [[session]]
 name = "terminal-agy"
 kind = "manual"
 engine = "agy"
-repository = "../impossible-os-terminal-agy"
-session = "impossible-os-terminal-agy"
+repository = "../universe-os-terminal-agy"
+session = "universe-os-terminal-agy"
 
 [[session]]
 name = "icons"
 kind = "campaign"
 engine = "claude"
 repository = "../Icons"
-session = "impossible-icons-run"
+session = "universe-icons-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -702,14 +702,14 @@ name = "icons-codex"
 kind = "session"
 engine = "codex"
 repository = "../Icons"
-session = "impossible-icons-codex"
+session = "universe-icons-codex"
 
 [[session]]
 name = "cursors"
 kind = "campaign"
 engine = "claude"
 repository = "../Cursors"
-session = "impossible-cursors-run"
+session = "universe-cursors-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -717,14 +717,14 @@ name = "cursors-codex"
 kind = "session"
 engine = "codex"
 repository = "../Cursors"
-session = "impossible-cursors-codex"
+session = "universe-cursors-codex"
 
 [[session]]
 name = "wallpapers"
 kind = "campaign"
 engine = "claude"
 repository = "../Wallpapers"
-session = "impossible-wallpapers-run"
+session = "universe-wallpapers-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -732,14 +732,14 @@ name = "wallpapers-codex"
 kind = "session"
 engine = "codex"
 repository = "../Wallpapers"
-session = "impossible-wallpapers-codex"
+session = "universe-wallpapers-codex"
 
 [[session]]
 name = "sounds"
 kind = "campaign"
 engine = "claude"
 repository = "../Sounds"
-session = "impossible-sounds-run"
+session = "universe-sounds-run"
 server = "-L conclave-unattended"
 
 [[session]]
@@ -747,4 +747,4 @@ name = "sounds-codex"
 kind = "session"
 engine = "codex"
 repository = "../Sounds"
-session = "impossible-sounds-codex"
+session = "universe-sounds-codex"

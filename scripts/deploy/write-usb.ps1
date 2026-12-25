@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Write Impossible OS to a USB flash drive (Windows host peer of
+  Write Universe OS to a USB flash drive (Windows host peer of
   scripts/deploy/write-usb.sh).
 
 .DESCRIPTION
@@ -106,7 +106,7 @@ if (-not (Test-Path -LiteralPath $DiskImg -PathType Leaf)) {
 $ImgSize  = (Get-Item -LiteralPath $DiskImg).Length
 $ImgSizeMB = [math]::Round($ImgSize / 1MB)
 
-Write-Host 'Impossible OS USB Writer' -ForegroundColor Cyan
+Write-Host 'Universe OS USB Writer' -ForegroundColor Cyan
 Write-Host '========================' -ForegroundColor Cyan
 Write-Host ('  Image: {0} ({1} MB)' -f $DiskImg, $ImgSizeMB) -ForegroundColor DarkGray
 Write-Host ''
@@ -120,7 +120,7 @@ Write-Host ''
 $Required = @(
     'EFI/BOOT/BOOTX64.EFI',
     'boot/kernel.exe',
-    'EFI/ImpossibleOS/boot.conf'
+    'EFI/UniverseOS/boot.conf'
 )
 
 # Resolve mtype.exe (mtools port). Required for source-ESP hash extraction
@@ -290,7 +290,7 @@ if ($Recheck.FriendlyName -ne $DiskName) {
 # ---- write ----------------------------------------------------------------
 
 Write-Host ''
-Write-Host 'Writing Impossible OS to USB...' -ForegroundColor Cyan
+Write-Host 'Writing Universe OS to USB...' -ForegroundColor Cyan
 
 Write-Host ('  [1/4] Cleaning disk {0}...' -f $DiskNum) -ForegroundColor DarkGray
 Set-Disk -Number $DiskNum -IsOffline $false -ErrorAction SilentlyContinue
@@ -415,6 +415,6 @@ Write-Host 'To boot:' -ForegroundColor Cyan
 Write-Host '  1. Insert USB into target machine'  -ForegroundColor DarkGray
 Write-Host '  2. Enter BIOS/UEFI boot menu (F12, F2, or Del)' -ForegroundColor DarkGray
 Write-Host '  3. Select the USB drive (UEFI mode)' -ForegroundColor DarkGray
-Write-Host '  4. Impossible OS should boot.' -ForegroundColor DarkGray
+Write-Host '  4. Universe OS should boot.' -ForegroundColor DarkGray
 Write-Host ''
 exit 0

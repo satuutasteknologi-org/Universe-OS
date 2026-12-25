@@ -95,7 +95,7 @@ KEEP=1
 if [ -n "${FUZZ_OUT:-}" ]; then
     OUT="$FUZZ_OUT"; mkdir -p "$OUT"
 else
-    OUT="$(mktemp -d -t impossible-os-fuzz.XXXXXX)"
+    OUT="$(mktemp -d -t universe-os-fuzz.XXXXXX)"
     trap '[ "$KEEP" = 1 ] && echo "fuzz: kept $OUT" >&2 || rm -rf -- "${OUT:?}"' EXIT
 fi
 

@@ -39,7 +39,7 @@ import build as B  # noqa: E402
 B.REPO_REAL = B.REPO   # the real checkout, for fixtures that borrow a canonical input
 import gen_theme_header as G  # noqa: E402
 
-FACTS = {"repo_url": "https://example.invalid/o/impossible-os", "owner": "o", "repo": "impossible-os",
+FACTS = {"repo_url": "https://example.invalid/o/universe-os", "owner": "o", "repo": "universe-os",
          "release_date_long": "August 8, 2028", "stat_todo_files": "231"}
 
 
@@ -1668,8 +1668,8 @@ class ReleaseDocs(unittest.TestCase):
         return self.fold((self.out / rel).read_text(encoding="utf-8"))
 
     def project(self, owner, historical):
-        return json.dumps({"name": "Fixture OS", "tagline": "t", "owner": owner, "repo": "impossible-os",
-                           "repo_url": f"https://@GH@/{owner}/impossible-os",
+        return json.dumps({"name": "Fixture OS", "tagline": "t", "owner": owner, "repo": "universe-os",
+                           "repo_url": f"https://@GH@/{owner}/universe-os",
                            "site_url": "https://example.invalid", "docs_url": "https://example.invalid/docs/",
                            "release_date": "2028-08-08", "historical_owners": historical})
 
@@ -1685,35 +1685,35 @@ class ReleaseDocs(unittest.TestCase):
         self.write("img.png", "png")
         self.write("docs/index.md",
                    "# Home\n\n[rel](../src/x.c) [dir](../src)\n"
-                   "[abs](https://@GH@/oldo/impossible-os/blob/main/src/x.c#L1)\n"
-                   "[absdir](https://@GHU@/O/Impossible-OS/tree/main/src)\n"
+                   "[abs](https://@GH@/oldo/universe-os/blob/main/src/x.c#L1)\n"
+                   "[absdir](https://@GHU@/O/Universe-OS/tree/main/src)\n"
                    "[other](https://@GH@/someone/else/blob/main/src/x.c)\n"
-                   "![r](../img.png) ![a](https://raw.githubusercontent.com/o/impossible-os/main/img.png)\n"
-                   "<a href=\"https://@GH@/o/impossible-os/blob/main/src/x.c\">raw html</a>\n\n"
-                   "```mermaid\ngraph TD\n  a[\"A\"]\n  click a \"https://@GH@/o/impossible-os/blob/main/src/x.c\"\n"
-                   "  click b href \"https://@GH@/o/impossible-os/blob/main/src/x.c\" \"tip\" _blank;\n"
-                   "  c[\"Bob's\"]; d-->c; click c \"https://@GH@/o/impossible-os/blob/main/src/x.c\"\n"
-                   "\tclick\td \"https://@GH@/o/impossible-os/blob/main/src/x.c\" \"https://@GH@/o/impossible-os/blob/main/tip.c\"\n"
-                   "  style e fill:#fff; click e \"https://@GH@/o/impossible-os/blob/main/src/x.c\"\n"
-                   "  %% click f \"https://@GH@/o/impossible-os/blob/main/commented.c\n"
-                   "  click g \"http://@GH@:80/o/impossible-os/blob/main/src/x.c\"\n```\n\n"
-                   "[http](http://@GH@/o/impossible-os/blob/main/src/x.c) "
-                   "[port](https://@GH@:443/o/impossible-os/blob/main/src/x.c) "
-                   "[enc](https://@GH@/%6F/impossible-os/blob/m%61in/src/x.c) "
-                   "[user](https://u@@GH@/o/impossible-os/blob/main/src/x.c) "
-                   "[frag](https://@GH@/o/impossible-os/blob/main/docs/sub/page.md#sub) "
-                   "[dot](https://@GH@/./o/impossible-os/blob/x/../main/src/x.c) "
-                   "[encdot](https://@GH@/o/impossible-os/blob/x/%2e%2e/main/src/x.c) "
-                   "[ghraw](https://@GH@/o/impossible-os/raw/main/img.png) "
-                   "[fullref](https://@GH@/o/impossible-os/raw/refs/heads/main/img.png) "
-                   "[hostref](https://raw.githubusercontent.com/o/impossible-os/refs/heads/main/img.png) "
-                   "[blobref](https://@GH@/o/impossible-os/blob/refs/heads/main/src/x.c) "
-                   "[tagref](https://@GH@/o/impossible-os/blob/v1/src/x.c) "
-                   "[fulltag](https://@GH@/o/impossible-os/blob/refs/tags/v1/src/x.c) "
-                   "[slashtag](https://@GH@/o/impossible-os/blob/rel/v2/src/x.c) "
-                   "[gitlab](https://gitlab.com/o/impossible-os/-/tree/feature%2Fdocs)\n\n"
-                   "<a href=\"https://@GH@\\o\\impossible-os\\blob\\main\\src\\x.c\">backslash</a>\n\n"
-                   "`https://@GH@/o/impossible-os/blob/main/src/x.c`\n")
+                   "![r](../img.png) ![a](https://raw.githubusercontent.com/o/universe-os/main/img.png)\n"
+                   "<a href=\"https://@GH@/o/universe-os/blob/main/src/x.c\">raw html</a>\n\n"
+                   "```mermaid\ngraph TD\n  a[\"A\"]\n  click a \"https://@GH@/o/universe-os/blob/main/src/x.c\"\n"
+                   "  click b href \"https://@GH@/o/universe-os/blob/main/src/x.c\" \"tip\" _blank;\n"
+                   "  c[\"Bob's\"]; d-->c; click c \"https://@GH@/o/universe-os/blob/main/src/x.c\"\n"
+                   "\tclick\td \"https://@GH@/o/universe-os/blob/main/src/x.c\" \"https://@GH@/o/universe-os/blob/main/tip.c\"\n"
+                   "  style e fill:#fff; click e \"https://@GH@/o/universe-os/blob/main/src/x.c\"\n"
+                   "  %% click f \"https://@GH@/o/universe-os/blob/main/commented.c\n"
+                   "  click g \"http://@GH@:80/o/universe-os/blob/main/src/x.c\"\n```\n\n"
+                   "[http](http://@GH@/o/universe-os/blob/main/src/x.c) "
+                   "[port](https://@GH@:443/o/universe-os/blob/main/src/x.c) "
+                   "[enc](https://@GH@/%6F/universe-os/blob/m%61in/src/x.c) "
+                   "[user](https://u@@GH@/o/universe-os/blob/main/src/x.c) "
+                   "[frag](https://@GH@/o/universe-os/blob/main/docs/sub/page.md#sub) "
+                   "[dot](https://@GH@/./o/universe-os/blob/x/../main/src/x.c) "
+                   "[encdot](https://@GH@/o/universe-os/blob/x/%2e%2e/main/src/x.c) "
+                   "[ghraw](https://@GH@/o/universe-os/raw/main/img.png) "
+                   "[fullref](https://@GH@/o/universe-os/raw/refs/heads/main/img.png) "
+                   "[hostref](https://raw.githubusercontent.com/o/universe-os/refs/heads/main/img.png) "
+                   "[blobref](https://@GH@/o/universe-os/blob/refs/heads/main/src/x.c) "
+                   "[tagref](https://@GH@/o/universe-os/blob/v1/src/x.c) "
+                   "[fulltag](https://@GH@/o/universe-os/blob/refs/tags/v1/src/x.c) "
+                   "[slashtag](https://@GH@/o/universe-os/blob/rel/v2/src/x.c) "
+                   "[gitlab](https://gitlab.com/o/universe-os/-/tree/feature%2Fdocs)\n\n"
+                   "<a href=\"https://@GH@\\o\\universe-os\\blob\\main\\src\\x.c\">backslash</a>\n\n"
+                   "`https://@GH@/o/universe-os/blob/main/src/x.c`\n")
         self.write("docs/sub/page.md", "<!-- docs: covers=todo/01-x/TODO-01-a.md sources=src/x.c -->\n"
                                        "# Sub\n\n[home](../index.md)\n")
         self.write("todo/01-x/TODO-01-a.md", "# TODO-01 -- A\n")
@@ -1759,42 +1759,42 @@ class ReleaseDocs(unittest.TestCase):
                          ["docs/v1/coverage.html", "docs/v1/index.html", "docs/v1/search.json",
                           "docs/v1/sub/page.html"])
         page = self.read("docs/v1/index.html")
-        blob = f"https://@GH@/n/impossible-os/blob/{self.sha}/src/x.c"
+        blob = f"https://@GH@/n/universe-os/blob/{self.sha}/src/x.c"
         self.assertIn(f'href="{blob}"', page)                                     # relative link
-        self.assertIn(f'href="https://@GH@/n/impossible-os/tree/{self.sha}/src"', page)
+        self.assertIn(f'href="https://@GH@/n/universe-os/tree/{self.sha}/src"', page)
         self.assertIn(f'href="{blob}#L1"', page)                                  # historical owner, fragment kept
-        self.assertIn(f'href="https://@GH@/n/impossible-os/tree/{self.sha}/src"', page)
+        self.assertIn(f'href="https://@GH@/n/universe-os/tree/{self.sha}/src"', page)
         self.assertIn('href="https://@GH@/someone/else/blob/main/src/x.c"', page)   # another repo
-        self.assertIn(f'src="https://raw.githubusercontent.com/n/impossible-os/{self.sha}/img.png"', page)
-        self.assertEqual(page.count(f'src="https://raw.githubusercontent.com/n/impossible-os/{self.sha}/img.png"'), 2)
+        self.assertIn(f'src="https://raw.githubusercontent.com/n/universe-os/{self.sha}/img.png"', page)
+        self.assertEqual(page.count(f'src="https://raw.githubusercontent.com/n/universe-os/{self.sha}/img.png"'), 2)
         self.assertIn(f'href="{blob}">raw html', page)
         self.assertIn(f'click a &quot;{blob}&quot;', page)                          # diagram click target
         self.assertIn(f'click b href &quot;{blob}&quot; &quot;tip&quot; _blank;', page)   # terminator kept apart
         self.assertIn(f'd--&gt;c; click c &quot;{blob}&quot;', page)              # a statement after `;`
-        self.assertIn(f'click\td &quot;{blob}&quot; &quot;https://@GH@/o/impossible-os/blob/main/tip.c&quot;',
+        self.assertIn(f'click\td &quot;{blob}&quot; &quot;https://@GH@/o/universe-os/blob/main/tip.c&quot;',
                       page)                                                      # tab, tooltip is text
         self.assertIn(f'href="{blob}">port', page)
         self.assertIn(f'href="{blob}">http', page)
         self.assertIn(f'fill:#fff; click e &quot;{blob}&quot;', page)            # `#` is not a comment
-        self.assertIn('%% click f &quot;https://@GH@/o/impossible-os/blob/main/commented.c', page)
+        self.assertIn('%% click f &quot;https://@GH@/o/universe-os/blob/main/commented.c', page)
         self.assertIn(f'click g &quot;{blob}&quot;', page)
         self.assertIn(f'href="{blob}">enc', page)
         self.assertIn(f'href="{blob}">user', page)       # credentials do not change where a browser goes
         self.assertIn(f'href="{blob}">dot', page)
         self.assertIn(f'href="{blob}">encdot', page)
         self.assertIn(f'href="{blob}">backslash', page)
-        self.assertIn(f'href="https://@GH@/n/impossible-os/raw/{self.sha}/img.png">ghraw', page)
-        self.assertIn(f'href="https://@GH@/n/impossible-os/raw/{self.sha}/img.png">fullref', page)
-        self.assertIn(f'href="https://raw.githubusercontent.com/n/impossible-os/{self.sha}/img.png">hostref', page)
+        self.assertIn(f'href="https://@GH@/n/universe-os/raw/{self.sha}/img.png">ghraw', page)
+        self.assertIn(f'href="https://@GH@/n/universe-os/raw/{self.sha}/img.png">fullref', page)
+        self.assertIn(f'href="https://raw.githubusercontent.com/n/universe-os/{self.sha}/img.png">hostref', page)
         self.assertIn(f'href="{blob}">blobref', page)
         self.assertIn(f'href="{blob}">tagref', page)                             # the release's own tag
         self.assertIn(f'href="{blob}">fulltag', page)
-        self.assertIn('href="https://@GH@/o/impossible-os/blob/rel/v2/src/x.c">slashtag', page)  # another ref
-        self.assertIn('href="https://gitlab.com/o/impossible-os/-/tree/feature%2Fdocs">gitlab', page)
-        self.assertIn(f'href="https://@GH@/n/impossible-os/blob/{self.sha}/docs/sub/page.md#sub"', page)
-        self.assertIn("<code>https://@GH@/o/impossible-os/blob/main/src/x.c</code>", page)  # code is text
+        self.assertIn('href="https://@GH@/o/universe-os/blob/rel/v2/src/x.c">slashtag', page)  # another ref
+        self.assertIn('href="https://gitlab.com/o/universe-os/-/tree/feature%2Fdocs">gitlab', page)
+        self.assertIn(f'href="https://@GH@/n/universe-os/blob/{self.sha}/docs/sub/page.md#sub"', page)
+        self.assertIn("<code>https://@GH@/o/universe-os/blob/main/src/x.c</code>", page)  # code is text
         self.assertIn('href="https://example.invalid/docs/v1/"', page)             # version-scoped canonical
-        self.assertIn(f'href="https://@GH@/n/impossible-os/blob/{self.sha}/docs/index.md"', page)
+        self.assertIn(f'href="https://@GH@/n/universe-os/blob/{self.sha}/docs/index.md"', page)
         self.assertIn('href="../../icon.png"', page)                               # site root is two levels up
         sub = self.read("docs/v1/sub/page.html")
         self.assertIn('href="https://example.invalid/docs/v1/sub/page.html"', sub)
@@ -1802,8 +1802,8 @@ class ReleaseDocs(unittest.TestCase):
         self.assertIn('href="../../../icon.png"', sub)
         self.assertNotIn("/blob/main/docs", sub)
         cov = self.read("docs/v1/coverage.html")
-        self.assertIn(f'href="https://@GH@/n/impossible-os/blob/{self.sha}/todo/01-x/TODO-01-a.md"', cov)
-        self.assertIn(f'href="https://@GH@/n/impossible-os/blob/{self.sha}/docs/sub/page.md"', cov)
+        self.assertIn(f'href="https://@GH@/n/universe-os/blob/{self.sha}/todo/01-x/TODO-01-a.md"', cov)
+        self.assertIn(f'href="https://@GH@/n/universe-os/blob/{self.sha}/docs/sub/page.md"', cov)
         self.assertNotIn("/blob/main/", cov)
         self.assertIn("up to date", cov)          # freshness is judged at the release, not today's main
 
@@ -1825,9 +1825,9 @@ class ReleaseDocs(unittest.TestCase):
         page = self.fold(files["docs/index.html"].decode("utf-8"))
         self.assertIn('href="https://example.invalid/docs/"', page)
         self.assertIn('href="../icon.png"', page)
-        self.assertIn('href="https://@GH@/n/impossible-os/blob/main/docs/index.md"', page)
-        self.assertIn('href="https://@GH@/oldo/impossible-os/blob/main/src/x.c#L1"', page)   # left as written
-        self.assertIn('click b href &quot;https://@GH@/o/impossible-os/blob/main/src/x.c&quot;', page)
+        self.assertIn('href="https://@GH@/n/universe-os/blob/main/docs/index.md"', page)
+        self.assertIn('href="https://@GH@/oldo/universe-os/blob/main/src/x.c#L1"', page)   # left as written
+        self.assertIn('click b href &quot;https://@GH@/o/universe-os/blob/main/src/x.c&quot;', page)
         self.assertIn('/blob/main/todo/01-x/TODO-01-a.md', self.fold(files["docs/coverage.html"].decode("utf-8")))
 
     def test_the_sister_sites_stand_in_every_navigation(self):
@@ -1987,18 +1987,18 @@ class ReleaseDocs(unittest.TestCase):
         self.assertEqual(self.release("rel/v2"), 0)
         page = self.read("docs/rel/v2/index.html")
         self.assertIn('href="https://example.invalid/docs/rel/v2/"', page)
-        self.assertIn(f'href="https://@GH@/n/impossible-os/blob/{self.sha}/src/x.c">slashtag', page)
-        self.assertIn('href="https://@GH@/o/impossible-os/blob/v1/src/x.c">tagref', page)
+        self.assertIn(f'href="https://@GH@/n/universe-os/blob/{self.sha}/src/x.c">slashtag', page)
+        self.assertIn('href="https://@GH@/o/universe-os/blob/v1/src/x.c">tagref', page)
         self.assertIn('href="../../../icon.png"', page)
         # An absolute link into this repository must exist in the release tree.
-        self.write("docs/index.md", "# Home\n\n[gone](https://@GH@/o/impossible-os/blob/main/nope.c)\n"
-                                    "[gone2](http://@GH@/o/impossible-os/blob/main/nope2.c)\n"
-                                    "[gone3](https://@GH@/o/impossible-os/raw/main/nope3.png)\n"
-                                    "<picture><source srcset=\"https://@GH@/o/impossible-os/raw/main/img.png 2x\"></picture>\n"
-                                    "[encslash](https://@GH@/o/impossible-os/blob/rel%2Fv2/src/x.c)\n"
-                                    "![gone4](https://raw.githubusercontent.com/o/impossible-os/refs/heads/main/nope4.png)\n"
-                                    "[frag](https://@GH@/o/impossible-os/blob/main/docs/sub/page.md#missing)\n\n"
-                                    "```mermaid\ngraph TD\n  click a \"https://@GH@/o/impossible-os/blob/main/x\n```\n")
+        self.write("docs/index.md", "# Home\n\n[gone](https://@GH@/o/universe-os/blob/main/nope.c)\n"
+                                    "[gone2](http://@GH@/o/universe-os/blob/main/nope2.c)\n"
+                                    "[gone3](https://@GH@/o/universe-os/raw/main/nope3.png)\n"
+                                    "<picture><source srcset=\"https://@GH@/o/universe-os/raw/main/img.png 2x\"></picture>\n"
+                                    "[encslash](https://@GH@/o/universe-os/blob/rel%2Fv2/src/x.c)\n"
+                                    "![gone4](https://raw.githubusercontent.com/o/universe-os/refs/heads/main/nope4.png)\n"
+                                    "[frag](https://@GH@/o/universe-os/blob/main/docs/sub/page.md#missing)\n\n"
+                                    "```mermaid\ngraph TD\n  click a \"https://@GH@/o/universe-os/blob/main/x\n```\n")
         self.git("add", "-A")
         self.git("commit", "-q", "--no-verify", "-m", "dead")
         self.git("tag", "v3")
@@ -2007,11 +2007,11 @@ class ReleaseDocs(unittest.TestCase):
         with contextlib.redirect_stderr(err):
             self.assertEqual(self.release("v3"), 1)
         msgs = self.fold(err.getvalue())
-        self.assertIn("dead link at release v3 (not in that tree): https://@GH@/o/impossible-os/blob/main/nope.c", msgs)
+        self.assertIn("dead link at release v3 (not in that tree): https://@GH@/o/universe-os/blob/main/nope.c", msgs)
         self.assertIn("no such GitHub heading id): docs/sub/page.md#missing", msgs)
-        self.assertIn("(not in that tree): http://@GH@/o/impossible-os/blob/main/nope2.c", msgs)
-        self.assertIn("(not in that tree): https://@GH@/o/impossible-os/raw/main/nope3.png", msgs)
-        self.assertIn("(not in that tree): https://raw.githubusercontent.com/o/impossible-os/refs/heads/main/nope4.png", msgs)
+        self.assertIn("(not in that tree): http://@GH@/o/universe-os/blob/main/nope2.c", msgs)
+        self.assertIn("(not in that tree): https://@GH@/o/universe-os/raw/main/nope3.png", msgs)
+        self.assertIn("(not in that tree): https://raw.githubusercontent.com/o/universe-os/refs/heads/main/nope4.png", msgs)
         self.assertIn("cannot read a Mermaid click line at release v3", msgs)
         self.assertIn("raw HTML may not contain the attribute srcset= on <source>", msgs)
         self.assertIn("repository link with an encoded slash", msgs)
@@ -2142,16 +2142,16 @@ class ReleaseDocs(unittest.TestCase):
         r.browser = {}                        # the render pass, with nothing collected
         B.RELEASE = "v9"
         page = B.Page(src=Path("docs/p.md"), rel="p.md", url="p.html")
-        url = "https://github" + ".com/o/impossible-os/blob/main/x"
+        url = "https://github" + ".com/o/universe-os/blob/main/x"
         self.assertEqual(r.pin_absolute(page, url), url)
         self.assertEqual(len(errors), 1)
         self.assertIn("not resolved before pinning", errors[0])
 
     def test_default_build_is_not_pinned(self):
         r = B.Renderer(dict(FACTS, _historical_owners=[]), {}, [])
-        url = "https://github" + ".com/o/impossible-os/blob/main/x"
+        url = "https://github" + ".com/o/universe-os/blob/main/x"
         self.assertIsNone(r.pin_absolute(None, url))
-        self.assertEqual(r.blob_url("x"), "https://example.invalid/o/impossible-os/blob/main/x")
+        self.assertEqual(r.blob_url("x"), "https://example.invalid/o/universe-os/blob/main/x")
         self.assertEqual(r.pin_mermaid(None, f'click a "{url}"'), f'click a "{url}"')
 
 

@@ -102,7 +102,7 @@ MANIFEST_SHA256_HEX_LEN = 64
 REQUIRED_ARTIFACT_PATHS = {
     "bootloader":  "/EFI/BOOT/BOOTX64.EFI",
     "kernel":      "/boot/kernel.exe",
-    "boot_config": "/EFI/ImpossibleOS/boot.conf",
+    "boot_config": "/EFI/UniverseOS/boot.conf",
 }
 
 
@@ -602,7 +602,7 @@ def _iso9660_read_path(image: Path, posix_path: str) -> Optional[bytes]:
     contents at posix_path (e.g. '/IPOS/manifest.json'), or None when
     absent. Uses the standard PVD root directory record at offset 156
     of sector 16. Single-extent files only (multi-extent CDs would
-    need to chain Continuation Areas; not used by Impossible OS
+    need to chain Continuation Areas; not used by Universe OS
     images today). Read-only."""
     try:
         with open(image, "rb") as f:
@@ -1031,7 +1031,7 @@ def cmd_inspect(args: argparse.Namespace) -> int:
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="bootimg",
-        description="Offline boot artifact inspector for Impossible OS images.",
+        description="Offline boot artifact inspector for Universe OS images.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
     p_inspect = sub.add_parser(

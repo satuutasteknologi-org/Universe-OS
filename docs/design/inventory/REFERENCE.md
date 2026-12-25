@@ -116,7 +116,7 @@ The machine and the tools are kept after the inventory is captured, so anything 
 
 ## How does the reference machine share the host with the SDK's test machine?
 
-Inventory takes turns. The host is short of memory, and Impossible SDK has a 4 GB machine of its own, `ui-test-win11`, which shares no disk, checkpoint, lock or password with this one. Before any script here starts the VM it takes the one place of Bosun's `Bosun.VM` queue, the place the SDK's jobs take too (`Enter-RefTurn` in `ref-common.ps1`, which runs `bosun run --ns Bosun.VM --slots 1 --max-wait 360`), and frees it once the VM is off. A run that is killed frees it as well.
+Inventory takes turns. The host is short of memory, and Universe SDK has a 4 GB machine of its own, `ui-test-win11`, which shares no disk, checkpoint, lock or password with this one. Before any script here starts the VM it takes the one place of Bosun's `Bosun.VM` queue, the place the SDK's jobs take too (`Enter-RefTurn` in `ref-common.ps1`, which runs `bosun run --ns Bosun.VM --slots 1 --max-wait 360`), and frees it once the VM is off. A run that is killed frees it as well.
 
 - A run waits up to 6 minutes, then starts anyway: inventory is never refused. `capture.py` and `host-capture.py` allow for the wait.
 - Without Bosun, or when Bosun fails or does not answer within 20 seconds more, the run goes on without a place and says so. The script's next start of the VM asks again. All the waits of one script share a budget of 380 seconds; once it is spent a start asks for 1 second, or waits 5 for a Bosun that says nothing, and goes on. Bosun `8d5f318` or later is needed.
@@ -172,7 +172,7 @@ The Settings pages that need real hardware the VM lacks (Bluetooth, Cameras, Gra
 
 The [inventory format](index.md#how-are-decisions-recorded) defines the four dispositions. These rules say which one a record gets.
 
-- **Cloud-tied records are `equivalent`.** Sign-in with a Microsoft account, the Store, cloud file sync, the assistant, the news feed, and the advertising and telemetry consent pages: Impossible OS builds its own version, or `excluded` with the reason where it has none.
+- **Cloud-tied records are `equivalent`.** Sign-in with a Microsoft account, the Store, cloud file sync, the assistant, the news feed, and the advertising and telemetry consent pages: Universe OS builds its own version, or `excluded` with the reason where it has none.
 - **Absent hardware is `equivalent`.** A surface that no stand-in in the virtual machine and no host can show is written by hand from the nearest captured sibling, with the component library's controls. The sibling is named where the absence is documented.
 - **Names and places stay.** What opens a `replaced` flow keeps its captured name, place and order as a `build` record: the Control Panel name and its commands, and the four sign-in method entries.
 - **Nothing is replaced on judgment.** A record is `replaced` only under a ledger entry that names two captured records which disagree.

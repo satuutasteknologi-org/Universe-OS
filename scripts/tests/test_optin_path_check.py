@@ -39,7 +39,7 @@ def xml(cases, run_id=RUN):
     for name, kind, msg in cases:
         inner = f'<{kind} message="{msg}"/>' if kind else ""
         body.append(f'  <testcase name="{name}" classname="correctness">{inner}</testcase>')
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<testsuite name="impossible-os-usermode">\n'
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<testsuite name="universe-os-usermode">\n'
             f'  <properties><property name="run_id" value="{run_id}"/></properties>\n'
             + "\n".join(body) + "\n</testsuite>\n")
 

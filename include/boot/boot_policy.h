@@ -15,7 +15,7 @@
  *   OS LAYER -- once a Boot#### is selected by firmware, this module picks
  *     the internal entry id from the parsed store. Win11's BCD merge and
  *     Linux's per-loader rules conflate these layers; documenting the
- *     split is where Impossible OS earns its star.
+ *     split is where Universe OS earns its star.
  *
  * The ladder priority (highest first):
  *   1. hotkey         -- operator pressed F8/F9 at the menu (input wiring
@@ -38,7 +38,7 @@
  *                        empty)
  *
  * Counters (tries_left / tries_done) live as BLS-style filename state at
- * \EFI\ImpossibleOS\counters\<entry-id>+<L>-<D> -- one zero-byte file per
+ * \EFI\UniverseOS\counters\<entry-id>+<L>-<D> -- one zero-byte file per
  * tracked entry. Updates use a CRASH-TOLERANT protocol:
  *     write-new + Flush() + Close(success) + delete-old.
  * The new file is treated as durable ONLY when BOTH Flush() and Close()
@@ -252,7 +252,7 @@ typedef struct {
 
 /* ---- Counters (BLS-style filename state) --------------------------------
  * Parsed from a directory listing; the bootloader-side glue scans
- * \EFI\ImpossibleOS\counters\, hands each filename here, and the result
+ * \EFI\UniverseOS\counters\, hands each filename here, and the result
  * cooperates with the ladder's tries_exhausted gate.
  *
  * Filename grammar:  <entry-id>+<L>-<D>

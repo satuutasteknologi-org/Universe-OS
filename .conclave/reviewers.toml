@@ -1,4 +1,4 @@
-# Reviewer pin and review schedule for Impossible OS. Same format as RasterFold's pin (schema_version 1).
+# Reviewer pin and review schedule for Universe OS. Same format as RasterFold's pin (schema_version 1).
 #
 # Operator decision 2026-11-10: whether Claude Code (`claude`) or Antigravity CLI (`agy`) is the writer, the reviewer is always GPT-6.3 Astra (moved from GPT-6 on 2026-11-17 and from GPT-6.2 on 2026-12-11) through the Codex CLI.
 # One route, one reviewer. An outage is never an approval.

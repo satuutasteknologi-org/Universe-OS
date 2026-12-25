@@ -440,10 +440,10 @@ def records(shots, build, taken=None):
     first = toggles(img, "privacy", 3)
     more = toggles(shots["privacy-more"], "privacy-more", 3)
     settings = (("location", "Location", "on", "build", None),
-                ("find-my-device", "Find my device", "off", "excluded", "It needs a Microsoft account service that tracks the device; Impossible OS has none."),
+                ("find-my-device", "Find my device", "off", "excluded", "It needs a Microsoft account service that tracks the device; Universe OS has none."),
                 ("diagnostic-data", "Diagnostic data", "off", "equivalent", None),
-                ("inking-typing", "Inking & typing", "on", "excluded", "It sends typing and inking samples to Microsoft; Impossible OS sends none."),
-                ("personalized-offers", "Personalized offers", "on", "excluded", "Impossible OS shows no offers or advertising, so there is nothing to consent to."))
+                ("inking-typing", "Inking & typing", "on", "excluded", "It sends typing and inking samples to Microsoft; Universe OS sends none."),
+                ("personalized-offers", "Personalized offers", "on", "excluded", "Universe OS shows no offers or advertising, so there is nothing to consent to."))
     for (rid, label, state, disp, why), box in zip(settings, first + more[1:]):
         extra = {"reason": why} if why else {}
         rec(f"page.privacy.{rid}", "setting", label, "page.privacy", controlType="toggle", bounds=box, toggleStates=["off", "on"],

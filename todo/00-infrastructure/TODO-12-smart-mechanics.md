@@ -604,7 +604,7 @@ The judge defaults to `claude-opus-5-5` because every use acts on a replay that 
 
 > **Spawned-by:** root
 
-> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Impossible OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
+> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
 
 Finished product sections made 1.42 follow-ups each from 9 to 16 December and 1.14 from 16 to 23 December (51 of 36, 25 of 22). At 1 or more the roadmap never ends, whatever the speed. The samples are small and lean to hard kernel and file system work. The rules of Q115 stand: a parity gap is built, a lineage stays open while it shrinks, a P1 always files.
 
@@ -642,7 +642,7 @@ Finished product sections made 1.42 follow-ups each from 9 to 16 December and 1.
 
 > **Spawned-by:** root
 
-> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Impossible OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
+> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
 
 In 48 hours of the run, about 21 were spent in review commands, 10 in builds and tests and 7 in other waits. Nothing of the next section was ready when they ended.
 
@@ -662,7 +662,7 @@ In 48 hours of the run, about 21 were spent in review commands, 10 in builds and
 
 > **Spawned-by:** root
 
-> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Impossible OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
+> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
 
 45 open rows have more than 15 items, 17 of them in the focus plan: `03-memory-concurrency/TODO-06` §1 has 356 and `08-graphics-ui/TODO-08` §1 has 114. Many items are done, so the plan's count says little.
 

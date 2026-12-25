@@ -244,7 +244,7 @@ static void test_input_inject_keypress_enter(void)
 
     /* Enter maps to '\n' (LF, 10) via scancode_normal[0x1C] in
      * src/kernel/drivers/keyboard.c. Do NOT assume CR -- that was the
-     * DOS convention; Impossible OS follows the Linux line-discipline
+     * DOS convention; Universe OS follows the Linux line-discipline
      * convention of emitting LF from the keyboard layer. Shells that
      * echo "\r\n" produce the CR themselves. */
     TEST_ASSERT_EQ((uint64_t)(unsigned char)c, (uint64_t)'\n',
@@ -4128,7 +4128,7 @@ static uint64_t wm_test_fake_clock(void)
 static void wm_test_cleanup_reg_title(const char *subkey)
 {
     char path[128];
-    static const char prefix[] = "Software\\Impossible\\Shell\\Windows\\";
+    static const char prefix[] = "Software\\Universe\\Shell\\Windows\\";
     uint32_t p = 0u, i;
     for (i = 0u; prefix[i]; i++)
         path[p++] = prefix[i];
@@ -4554,7 +4554,7 @@ static void test_wm_registry_persist_and_restore_states(void)
         uint32_t btype = 0u, bsz = (uint32_t)sizeof(blob);
         int h_bin, h_corrupt;
         TEST_ASSERT_EQ((uint64_t)RegOpenKeyEx(HKEY_CURRENT_USER,
-                           "Software\\Impossible\\Shell\\Windows\\WMRegRoundTrip",
+                           "Software\\Universe\\Shell\\Windows\\WMRegRoundTrip",
                            0u, KEY_READ | KEY_WRITE, &hKey),
                        (uint64_t)ERROR_SUCCESS, "open WMRegRoundTrip for Placement check");
         TEST_ASSERT_EQ((uint64_t)RegQueryValueEx(hKey, "Placement", (uint32_t *)0,
@@ -4582,7 +4582,7 @@ static void test_wm_registry_persist_and_restore_states(void)
         /* Corrupt Placement checksum: must reject whole record and use caller defaults */
         blob[31] ^= 0xFFu;
         TEST_ASSERT_EQ((uint64_t)RegOpenKeyEx(HKEY_CURRENT_USER,
-                           "Software\\Impossible\\Shell\\Windows\\WMRegRoundTrip",
+                           "Software\\Universe\\Shell\\Windows\\WMRegRoundTrip",
                            0u, KEY_READ | KEY_WRITE, &hKey),
                        (uint64_t)ERROR_SUCCESS, "reopen WMRegRoundTrip for corruption test");
         TEST_ASSERT_EQ((uint64_t)RegSetValueEx(hKey, "Placement", 0u, REG_BINARY,
@@ -4612,7 +4612,7 @@ static void test_wm_registry_persist_and_restore_states(void)
             for (fi = 0u; fi < 28u; fi++) { hsum ^= (uint32_t)bp[fi]; hsum *= 16777619u; }
             words[7] = hsum;
             TEST_ASSERT_EQ((uint64_t)RegOpenKeyEx(HKEY_CURRENT_USER,
-                               "Software\\Impossible\\Shell\\Windows\\WMRegRoundTrip",
+                               "Software\\Universe\\Shell\\Windows\\WMRegRoundTrip",
                                0u, KEY_READ | KEY_WRITE, &hKey),
                            (uint64_t)ERROR_SUCCESS, "open key for bad-version Placement");
             TEST_ASSERT_EQ((uint64_t)RegSetValueEx(hKey, "Placement", 0u, REG_BINARY,
@@ -4635,7 +4635,7 @@ static void test_wm_registry_persist_and_restore_states(void)
             for (fi = 0u; fi < 28u; fi++) { hsum ^= (uint32_t)bp[fi]; hsum *= 16777619u; }
             words[7] = hsum;
             TEST_ASSERT_EQ((uint64_t)RegOpenKeyEx(HKEY_CURRENT_USER,
-                               "Software\\Impossible\\Shell\\Windows\\WMRegRoundTrip",
+                               "Software\\Universe\\Shell\\Windows\\WMRegRoundTrip",
                                0u, KEY_READ | KEY_WRITE, &hKey),
                            (uint64_t)ERROR_SUCCESS, "open key for invalid-state Placement");
             TEST_ASSERT_EQ((uint64_t)RegSetValueEx(hKey, "Placement", 0u, REG_BINARY,
@@ -4654,7 +4654,7 @@ static void test_wm_registry_persist_and_restore_states(void)
 
     /* Partial Registry key (missing H) is asserted with KEY_READ|KEY_WRITE and ignored */
     TEST_ASSERT_EQ((uint64_t)RegCreateKeyEx(HKEY_CURRENT_USER,
-                       "Software\\Impossible\\Shell\\Windows\\WMRegPartial",
+                       "Software\\Universe\\Shell\\Windows\\WMRegPartial",
                        0u, (const char *)0, 0u, KEY_READ | KEY_WRITE, (void *)0,
                        &hKey, (uint32_t *)0),
                    (uint64_t)ERROR_SUCCESS, "create partial Registry fixture key");
@@ -4689,7 +4689,7 @@ static void test_wm_registry_persist_and_restore_states(void)
     /* Fixed-size dialog ignores incompatible 64x64 Registry entry */
     wm_test_cleanup_reg_title("WMRegDialog");
     TEST_ASSERT_EQ((uint64_t)RegCreateKeyEx(HKEY_CURRENT_USER,
-                       "Software\\Impossible\\Shell\\Windows\\WMRegDialog",
+                       "Software\\Universe\\Shell\\Windows\\WMRegDialog",
                        0u, (const char *)0, 0u, KEY_WRITE, (void *)0,
                        &hKey, (uint32_t *)0),
                    (uint64_t)ERROR_SUCCESS, "create dialog Registry fixture");
@@ -4712,7 +4712,7 @@ static void test_wm_registry_persist_and_restore_states(void)
     /* Smaller display clamps oversized Registry placement to usable outer bounds */
     wm_test_cleanup_reg_title("WMRegClamp");
     TEST_ASSERT_EQ((uint64_t)RegCreateKeyEx(HKEY_CURRENT_USER,
-                       "Software\\Impossible\\Shell\\Windows\\WMRegClamp",
+                       "Software\\Universe\\Shell\\Windows\\WMRegClamp",
                        0u, (const char *)0, 0u, KEY_WRITE, (void *)0,
                        &hKey, (uint32_t *)0),
                    (uint64_t)ERROR_SUCCESS, "create clamp Registry fixture");

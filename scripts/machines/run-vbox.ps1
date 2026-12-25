@@ -1,4 +1,4 @@
-# run-vbox.ps1 -- Launch Impossible OS in VirtualBox on Windows
+# run-vbox.ps1 -- Launch Universe OS in VirtualBox on Windows
 #
 # Prerequisites:
 #   1. Install VirtualBox: https://www.virtualbox.org/
@@ -31,7 +31,7 @@ $DISK_VDI   = Join-Path $BUILD "system-disk.vdi"
 $OVMF_CODE  = Join-Path $BUILD "OVMF_CODE_4M.fd"
 $OVMF_VARS  = Join-Path $BUILD "OVMF_VARS_4M.fd"
 
-$VM_NAME    = "ImpossibleOS"
+$VM_NAME    = "UniverseOS"
 
 # ---- Preflight checks ----
 if (-not (Test-Path $DISK_RAW)) {
@@ -162,7 +162,7 @@ try { & $VBOX storageattach $VM_NAME --storagectl "IDE" --port 0 --device 0 --me
 
 # ---- Launch ----
 Write-Host ""
-Write-Host "Launching Impossible OS in VirtualBox..." -ForegroundColor Green
+Write-Host "Launching Universe OS in VirtualBox..." -ForegroundColor Green
 Write-Host "  VM: $VM_NAME" -ForegroundColor DarkGray
 Write-Host "  Disk: $DISK_VDI" -ForegroundColor DarkGray
 Write-Host "  Display: VMSVGA 1280x720 (UEFI)" -ForegroundColor DarkGray

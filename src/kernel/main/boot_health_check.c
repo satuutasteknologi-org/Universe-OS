@@ -59,10 +59,10 @@ extern struct boot_info g_boot_info;
 
 /* UEFI variable names. UCS-2 wide form for uefi_var_get / uefi_var_set;
  * ASCII mirror lives in boot_health_handoff.h. */
-static const uint16_t s_mark_good_var_name[]    = u"ImpossibleOS-MarkGood";
-static const uint16_t s_cur_boot_ctr_var_name[] = u"ImpossibleOS-CurBootCtr";
-static const uint16_t s_subset_var_name[]       = u"ImpossibleOS-HealthSubset";
-static const efi_guid_t s_vendor_guid           = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+static const uint16_t s_mark_good_var_name[]    = u"UniverseOS-MarkGood";
+static const uint16_t s_cur_boot_ctr_var_name[] = u"UniverseOS-CurBootCtr";
+static const uint16_t s_subset_var_name[]       = u"UniverseOS-HealthSubset";
+static const efi_guid_t s_vendor_guid           = UNIVERSE_OS_VENDOR_GUID_INIT;
 
 /* ---- Registry --------------------------------------------------------- */
 

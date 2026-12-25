@@ -239,7 +239,7 @@ Ship v2 alongside v1 behind a build-time flag (`KLOG_V2=1`) until benchmarks pro
 
 ## OS Comparison
 
-| ⭐  | Feature                           | 🪟 Win11                    | 🐧 Linux                                  | 🚀 Impossible OS               |
+| ⭐  | Feature                           | 🪟 Win11                    | 🐧 Linux                                  | 🚀 Universe OS               |
 | --- | --------------------------------- | --------------------------- | ----------------------------------------- | ------------------------------ |
 | ⭐  | Lockless per-CPU enqueue          | ⚠️ ETW per-CPU, ring-lock   | ⚠️ printk 5.10+ lockless, one shared ring | ⬜ §1, §2 (SPSC)               |
 | ⭐  | Fail-proof FATAL guarantee        | ⚠️ ETW can drop hi-rate     | ⚠️ printk_emergency only                  | ⬜ §4 (dedicated emergency)    |
@@ -254,7 +254,7 @@ Ship v2 alongside v1 behind a build-time flag (`KLOG_V2=1`) until benchmarks pro
 | 💎  | HMAC-chained on-disk integrity    | ❌                          | ⚠️ journald FSS optional                  | ✅ T04 §10 (consumed by v2)    |
 | 💎  | Wire format versioned             | ✅ ETW manifests            | ⚠️ implicit                               | ⬜ §8 (explicit version byte)  |
 
-After §10 retires v1: Impossible OS is the only kernel combining lockless per-CPU + fail-proof FATAL + native structured + plain-text + HMAC-chained + boot-survival in a single in-kernel layer with zero external daemon dependency.
+After §10 retires v1: Universe OS is the only kernel combining lockless per-CPU + fail-proof FATAL + native structured + plain-text + HMAC-chained + boot-survival in a single in-kernel layer with zero external daemon dependency.
 
 ## Unit Tests
 

@@ -26,7 +26,7 @@ title: "TODO-11 -- Photos (Image Viewer)"
 > `RegSetString()` then calls `wallpaper_set()` from `08-graphics-ui/TODO-09` §3 (planned). Today the desktop reads
 > `HKLM\SYSTEM\Theme\Wallpaper` once at start-up and `desktop_draw_wallpaper()` only redraws the loaded image.
 >
-> **EXIF parsing** (§6) is novel infrastructure with no prior Impossible OS precedent; treat
+> **EXIF parsing** (§6) is novel infrastructure with no prior Universe OS precedent; treat
 > it as a minimal inline reader rather than a general-purpose TIFF library.
 
 ---
@@ -229,7 +229,7 @@ Photos is developed in its own repository and proved on Windows. This section br
 ## OS Comparison
 
 
-| ⭐  | Feature                                           | 🪟 Win11                            | 🐧 Linux                              | 🚀 Impossible OS                                          |
+| ⭐  | Feature                                           | 🪟 Win11                            | 🐧 Linux                              | 🚀 Universe OS                                          |
 | --- | ------------------------------------------------- | ----------------------------------- | ------------------------------------- | --------------------------------------------------------- |
 | 💎  | JPEG/PNG/BMP/GIF image display                    | ✅ Photos (stb_image-like decoders) | ✅ eog / gwenview                     | ⬜ §1 -- `image_load` + `gfx_blit` shipped; no viewer yet |
 | 💎  | Fit-to-window with aspect-ratio letterbox         | ✅ Photos (auto-fit on open)        | ✅ eog / feh                          | ⬜ §1 -- `IMAGE_FIT_FIT` + centered blit on               |
@@ -243,7 +243,7 @@ Photos is developed in its own repository and proved on Windows. This section br
 | ⭐  | Rubber-band crop with rule-of-thirds overlay      | ✅ Photos (crop tool)               | ✅ gwenview                           | ⬜ §7 -- drag handles, inverse-zoom transform, in-place   |
 | ⭐  | Auto-enhance via per-channel histogram stretch    | ✅ Photos (auto-enhance)            | ⚠️ eog (no auto-enhance); GIMP (full) | ⬜ §7 -- 1%/99% percentile clamp, linear RGB              |
 
-Impossible OS Photos delivers the same zero-dependency image pipeline (one `image_load` call covers JPEG/PNG/BMP/GIF/TGA) with a richer EXIF side panel and rule-of-thirds crop overlay -- features absent from basic Linux viewers -- without pulling in any external imaging framework.
+Universe OS Photos delivers the same zero-dependency image pipeline (one `image_load` call covers JPEG/PNG/BMP/GIF/TGA) with a richer EXIF side panel and rule-of-thirds crop overlay -- features absent from basic Linux viewers -- without pulling in any external imaging framework.
 
 ---
 
@@ -251,7 +251,7 @@ Impossible OS Photos delivers the same zero-dependency image pipeline (one `imag
 
 Run `bash scripts/build.sh run` for each verification step.
 
-- [ ] **Load + display**: `photos.exe C:\Impossible\Web\Wallpaper\default.jpg` → image centered on dark background; status bar shows filename, dimensions, and file size
+- [ ] **Load + display**: `photos.exe C:\Universe\Web\Wallpaper\default.jpg` → image centered on dark background; status bar shows filename, dimensions, and file size
 - [ ] **Fit mode**: portrait image on landscape canvas → vertical black bars visible left/right; landscape image on portrait canvas → horizontal bars
 - [ ] **Zoom**: mouse-wheel up → image enlarges; cursor pixel stays in place; status bar `%` updates; double-click → toggles 100% ↔ fit; Ctrl+0 → returns to fit
 - [ ] **Pan**: zoom to 200%; click+drag → image pans; drag past edge → clamps; scrollbar appears; drag scrollbar → pans identically

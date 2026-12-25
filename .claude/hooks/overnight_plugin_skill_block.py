@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Block the unguarded plugin overnight skills in impossible-os.
+"""Block the unguarded plugin overnight skills in universe-os.
 
 This repo's overnight runs MUST be armed via
 `scripts/run.sh`, which engages
@@ -16,7 +16,7 @@ in this repo.
 
 Hook category: BLOCKING (sys.exit(2) on hit). PreToolUse / matcher: Skill.
 Opt-out: OVERNIGHT_PLUGIN_SKILL_OVERRIDE=1 (for deliberate plugin use in a
-non-impossible-os context that somehow routes through these settings).
+non-universe-os context that somehow routes through these settings).
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def main() -> int:
     if any(b in skill for b in BLOCKED):
         sys.stderr.write(
             f"[overnight-plugin-block] '{skill}' is the UNGUARDED plugin path; "
-            "do not arm impossible-os overnight runs with it.\n"
+            "do not arm universe-os overnight runs with it.\n"
             "Use the repo-canonical, run_phase_guard-protected launcher:\n"
             "  bash scripts/run.sh start\n"
             "The plugin path arms no guard, so the headless run dies at the first "

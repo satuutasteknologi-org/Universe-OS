@@ -1,7 +1,7 @@
 /* ============================================================================
  * signal.h -- Kernel signal delivery
  *
- * POSIX-inspired process signals for Impossible OS. Signals can be sent
+ * POSIX-inspired process signals for Universe OS. Signals can be sent
  * between processes or from the kernel (e.g., Ctrl+C → SIGINT).
  *
  * Each task has a per-signal handler table. Default handlers:

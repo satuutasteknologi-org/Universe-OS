@@ -38,7 +38,7 @@ Phase 2 can also run independent storage steps across CPUs when `async_init=1` i
 | `kernel_subsystem_apply_result()` | Applies a `boot_result_t` to the readiness oracle and the degraded mask in one call |
 | `BOOT_REQUIRE`, `BOOT_STEP`, `BOOT_TRY`, `BOOT_ASSERT` | Turn an init result into readiness state, a degraded bit or a halt ([`boot_init.h`](../../include/kernel/boot_init.h)) |
 | `boot_progress(phase, step, postcode)` | Serial progress line plus timing sample |
-| `boot_post_write16()`, `boot_post_nvram_write16()`, `boot_post_read16()` | 16-bit POST code to port 0x80, to the `ImpossiblePOST` NVRAM variable, and read back |
+| `boot_post_write16()`, `boot_post_nvram_write16()`, `boot_post_read16()` | 16-bit POST code to port 0x80, to the `UniversePOST` NVRAM variable, and read back |
 | `boot_defer()`, `boot_run_deferred()` | Register and later run a non-critical init after the desktop appears |
 | `boot_async_group()`, `boot_async_group_ex()` | Run independent Phase 2 steps across APs behind a bounded barrier |
 | `boot_recovery_show()`, `boot_recovery_act()` | Draw the recovery panel and carry out the chosen action ([`boot_recovery.h`](../../include/kernel/boot_recovery.h)) |
@@ -61,14 +61,14 @@ On a normal boot, serial shows `[PHASE0]` through `[PHASE3]` progress lines in d
 - The ACPI-before-LAPIC dependency is not enforced at runtime, and some fatal paths skip `kernel_subsystem_dump()` before halting ([Dependency Gates](../../todo/02-kernel-core/TODO-01-kernel-init-sequencing.md#6-dependency-gates)).
 - There is no single panic-safe fatal primitive yet: some fatal paths bypass the failure-policy matrix, the panic path can still block on firmware `SetVariable` or live VFS writes, and the `restart_on_halt` key documented in `boot_halt.c` is not a real `boot.conf` field ([Failure Policy](../../todo/02-kernel-core/TODO-01-kernel-init-sequencing.md#7-failure-policy)).
 - Deferred init still runs before the compositor's first frame, so the PS/2 mouse handshake delays that frame ([Deferred Init for Non-Critical Subsystems](../../todo/02-kernel-core/TODO-01-kernel-init-sequencing.md#11-deferred-init-for-non-critical-subsystems)).
-- The `bootperf` shell command and a wear budget for the `ImpossibleBootPerf` NVRAM write are not built ([Boot Performance Regression Detection](../../todo/02-kernel-core/TODO-01-kernel-init-sequencing.md#12-boot-performance-regression-detection)).
+- The `bootperf` shell command and a wear budget for the `UniverseBootPerf` NVRAM write are not built ([Boot Performance Regression Detection](../../todo/02-kernel-core/TODO-01-kernel-init-sequencing.md#12-boot-performance-regression-detection)).
 - Parallel Phase 2 init stays experimental: the sequential fallback already skips a step whose AP never released it and marks that driver unsafe, but a hung controller is not contained against DMA or interrupts, and the async storage work runs inside an interrupts-disabled IPI handler ([Async Subsystem Init](../../todo/02-kernel-core/TODO-01-kernel-init-sequencing.md#13-async-subsystem-init-smp-parallel)).
 
 ## How does it compare with Windows 11 and Linux?
 
-Impossible OS matches Windows and Linux on the phase model itself: an interrupts-off first phase, dependency-ordered init, halt on critical failure, a degraded continuation path, a boot serial log, boot-config gating, and self-tests kept out of release boots. Windows uses NTSTATUS-style results and Linux uses `initcall` levels; `boot_result_t` is the same idea but is not yet returned by every Phase 2 init, so that row is partial parity.
+Universe OS matches Windows and Linux on the phase model itself: an interrupts-off first phase, dependency-ordered init, halt on critical failure, a degraded continuation path, a boot serial log, boot-config gating, and self-tests kept out of release boots. Windows uses NTSTATUS-style results and Linux uses `initcall` levels; `boot_result_t` is the same idea but is not yet returned by every Phase 2 init, so that row is partial parity.
 
-Four things are Impossible OS only: a graphical in-kernel recovery screen (Windows boots a separate WinRE, Linux drops to a text shell), POST codes persisted to UEFI NVRAM, a public subsystem-readiness oracle, and boot-performance regression detection across reboots (both others need manual ETW or bootchart analysis).
+Four things are Universe OS only: a graphical in-kernel recovery screen (Windows boots a separate WinRE, Linux drops to a text shell), POST codes persisted to UEFI NVRAM, a public subsystem-readiness oracle, and boot-performance regression detection across reboots (both others need manual ETW or bootchart analysis).
 
 ## See also
 

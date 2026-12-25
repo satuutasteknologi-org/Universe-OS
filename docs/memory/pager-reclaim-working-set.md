@@ -3,11 +3,11 @@
 
 ## What is it?
 
-The pager moves memory pages out to disk when RAM runs short and brings them back on the next access. Impossible OS has a basic pagefile swap layer with a clock victim picker and swap-encoded page table entries, but nothing initialises it during a normal boot, so no page is ever swapped outside the unit tests. Working sets, background reclaim and a lazy file-backed pager are not built.
+The pager moves memory pages out to disk when RAM runs short and brings them back on the next access. Universe OS has a basic pagefile swap layer with a clock victim picker and swap-encoded page table entries, but nothing initialises it during a normal boot, so no page is ever swapped outside the unit tests. Working sets, background reclaim and a lazy file-backed pager are not built.
 
 ## How does it work?
 
-[`swap.c`](../../src/kernel/mm/swap.c) stores swapped pages in `C:\Impossible\System\pagefile.sys` in 4 KiB slots. `swap_init()` reads the slot count from the Registry value `HKLM\SYSTEM\Memory\SwapSlots` (capped at `SWAP_MAX_SLOTS`, 256), creates the file and preallocates it. `swap_out()` writes a page to a free slot and replaces its PTE with a swap-encoded entry (`SWAP_ENCODE_PTE()` in [`swap.h`](../../include/kernel/mm/swap.h)); `swap_in()` reads it back into a fresh frame. The victim is chosen by a clock algorithm over up to `CLOCK_MAX_PAGES` (512) registered pages (`swap_clock_register()`, `swap_clock_victim()`). The slot and clock arrays are global and unlocked.
+[`swap.c`](../../src/kernel/mm/swap.c) stores swapped pages in `C:\Universe\System\pagefile.sys` in 4 KiB slots. `swap_init()` reads the slot count from the Registry value `HKLM\SYSTEM\Memory\SwapSlots` (capped at `SWAP_MAX_SLOTS`, 256), creates the file and preallocates it. `swap_out()` writes a page to a free slot and replaces its PTE with a swap-encoded entry (`SWAP_ENCODE_PTE()` in [`swap.h`](../../include/kernel/mm/swap.h)); `swap_in()` reads it back into a fresh frame. The victim is chosen by a clock algorithm over up to `CLOCK_MAX_PAGES` (512) registered pages (`swap_clock_register()`, `swap_clock_victim()`). The slot and clock arrays are global and unlocked.
 
 On a page fault the VMM tries `swap_handle_fault()` first and `mmap_handle_fault()` second ([`vmm.c`](../../src/kernel/mm/vmm.c)). Because `swap_init()` is only called from the test suite, the swap handler declines every fault in a normal boot.
 
@@ -42,7 +42,7 @@ bash scripts/test.sh SUITE=mm
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 pages to `pagefile.sys` with per-process working sets, trimming, a modified-page writer and demand-paged sections; Linux has swap, `kswapd`, writeback, a lazy file pager and refault-aware reclaim. Impossible OS has only the slot format and clock picker, unused at runtime, so every row in the roadmap's comparison table is planned. The roadmap's aim is a single pager pipeline that owns residency, reclaim and statistics in one place rather than spread across separate subsystems.
+Windows 11 pages to `pagefile.sys` with per-process working sets, trimming, a modified-page writer and demand-paged sections; Linux has swap, `kswapd`, writeback, a lazy file pager and refault-aware reclaim. Universe OS has only the slot format and clock picker, unused at runtime, so every row in the roadmap's comparison table is planned. The roadmap's aim is a single pager pipeline that owns residency, reclaim and statistics in one place rather than spread across separate subsystems.
 
 ## See also
 

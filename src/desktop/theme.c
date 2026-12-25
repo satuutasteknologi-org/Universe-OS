@@ -86,7 +86,7 @@ static void theme_load(void)
         goto unavailable;
     }
     if (!have_mode || !have_accent) {
-        rc = RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\Impossible\\Theme", 0, KEY_READ, &key);
+        rc = RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\Universe\\Theme", 0, KEY_READ, &key);
         if (rc == ERROR_SUCCESS) {
             if (!have_mode) read_switch(key, "Mode", &light);
             if (!have_accent) have_accent = read_dword(key, "AccentColor", &accent);

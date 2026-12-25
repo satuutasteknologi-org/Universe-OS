@@ -39,7 +39,7 @@ title: "TODO-03 -- Theme System"
 | 💎  |   1   | §1 `theme_t` struct -- design colour tokens + materials in `include/desktop/theme.h`           | Nothing; standalone header                                              |  [x]   |
 | 💎  |   2   | §2 `theme_get()` singleton -- static global + inline accessor; opaque to callers              | §1 struct definition                                                    |  [x]   |
 | 💎  |   3   | §3 Built-in presets -- `THEME_DARK` + `THEME_LIGHT` `const theme_t` constants               | §1 struct                                                               |  [ ]   |
-| 💎  |   4   | §4 Registry load -- `theme_load()` reads `HKCU\Software\Impossible\Theme\*`, selects preset  | §3 presets (load picks one then overrides individual fields)            |  [ ]   |
+| 💎  |   4   | §4 Registry load -- `theme_load()` reads `HKCU\Software\Universe\Theme\*`, selects preset  | §3 presets (load picks one then overrides individual fields)            |  [ ]   |
 | 💎  |   5   | §5 Custom accent -- computed `accent_hover` + `accent_pressed` derived at load time           | §4 (accent DWORD is the load-time input)                                |  [ ]   |
 | 💎  |   6   | §6 Migration pass -- replace all hardcoded hex colors in five desktop source files            | §2 `theme_get()` must be callable before any file is migrated           |  [ ]   |
 | 💎  |   7   | §7 Shadow rendering -- wire `gfx_drop_shadow` + `gfx_acrylic` calls to `theme_get()` tokens  | §6 (migration establishes the pattern; shadow is the last holdout)      |  [ ]   |
@@ -136,7 +136,7 @@ Two `const theme_t` constants: `THEME_DARK` and `THEME_LIGHT`, built entirely fr
 
 **Design:** [`index.md#how-does-this-relate-to-the-theme-system`](../../docs/design/index.md#how-does-this-relate-to-the-theme-system)
 
-`theme_load()` selects the dark or light preset, then applies a custom accent if one is set. Until §9 lands it reads `HKCU\Software\Impossible\Theme\Mode` (0=dark, 1=light) and `AccentColor`; §9 moves both to the Windows 11 personalization keys. Titlebar colours are NOT overridable: the title bar is mica / `window_bg_inactive` per `docs/design/shell.md#window-chrome`.
+`theme_load()` selects the dark or light preset, then applies a custom accent if one is set. Until §9 lands it reads `HKCU\Software\Universe\Theme\Mode` (0=dark, 1=light) and `AccentColor`; §9 moves both to the Windows 11 personalization keys. Titlebar colours are NOT overridable: the title bar is mica / `window_bg_inactive` per `docs/design/shell.md#window-chrome`.
 
 **Files:** `src/desktop/theme.c` (extend)
 
@@ -144,12 +144,12 @@ Two `const theme_t` constants: `THEME_DARK` and `THEME_LIGHT`, built entirely fr
 > Pattern: start with a full copy of `THEME_DARK` or `THEME_LIGHT` (based on `Mode`); then call `RegGetValue` for each optional override key; if the call succeeds (returns `ERROR_SUCCESS`): write the field. If Registry is unavailable (boot before registry init): fall back to `THEME_DARK` silently and log `[theme] registry unavailable, using dark preset`. Use `REG_DWORD` type for all color values.
 
 - [ ] `void theme_load(void)` in `src/desktop/theme.c`:
-  - [ ] Open `HKCU\Software\Impossible\Theme` with `RegOpenKeyEx()`
+  - [ ] Open `HKCU\Software\Universe\Theme` with `RegOpenKeyEx()`
   - [ ] Read `Mode` DWORD → select `THEME_DARK` or `THEME_LIGHT` as base; `g_theme = base_preset`
   - [ ] Read `AccentColor` DWORD → if present: `g_theme.colors.accent = value` and recompute hover/pressed (§5)
   - [ ] Treat missing keys as absent preferences. On any operational open error, discard the entire snapshot, log the error and restore the dark preset.
   - [ ] `RegCloseKey()` after all reads
-- [ ] Registry paths above are superseded by the Win11 personalization contract in §9: read the Microsoft keys first, `HKCU\Software\Impossible\Theme\*` only for Impossible-specific overrides
+- [ ] Registry paths above are superseded by the Win11 personalization contract in §9: read the Microsoft keys first, `HKCU\Software\Universe\Theme\*` only for Impossible-specific overrides
 - [ ] Saved-profile reboot after D02 T35 §1. Save light mode and a custom DWM accent. Reboot with that hive and record the commit and serial mode and RGB before wallpaper and first frame. Recheck factory dark on a clean boot.
 - [ ] Log: `[theme] loaded mode=%s accent=#%06X`
 - [ ] Commit: `"desktop/theme: theme_load() -- Registry HKCU read, preset selection, field overrides"`
@@ -271,19 +271,19 @@ Two things make the desktop read as Windows 11 rather than merely Fluent-shaped:
   - `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize`: `AppsUseLightTheme`, `SystemUsesLightTheme`, `EnableTransparency`
   - `HKCU\Software\Microsoft\Windows\DWM`: `AccentColor`, `ColorizationColor`, `ColorPrevalence`
   - `HKCU\Control Panel\Desktop`: `WallPaper`; `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent`: `AccentPalette`
-  - `HKCU\Software\Impossible\Theme\*` keeps only Impossible-specific overrides (titlebar colors); `Mode` / `AccentColor` there are dropped and the §4 items updated to match
+  - `HKCU\Software\Universe\Theme\*` keeps only Impossible-specific overrides (titlebar colors); `Mode` / `AccentColor` there are dropped and the §4 items updated to match
   - `theme_reload()` (§8) fires on a change to any of these keys so the `WM_SETTINGCHANGE("ImmersiveColorSet")` consumers in `12-user-platform-sdk/TODO-05 §9` (→ XREF) see exactly one broadcast
 - [ ] Fonts and icons: no Microsoft font file is ever redistributed, and the Segoe names give the faces of Impossible Fonts (`08-graphics-ui/TODO-02` §10, §11 → XREF)
   - `Segoe UI` gives Selenium UI; `Segoe Fluent Icons` and `Segoe MDL2 Assets` give Iodine, by the substitutes of the pack
-  - The shell draws its symbols from Impossible SDK, not from an atlas made here; the FluentSystemIcons files stay until the SDK import retires their code point table
+  - The shell draws its symbols from Universe SDK, not from an atlas made here; the FluentSystemIcons files stay until the SDK import retires their code point table
 - [ ] Log: `[theme] fluent corpus <sha> mode=%s accent=#%06X source=win11-keys`
 - [ ] Reconcile the corpus generator with `docs/design/tokens.json` (the shell design contract, 2026-09-27)
-  - `gen-tokens.py` writes the `color.themes` block of `tokens.json`; materials, sizes, elevation and motion stay hand-authored there as Impossible OS design decisions
+  - `gen-tokens.py` writes the `color.themes` block of `tokens.json`; materials, sizes, elevation and motion stay hand-authored there as Universe OS design decisions
   - `include/desktop/theme_tokens.h` is already generated from `tokens.json` by `scripts/site/gen_theme_header.py` and drift-checked by lint Check 30; `THEME_DARK`/`THEME_LIGHT` (§3) read those constants
 - [ ] Theme switch swaps the default wallpaper: `silk-dark.jpg` in dark mode, `silk-light.jpg` in light mode, unless the user set `HKCU\Control Panel\Desktop\WallPaper`
   - Both ship under `resources/backgrounds/` (sources in `resources/backgrounds/src/`); only `background.jpg` (the dark silk) reaches the sysroot today
 - [ ] Transparency off (`EnableTransparency=0`) draws every material's tint at full opacity with no blur and no grain (`docs/design/shell.md#materials`)
-- [ ] Glass strength: `theme_t.glass` (0 light, 1 balanced, 2 rich) read from `GlassStrength` under `HKCU\Software\Impossible\Theme`, default `THEME_GLASS_DEFAULT`; an out-of-range value uses the default
+- [ ] Glass strength: `theme_t.glass` (0 light, 1 balanced, 2 rich) read from `GlassStrength` under `HKCU\Software\Universe\Theme`, default `THEME_GLASS_DEFAULT`; an out-of-range value uses the default
   - `theme_load()` applies the `THEME_GLASS_<STRENGTH>_*` adjustments to the five materials once, so drawing code reads finished values; a change is hot-reloaded like the mode (§8)
   - The "Glass strength" choice sits under "Transparency effects" on the Personalization colours page and is disabled while transparency is off (`docs/design/shell.md#materials`)
 - [ ] High contrast and focus visuals: a 2 px `focus_outer` ring outside a 1 px `focus_inner` ring on keyboard focus only; the high-contrast preset replaces every design token (`docs/design/shell.md#accessibility`)
@@ -359,18 +359,18 @@ The current reader rejects malformed values. The §2 review found that tests sti
 ## OS Comparison
 
 
-| ⭐  | Feature                                                         | 🪟 Win11                                                               | 🐧 Linux                                          | 🚀 Impossible OS                                                             |
+| ⭐  | Feature                                                         | 🪟 Win11                                                               | 🐧 Linux                                          | 🚀 Universe OS                                                             |
 | --- | --------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------- |
 | 💎  | Semantic color token struct                                     | ✅ `COLORREF` + `GetSysColor()` + WinUI3                               | ✅ GTK `GtkStyleContext`; CSS custom properties   | ✅ §1 `theme_t` holds 74 colours and five materials. Accessor in §2.         |
 | 💎  | Dark + Light built-in presets                                   | ✅ Dark/Light system theme; auto-switches at                           | ✅ GTK prefers-color-scheme; GNOME night mode     | ⬜ §3 -- `THEME_DARK` + `THEME_LIGHT` `const theme_t`                        |
-| 💎  | Registry-backed persistence                                     | ✅ `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize` | ✅ `dconf`/`gsettings` key-value store; INI files | ⬜ §4 -- `HKCU\Software\Impossible\Theme\Mode` + `AccentColor` + titlebar    |
+| 💎  | Registry-backed persistence                                     | ✅ `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize` | ✅ `dconf`/`gsettings` key-value store; INI files | ⬜ §4 -- `HKCU\Software\Universe\Theme\Mode` + `AccentColor` + titlebar    |
 | 💎  | Custom accent color                                             | ✅ Settings → Personalization → Accent                                 | ✅ KDE/GNOME accent color pickers; GTK            | ⬜ §5 -- custom variants computed at load                                    |
 | 💎  | Migration -- zero hardcoded hex colors in UI source             | ✅ WinUI3 resource brush system; no                                    | ✅ GTK CSS variables; theme engine                | ⬜ §6 -- `rg "0x[0-9A-Fa-f]{6}" src/desktop/` → zero                         |
 | 💎  | Theme-aware shadow + acrylic                                    | ✅ Shadow elevation system in WinUI3;                                  | ✅ GNOME uses elevation system; KDE               | ⬜ §7 -- shadows from elevation tokens; theme materials -- `0xB4000000` dark |
 | ⭐  | Hot-reload with zero app restart                                | ✅ Windows redraws all windows live                                    | ⚠️ GTK/Qt apps reload themes live;                | ⬜ §8 -- `⭐` kernel-level broadcast: `wm_post_message_all()` dirty-marks    |
 | 💎  | Fluent tokens from Microsoft's corpus + Win11 Registry contract | ✅ WinUI3 resource dictionaries; `Themes\Personalize` + `DWM` keys     | ⚠️ libadwaita named colors; no cross-toolkit key  | ⬜ §9 -- generated `theme_fluent.h`; Microsoft keys; Selawik + icons         |
 
-> **After §1–§8:** Impossible OS has a fully kernel-native theme system with zero external dependencies. The `⭐` hot-reload advantage over Linux is that `wm_post_message_all()` operates at the kernel compositor level -- every window is dirty-marked in a single pass before the next frame, so the entire desktop repaints atomically in one compositor tick regardless of how many windows are open. GTK and Qt apps on Linux each maintain their own theming subscriptions and redraw at different times.
+> **After §1–§8:** Universe OS has a fully kernel-native theme system with zero external dependencies. The `⭐` hot-reload advantage over Linux is that `wm_post_message_all()` operates at the kernel compositor level -- every window is dirty-marked in a single pass before the next frame, so the entire desktop repaints atomically in one compositor tick regardless of how many windows are open. GTK and Qt apps on Linux each maintain their own theming subscriptions and redraw at different times.
 
 ## Verification
 
@@ -379,6 +379,6 @@ The current reader rejects malformed values. The §2 review found that tests sti
 - [ ] `THEME_DARK.colors.window_bg == THEME_DARK_WINDOW_BG` (`#202020`) and `THEME_LIGHT.colors.window_bg == THEME_LIGHT_WINDOW_BG` (`#F3F3F3`); `theme.c` contains no hex literal
 - [ ] Default accents: dark `#60CDFF` / hover `#5AB9E6` / pressed `#4FA3CC`, light `#005FB8` / `#196EBF` / `#2C77BF`; a custom accent's computed variants follow the §5 rule
 - [ ] After §6 migration: `rg "0x[0-9A-Fa-f]{6}" src/desktop/wm.c src/desktop/controls.c src/desktop/desktop.c` returns zero non-ANSI-palette hits
-- [ ] Window, flyout, Start and tooltip shadows use their `THEME_ELEV_*` values in both themes (QEMU screenshot compared with `impossibleos.co/design/?shot`)
+- [ ] Window, flyout, Start and tooltip shadows use their `THEME_ELEV_*` values in both themes (QEMU screenshot compared with `satuutasteknologi-org.github.io/universe-os/design/?shot`)
 - [ ] Hot-reload: run `theme light` shell command → entire desktop redraws to light palette without restart; `[theme] reloaded` in serial log; run `theme dark` → reverts
 - [ ] Commit: `"desktop/theme: complete theme system -- tokens, presets, registry, migration, hot-reload"`

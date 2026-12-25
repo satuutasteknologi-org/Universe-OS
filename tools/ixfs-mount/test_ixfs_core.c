@@ -94,13 +94,13 @@ int main(int argc, char **argv)
         struct ixfs_inode dir_inode;
         if (ixfs_read_inode(vol, ino, &dir_inode) == 0 &&
             (dir_inode.i_mode & IXFS_S_DIR)) {
-            printf("Impossible/ found (inode %u)\n", ino);
+            printf("Universe/ found (inode %u)\n", ino);
 
-            printf("\nImpossible/ contents:\n");
+            printf("\nUniverse/ contents:\n");
             bad |= ixfs_readdir(vol, &dir_inode, print_entry, NULL) != 0;
         }
     } else {
-        printf("Impossible/ not found in root\n");
+        printf("Universe/ not found in root\n");
     }
 
     ixfs_close(vol);

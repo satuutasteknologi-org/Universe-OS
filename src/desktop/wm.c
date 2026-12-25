@@ -231,11 +231,11 @@ static uint32_t wm_client_to_outer_h(uint32_t flags, uint32_t ch)
     return ch;
 }
 
-/* Build sanitized HKCU\Software\Impossible\Shell\Windows\{title} subkey path.
+/* Build sanitized HKCU\Software\Universe\Shell\Windows\{title} subkey path.
  * Returns 1 if a non-empty key path was produced, 0 otherwise. */
 static int wm_build_reg_path(const char *title, char *out, uint32_t out_sz)
 {
-    static const char prefix[] = "Software\\Impossible\\Shell\\Windows\\";
+    static const char prefix[] = "Software\\Universe\\Shell\\Windows\\";
     uint32_t pos = 0u;
     uint32_t i;
     int has_visible = 0;

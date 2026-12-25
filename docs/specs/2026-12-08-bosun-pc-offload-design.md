@@ -8,7 +8,7 @@ On 2026-12-08 the main host (an i5-11600K with WSL given 6 of its 12 threads) ra
 
 ## What moves, in order
 
-1. **The runner and pre-push suites** (first, biggest win, smallest change). They are the heaviest Impossible OS load, they need no shared state beyond the commit under test, and a remote failure is still a failure.
+1. **The runner and pre-push suites** (first, biggest win, smallest change). They are the heaviest Universe OS load, they need no shared state beyond the commit under test, and a remote failure is still a failure.
 2. **Whole worker lanes** (second). A lane is an agy session, a linked worktree and its own test runs; moving one moves all of its CPU. It needs the lane bus reachable from bosun-srv, which today is local files on the main host.
 3. **The other site projects** are out of scope here; they belong to their own repositories.
 
@@ -27,20 +27,20 @@ Main, the run, integration, full builds, QEMU boots and pushes stay on the main 
 ## Phase 1: provision (session, over ssh)
 
 - Record the hardware (cores, threads, disk) in this document. RAM is 12 GB (operator upgrade, 2026-12-08, the most the laptop takes). Measured on the main host that day, a lane holds 0.5 to 1.5 GB between tasks and peaks at 2 to 2.5 GB while its suites run (the inventory lane peaked at 4.7 GB), so after about 0.7 GB for the server, bosun-srv takes **4 lanes** safely and 5 with zram enabled; the inventory lane stays on the main host. Enable zram (`zram-tools`) during provisioning.
-- Clone the repository to `~/impossible/OS` and run `bash scripts/setup.sh` then `bash scripts/setup.sh --verify`; the bootstrap contract in `docs/infrastructure/development-tooling.md` is the checklist.
+- Clone the repository to `~/universe/OS` and run `bash scripts/setup.sh` then `bash scripts/setup.sh --verify`; the bootstrap contract in `docs/infrastructure/development-tooling.md` is the checklist.
 - Install `agy` and Codex for the lanes' Astra passes, with the same `~/.codex/config.toml` model pin as the main host. There is no browser on the server: Codex signs in with `codex login --device-auth` (the operator finishes it on any machine); if agy has no headless sign-in, its token is copied from the main host over ssh. Credentials come from the 1Password Conclave vault or that copy, never typed into chat.
 - Done when `scripts/setup.sh --verify` passes and `python3 scripts/overnight/tests/run_all.py` runs green on bosun-srv.
 
 ## Phase 2: remote test runs
 
 - A new `scripts/remote_run.sh <host> -- <command>` sends the commit under test to bosun-srv (`git push` of a temporary ref to a bare repository there, so only the delta travels), checks it out in a scratch worktree, runs the command, streams its output back and returns its exit status. It honours the repository's deadlines and stops the remote process group on timeout (the "a child process never outlives its test" rule applies across ssh: the remote side runs under `setsid` and is killed as a group).
-- `.githooks/pre-push` runs the control-plane suite through it when `IMPOSSIBLE_OS_REMOTE_RUN` names a host and that host answers within 5 s; otherwise it runs locally exactly as today. A remote failure blocks the push like a local one; only an unreachable host falls back.
+- `.githooks/pre-push` runs the control-plane suite through it when `UNIVERSE_OS_REMOTE_RUN` names a host and that host answers within 5 s; otherwise it runs locally exactly as today. A remote failure blocks the push like a local one; only an unreachable host falls back.
 - Tests: a fake remote (a local bare repository and `ssh` shim) proves the pass, fail, timeout-kills-the-group and unreachable-falls-back paths.
 - Done when a control-plane push gates on bosun-srv and the main host's load during that push drops by the suite's share.
 
 ## Phase 3: remote worker lanes
 
-- The lane bus stays on the main host and stays the single source of truth. A lane on bosun-srv calls it through `ssh main-host python3 scripts/lane_bus.py ...` (a thin wrapper selected by `IMPOSSIBLE_OS_PRIMARY_HOST`), so claims, leases, locks and handoffs keep their existing atomic, file-locked implementation instead of gaining a network protocol.
+- The lane bus stays on the main host and stays the single source of truth. A lane on bosun-srv calls it through `ssh main-host python3 scripts/lane_bus.py ...` (a thin wrapper selected by `UNIVERSE_OS_PRIMARY_HOST`), so claims, leases, locks and handoffs keep their existing atomic, file-locked implementation instead of gaining a network protocol.
 - The lane's worktree lives on bosun-srv; its branch is pushed to the main host's repository (a git remote over ssh), where `handoff` and integration read it exactly as they read a local lane branch today.
 - `.conclave/lanes.toml` gains a `host` key per lane (absent means local); `lane.sh start lane-N` starts the session on that host over ssh, and the watcher's `check.sh` reads remote panes the same way.
 - Tests: the existing lane suites run with a fake remote host (an `ssh` shim that runs locally under a separate `HOME`), covering claim, expand-lease, handoff and the landed reset across the boundary.
@@ -76,4 +76,4 @@ The gates. Every lane commit still passes the same hooks, every section the same
 
 ## Reversal
 
-Phase 2 is one environment variable: unset `IMPOSSIBLE_OS_REMOTE_RUN` and every suite runs locally. Phase 3 is one `host` key per lane: remove it and the lane starts locally again. The laptop itself can be reinstalled with Windows from Microsoft's media; that is the only step that is not reversible in software.
+Phase 2 is one environment variable: unset `UNIVERSE_OS_REMOTE_RUN` and every suite runs locally. Phase 3 is one `host` key per lane: remove it and the lane starts locally again. The laptop itself can be reinstalled with Windows from Microsoft's media; that is the only step that is not reversible in software.

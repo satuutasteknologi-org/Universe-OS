@@ -528,7 +528,7 @@ def test_the_wave_reader_finds_a_moved_transcript(tmp_path, monkeypatch):
     env = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(env)
     monkeypatch.setattr(env, "_review_pin", lambda: rp)
-    out = env.leg_summary({"kind": "round", "jobId": "j", "logFile": "/old/projects/impossible-os/" + rp.REVIEWS_TAIL + log.name})
+    out = env.leg_summary({"kind": "round", "jobId": "j", "logFile": "/old/projects/universe-os/" + rp.REVIEWS_TAIL + log.name})
     assert out["artifact"] == str(log) and out["complete"] is True
 
 
@@ -1399,7 +1399,7 @@ def test_an_acted_stop_files_its_outside_findings_at_once(tmp_path, monkeypatch)
 
 
 def test_an_absolute_path_from_a_moved_checkout_is_attributed_by_its_repository_suffix(tmp_path):
-    """Receipts from before the repository moved cite /home/<user>/projects/impossible-os/<path>; ls-tree refused
+    """Receipts from before the repository moved cite /home/<user>/projects/universe-os/<path>; ls-tree refused
     them (exit 128) and left two replay waves undecided (the spiral detector's threshold)."""
     repo, heads = spiral_repo(tmp_path)
     moved = chain(tmp_path, heads, last=("P1", "rollback kills every window", "/old/checkout/lock.py:5-5"))

@@ -3,7 +3,7 @@
  *
  * THIS FILE IS COMPILED WITH -msse2 (floating point needed for stb_truetype).
  *
- * Loads TTF fonts from C:\Impossible\Fonts\ at boot via VFS, pre-rasterizes
+ * Loads TTF fonts from C:\Universe\Fonts\ at boot via VFS, pre-rasterizes
  * ASCII 32-126 at common pixel sizes into a glyph cache, and renders text
  * onto gfx_surface_t using alpha blending.
  *
@@ -438,11 +438,11 @@ static int load_ttf_slot(int slot, const char *filename)
     uint8_t *data;
     uint32_t size;
     int offset;
-    const char *prefix = "C:\\Impossible\\Fonts\\";
+    const char *prefix = "C:\\Universe\\Fonts\\";
     int pi = 0;
     int fi2 = 0;
 
-    /* Build path: "C:\Impossible\Fonts\<filename>" */
+    /* Build path: "C:\Universe\Fonts\<filename>" */
     while (prefix[pi] && pi < 120) {
         path[pi] = prefix[pi];
         pi++;

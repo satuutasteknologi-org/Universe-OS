@@ -3201,7 +3201,7 @@ static NTSTATUS nt_query_env_value_ex(uint64_t name_ptr, uint64_t guid_ptr, uint
 }
 
 /* Wide (UCS-2) name compare against an ASCII literal. Names like
- * "ImpossibleOS-MarkGood" are ASCII-only, so each wide char must equal
+ * "UniverseOS-MarkGood" are ASCII-only, so each wide char must equal
  * the unsigned-byte value of the ASCII char. Both must NUL-terminate
  * at the same position. */
 static int kn_wide_name_eq_ascii(const uint16_t *wname, const char *aname)
@@ -3225,18 +3225,18 @@ static int kn_wide_name_eq_ascii(const uint16_t *wname, const char *aname)
  * include/boot/boot_health_handoff.h). */
 int __attribute__((minsize)) uefi_var_is_reserved(const struct boot_uefi_guid *g, const uint16_t *name)
 {
-    static const struct boot_uefi_guid vendor = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+    static const struct boot_uefi_guid vendor = UNIVERSE_OS_VENDOR_GUID_INIT;
     /* The last POST code, the boot times and the crash-log pointer: all of it is the
      * kernel's, whatever the name. */
     static const struct boot_uefi_guid post = BOOT_CRASH_LOG_GUID;
     if (!g || !name) return 0;
     if (memcmp(g, &post, sizeof post) == 0) return 1;
     if (memcmp(g, &vendor, sizeof vendor) != 0) return 0;
-    if (kn_wide_name_eq_ascii(name, "ImpossibleOS-MarkGood"))         return 1;
-    if (kn_wide_name_eq_ascii(name, "ImpossibleOS-CurBootCtr"))       return 1;
-    if (kn_wide_name_eq_ascii(name, "ImpossibleOS-HealthSubset"))     return 1;
-    if (kn_wide_name_eq_ascii(name, "ImpossibleOS-BootSticky"))       return 1;
-    if (kn_wide_name_eq_ascii(name, "ImpossibleOSLoaderFeaturesExt")) return 1;
+    if (kn_wide_name_eq_ascii(name, "UniverseOS-MarkGood"))         return 1;
+    if (kn_wide_name_eq_ascii(name, "UniverseOS-CurBootCtr"))       return 1;
+    if (kn_wide_name_eq_ascii(name, "UniverseOS-HealthSubset"))     return 1;
+    if (kn_wide_name_eq_ascii(name, "UniverseOS-BootSticky"))       return 1;
+    if (kn_wide_name_eq_ascii(name, "UniverseOSLoaderFeaturesExt")) return 1;
     return 0;
 }
 

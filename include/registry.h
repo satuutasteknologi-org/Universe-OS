@@ -827,7 +827,7 @@ void registry_test_hive_swap(uint32_t idx, reg_key_t ***parent, const char **pat
 
 /* ---- Hive Disk Layout ---- */
 
-#define REG_HIVE_DIR   "C:\\Impossible\\System\\Config\\Registry"
+#define REG_HIVE_DIR   "C:\\Universe\\System\\Config\\Registry"
 
 /* A hive's dirty mark: saved, changed since, or being saved. The last stays if
  * the saving thread ends before its save does, so it too means unsaved. */

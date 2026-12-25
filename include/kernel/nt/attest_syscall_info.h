@@ -4,7 +4,7 @@
  * NtQuerySystemInformation(SystemAttestationReportInformation) returns this
  * boot's measured-boot attestation report as one UTF-8 JSON document (schema 3,
  * no trailing NUL). It is the report's only channel: the X:\Diag copy older
- * kernels wrote sat on FAT32, which cannot restrict readers. Impossible OS
+ * kernels wrote sat on FAT32, which cannot restrict readers. Universe OS
  * extension class 0x1004, after 0x1000 kernel config, 0x1001 NLS, 0x1002
  * notification and 0x1003 resource pressure.
  *

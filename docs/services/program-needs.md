@@ -3,13 +3,13 @@
 
 ## What is it?
 
-Programs for Impossible OS are built beside it, on Windows first. This roadmap holds what they need of the OS: the Windows functions of [Impossible SDK](https://github.com/rizonesoft/ImpossibleSDK)'s tiers, and any engine or service a program declares.
+Programs for Universe OS are built beside it, on Windows first. This roadmap holds what they need of the OS: the Windows functions of [Universe SDK](https://github.com/rizonesoft/ImpossibleSDK)'s tiers, and any engine or service a program declares.
 
 ## How does it work?
 
 **Today.** `scripts/imports.py --needs` compares what the programs declare with the roadmap, and `--file-needs` writes a section for what is missing. No tier has been shown complete on the OS yet.
 
-**Planned design.** Each tier has a section: console, window, documents, media, network, desktop. Each is done when Impossible SDK's own tests give the same results here and on Windows.
+**Planned design.** Each tier has a section: console, window, documents, media, network, desktop. Each is done when Universe SDK's own tests give the same results here and on Windows.
 
 ```mermaid
 flowchart LR
@@ -18,7 +18,7 @@ flowchart LR
     S --> B[Built in the OS]
 ```
 
-**The GPU tier.** [Impossible SDK](https://github.com/rizonesoft/ImpossibleSDK) is getting a tier after Desktop for the Direct3D 11 and DXGI subset that Recto, Isotone and Inkeys use. Its list will hold functions, names looked up at run time and COM methods by interface. Sections 7 and 8 of the roadmap implement them, shared with Inkeys, and section 9 teaches `--needs` to read the two new kinds and to report a missing method under its interface. None of this is built yet.
+**The GPU tier.** [Universe SDK](https://github.com/rizonesoft/ImpossibleSDK) is getting a tier after Desktop for the Direct3D 11 and DXGI subset that Recto, Isotone and Inkeys use. Its list will hold functions, names looked up at run time and COM methods by interface. Sections 7 and 8 of the roadmap implement them, shared with Inkeys, and section 9 teaches `--needs` to read the two new kinds and to report a missing method under its interface. None of this is built yet.
 
 ## What are its interfaces?
 
@@ -30,7 +30,7 @@ flowchart LR
 
 ## How do I use it?
 
-Check 42 warns on unfiled needs without blocking commits. The scheduled `scripts/imports_needs_job.py` timer (`impossible-os-needs.timer`, installed via `python3 scripts/imports_needs_job.py --install-timer`) fetches new SDK needs, runs `python3 scripts/imports.py --file-needs --sdk-only` in a throwaway worktree, and pushes under the push lock; for application needs declared in `app.json` (or manual SDK filing), run `python3 scripts/imports.py --file-needs` and commit what it staged.
+Check 42 warns on unfiled needs without blocking commits. The scheduled `scripts/imports_needs_job.py` timer (`universe-os-needs.timer`, installed via `python3 scripts/imports_needs_job.py --install-timer`) fetches new SDK needs, runs `python3 scripts/imports.py --file-needs --sdk-only` in a throwaway worktree, and pushes under the push lock; for application needs declared in `app.json` (or manual SDK filing), run `python3 scripts/imports.py --file-needs` and commit what it staged.
 
 ## Who owns what?
 

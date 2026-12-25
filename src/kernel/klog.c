@@ -1041,7 +1041,7 @@ void klog_crash_persist(void)
     POST16(POST16_CRASHLOG);
 }
 
-/* UEFI NVRAM variable for crash region address -- same GUID as ImpossiblePOST */
+/* UEFI NVRAM variable for crash region address -- same GUID as UniversePOST */
 #include "kernel/uefi_runtime.h"
 #include "kernel/mm/boot_reserved.h"
 #include "kernel/firmware_tables.h"
@@ -1253,7 +1253,7 @@ void klog_crash_write_to_disk(void)
         return;
     }
 
-    /* Write to X:\Crash\ (BlackBox) or C:\Impossible\System\Logs\ (fallback) */
+    /* Write to X:\Crash\ (BlackBox) or C:\Universe\System\Logs\ (fallback) */
     const char *cr_dir = klog_using_blackbox ? "X:\\Crash\\" : klog_dir;
     char cr_path[64];
     {
@@ -1271,7 +1271,7 @@ void klog_crash_write_to_disk(void)
     }
 
     /* Write header */
-    static const char file_hdr[] = "# Impossible OS Crash Recovery Log\n"
+    static const char file_hdr[] = "# Universe OS Crash Recovery Log\n"
                                     "# Entries recovered from previous boot crash\n\n";
     uint32_t offset = 0;
     int hw = vfs_write(file, offset, sizeof(file_hdr) - 1, (const uint8_t *)file_hdr);

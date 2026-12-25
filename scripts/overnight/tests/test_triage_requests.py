@@ -11,13 +11,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / ".claude/ho
 import sequencer_triage as st  # noqa: E402
 
 
-def message(ident, kind="request", state="open", to="impossible/main"):
-    return {"id": ident, "from": "impossible/fonts", "to": to, "kind": kind, "state": state, "subject": f"s-{ident}"}
+def message(ident, kind="request", state="open", to="universe/main"):
+    return {"id": ident, "from": "universe/fonts", "to": to, "kind": kind, "state": state, "subject": f"s-{ident}"}
 
 
 @pytest.fixture
 def lane(tmp_path, monkeypatch):
-    (tmp_path / "helio.conf").write_text("project: impossible\nlane: main\nrepository: impossible-os\n")
+    (tmp_path / "helio.conf").write_text("project: impossible\nlane: main\nrepository: universe-os\n")
 
     def answers(script):
         helio = tmp_path / "helio"
@@ -30,14 +30,14 @@ def lane(tmp_path, monkeypatch):
 
 def test_open_jobs_for_this_lane_are_listed_behind_any_number_of_notes(lane, tmp_path):
     log = [message(f"n{i}", "headsup", None) for i in range(130)]
-    log += [message("a"), message("b", "handoff", "taken"), message("c", state="done"), message("d", to="impossible/apps")]
+    log += [message("a"), message("b", "handoff", "taken"), message("c", state="done"), message("d", to="universe/apps")]
     (tmp_path / "log.json").write_text(json.dumps({"messages": log}))
-    root = lane(f'[ "$*" = "log --as impossible/main --json" ] && cat {tmp_path}/log.json\n')
+    root = lane(f'[ "$*" = "log --as universe/main --json" ] && cat {tmp_path}/log.json\n')
     assert [r["id"] for r in st.open_requests(root)["requests"]] == ["a", "b"]
 
 
 def test_a_log_that_cannot_be_read_is_said_and_never_raises(lane):
-    assert "impossible/main" in st.open_requests(lane("exit 3\n"))["requests_unread"]
+    assert "universe/main" in st.open_requests(lane("exit 3\n"))["requests_unread"]
     assert "requests_unread" in st.open_requests(lane("echo not json\n"))
     assert "requests_unread" in st.open_requests(lane("exec sleep 30\n"), timeout=0.3)
 

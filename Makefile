@@ -13,7 +13,7 @@ override TODO_GRAPH_MD := $(value TODO_GRAPH_MD)
 export TODO_GRAPH_MD
 
 # ============================================================================
-# Impossible OS — Root Makefile
+# Universe OS — Root Makefile
 # Target: x86-64, UEFI/GPT/ESP only (alt-boot policy = unsupported)
 # ============================================================================
 
@@ -451,8 +451,8 @@ endif
 # `make ACPICA=on` / `ACPICA=off`.
 # Excluded from the glob above and built by its own rule below: upstream code
 # cannot compile under the kernel's -Werror -Wall -Wextra set, and it needs
-# its own include root plus -D__IMPOSSIBLE_OS__ to select the platform header
-# acpica/include/platform/acimpossible.h. Relaxing warnings for VENDORED code
+# its own include root plus -D__UNIVERSE_OS__ to select the platform header
+# acpica/include/platform/acuniverse.h. Relaxing warnings for VENDORED code
 # only is the point of the split -- src/kernel/acpi_osl.c, which we author,
 # stays under the full kernel flags via the normal rule.
 ACPICA_DIR  := $(KERNEL_DIR)/acpica
@@ -478,7 +478,7 @@ ACPICA_OBJS := $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(ACPICA_SRCS))
 ACPICA_CFLAGS := $(filter-out -Werror,$(CFLAGS)) \
                  -I$(ACPICA_DIR)/include -I$(INCLUDE) -I$(GENERATED) -I$(BUILD_DIR) \
                  -isystem $(INCLUDE)/freestanding \
-                 -D__IMPOSSIBLE_OS__ \
+                 -D__UNIVERSE_OS__ \
                  -Wno-unused-parameter -Wno-sign-compare -Wno-missing-field-initializers \
                  -Wno-implicit-fallthrough -Wno-unused-but-set-variable \
                  -Wno-format-nonliteral -Wno-cast-function-type-mismatch \
@@ -561,7 +561,7 @@ GENERATED_HDRS := include/build_info.h include/kernel/os_logo.h src/kernel/bsod_
 # graph -- ORDERED ahead of compilation, which a sibling prerequisite never was
 # under -j. Keeping both would run the 0.835s check twice per build.
 all: _increment_build assets kernel userland uefi-boot boot-info-abi post16-manifest system-disk
-	@echo "[VERSION] Impossible OS v$(VERSION_RAW).$(BUILD_NUMBER) ($(GIT_BRANCH)@$(GIT_HASH), $(BUILD_TIME))"
+	@echo "[VERSION] Universe OS v$(VERSION_RAW).$(BUILD_NUMBER) ($(GIT_BRANCH)@$(GIT_HASH), $(BUILD_TIME))"
 
 ## assets: Unified asset pipeline — validate + generate headers + populate sysroot
 assets: validate-assets os-logo bsod-icon boot-font sysroot-fonts sysroot-wallpapers sysroot-cursors sysroot-icons
@@ -1161,7 +1161,7 @@ CURSOR_SRCS := resources/cursors/default resources/cursors/pointer \
 # The guest directory the cursors are installed into (the sysroot-cursors recipe
 # below); src/kernel/drivers/cursor.c opens C:\<this>\<name>, and
 # scripts/brand_contract.py refuses a mismatch.
-CURSOR_GUEST_DIR := Impossible/System/Cursors
+CURSOR_GUEST_DIR := Universe/System/Cursors
 
 # --- Font source files (TTF only, skip LICENSE-*) ---
 FONT_SRCS := $(wildcard resources/fonts/*.ttf)
@@ -1172,14 +1172,14 @@ ICON_SRCS := $(wildcard resources/icons/color/48/*.png)
 ## sysroot-dirs: Create the standard directory tree + static files
 $(SYSROOT)/.dirs-stamp:
 	@mkdir -p $(SYSROOT)
-	@mkdir -p $(SYSROOT)/Impossible/System/Config/Registry
-	@mkdir -p $(SYSROOT)/Impossible/System32
-	@mkdir -p $(SYSROOT)/Impossible/Fonts
-	@mkdir -p $(SYSROOT)/Impossible/Icons
-	@mkdir -p $(SYSROOT)/Impossible/Web/Wallpaper
+	@mkdir -p $(SYSROOT)/Universe/System/Config/Registry
+	@mkdir -p $(SYSROOT)/Universe/System32
+	@mkdir -p $(SYSROOT)/Universe/Fonts
+	@mkdir -p $(SYSROOT)/Universe/Icons
+	@mkdir -p $(SYSROOT)/Universe/Web/Wallpaper
 	@mkdir -p $(SYSROOT)/$(CURSOR_GUEST_DIR)
-	@mkdir -p $(SYSROOT)/Impossible/Media
-	@mkdir -p $(SYSROOT)/Impossible/Temp
+	@mkdir -p $(SYSROOT)/Universe/Media
+	@mkdir -p $(SYSROOT)/Universe/Temp
 	@mkdir -p $(SYSROOT)/Users/Default/Desktop
 	@mkdir -p $(SYSROOT)/Users/Default/Documents
 	@mkdir -p $(SYSROOT)/Users/Default/Downloads
@@ -1187,27 +1187,27 @@ $(SYSROOT)/.dirs-stamp:
 	@mkdir -p $(SYSROOT)/Recycle
 	@mkdir -p "$(SYSROOT)/Program Files"
 	@mkdir -p $(SYSROOT)/tests
-	@echo -n "Hello from Impossible OS!" > $(SYSROOT)/hello.txt
+	@echo -n "Hello from Universe OS!" > $(SYSROOT)/hello.txt
 	@echo -n "IXFS root filesystem" > $(SYSROOT)/readme.txt
 	@touch $@
 	@echo "[SYSROOT] Directory tree created"
 
 sysroot-dirs: $(SYSROOT)/.dirs-stamp
 
-## sysroot-fonts: Copy bundled TrueType fonts → sysroot/Impossible/Fonts/
-$(SYSROOT)/Impossible/Fonts/.stamp: $(FONT_SRCS) | $(SYSROOT)/.dirs-stamp
-	@cp resources/fonts/*.ttf $(SYSROOT)/Impossible/Fonts/
+## sysroot-fonts: Copy bundled TrueType fonts → sysroot/Universe/Fonts/
+$(SYSROOT)/Universe/Fonts/.stamp: $(FONT_SRCS) | $(SYSROOT)/.dirs-stamp
+	@cp resources/fonts/*.ttf $(SYSROOT)/Universe/Fonts/
 	@touch $@
 	@echo "[ASSETS] Fonts copied ($(words $(FONT_SRCS)) TTF files)"
 
-sysroot-fonts: $(SYSROOT)/Impossible/Fonts/.stamp
+sysroot-fonts: $(SYSROOT)/Universe/Fonts/.stamp
 
 ## sysroot-wallpapers: Copy wallpaper JPEG → sysroot (decoded at runtime)
-$(SYSROOT)/Impossible/Web/Wallpaper/default.jpg: resources/backgrounds/background.jpg | $(SYSROOT)/.dirs-stamp
+$(SYSROOT)/Universe/Web/Wallpaper/default.jpg: resources/backgrounds/background.jpg | $(SYSROOT)/.dirs-stamp
 	@cp $< $@
 	@echo "[ASSETS] Wallpaper copied"
 
-sysroot-wallpapers: $(SYSROOT)/Impossible/Web/Wallpaper/default.jpg
+sysroot-wallpapers: $(SYSROOT)/Universe/Web/Wallpaper/default.jpg
 
 ## sysroot-cursors: Copy Adwaita XCursor files → sysroot
 $(SYSROOT)/$(CURSOR_GUEST_DIR)/.stamp: $(CURSOR_SRCS) | $(SYSROOT)/.dirs-stamp
@@ -1219,7 +1219,7 @@ $(SYSROOT)/$(CURSOR_GUEST_DIR)/.stamp: $(CURSOR_SRCS) | $(SYSROOT)/.dirs-stamp
 sysroot-cursors: $(SYSROOT)/$(CURSOR_GUEST_DIR)/.stamp
 
 ## sysroot-icons: Pack color icons into IRES archive → sysroot
-$(SYSROOT)/Impossible/Icons/icons.ires: $(ICON_SRCS) host-tools | $(SYSROOT)/.dirs-stamp
+$(SYSROOT)/Universe/Icons/icons.ires: $(ICON_SRCS) host-tools | $(SYSROOT)/.dirs-stamp
 	@if [ -n "$(ICON_SRCS)" ]; then \
 		$(BUILD_DIR)/tools/irespack $(BUILD_DIR)/icons.ires resources/icons/color 2>&1 && \
 		cp $(BUILD_DIR)/icons.ires $@ && \
@@ -1228,7 +1228,7 @@ $(SYSROOT)/Impossible/Icons/icons.ires: $(ICON_SRCS) host-tools | $(SYSROOT)/.di
 		echo "[ASSETS] No color icons found — skipping icons.ires"; \
 	fi
 
-sysroot-icons: $(SYSROOT)/Impossible/Icons/icons.ires
+sysroot-icons: $(SYSROOT)/Universe/Icons/icons.ires
 
 ## userland: Build user-mode programs and copy into sysroot
 USER_CFLAGS := --target=x86_64-elf \
@@ -1480,8 +1480,8 @@ $(SYSTEM_DISK): $(KERNEL_BIN) $(UEFI_EFI) $(SIGN_STAMP) \
 	@REQUIRE_SHIM="$(REQUIRE_SHIM)" bash scripts/stage-esp-loader.sh "$(SHIM_DIR)" "$(MOK_KEY)" "$(MOK_CRT)" \
 		"$(UEFI_EFI)" "$(UEFI_EFI_SIGNED)" "$(BUILD_DIR)/efi_staging"
 	@cp $(KERNEL_BIN) $(BUILD_DIR)/efi_staging/boot/kernel.exe
-	@mkdir -p $(BUILD_DIR)/efi_staging/EFI/ImpossibleOS
-	@cp resources/boot/boot.conf $(BUILD_DIR)/efi_staging/EFI/ImpossibleOS/boot.conf
+	@mkdir -p $(BUILD_DIR)/efi_staging/EFI/UniverseOS
+	@cp resources/boot/boot.conf $(BUILD_DIR)/efi_staging/EFI/UniverseOS/boot.conf
 	mcopy -i $@.new@@$(EFI_OFFSET) -s $(BUILD_DIR)/efi_staging/* ::
 	@rm -rf $(BUILD_DIR)/efi_staging
 	@# Step 2b: Format BlackBox FAT32 from the GENERATED .info offset/size.
@@ -1505,13 +1505,13 @@ $(SYSTEM_DISK): $(KERNEL_BIN) $(UEFI_EFI) $(SIGN_STAMP) \
 	@# inactive slot. The metadata partition is left zero (the ab_boot_metadata
 	@# reader falls back to factory defaults -> Slot A boot) until the metadata
 	@# disk adapter lands.
-	@mkdir -p $(BUILD_DIR)/sysroot/Impossible/System/Logs/Serial
-	@cp $(BUILD_DIR)/kernel.sym $(BUILD_DIR)/sysroot/Impossible/System/kernel.sym
+	@mkdir -p $(BUILD_DIR)/sysroot/Universe/System/Logs/Serial
+	@cp $(BUILD_DIR)/kernel.sym $(BUILD_DIR)/sysroot/Universe/System/kernel.sym
 	. $@.new.info && $(BUILD_DIR)/tools/mkfs-ixfs \
-		-o $@.new -s $$IXFS_SIZE -l "Impossible OS" \
+		-o $@.new -s $$IXFS_SIZE -l "Universe OS" \
 		--offset $$IXFS_OFFSET --populate $(BUILD_DIR)/sysroot
 	. $@.new.info && $(BUILD_DIR)/tools/mkfs-ixfs \
-		-o $@.new -s $$IXFS_B_SIZE -l "Impossible OS" \
+		-o $@.new -s $$IXFS_B_SIZE -l "Universe OS" \
 		--offset $$IXFS_B_OFFSET --populate $(BUILD_DIR)/sysroot
 	@# Step 4: Recovery partition (FAT32, so the firmware can later load the
 	@# recovery.exe UEFI app). Populated now with kernel.bak = the last
@@ -2231,7 +2231,7 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(KERNEL_TESTS_STAMP) $(EXCEPT_TELEMETRY_STAMP)
 $(BUILD_DIR)/kernel/acpi_osl.o: $(SRC_DIR)/kernel/acpi_osl.c $(KERNEL_TESTS_STAMP) $(EXCEPT_TELEMETRY_STAMP) | $(GENERATED_HDRS)
 	@mkdir -p $(dir $@)
 	$(CC) $(KERNEL_TU_FLAGS) -I$(ACPICA_DIR)/include -isystem $(INCLUDE)/freestanding \
-	      -D__IMPOSSIBLE_OS__ -Wno-unused-parameter -c $< -o $@
+	      -D__UNIVERSE_OS__ -Wno-unused-parameter -c $< -o $@
 	@echo "[CC] $<"
 
 # Vendored ACPICA. Matched ahead of the generic rule by being more specific.

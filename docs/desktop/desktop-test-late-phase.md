@@ -50,7 +50,7 @@ Run the desktop smoke test with `bash scripts/test-desktop.sh`; it prints `monit
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows has no public late-boot kernel test hook, and its frame timing is exposed only through the `DwmGetCompositionTimingInfo` API; the Desktop Window Manager quiesces before snapshots. Linux has KUnit for late init tests, libinput recordings as input traces, virtio-gpu with KMS for multiple virtual outputs, and QEMU's UNIX monitor sockets are common in CI; openQA boots a VM per test by default. Impossible OS already exposes frame statistics as a file and shares one boot across visual scenarios. Running tests against the live shell and capturing failure artifacts are still planned.
+Windows has no public late-boot kernel test hook, and its frame timing is exposed only through the `DwmGetCompositionTimingInfo` API; the Desktop Window Manager quiesces before snapshots. Linux has KUnit for late init tests, libinput recordings as input traces, virtio-gpu with KMS for multiple virtual outputs, and QEMU's UNIX monitor sockets are common in CI; openQA boots a VM per test by default. Universe OS already exposes frame statistics as a file and shares one boot across visual scenarios. Running tests against the live shell and capturing failure artifacts are still planned.
 
 ## See also
 

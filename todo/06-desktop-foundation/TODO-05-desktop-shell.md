@@ -103,7 +103,7 @@ The Start footer (user button left, power button right) and its menus are owned 
 
 ## OS Comparison
 
-| ⭐  | Feature             | 🪟 Win11    | 🐧 Linux (GNOME) | 🚀 Impossible OS |
+| ⭐  | Feature             | 🪟 Win11    | 🐧 Linux (GNOME) | 🚀 Universe OS |
 | --- | ------------------- | ----------- | ---------------- | ---------------- |
 | 💎  | Desktop icon launch | ✅ Built-in | ✅ Nautilus      | ⬜ §1            |
 | 💎  | Desktop right-click | ✅ Built-in | ✅ Built-in      | ⬜ §2            |

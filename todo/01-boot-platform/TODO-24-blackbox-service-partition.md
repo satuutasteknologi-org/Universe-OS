@@ -14,7 +14,7 @@ title: "TODO-24 -- BlackBox Service Partition"
 > **Goal:** Add a 128 MiB FAT32 "BlackBox" partition to the GPT disk layout, mounted as `X:\`. All kernel logs, crash dumps, boot timelines, diagnostic snapshots, and portable tools live here -- separate from the IXFS system volume. FAT32 gives crash resilience (survives IXFS corruption), cross-platform readability (Windows/Linux/macOS mount it natively), and clean separation of OS files from diagnostic data.
 
 > [!IMPORTANT]
-> **Current state:** 3-partition GPT (64 MiB EFI + 128 MiB BlackBox FAT32 + ~316 MiB IXFS). All logs, user-mode crash reports, boot timelines, and diagnostics write to `X:\` (BlackBox); the crash screen still saves its own report to `C:\` (§17). Falls back to `C:\Impossible\System\Logs\` if BlackBox is absent. A/B dual-slot layout supported via `--ab` flag (6 partitions: EFI + BlackBox + ABMeta + IXFS A + IXFS B + Recovery).
+> **Current state:** 3-partition GPT (64 MiB EFI + 128 MiB BlackBox FAT32 + ~316 MiB IXFS). All logs, user-mode crash reports, boot timelines, and diagnostics write to `X:\` (BlackBox); the crash screen still saves its own report to `C:\` (§17). Falls back to `C:\Universe\System\Logs\` if BlackBox is absent. A/B dual-slot layout supported via `--ab` flag (6 partitions: EFI + BlackBox + ABMeta + IXFS A + IXFS B + Recovery).
 
 ## Inputs
 
@@ -179,22 +179,22 @@ Ensure the BlackBox directory structure exists on first boot and after format.
 
 **Release:** 1
 
-Redirect all kernel log output from `C:\Impossible\System\Logs\` to `X:\Logs\`.
+Redirect all kernel log output from `C:\Universe\System\Logs\` to `X:\Logs\`.
 
 - [x] Runtime `klog_dir` global replaces compile-time `KLOG_DIR`; resolved by `klog_resolve_dir()` at `klog_disk_init()` time
-- [x] `KLOG_DIR_BLACKBOX = "X:\\Logs\\"` (primary), `KLOG_DIR_FALLBACK = "C:\\Impossible\\System\\Logs\\"` (fallback)
+- [x] `KLOG_DIR_BLACKBOX = "X:\\Logs\\"` (primary), `KLOG_DIR_FALLBACK = "C:\\Universe\\System\\Logs\\"` (fallback)
 - [x] All log paths (`kernel.log`, subsystem logs, `events.jsonl`, `crash_recovery.log`, `boot-profile.log`, `boot-timeline.json`) built from `klog_dir` at runtime
 - [x] Fallback: if X:\ not mounted, falls back to C:\ with warning `"BlackBox not mounted, using C:\\ for logs"`
 - [x] `ensure_log_dirs()` skipped when using BlackBox (X:\Logs\ created by boot skeleton §4)
 - [x] `KLOG_SERIAL_DIR` built dynamically from `klog_dir + "Serial\\"`
 - [/] `klog_disk_flush` re-entrancy guard when the C:\ fallback is active -> XREF: 02-kernel-core/TODO-04 §15 (item: "klog_disk_flush re-entrancy guard on the C: fallback path")
   - `klog()` calls `klog_disk_append()` + `klog_disk_flush()` after the serial emission, and `klog_disk_flush()` calls `vfs_open()` / `vfs_write()` against `klog_dir`.
-  - With `klog_using_blackbox=0` and `klog_dir` fallen back to `C:\Impossible\System\Logs\` (IXFS), a `klog()` from inside an IXFS read/write path (e.g. `ixfs_checksum_verify()`) re-enters VFS/IXFS synchronously.
+  - With `klog_using_blackbox=0` and `klog_dir` fallen back to `C:\Universe\System\Logs\` (IXFS), a `klog()` from inside an IXFS read/write path (e.g. `ixfs_checksum_verify()`) re-enters VFS/IXFS synchronously.
   - Work: a per-CPU `klog_in_disk_flush` flag (or an existing vfs/ixfs-in-flight marker) in `src/kernel/klog_disk.c` `klog_disk_flush()`, or a `klog_no_flush()` variant used from fs-layer emitters.
   - Blocker: do not land a fix until the sole-C:\ boot scenario is reproduced. Flagged by a diagnose-serial-log Codex review 2026-04-18; X:\ was mounted in the captured log so the path was never exercised, and the hazard stays latent until a BlackBox mount fails.
   - The reentrancy regression test lands with the guard, built on `00-infrastructure/TODO-03` §1 (`test_add_fault`) + §6 fault-injection hardening to force the BlackBox-absent path.
 - [ ] **Durable-write + write-success honesty retrofit for X:\ diagnostic writers.** Three writers ack success without a durability / exact-length boundary, so a failed or non-durable write is silently treated as done:
-  - `append_health_record` return is discarded (`src/kernel/main/boot_health_check.c:629`), then `mark_entry_successful_from_ctr()` writes `ImpossibleOS-MarkGood` on PASS (`boot_health_check.c:640-645`); the helper does `vfs_write()` + `vfs_close()` with no `vfs_flush()`, so a non-durable health record can still let the next boot consume MarkGood and DELETE the boot counter (irreversible boot-state). Safety-relevant, not cosmetic.
+  - `append_health_record` return is discarded (`src/kernel/main/boot_health_check.c:629`), then `mark_entry_successful_from_ctr()` writes `UniverseOS-MarkGood` on PASS (`boot_health_check.c:640-645`); the helper does `vfs_write()` + `vfs_close()` with no `vfs_flush()`, so a non-durable health record can still let the next boot consume MarkGood and DELETE the boot counter (irreversible boot-state). Safety-relevant, not cosmetic.
   - `audit_append_file` (`src/kernel/main/boot_audit.c`) acks NVRAM triggers after write+close alone (same gap). The sequence writer already flushes (`boot_audit.c:205`). The predicate, both writers and a test are prototyped on branch `stash/2026-06-16-blackbox-durable-seq`, which already follows Q15 B (MarkGood not gated on the record).
   - `wer_write_crash_report` (`src/kernel/wer.c:175-181`, the §13 WER producer -- XREF §13) ignores the `vfs_write`/`vfs_close` returns, has no `vfs_flush`, and logs `"Crash report: ..."` success whenever `vfs_open` succeeded, so a truncated/empty report reads as staged.
   - Work: add a shared `boot_durable_write_ok(wr, expected, flush, close)` predicate; gate each writer on exact-length `vfs_write` + `vfs_flush()` + clean `vfs_close` (boundary from `01-boot/TODO-12` §6) and log an explicit failure path instead of false success.
@@ -212,7 +212,7 @@ Redirect all kernel log output from `C:\Impossible\System\Logs\` to `X:\Logs\`.
 **Regression risk:** If klog_disk_enable() runs before X:\ is mounted, log writes fail silently. The fallback check must happen at enable time, not at init time.
 
 > **Notes:**
-> - klog output migrated from `C:\Impossible\System\Logs\` to `X:\Logs\` via the runtime `klog_dir` global (`KLOG_DIR_BLACKBOX` primary, `KLOG_DIR_FALLBACK` C:\), resolved at `klog_disk_init()`.
+> - klog output migrated from `C:\Universe\System\Logs\` to `X:\Logs\` via the runtime `klog_dir` global (`KLOG_DIR_BLACKBOX` primary, `KLOG_DIR_FALLBACK` C:\), resolved at `klog_disk_init()`.
 > - All log paths (`kernel.log`, subsystem logs, `events.jsonl`, `crash_recovery.log`, `boot-profile.log`, `Serial\`) build from `klog_dir` at runtime; C:\ fallback with a warning when X: is unmounted.
 > - Two hardening items remain open and are DEFERRED below (latent reentrancy guard + durable-write honesty); the core migration is shipped and exercised (smoke shows `X:\Logs` active).
 > **Note:** 2026-11-07, Deferred stamp retired: [M] the re-entrancy guard parks on `02-kernel-core/TODO-04` §15, named in its item, which holds an open row.
@@ -254,7 +254,7 @@ Move crash-persistent log recovery output to `X:\Crash\`.
 - [x] Fallback path uses `klog_dir` (C:\ logs directory)
 - [x] Commit: `"kernel: move crash recovery log to X:\\Crash\\"`
 
-**Test checkpoint:** Force panic with `crash_test=1`; on next boot, `crash_recovery.log` appears in `X:\Crash\`, not `C:\Impossible\System\Logs\`. Verify on QEMU WHPX, TCG, VirtualBox, bare metal.
+**Test checkpoint:** Force panic with `crash_test=1`; on next boot, `crash_recovery.log` appears in `X:\Crash\`, not `C:\Universe\System\Logs\`. Verify on QEMU WHPX, TCG, VirtualBox, bare metal.
 
 > [!NOTE]
 > Handoff: `TODO-14-boot-diagnostics.md` §5 writes `X:\Crash\last-panic.txt` (shipped) -- same `X:\Crash\` mount and BlackBox path rules as this section. Retention of the unbounded `X:\Crash\WER\` reports is owned by §16.
@@ -417,7 +417,7 @@ FAT32 has a "dirty" bit (byte 0x41 in BPB, bit 0 of the word). If the OS crashed
 
 **Release:** later
 
-Windows Error Reporting (WER) stages error reports in `C:\ProgramData\Microsoft\Windows\WER\` before upload. Impossible OS can stage structured error reports for crashed processes in `X:\Crash\WER\` -- enabling post-mortem analysis without a network connection.
+Windows Error Reporting (WER) stages error reports in `C:\ProgramData\Microsoft\Windows\WER\` before upload. Universe OS can stage structured error reports for crashed processes in `X:\Crash\WER\` -- enabling post-mortem analysis without a network connection.
 
 > [!TIP]
 > Neither Win11 WER nor Linux apport stages crash reports on a separate cross-platform-readable partition. BlackBox WER reports are FAT32-readable by any OS -- plug the disk into any machine and read the crash context.
@@ -455,7 +455,7 @@ TODO-21 (A/B dual-slot boot) defines: EFI + Slot A IXFS + Slot B IXFS. With Blac
 - [x] Default (no flag): 3-partition layout (EFI + BlackBox + IXFS)
 - [x] BlackBox 128 MiB in both layouts; IXFS slots split remaining space evenly (1 MiB aligned)
 - [x] Kernel mounts BlackBox as X:\ by GPT name -- works regardless of partition count
-- [x] GPT names: "Impossible OS A" / "Impossible OS B" in A/B mode
+- [x] GPT names: "Universe OS A" / "Universe OS B" in A/B mode
 - [x] Commit: `"tools: make-system-disk A/B layout with BlackBox partition"`
 
 **Test checkpoint:** `make-system-disk --ab` produces the A/B image; `fdisk -l` shows EFI + BlackBox + ABMeta + IXFS A + IXFS B + Recovery. Default (no `--ab`) shows EFI + BlackBox + IXFS. Kernel boots and mounts X:\ from either layout. Verify on QEMU WHPX.
@@ -479,7 +479,7 @@ Update cross-references across affected TODOs.
 - [x] `TODO-10-bare-metal-hardening.md`: updated log path refs from C:\ to X:\, KLOG_DIR -> klog_dir
 - [x] `TODO-10-bare-metal-hardening.md`: follow-up ownership cleanup landed; TODO-10 now treats log, crash, perf, and diagnostic file paths as prerequisites owned here
 - [x] `TODO-14-boot-diagnostics.md`: crash dump paths updated to `X:\Crash\`
-- [x] `TODO-27-crash-dump-generation.md`: all `C:\Impossible\System\CrashDumps\` -> `X:\Crash\`
+- [x] `TODO-27-crash-dump-generation.md`: all `C:\Universe\System\CrashDumps\` -> `X:\Crash\`
 - [x] `TODO-04-restore-recovery.md` (domain 10): crash dump paths updated to `X:\Crash\`
 - [x] `TODO-04-release-qa.md` (domain 15): crash dump collection updated to `X:\Crash\`
 - [x] `TODO-24` current state block: updated from 2-partition to 3-partition
@@ -488,7 +488,7 @@ Update cross-references across affected TODOs.
   - Done 2026-11-07 in the drain commit that closed this item: the two path sync edits, plus XREFs in `02-kernel-core/TODO-27` and `01-boot-platform/TODO-27`. Text only; section still needs its review stamps.
 - [x] Commit: `"docs: update XREFs for BlackBox partition migration"`
 
-**Test checkpoint:** All referenced TODO files have correct XREFs. No stale `C:\Impossible\System\Logs\` references remain in active TODO files.
+**Test checkpoint:** All referenced TODO files have correct XREFs. No stale `C:\Universe\System\Logs\` references remain in active TODO files.
 
 > **Notes:**
 > - Propagated the C:\ -> X:\ log/crash/perf/diag path migration across boot-platform + cross-domain TODOs (TODO-04 logging, TODO-10, TODO-14, TODO-27); fixed the current-state callout + a wrong evidence line-ref this review.
@@ -533,7 +533,7 @@ Update cross-references across affected TODOs.
 
 **Design:** n/a -- only the file name in the crash screen's existing "saved to" line changes; the screen's look belongs to 02-kernel-core/TODO-28
 
-A kernel crash followed by a power-off leaves nothing about it on BlackBox. Measured 2026-12-18 on copies of the built image with `crash_test=1`: the crash screen saves `C:\Impossible\System\crashdump.log` through the VFS, `X:\Logs\kernel.log` stops just before the crash, and only a reset that keeps memory lets the next boot write `X:\Crash\crash_recovery.log`. So a crash caused by a bad `C:`, or a frozen machine someone switches off, loses its evidence. Windows solves this with a dump file whose disk position is worked out at boot; this section does the same with a small text file on `X:`. Large dumps stay in 02-kernel-core/TODO-27 §7.
+A kernel crash followed by a power-off leaves nothing about it on BlackBox. Measured 2026-12-18 on copies of the built image with `crash_test=1`: the crash screen saves `C:\Universe\System\crashdump.log` through the VFS, `X:\Logs\kernel.log` stops just before the crash, and only a reset that keeps memory lets the next boot write `X:\Crash\crash_recovery.log`. So a crash caused by a bad `C:`, or a frozen machine someone switches off, loses its evidence. Windows solves this with a dump file whose disk position is worked out at boot; this section does the same with a small text file on `X:`. Large dumps stay in 02-kernel-core/TODO-27 §7.
 
 - [ ] A fixed report file, `X:\Crash\last-crash.txt`: 64 KiB, contiguous, made at mount when it is missing or not contiguous; its disk and sector range are kept in memory for the crash path
 - [ ] FAT32 refuses to delete, rename, resize or move that file while its range is registered, and cleanup and the checker leave it in place, so the crash path can never write over another file
@@ -551,7 +551,7 @@ A kernel crash followed by a power-off leaves nothing about it on BlackBox. Meas
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11                   | 🐧 Linux                 | 🚀 Impossible OS                    |
+| ⭐  | Feature                    | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe OS                    |
 | --- | -------------------------- | -------------------------- | ------------------------ | ----------------------------------- |
 | 💎  | Separate log partition     | ✅ Recovery + WinRE        | ⚠️ /var/log on root      | ✅ §1 -- 3-part GPT + X:\           |
 | 💎  | Cross-platform readable    | ✅ NTFS (with drivers)     | ✅ ext4 (with drivers)   | ✅ §1 -- FAT32 universal            |
@@ -569,7 +569,7 @@ A kernel crash followed by a power-off leaves nothing about it on BlackBox. Meas
 | ⭐  | Cross-platform WER staging | ⚠️ WER on NTFS only        | ⚠️ apport on ext4 only   | ✅ §13 -- FAT32 WER JSON reports    |
 | 💎  | A/B + diagnostic coexist   | ❌ Recovery only           | ⚠️ A/B without diag part | ✅ §14 -- 4-partition --ab layout   |
 
-> After S1-S9, Impossible OS has a dedicated diagnostic partition more organized than both Windows (scattered C:\Windows files) and Linux (everything in /var/log). FAT32 universality means any OS can read the flight recorder.
+> After S1-S9, Universe OS has a dedicated diagnostic partition more organized than both Windows (scattered C:\Windows files) and Linux (everything in /var/log). FAT32 universality means any OS can read the flight recorder.
 > S10-S12 add production-grade space management and partition health -- matching Win11 chkdsk and Linux logrotate.
 > S13 (WER staging on FAT32) is a competitive edge -- neither Win11 nor Linux stages crash reports on a universally readable partition.
 

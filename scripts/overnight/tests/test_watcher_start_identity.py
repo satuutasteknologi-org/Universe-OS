@@ -1,5 +1,5 @@
 """`watcher.sh start` gives the watcher its own Heliograph address. It works in the primary checkout, whose helio.conf
-names the run's lane: until 2026-12-18 its messages were signed impossible/main and their answers went to the run."""
+names the run's lane: until 2026-12-18 its messages were signed universe/main and their answers went to the run."""
 import os
 import pathlib
 import shlex
@@ -15,7 +15,7 @@ def test_the_watcher_starts_with_its_own_heliograph_address(tmp_path):
 case "$1" in
   has-session) exit 1 ;;
   new-session) for a in "$@"; do printf '%q ' "$a"; done > {shlex.quote(str(tmp_path / 'made'))}; echo %7 ;;
-  show-environment) echo IMPOSSIBLE_OS_WRITER_PANE=%7 ;;
+  show-environment) echo UNIVERSE_OS_WRITER_PANE=%7 ;;
 esac
 """,
     }.items():
@@ -27,4 +27,4 @@ esac
     assert r.returncode == 0, r.stderr
     made = shlex.split((tmp_path / "made").read_text())
     command = next(i for i, a in enumerate(made) if a.startswith("claude "))
-    assert "HELIO_AS=impossible/watcher" in [made[i + 1] for i, a in enumerate(made[:command]) if a == "-e"], made
+    assert "HELIO_AS=universe/watcher" in [made[i + 1] for i, a in enumerate(made[:command]) if a == "-e"], made

@@ -1,4 +1,4 @@
-# .asm-lsp.toml -- asm-lsp configuration for Impossible OS
+# .asm-lsp.toml -- asm-lsp configuration for Universe OS
 #
 # asm-lsp (bergercookie/asm-lsp) defaults to GAS syntax. Our assembly
 # files under src/boot/ and src/kernel/ are NASM syntax (x86-64 long

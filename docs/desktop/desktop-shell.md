@@ -9,7 +9,7 @@ The desktop shell is everything drawn behind and around the windows: the wallpap
 
 The [compositor](compositor.md) calls the shell's draw functions every frame, and gives it the first look at every mouse event through `desktop_handle_click()`; the window manager only sees a click the shell did not take.
 
-- **Wallpaper.** Read at startup from the Registry values `Wallpaper` and `WallpaperMode` under `HKLM\SYSTEM\Theme`, defaulting to `C:\Impossible\Web\Wallpaper\default.jpg`. It is decoded, scaled to the screen with one of five fit modes (fill, fit, center, tile, stretch) and cached; a gradient is drawn if loading fails.
+- **Wallpaper.** Read at startup from the Registry values `Wallpaper` and `WallpaperMode` under `HKLM\SYSTEM\Theme`, defaulting to `C:\Universe\Web\Wallpaper\default.jpg`. It is decoded, scaled to the screen with one of five fit modes (fill, fit, center, tile, stretch) and cached; a gradient is drawn if loading fails.
 - **Desktop icons.** Three fixed icons, Computer, Recycle Bin and Control Panel, drawn at 48 pixels in a column on the right edge with a shadowed 14 pixel label. They are pictures only: clicking them does nothing. See [Desktop Icons](desktop-icons.md).
 - **Taskbar.** 48 pixels tall (`TASKBAR_HEIGHT` in [`desktop.h`](../../include/desktop/desktop.h)) with a frosted acrylic background. From the left: the Start button with the logo, a 100 pixel button per open window with the focused one highlighted, and on the right a two-line clock (12-hour time over the date). Clicking a window button raises and focuses that window; it never minimizes it.
 - **Start menu.** A fixed two-column menu, 450 pixels wide. The left column has a search box that does not search yet and three entries: About (opens a small information window), All Programs (does nothing) and Terminal (opens the Command Prompt). The right column lists Computer, Documents, Pictures, Music, Downloads, Control Panel and Help, which highlight on hover but do nothing when clicked. At the bottom, Settings closes the menu and Power shuts the machine down immediately through `acpi_shutdown()`, with no confirmation and no restart or sleep choice.
@@ -48,7 +48,7 @@ Boot the desktop (`bash scripts/build.sh run`), click Start, and choose Terminal
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 launches desktop icons, has a desktop context menu, minimizes and restores from taskbar buttons, and offers Shut down, Restart and Sleep from Start. GNOME launches from Activities and its dash and has the same power choices. Impossible OS draws a working taskbar and a Windows 7 style Start menu that can launch two items and power off; the Windows 11 layout in the [Start menu design](../design/shell.md#start-menu) replaces it.
+Windows 11 launches desktop icons, has a desktop context menu, minimizes and restores from taskbar buttons, and offers Shut down, Restart and Sleep from Start. GNOME launches from Activities and its dash and has the same power choices. Universe OS draws a working taskbar and a Windows 7 style Start menu that can launch two items and power off; the Windows 11 layout in the [Start menu design](../design/shell.md#start-menu) replaces it.
 
 ## See also
 

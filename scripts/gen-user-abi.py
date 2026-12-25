@@ -1722,15 +1722,15 @@ HEADER_TEMPLATE = '''\
  * macros (keeps parse surface minimal for future tooling).
  * ============================================================================ */
 
-#ifndef IMPOSSIBLE_OS_ABI_CONTRACT_H
-#define IMPOSSIBLE_OS_ABI_CONTRACT_H
+#ifndef UNIVERSE_OS_ABI_CONTRACT_H
+#define UNIVERSE_OS_ABI_CONTRACT_H
 
 {hash_block}
 {ssdt_arity_block}
-#endif /* IMPOSSIBLE_OS_ABI_CONTRACT_H */
+#endif /* UNIVERSE_OS_ABI_CONTRACT_H */
 
-#if defined(ABI_CONTRACT_WANT_NUMBERS) && !defined(IMPOSSIBLE_OS_ABI_NUMBERS_H)
-#define IMPOSSIBLE_OS_ABI_NUMBERS_H
+#if defined(ABI_CONTRACT_WANT_NUMBERS) && !defined(UNIVERSE_OS_ABI_NUMBERS_H)
+#define UNIVERSE_OS_ABI_NUMBERS_H
 
 {syscall_block}
 {arity_block}
@@ -1770,7 +1770,7 @@ def render(syscalls, ssdt, ntstatus, exit_status, abi_hash: int,
         ' * disagreement. A kernel-side renumber that slipped through review\n'
         ' * but skipped this generator surfaces at process start, not at the\n'
         ' * first syscall with corrupted semantics. */\n'
-        f'#define IMPOSSIBLE_OS_ABI_HASH   0x{abi_hash:016X}ULL\n'
+        f'#define UNIVERSE_OS_ABI_HASH   0x{abi_hash:016X}ULL\n'
     )
     # Ring-3 semantics: the exit status crt0 uses when the handshake fails.
     # It lives under ABI_CONTRACT_WANT_NUMBERS rather than beside the hash
@@ -1845,7 +1845,7 @@ def compute_abi_hash(syscalls, ssdt, exit_status, teb_layout, kusd_layout,
 # these is an ABI number that must come from the generated contract and from
 # nowhere else.
 SHIM_OWNED_PREFIXES = ('SYS_', 'ARGC_SYS_', 'ARGC_SSDT_', 'SSDT_', 'STATUS_', 'FAULT_', 'TASK_EXIT_',
-                       'IMPOSSIBLE_OS_ABI_HASH', 'EX_ABI_MISMATCH')
+                       'UNIVERSE_OS_ABI_HASH', 'EX_ABI_MISMATCH')
 
 def user_cpp_flags() -> tuple:
     """Ask the Makefile for the authoritative RING-3 flag vector, the way

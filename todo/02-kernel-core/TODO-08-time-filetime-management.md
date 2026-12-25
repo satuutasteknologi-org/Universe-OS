@@ -388,7 +388,7 @@ The timer ISR must update the `KUSER_SHARED_DATA` time fields (SystemTime, Inter
 - [x] Volatile writes only, no locks -- runs at CLOCK_LEVEL IRQL
 - [x] Also wired `mono_clock_init()`, `wall_clock_init()`, `timezone_init()` into Phase 2 boot (were previously defined but never called)
 - [/] Win11 24H2 KUSD QPC fast-path fields -- DEFERRED (design): `QpcBypassEnabled` stays 0 (bypass not needed; NtQueryPerformanceCounter returns raw mono); gated on the user-mode `QueryPerformanceCounter` reader (10-platform-services/TODO-09 §1).
-- [/] Reconcile ABI-header / Win11-QPC-tail collision -- DEFERRED (design): move the Impossible-OS ABI header OUT of `KUSER_SHARED_DATA` to a private page (a higher offset only postpones it); needs the authoritative Win11 24H2 tail.
+- [/] Reconcile ABI-header / Win11-QPC-tail collision -- DEFERRED (design): move the Universe-OS ABI header OUT of `KUSER_SHARED_DATA` to a private page (a higher offset only postpones it); needs the authoritative Win11 24H2 tail.
 - [x] Commit: `"kernel: time -- KUSER_SHARED_DATA time field updates from timer ISR"`
 
 **Test checkpoint:** Unit: the ISR updater + KUSD page writes are not unit-testable without a live timer/page; the underlying time math is covered by the §2/§6/§11 suites. Runtime (WHPX / bare metal serial): boot log shows `KUSER_SHARED_DATA: user=0x7FFE0000 ...`; user-mode `GetTickCount64()`/`NtQuerySystemTime` fast path advances; a user write to 0x7FFE0000 faults. Verify on QEMU TCG, WHPX, VirtualBox, bare metal.
@@ -402,7 +402,7 @@ The timer ISR must update the `KUSER_SHARED_DATA` time fields (SystemTime, Inter
 > - Scope boundary: §12 owns the page + ISR time update; full static-field population is TODO-11 §11; coarse cached reads are §16; the QPC fast path is gated on 10-platform-services/TODO-09 §1.
 > **Verified:** 2026-06-27 | ship `da9c78f3` + review fixes | 7/9 items | build OK | 243 kernel + 16 user PASS | smoke PASS (TCG 2.49s)
 > **Accepted:** [H] the KUSD huge-page split leaves the 511 identity siblings user-accessible (the KUSD leaf itself is user-RO) -- the global SMEP-disabled boot map (User on all identity pages), not §12-specific -> XREF: 03-memory-concurrency/TODO-02-memory-security.md §3 (item: "set CR4 bit 20 (`CR4.SMEP`)" at line 109)
-> **Deferred:** [H] move the Impossible-OS ABI header out of `KUSER_SHARED_DATA` to a private page (Win11-QPC-tail collision) -> XREF: 02-kernel-core/TODO-08-time-filetime-management.md §12 (item: "Reconcile ABI-header / Win11-QPC-tail collision" at line 388)
+> **Deferred:** [H] move the Universe-OS ABI header out of `KUSER_SHARED_DATA` to a private page (Win11-QPC-tail collision) -> XREF: 02-kernel-core/TODO-08-time-filetime-management.md §12 (item: "Reconcile ABI-header / Win11-QPC-tail collision" at line 388)
 > **Deferred:** [M] Win11 24H2 QPC-bypass fields (QpcBypassEnabled stays 0 until a user-mode reader exists) -> XREF: 10-platform-services/TODO-09 §1 (the user-mode `QueryPerformanceCounter` reader)
 > **Quality reviewed:** 2026-06-27 | Codex 6x (design, adversarial, consistency, perf, re-adversarial x2) + kernel-quality-auditor | 1H+4M+1L fixed, 1H accepted-XREF, 1H+1M deferred | scope: kernel-code-quality
 
@@ -485,7 +485,7 @@ FILETIME does not count leap seconds -- this matches Windows behavior exactly. T
 Hot paths like klog timestamping, scheduler accounting, and network packet timestamping call `KeQuerySystemTime()` thousands of times per second. A "coarse" variant avoids the seqlock read and TSC access by returning the last ISR-cached value. Linux provides `ktime_get_coarse()` for the same reason -- 10x faster than the precise variant, accurate to the timer tick period.
 
 > [!TIP]
-> Neither Windows nor Linux exposes a single API that explicitly distinguishes "coarse kernel time" -- Windows uses KUSER_SHARED_DATA reads implicitly, and Linux has `ktime_get_coarse()` internally. Impossible OS can provide a clean `KeQuerySystemTimeCoarse()` API for kernel drivers.
+> Neither Windows nor Linux exposes a single API that explicitly distinguishes "coarse kernel time" -- Windows uses KUSER_SHARED_DATA reads implicitly, and Linux has `ktime_get_coarse()` internally. Universe OS can provide a clean `KeQuerySystemTimeCoarse()` API for kernel drivers.
 
 - [x] `FILETIME KeQuerySystemTimeCoarse(void)` in `wall_clock.c` -- lock-free `__atomic` ACQUIRE read of the ISR-cached SystemTime (no clocksource read, no seqlock); return-by-value matching `KeQuerySystemTime`/`Precise`
 - [x] `uint64_t KeQueryInterruptTimeCoarse(void)` -- same lock-free ISR-cached read via `s_coarse_interrupt_time` (the spec's `g_interrupt_time` never existed; interrupt time is derived)
@@ -815,7 +815,7 @@ Section 22 (Every Processor Starts) stopped its review chain (the spiral detecto
 
 ## OS Comparison
 
-| ⭐  | Feature               | 🪟 Win11                 | 🐧 Linux                  | 🚀 Impossible OS           |
+| ⭐  | Feature               | 🪟 Win11                 | 🐧 Linux                  | 🚀 Universe OS           |
 | --- | --------------------- | ------------------------ | ------------------------- | -------------------------- |
 | 💎  | 100 ns wall time      | ✅ FILETIME API          | ⚠️ timespec, diff epoch   | ✅ §1,§5,§6 done           |
 | 💎  | Monotonic counter     | ✅ QPC via TSC/HPET      | ✅ CLOCK_MONOTONIC vDSO   | ✅ §2/§4/§18, AP-sync §3   |
@@ -839,7 +839,7 @@ Section 22 (Every Processor Starts) stopped its review chain (the spiral detecto
 | ⭐  | Fixed 10 MHz QPC      | ⚠️ varies by hardware    | ❌ no fixed-freq API      | ✅ §9 -- 10 MHz fixed      |
 | ⭐  | Coarse time API       | ⚠️ implicit KUSD         | ⚠️ ktime_get_coarse       | ✅ explicit Ke*Coarse      |
 
-> **After §1–§15:** Impossible OS matches Windows NT exactly on FILETIME semantics, QPC, interrupt time, timer resolution, precise time, timezone handling, KUSD time updates, suspend bias, and filesystem timestamp accuracy.
+> **After §1–§15:** Universe OS matches Windows NT exactly on FILETIME semantics, QPC, interrupt time, timer resolution, precise time, timezone handling, KUSD time updates, suspend bias, and filesystem timestamp accuracy.
 > **§9** locks `QueryPerformanceFrequency` to 10 MHz (FILETIME ticks/second), making it constant and hardware-independent -- Windows still returns variable hardware frequencies and apps must handle this; Linux has no equivalent fixed-frequency API.
 > **§16** provides a clean `KeQuerySystemTimeCoarse()` API that neither Windows nor Linux explicitly exposes as a named kernel function -- drivers and hot-path code get a documented O(1) cached-read path.
 

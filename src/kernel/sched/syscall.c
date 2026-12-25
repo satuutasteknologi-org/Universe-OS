@@ -8,7 +8,7 @@
 
 #include "kernel/sched/syscall.h"
 #include "kernel/time.h"
-#include "kernel/abi_hash.h"   /* IMPOSSIBLE_OS_ABI_HASH -- static facade over the
+#include "kernel/abi_hash.h"   /* UNIVERSE_OS_ABI_HASH -- static facade over the
                                 * generated abi/generated/abi_contract.h; regenerating does
                                 * NOT rewrite this header (--write-shims repairs it) */
 #include "kernel/idt.h"
@@ -440,7 +440,7 @@ static NTSTATUS sys_getprocs(uint64_t buf_ptr, uint64_t buf_size,
  * default and returns -1 -- the same value the runtime gate returns on a
  * production (test=0) boot, now guaranteed by the compiler. The SYS_
  * number itself stays reserved in syscall.h: it is an ABI promise and
- * feeds IMPOSSIBLE_OS_ABI_HASH, which must not differ between flavors.
+ * feeds UNIVERSE_OS_ABI_HASH, which must not differ between flavors.
  * ------------------------------------------------------------------ */
 
 #ifdef KERNEL_TESTS
@@ -1441,7 +1441,7 @@ static uint64_t syscall_handler(struct interrupt_frame *frame)
          * kernel was compiled with. User crt0 calls this as the first
          * syscall and aborts with EX_ABI_MISMATCH=0x42 on disagreement.
          * Pure read-only constant; no arg validation. */
-        ret = (int64_t)IMPOSSIBLE_OS_ABI_HASH;
+        ret = (int64_t)UNIVERSE_OS_ABI_HASH;
         break;
     default:
         klog(LOG_WARN, "sys", "Unknown syscall %u from PID %u",

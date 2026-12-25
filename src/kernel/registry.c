@@ -574,7 +574,7 @@ static const char *const s_fact_keys[] = {
     "HARDWARE",
     "SYSTEM\\Boot\\Device", "SYSTEM\\Boot\\Decision", "SYSTEM\\Boot\\Firmware", "SYSTEM\\Boot\\Trust",
     "SYSTEM\\Boot\\Entropy\\Diagnostics", "SYSTEM\\SecureBoot",
-    "SOFTWARE\\Impossible\\FirmwareAdvisor",
+    "SOFTWARE\\Universe\\FirmwareAdvisor",
 };
 
 /* Whether a key NAME in PARENT is at the first END characters of PATH, under HKLM. */
@@ -601,7 +601,7 @@ static int reg_is_at_locked(const reg_key_t *parent, const char *name, const cha
 
 /* Every key that one of those is in, which is saved like any other. */
 static const char *const s_above_facts[] = {
-    "SYSTEM", "SYSTEM\\Boot", "SYSTEM\\Boot\\Entropy", "SOFTWARE", "SOFTWARE\\Impossible",
+    "SYSTEM", "SYSTEM\\Boot", "SYSTEM\\Boot\\Entropy", "SOFTWARE", "SOFTWARE\\Universe",
 };
 
 #define REG_FACTS  (sizeof(s_fact_keys) / sizeof(s_fact_keys[0]))
@@ -3505,7 +3505,7 @@ void registry_populate_defaults(void)
         reg_default_string(hKey, "Font",         "Selawik");
         reg_default_dword(hKey, "FontSize",      12);
         reg_default_dword(hKey, "CornerRadius",  8);
-        reg_default_string(hKey, "Wallpaper",    "C:\\Impossible\\Web\\Wallpaper\\default.jpg");
+        reg_default_string(hKey, "Wallpaper",    "C:\\Universe\\Web\\Wallpaper\\default.jpg");
         reg_default_string(hKey, "WallpaperMode", "stretch");
         reg_default_dword(hKey, "EnableAnimations", 1);
         RegCloseKey(hKey);
@@ -3543,7 +3543,7 @@ void registry_populate_defaults(void)
     if (RegCreateKeyEx(HKEY_LOCAL_MACHINE, "SYSTEM\\Network", 0,
                        (const char *)0, 0, KEY_ALL_ACCESS, (void *)0,
                        &hKey, &disp) == ERROR_SUCCESS) {
-        reg_default_string(hKey, "Hostname", "IMPOSSIBLE-PC");
+        reg_default_string(hKey, "Hostname", "UNIVERSE-PC");
         reg_default_dword(hKey, "DHCP",      1);
         reg_default_string(hKey, "DNS",      "8.8.8.8");
         RegCloseKey(hKey);
@@ -3677,7 +3677,7 @@ void registry_populate_defaults(void)
     if (RegCreateKeyEx(HKEY_USERS, "Default\\Desktop", 0,
                        (const char *)0, 0, KEY_ALL_ACCESS, (void *)0,
                        &hKey, &disp) == ERROR_SUCCESS) {
-        reg_default_string(hKey, "Wallpaper", "C:\\Impossible\\Web\\Wallpaper\\default.jpg");
+        reg_default_string(hKey, "Wallpaper", "C:\\Universe\\Web\\Wallpaper\\default.jpg");
         RegCloseKey(hKey);
         count += 1;
     }
@@ -3688,7 +3688,7 @@ void registry_populate_defaults(void)
                        "SYSTEM\\ComputerName\\ActiveComputerName", 0,
                        (const char *)0, 0, KEY_ALL_ACCESS, (void *)0,
                        &hKey, &disp) == ERROR_SUCCESS) {
-        reg_default_string(hKey, "ComputerName", "IMPOSSIBLE-PC");
+        reg_default_string(hKey, "ComputerName", "UNIVERSE-PC");
         RegCloseKey(hKey);
         count += 1;
     }
@@ -3702,9 +3702,9 @@ void registry_populate_defaults(void)
                        0, (const char *)0, 0, KEY_ALL_ACCESS, (void *)0,
                        &hKey, &disp) == ERROR_SUCCESS) {
         reg_default_string(hKey, "ComSpec",                "C:\\cmd.exe");
-        reg_default_string(hKey, "OS",                     "Impossible_OS");
+        reg_default_string(hKey, "OS",                     "Universe_OS");
         reg_default_string(hKey, "PROCESSOR_ARCHITECTURE", "AMD64");
-        reg_default_string(hKey, "windir",                 "C:\\Impossible");
+        reg_default_string(hKey, "windir",                 "C:\\Universe");
         RegCloseKey(hKey);
         count += 4;
     }
@@ -4581,7 +4581,7 @@ int hive_load_best(const char *path, reg_key_t *root, uint8_t *held, uint8_t *st
  * Hive File Disk Layout
  *
  * Each HKLM sub-tree and HKU\Default gets its own .hive file under
- * C:\Impossible\System\Config\Registry\
+ * C:\Universe\System\Config\Registry\
  *
  * Dirty flags are set by RegSetValueEx / RegDeleteValue and cleared
  * after a successful hive_save.

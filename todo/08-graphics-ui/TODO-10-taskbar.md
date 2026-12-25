@@ -113,7 +113,7 @@ Right-click window button → `context_menu_show()`: Close, Restore/Maximize (to
 - [ ] `void taskbar_show_win_menu(taskbar_entry_t *entry, int32_t mx, int32_t my)` -- build `menu_item[]` array based on window state; call `context_menu_show(mx, my, items, count)`
 - [ ] Menu items: `Close` → `wm_destroy_window(entry->win)`; `Restore/Maximize` → toggle; `Minimize` → `wm_minimize(entry->win)` (hide if already minimized)
 - [ ] "Move to Desktop ►": submenu of desktop names; callback `vdesk_move_window(entry->win, idx)` (stub if §7 vdesks not live)
-- [ ] "Pin to taskbar": toggle; persists pin path to `HKCU\Software\Impossible\Shell\TaskbarPins`
+- [ ] "Pin to taskbar": toggle; persists pin path to `HKCU\Software\Universe\Shell\TaskbarPins`
 - [ ] "Unpin from taskbar" shown instead of "Pin" if entry is pinned
 - [ ] Right-click detection in `desktop_handle_mouse()`: if right-button and hit-tests a window button → `taskbar_show_win_menu(entry, mx, my)`
 - [ ] Commit: `"taskbar: window button context menu -- close/restore/maximize/minimize/pin/move-to-desktop"`
@@ -140,7 +140,7 @@ Hover a window button for `THEME_MOTION_TASKBAR_PREVIEW_DELAY_MS` (400) → the 
 - [ ] `taskbar_tick()` hover timer: accumulate `hover_ms` while mouse over button; at 500 ms → `taskbar_peek_start()`; mouse leave → reset + `taskbar_peek_end()`
 - [ ] "Show Desktop" strip: 8 px at the far right of the taskbar with a 1 px `stroke_divider` line at its left; hover → full-peek all windows; click → `wm_toggle_show_desktop()`
 - [ ] `void wm_toggle_show_desktop(void)`: minimize all non-minimized windows (save state); second call restores them; `g_show_desktop_active` toggle flag
-- [ ] `int g_peek_enabled` from `HKCU\Software\Impossible\Shell\EnablePeek` (default 1); if 0: skip hover timer + draw "Show Desktop" strip without peek behavior
+- [ ] `int g_peek_enabled` from `HKCU\Software\Universe\Shell\EnablePeek` (default 1); if 0: skip hover timer + draw "Show Desktop" strip without peek behavior
 - [ ] Commit: `"taskbar: Aero Peek -- per-window peek_alpha in compositor, 500ms hover, Show Desktop strip"`
 
 ## 4. Taskbar Progress Badges
@@ -172,7 +172,7 @@ Hover a window button for `THEME_MOTION_TASKBAR_PREVIEW_DELAY_MS` (400) → the 
 
 **Inventory:** `win11.taskbar.bar.appid-microsoft-microsoftofficehub-8wekyb3d8bbwe-microsoft-m`, `win11.taskbar.bar.appid-microsoft-windows-explorer`, `win11.taskbar.bar.appid-msedge`, `win11.taskbar.bar.appid-microsoft-windowsstore-8wekyb3d8bbwe-app`
 
-Load from `HKCU\Software\Impossible\Shell\TaskbarPins` (comma-separated paths) at boot. Pins come first in the app block of the centred group (after Task view), running windows follow. Running + pinned = combined button. Not-running = icon-only → click → `task_exec()`. Right-click pinned → "Unpin from taskbar".
+Load from `HKCU\Software\Universe\Shell\TaskbarPins` (comma-separated paths) at boot. Pins come first in the app block of the centred group (after Task view), running windows follow. Running + pinned = combined button. Not-running = icon-only → click → `task_exec()`. Right-click pinned → "Unpin from taskbar".
 
 **Files:** `src/desktop/taskbar_pins.c` (new), `include/desktop/taskbar.h` (extend)
 
@@ -198,12 +198,12 @@ Load from `HKCU\Software\Impossible\Shell\TaskbarPins` (comma-separated paths) a
 
 **Inventory:** `win11.taskbar.pinned-jump-list`, `win11.taskbar.running-jump-list`, `win11.taskbar.grouped-jump-list`
 
-Right-click pinned or window button → jump list popup above context menu showing recent files / frequent tasks. Read from `HKCU\Software\Impossible\Shell\JumpLists\{app_name}\Recent[]`. `SYS_JUMPLIST_NOTIFY=53` syscall for apps to register recent files.
+Right-click pinned or window button → jump list popup above context menu showing recent files / frequent tasks. Read from `HKCU\Software\Universe\Shell\JumpLists\{app_name}\Recent[]`. `SYS_JUMPLIST_NOTIFY=53` syscall for apps to register recent files.
 
 **Files:** `src/desktop/taskbar_jumplist.c` (new), `include/desktop/taskbar.h` (extend), `include/kernel/sched/syscall.h` (extend)
 
 > [!NOTE]
-> Jump list popup is a separate overlay window at z_order=26000 (above context menu at 25000 from TODO-09 §1). Layout: the context menu geometry and menu acrylic of `docs/design/shell.md#context-menus` (256 px wide, 32 px items, radius 8); sections: "Recent" (up to 10 items, each with icon + filename); "Pinned" (manually pinned items -- stub); "Tasks" (app-defined, stub). Popup appears immediately above the context menu if a jump list exists for the app; if empty, skip popup and show only the context menu. **Syscall**: `sys_jumplist_notify(const char *path, uint32_t len)` -- kernel side: `current_task->name` as key; write path to `HKCU\Software\Impossible\Shell\JumpLists\{name}\Recent[]` (ring buffer of 10 entries).
+> Jump list popup is a separate overlay window at z_order=26000 (above context menu at 25000 from TODO-09 §1). Layout: the context menu geometry and menu acrylic of `docs/design/shell.md#context-menus` (256 px wide, 32 px items, radius 8); sections: "Recent" (up to 10 items, each with icon + filename); "Pinned" (manually pinned items -- stub); "Tasks" (app-defined, stub). Popup appears immediately above the context menu if a jump list exists for the app; if empty, skip popup and show only the context menu. **Syscall**: `sys_jumplist_notify(const char *path, uint32_t len)` -- kernel side: `current_task->name` as key; write path to `HKCU\Software\Universe\Shell\JumpLists\{name}\Recent[]` (ring buffer of 10 entries).
 
 - [ ] `#define SYS_JUMPLIST_NOTIFY 53` in `syscall.h`
 - [ ] `sys_jumplist_notify(const char *path, uint32_t len)` kernel handler: validate path; append to Registry ring buffer (max 10 entries); `RegSetValueEx("RecentN", path)` + `RegSetValueEx("RecentCount", count)`
@@ -220,7 +220,7 @@ Right-click pinned or window button → jump list popup above context menu showi
 
 **Design:** [`shell.md#taskbar`](../../docs/design/shell.md#taskbar)
 
-`HKCU\Software\Impossible\Shell\TaskbarAutoHide`: slide off-screen when the mouse is not near the bottom edge (`THEME_MOTION_NORMAL_MS`, `gfx_ease_accelerate`, via `anim_mgr`). Slide back when the mouse reaches the bottom row (`THEME_MOTION_NORMAL_MS`, `gfx_ease_decelerate`).
+`HKCU\Software\Universe\Shell\TaskbarAutoHide`: slide off-screen when the mouse is not near the bottom edge (`THEME_MOTION_NORMAL_MS`, `gfx_ease_accelerate`, via `anim_mgr`). Slide back when the mouse reaches the bottom row (`THEME_MOTION_NORMAL_MS`, `gfx_ease_decelerate`).
 
 **Files:** `src/desktop/taskbar_autohide.c` (new), `include/desktop/taskbar.h` (extend)
 
@@ -228,7 +228,7 @@ Right-click pinned or window button → jump list popup above context menu showi
 > Auto-hide uses a `gfx_tween_t g_taskbar_y_tween` that animates `g_taskbar_offset` (0 = fully visible, `TASKBAR_HEIGHT` = fully hidden). The compositor and `desktop_in_taskbar()` check `g_taskbar_offset` to position the bar correctly. **Trigger**: in `desktop_handle_mouse()`: if mouse y >= `fb_get_height() - 4` (bottom 4 px proximity strip): if `g_taskbar_hidden`: start slide-in tween. If mouse y < `fb_get_height() - TASKBAR_HEIGHT - 16` and no open window over taskbar: start slide-out tween after 500 ms idle. **Desktop height**: when auto-hide is enabled, `desktop_get_usable_height()` returns `fb_get_height()` (full screen available) so windows can use the full area.
 
 - [ ] `int g_taskbar_autohide` (0=off, 1=on) + `int g_taskbar_hidden` + `gfx_tween_t g_taskbar_y_tween` in `taskbar_autohide.c`
-- [ ] `void taskbar_autohide_init(void)`: read `HKCU\Software\Impossible\Shell\TaskbarAutoHide` DWORD
+- [ ] `void taskbar_autohide_init(void)`: read `HKCU\Software\Universe\Shell\TaskbarAutoHide` DWORD
 - [ ] `void taskbar_autohide_show(void)`: `anim_mgr_add(&g_taskbar_y_tween, TASKBAR_HEIGHT, 0, THEME_MOTION_NORMAL_MS, gfx_ease_decelerate, NULL)`
 - [ ] `void taskbar_autohide_hide(void)`: `anim_mgr_add(&g_taskbar_y_tween, 0, TASKBAR_HEIGHT, THEME_MOTION_NORMAL_MS, gfx_ease_accelerate, NULL)`
 - [ ] Mouse proximity: in `desktop_handle_mouse()`: if autohide enabled and `my >= fb_h - 4` → `taskbar_autohide_show()`; else if `my < fb_h - tb_h - 16` and `g_taskbar_hidden` → start 500 ms idle countdown → `taskbar_autohide_hide()`
@@ -243,7 +243,7 @@ Right-click pinned or window button → jump list popup above context menu showi
 
 **Design:** [`shell.md#taskbar`](../../docs/design/shell.md#taskbar)
 
-The taskbar is always `THEME_SIZE_TASKBAR_HEIGHT` (48) tall and docked to the bottom (`docs/design/shell.md#taskbar`); Windows 11 has no top/left/right positions or size presets, and neither does Impossible OS. Customization covers what Windows 11 offers: alignment of the centre group (Centre, the default, or Left), auto-hide (§7), which of search / Task view show, and the pin manager. `DPI_SCALE()` applied to all sizing. Settings "Personalization > Taskbar" page.
+The taskbar is always `THEME_SIZE_TASKBAR_HEIGHT` (48) tall and docked to the bottom (`docs/design/shell.md#taskbar`); Windows 11 has no top/left/right positions or size presets, and neither does Universe OS. Customization covers what Windows 11 offers: alignment of the centre group (Centre, the default, or Left), auto-hide (§7), which of search / Task view show, and the pin manager. `DPI_SCALE()` applied to all sizing. Settings "Personalization > Taskbar" page.
 
 **Files:** `src/desktop/taskbar_config.c` (new), `include/desktop/taskbar.h` (extend)
 
@@ -285,7 +285,7 @@ Every display gets its own taskbar, as in Windows 11 (filed when the parity inve
 ## OS Comparison
 
 
-| ⭐  | Feature             | 🪟 Win11                                                                | 🐧 Linux                                                | 🚀 Impossible OS                                            |
+| ⭐  | Feature             | 🪟 Win11                                                                | 🐧 Linux                                                | 🚀 Universe OS                                            |
 | --- | ------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------- |
 | 💎  | Window list         | ✅ Centred icon buttons, running indicator pills,                       | ✅ GNOME dash-to-panel, KDE task manager;               | ⬜ §1 -- `taskbar_entry_t` 64-slot array; indicator pill    |
 | 💎  | Button context menu | ✅ Right-click taskbar button → window                                  | ✅ KDE right-click task; GNOME extension;               | ⬜ §2 -- uses `context_menu_show()` (TODO-09 §1); virtual   |
@@ -296,7 +296,7 @@ Every display gets its own taskbar, as in Windows 11 (filed when the parity inve
 | 💎  | Auto-hide           | ✅ Taskbar settings → Auto-hide; DWM                                    | ✅ GNOME auto-hide dock; KDE auto-hide                  | ⬜ §7 -- `gfx_tween_t` via `anim_mgr`; motion tokens        |
 | 💎  | Customization       | ✅ Alignment left/centre; bottom only (Win11)                           | ✅ GNOME extension position; KDE panel                  | ⬜ §8 -- alignment, visibility, pins; fixed 48 px bottom    |
 
-> **After §1–§8:** Impossible OS taskbar matches the Windows 11 taskbar (`docs/design/shell.md#taskbar`): centred icon buttons with running pills, fixed 48 px bottom dock, left/centre alignment, plus software Aero Peek (via `gfx_blit_alpha` per-window alpha pass) without any GPU dependency. Jump list integration with the `SYS_JUMPLIST_NOTIFY` syscall gives user-mode apps a clean path to register recent files from day one.
+> **After §1–§8:** Universe OS taskbar matches the Windows 11 taskbar (`docs/design/shell.md#taskbar`): centred icon buttons with running pills, fixed 48 px bottom dock, left/centre alignment, plus software Aero Peek (via `gfx_blit_alpha` per-window alpha pass) without any GPU dependency. Jump list integration with the `SYS_JUMPLIST_NOTIFY` syscall gives user-mode apps a clean path to register recent files from day one.
 
 ## Verification
 
@@ -311,5 +311,5 @@ Every display gets its own taskbar, as in Windows 11 (filed when the parity inve
 - [ ] Right-click pinned cmd.exe → jump list popup appears above context menu with recent entries (after `SYS_JUMPLIST_NOTIFY` calls from cmd.exe)
 - [ ] Enable auto-hide via Settings → taskbar slides off bottom; move mouse to bottom 4 px → slides back; 500 ms idle → slides away again
 - [ ] Set alignment to "Left" → the app group moves to 12 px from the left edge; Start stays first; back to "Centre" restores
-- [ ] Shell matches the design reference: a framebuffer capture of the running shell compared with the matching `impossibleos.co/design/?shot` render (dark and light) passes the perceptual diff of `00-infrastructure/TODO-05 §9` at default threshold
+- [ ] Shell matches the design reference: a framebuffer capture of the running shell compared with the matching `satuutasteknologi-org.github.io/universe-os/design/?shot` render (dark and light) passes the perceptual diff of `00-infrastructure/TODO-05 §9` at default threshold
 - [ ] Commit: `"taskbar: full feature set -- window list, peek, pins, jump lists, auto-hide, customization"`

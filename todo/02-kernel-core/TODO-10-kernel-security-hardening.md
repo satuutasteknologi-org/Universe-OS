@@ -11,7 +11,7 @@ title: "TODO-10 -- Kernel Security Hardening"
 > **Validated:** 2026-06-28 | validate-todo-file clean (structure / IO table / XREF / test wiring); compacted §12 canary_init code block, added Notes blocks to §1/§2/§3
 > **Gap-audited:** 2026-06-28 | gap-audit + codex-gap-audit (Win11 24H2 / Linux 6.x parity); 8 new sections filed (§17 image-W^X, §18 SSBD/STIBP/RSB/BHI/ITS/Retbleed, §19 MDS/VERW clears, §20 kCFI, §21 FORTIFY_SOURCE, §22 stackleak, §23 KFENCE, §24 mitigation-posture); §14 marked blocked on T33; §1 W^X-overclaim softened; §11 freelist + §14 module-ASLR retargeted to owners (D03 T03, T05/T07); HVCI/VBS noted as VTL1-only design exclusion
 
-> **Goal:** Activate every CPU security feature that `cpuid.c` detects where we still lack runtime enforcement: complete SMEP/SMAP (CR4 bits on real hardware), KPTI (separate user/kernel page tables + PCID), Spectre mitigations (IBRS/retpoline/IBPB + swapgs barriers), CET shadow stack, CET indirect branch tracking, and KASLR. Couple this with kernel-side hardening that does not require CPU support: heap magic cookies, redzone detection, stack canaries (`-fstack-protector-strong` + RDRAND-seeded `__stack_chk_guard`), and guard pages below kernel stacks. Without these, Impossible OS is exploitable via any 2018-era hardware vulnerability and trivially attackable by user-mode code; that is unacceptable for a production OS in 2026.
+> **Goal:** Activate every CPU security feature that `cpuid.c` detects where we still lack runtime enforcement: complete SMEP/SMAP (CR4 bits on real hardware), KPTI (separate user/kernel page tables + PCID), Spectre mitigations (IBRS/retpoline/IBPB + swapgs barriers), CET shadow stack, CET indirect branch tracking, and KASLR. Couple this with kernel-side hardening that does not require CPU support: heap magic cookies, redzone detection, stack canaries (`-fstack-protector-strong` + RDRAND-seeded `__stack_chk_guard`), and guard pages below kernel stacks. Without these, Universe OS is exploitable via any 2018-era hardware vulnerability and trivially attackable by user-mode code; that is unacceptable for a production OS in 2026.
 
 > [!IMPORTANT]
 > **Current state (code-truth):** **NX is active:** `cpu_harden()` enables `EFER.NXE` on BSP and APs; `ap_trampoline.asm` sets NXE before paging; `vmm_apply_nx_policy()` in `boot_hw.c` walks page tables and applies PTE NX to non-text mappings. **SMEP/SMAP path exists but CR4 bits are not enabled today:** `hv_supports_cr4_smep_smap()` in `cpu_security.c` returns 0 unconditionally (boot PML4 still has User on kernel 2 MiB pages per `CLAUDE.md`), so `cpu_enable_smep()` / `cpu_enable_smap()` always return early; verify logs show SMEP/SMAP skipped. **`clac` is not emitted on the IDT common stub:** removed in `isr_stubs.asm` to avoid `#UD` on CPUs without SMAP in the test matrix; must return when SMAP is real. **Now shipped since this callout:** `MSR_IA32_SPEC_CTRL` eIBRS program + retpoline thunks (§8; `-mretpoline` at `Makefile:26`, `cpu_program_bsp_eibrs()` in `cpu_security.c`), heap magic cookies (§11), `-fstack-protector-strong` in the kernel `Makefile` (§12; `Makefile:23` -- the remaining `-fno-stack-protector` occurrences are non-kernel build targets). **Still absent:** KPTI, PCID use, CET, dedicated kernel stack guard policy beyond existing bulletproofing, KASLR slide. **Also track:** UMIP/PKU and advanced x86 features live under **T09** `TODO-09-x86-64-architecture.md` (see its Inputs XREF). **PKS (supervisor protection keys):** gap-analysis 2026-04-12 defers PKS enablement here; Linux documents it under memory protection keys (`docs.kernel.org/core-api/protection-keys.html`); own alongside SMEP/kernel direct-map policy once **T09** user PKU (§5) and PTE key plumbing exist.
@@ -98,7 +98,7 @@ title: "TODO-10 -- Kernel Security Hardening"
 | 💎  |  32   | Post-ship follow-up backfill (2026-07-31 cohort)                | --                         |  [ ]   |
 
 > 💎 = parity work: matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work: Impossible OS is superior or first.
+> ⭐ = exclusive work: Universe OS is superior or first.
 
 ---
 
@@ -839,7 +839,7 @@ Every `#ifdef KERNEL_TESTS` seam in the tree was live in the shipped kernel, bec
 > **Found 2026-07-17 during `02-kernel-core/TODO-33 §10`** (Codex adversarial, [high], verified at `Makefile:29` + `build/kernel.map`). That section proposed a `KERNEL_TESTS`-gated atom-table mutator; the review showed the gate does not exist in practice, so the seam was dropped rather than shipped. The docstring in `include/kernel/mm/pmm.h` asserting "Released builds compile the entire surface out via `KERNEL_TESTS`" is FALSE against the Makefile and must be corrected or made true.
 
 > [!NOTE]
-> **Reachability corrected during implementation 2026-07-17.** This section originally claimed "None is SSDT-registered, so none is user-reachable today; the exposure is ROP/gadget surface". The SSDT half is true but the conclusion was NOT: the fault-injection seams are reachable from user mode through the **native** syscall table -- `SYS_FAULT_INJECT` (44, `syscall.h:51`) dispatches at `syscall.c` to `kmalloc/pmm/vmm/copy_user` fail-injection, gated only at RUNTIME by `boot.conf test=1`. So the pre-section exposure was a config-gated live syscall, not merely gadget surface. `KERNEL_TESTS=off` now drops the handler at compile time (the number stays reserved; it feeds `IMPOSSIBLE_OS_ABI_HASH`).
+> **Reachability corrected during implementation 2026-07-17.** This section originally claimed "None is SSDT-registered, so none is user-reachable today; the exposure is ROP/gadget surface". The SSDT half is true but the conclusion was NOT: the fault-injection seams are reachable from user mode through the **native** syscall table -- `SYS_FAULT_INJECT` (44, `syscall.h:51`) dispatches at `syscall.c` to `kmalloc/pmm/vmm/copy_user` fail-injection, gated only at RUNTIME by `boot.conf test=1`. So the pre-section exposure was a config-gated live syscall, not merely gadget surface. `KERNEL_TESTS=off` now drops the handler at compile time (the number stays reserved; it feeds `UNIVERSE_OS_ABI_HASH`).
 
 - [x] Added a validated `KERNEL_TESTS ?= on` knob to `Makefile` mirroring the `BUILD_ALT_BOOT` idiom (`$(error ...)` outside `{on,off}`); `on` emits `-DKERNEL_TESTS`, `off` emits `-UKERNEL_TESTS`
 - [x] Flavor flag emitted LAST via `override CFLAGS +=` (after the base, `KERNEL_EXTRA_CFLAGS`, `BUILD_ALT_BOOT`); `override` also on `KERNEL_TESTS_FLAG` + the SIMD/AVX2/AVX512 derived vars, so no command-line assignment can contradict `off`
@@ -1057,7 +1057,7 @@ From the stamped section 11:
 
 ## OS Comparison
 
-| ⭐  | Feature                | 🪟 Win11         | 🐧 Linux             | 🚀 Impossible OS             |
+| ⭐  | Feature                | 🪟 Win11         | 🐧 Linux             | 🚀 Universe OS             |
 | --- | ---------------------- | ---------------- | -------------------- | ---------------------------- |
 | 💎  | NX on data PTEs        | ✅ Long time     | ✅ Long time         | ✅ Done §1                   |
 | 💎  | SMEP SMAP CR4          | ✅ Win8 / 10     | ✅ 3.x / 3.20        | ⏳ §2 partial                |
@@ -1084,7 +1084,7 @@ From the stamped section 11:
 | 💎  | Test code out of build | ✅ free/checked  | ✅ Kconfig KUNIT off | ✅ §26/§28 TUs + §29 helpers |
 | 💎  | Release flavor proven  | ✅ WHQL signing  | ✅ distro CI         | ✅ §27 seam+trace+provenance |
 
-After §1 through §13, parity with Win11/Linux mitigations for NX through stack canaries and guard pages; §14 through §16 add KASLR, enclave/signing syscalls, and lockdown. §17 through §25 close the image-W^X (§17), 128-bit feature surface (§18), MDS/VERW data-sampling (§19), software-CFI/kCFI (§20), FORTIFY_SOURCE (§21), stackleak (§22), and KFENCE (§23) gaps, plus a queryable mitigation posture (§24, exclusive) and the transient-execution predictor policy (SSBD/STIBP/RSB/BHI/ITS/Retbleed, §25). HVCI/VBS/HVPT/HyperGuard/KDP are Win11-only (require a VTL1 hypervisor tier Impossible OS does not have); §16 lockdown is the closest analogue. KASLR (§14) and the SMEP/SMAP+KPTI split sequence behind TODO-33 higher-half relocation.
+After §1 through §13, parity with Win11/Linux mitigations for NX through stack canaries and guard pages; §14 through §16 add KASLR, enclave/signing syscalls, and lockdown. §17 through §25 close the image-W^X (§17), 128-bit feature surface (§18), MDS/VERW data-sampling (§19), software-CFI/kCFI (§20), FORTIFY_SOURCE (§21), stackleak (§22), and KFENCE (§23) gaps, plus a queryable mitigation posture (§24, exclusive) and the transient-execution predictor policy (SSBD/STIBP/RSB/BHI/ITS/Retbleed, §25). HVCI/VBS/HVPT/HyperGuard/KDP are Win11-only (require a VTL1 hypervisor tier Universe OS does not have); §16 lockdown is the closest analogue. KASLR (§14) and the SMEP/SMAP+KPTI split sequence behind TODO-33 higher-half relocation.
 
 ---
 
@@ -1123,7 +1123,7 @@ After §1 through §13, parity with Win11/Linux mitigations for NX through stack
 - [ ] **Heap cookie**: call `kfree(ptr)` after zeroing the cookie field; must trigger `BUGCHECK_HEAP_CORRUPTION` BSOD.
 - [ ] **Stack canary**: overflow a local array past the canary slot and return; must trigger `__stack_chk_fail` -> `BUGCHECK_KERNEL_SECURITY_CHECK_FAILURE`.
 - [ ] **Guard page**: write to `task->stack_guard_va`; must raise `BUGCHECK_KERNEL_STACK_INPAGE_ERROR`, not silent memory corruption.
-- [ ] **KASLR**: two consecutive boots must load the kernel at different base addresses (verify via `dmpanalyze.exe` `ImpossibleOSInfoStream.KernelPath` showing different `kaslr_slide` values).
+- [ ] **KASLR**: two consecutive boots must load the kernel at different base addresses (verify via `dmpanalyze.exe` `UniverseOSInfoStream.KernelPath` showing different `kaslr_slide` values).
 - [ ] **Platforms:** repeat the checks above on QEMU WHPX, QEMU TCG, VirtualBox, and bare metal (SMEP/SMAP may be gated on some hypervisors per §2).
 - [ ] **Remaining limits**: CET IBT requires every kernel assembly stub to carry `ENDBR64`; audit `src/kernel/smp/ap_trampoline.asm` and all IDT stubs before enabling `S_CET_ENDBR_EN`; missing ENDBR64 in a called indirect target causes an immediate `#CP` fault.
 - [ ] Commit: `"kernel/security: CPU mitigations (NX/SMEP/SMAP/KPTI/Spectre/CET), heap/stack hardening, KASLR"`

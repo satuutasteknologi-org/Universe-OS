@@ -1,6 +1,6 @@
 /* boot_entries_parser.h -- bootloader-side parser for the boot entry store (TODO-07).
  *
- * Parses `\EFI\ImpossibleOS\bootentries.json` per the schema in
+ * Parses `\EFI\UniverseOS\bootentries.json` per the schema in
  * docs/boot/boot-entry-schema.md. Pure C, no UEFI types and no allocations: the
  * caller hands the parser a raw byte buffer + a result struct; the parser walks
  * the bytes and populates the result. This shape lets the same code link into
@@ -170,8 +170,8 @@ int boot_entries_parse(
 
 /* Synthesize the in-firmware fallback entry per the file format fallback contract
  * (boot entry file format TODO):
- *   - uki_mode != 0:   kind=uki, id="fallback", title="Impossible OS (fallback)"
- *   - uki_mode == 0:   kind=split, id="fallback", title="Impossible OS (fallback)"
+ *   - uki_mode != 0:   kind=uki, id="fallback", title="Universe OS (fallback)"
+ *   - uki_mode == 0:   kind=split, id="fallback", title="Universe OS (fallback)"
  * Caller fills payload_offset/length to 0; payload_present=0 (the bootloader
  * synthesizes the payload at handoff time, not from this struct). Used when
  * boot_entries_parse() rejects.

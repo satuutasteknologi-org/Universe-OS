@@ -116,7 +116,7 @@ title: "TODO-23 -- Printing, Scanning & Imaging Peripheral Device Path"
 
 ## OS Comparison
 
-| Priority | Feature      | Windows      | Linux         | Impossible OS |
+| Priority | Feature      | Windows      | Linux         | Universe OS |
 | -------- | ------------ | ------------ | ------------- | ------------- |
 | Parity   | USB printer  | usbprint.sys | usblp/IPP     | TODO-23 §2    |
 | Parity   | IPP-over-USB | print stack  | ipp-usb       | TODO-23 §3    |

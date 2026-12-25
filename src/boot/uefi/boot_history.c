@@ -10,7 +10,7 @@
  *
  * Storage model:
  *   - `BootErrorHistory` UEFI variable: 128 bytes (8 entries x 16 bytes),
- *     NV+BS+RT attrs, IMPOSSIBLE_OS_VENDOR_GUID.
+ *     NV+BS+RT attrs, UNIVERSE_OS_VENDOR_GUID.
  *   - `BootHistorySeq` UEFI variable:   4 bytes (u32 monotonic cookie),
  *     same attrs and GUID.
  *
@@ -38,7 +38,7 @@
 #include "../../../include/boot/boot_recovery_helpers.h"
 
 extern EFI_SYSTEM_TABLE *gST;
-extern EFI_GUID g_impossible_os_guid;
+extern EFI_GUID g_universe_os_guid;
 extern void serial_early_print(const char *s);
 
 /* Variable names (UCS-2 / CHAR16); kept file-local so the writer is
@@ -66,7 +66,7 @@ static EFI_STATUS boot_history_delete(CHAR16 *var, UINT32 current_attrs)
     if (!gST || !gST->RuntimeServices || !gST->RuntimeServices->SetVariable)
         return EFI_UNSUPPORTED;
     return gST->RuntimeServices->SetVariable(
-        var, &g_impossible_os_guid, current_attrs, 0, (void *)0);
+        var, &g_universe_os_guid, current_attrs, 0, (void *)0);
 }
 
 static enum boot_history_read_state boot_history_read_seq(UINT32 *out_seq,
@@ -80,7 +80,7 @@ static enum boot_history_read_state boot_history_read_seq(UINT32 *out_seq,
     UINTN size = sizeof(seq);
     UINT32 attrs = 0;
     EFI_STATUS s = gST->RuntimeServices->GetVariable(
-        g_hist_seq_var, &g_impossible_os_guid, &attrs, &size, &seq);
+        g_hist_seq_var, &g_universe_os_guid, &attrs, &size, &seq);
     /* Per UEFI 2.10 7.2.1, GetVariable populates DataSize and
      * Attributes on success AND on EFI_BUFFER_TOO_SMALL.  Classify
      * without mutating NVRAM yet so the caller can read both variables
@@ -116,7 +116,7 @@ static enum boot_history_read_state boot_history_read_ring(
     UINTN size = BOOT_HIST_BIN_SIZE;
     UINT32 attrs = 0;
     EFI_STATUS s = gST->RuntimeServices->GetVariable(
-        g_hist_ring_var, &g_impossible_os_guid, &attrs, &size, out_ring);
+        g_hist_ring_var, &g_universe_os_guid, &attrs, &size, out_ring);
     if (s == EFI_NOT_FOUND)
         return BOOT_HIST_READ_ABSENT;
     if (s == EFI_BUFFER_TOO_SMALL) {
@@ -145,7 +145,7 @@ static EFI_STATUS boot_history_write_ring(const struct boot_error_history_entry 
                    EFI_VARIABLE_BOOTSERVICE_ACCESS |
                    EFI_VARIABLE_RUNTIME_ACCESS;
     return gST->RuntimeServices->SetVariable(
-        g_hist_ring_var, &g_impossible_os_guid,
+        g_hist_ring_var, &g_universe_os_guid,
         attrs, BOOT_HIST_BIN_SIZE, (void *)ring);
 }
 
@@ -157,7 +157,7 @@ static EFI_STATUS boot_history_write_seq(UINT32 seq)
                    EFI_VARIABLE_BOOTSERVICE_ACCESS |
                    EFI_VARIABLE_RUNTIME_ACCESS;
     return gST->RuntimeServices->SetVariable(
-        g_hist_seq_var, &g_impossible_os_guid,
+        g_hist_seq_var, &g_universe_os_guid,
         attrs, sizeof(seq), &seq);
 }
 

@@ -297,7 +297,7 @@ NTSTATUS ExpandEnvironmentStringsForUser(struct task *caller, const void *htoken
  * ntdll Rtl environment exports (TODO-22 s21)
  *
  * Real ntdll resolves environment access entirely in user mode over the
- * PEB-resident block. Impossible OS keeps the authoritative environment in the
+ * PEB-resident block. Universe OS keeps the authoritative environment in the
  * KERNEL (task->environ), so these are thin kernel-side routines over the same
  * env_get_copy / env_set / env_unset storage API the Nt env syscalls use -- the
  * compat bridge that lets an ntdll-importing binary and the CRT resolve.

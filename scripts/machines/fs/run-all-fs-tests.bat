@@ -7,7 +7,7 @@
 :: forwarded to every per-filesystem launcher via %*.
 
 echo ==============================
-echo  Impossible OS -- FS Test Suite
+echo  Universe OS -- FS Test Suite
 echo ==============================
 echo.
 

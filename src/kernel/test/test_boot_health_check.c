@@ -69,7 +69,7 @@ static void seed_mark_good(struct boot_health_mark_good_record *r)
     memset(r, 0, sizeof(*r));
     r->magic   = BOOT_HEALTH_MARK_GOOD_MAGIC;
     r->version = BOOT_HEALTH_VAR_VERSION;
-    const char *id = "impossible-os-a";
+    const char *id = "universe-os-a";
     for (unsigned int i = 0; id[i] && i < BOOT_HEALTH_HANDOFF_ID_LEN - 1u; i++)
         r->entry_id[i] = id[i];
     r->tries_left = 2u;

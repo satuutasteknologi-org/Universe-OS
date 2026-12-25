@@ -2,9 +2,9 @@
  * boot_health_handoff.h -- cross-boot ABI for per-entry health-gated mark-good
  *
  * Three UEFI variables compose the bootloader <-> kernel handoff for the
- * per-entry health-gated mark-good feature. All under IMPOSSIBLE_OS_VENDOR_GUID:
+ * per-entry health-gated mark-good feature. All under UNIVERSE_OS_VENDOR_GUID:
  *
- *   ImpossibleOS-CurBootCtr   (BS+RT, no NV)
+ *   UniverseOS-CurBootCtr   (BS+RT, no NV)
  *     Written by bootloader pre-EBS after policy_counter_decrement. Carries
  *     the selected entry id plus the POST-decrement (tries_left, tries_done)
  *     pair. Kernel reads it during boot_health_check_run to compose the
@@ -12,7 +12,7 @@
  *     a prior boot is meaningless because the counter state it names no
  *     longer exists. Cleared on every reboot by firmware.
  *
- *   ImpossibleOS-HealthSubset (BS+RT, no NV)
+ *   UniverseOS-HealthSubset (BS+RT, no NV)
  *     Optional. Written by bootloader pre-EBS iff the selected envelope has
  *     a non-empty `health_check_subset` array. Carries up to
  *     BOOT_HEALTH_SUBSET_MAX_NAMES check-name strings. Kernel reads it at
@@ -20,7 +20,7 @@
  *     subset). Empty / absent / invalid -> run all registered checks
  *     (default greenboot semantic).
  *
- *   ImpossibleOS-MarkGood     (NV+BS+RT)
+ *   UniverseOS-MarkGood     (NV+BS+RT)
  *     Written by kernel after a successful health gate. Carries
  *     {entry_id, tries_left, tries_done} copied verbatim from the
  *     CurBootCtr record so it is state-bound to the exact counter file
@@ -38,9 +38,9 @@
  *     without consuming.
  *   - Forgery via NtSetSystemEnvironmentValueEx is blocked by a kernel-
  *     side reserved-name guard. The guard refuses user-mode writes for
- *     IMPOSSIBLE_OS_VENDOR_GUID + name in {ImpossibleOS-MarkGood,
- *     ImpossibleOS-CurBootCtr, ImpossibleOS-HealthSubset,
- *     ImpossibleOS-BootSticky}. The state-binding above is the primary
+ *     UNIVERSE_OS_VENDOR_GUID + name in {UniverseOS-MarkGood,
+ *     UniverseOS-CurBootCtr, UniverseOS-HealthSubset,
+ *     UniverseOS-BootSticky}. The state-binding above is the primary
  *     defense; the syscall guard is defense in depth (an attacker would
  *     still have to guess the live counter triple to win).
  *   - Var write failures never block userland entry. Every consumer
@@ -71,9 +71,9 @@
 
 /* UEFI variable names (UCS-2 wide form is u"..."; ASCII mirror used for
  * the kernel-side reserved-name guard and bootcfg). */
-#define BOOT_HEALTH_VAR_MARK_GOOD_ASCII     "ImpossibleOS-MarkGood"
-#define BOOT_HEALTH_VAR_CUR_BOOT_CTR_ASCII  "ImpossibleOS-CurBootCtr"
-#define BOOT_HEALTH_VAR_HEALTH_SUBSET_ASCII "ImpossibleOS-HealthSubset"
+#define BOOT_HEALTH_VAR_MARK_GOOD_ASCII     "UniverseOS-MarkGood"
+#define BOOT_HEALTH_VAR_CUR_BOOT_CTR_ASCII  "UniverseOS-CurBootCtr"
+#define BOOT_HEALTH_VAR_HEALTH_SUBSET_ASCII "UniverseOS-HealthSubset"
 
 /* Magics. Distinct from boot_sticky's 'BSST' so a misread or cross-wired
  * variable surfaces as REJECT_BAD_MAGIC rather than silently parsing as a

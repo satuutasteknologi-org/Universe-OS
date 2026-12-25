@@ -29,7 +29,7 @@ The watcher keeps the runner on `main` productive, and the sessions of the SDK, 
 | `ALERT shortcut ...`: a desktop shortcut the operator uses does not open from Windows, or the visual page stopped refreshing | Find the cause and have its owner repair it. Say nothing works until this check, not a look from WSL, shows it does. |
 | `ALERT section ...`: a requested section was begun and left for newer ones | Read its review record, then steer its owner to finish it. Never report it as only waiting for a build without that. |
 | A review bypass, red CI on `main`, a dead session | Steer the owner; for red CI the runner fixes it with a test. |
-| Broken machinery (a script, hook or gate) | Fix it at its owning layer in a throwaway worktree (`git worktree add --detach ../impossible-os-watch-fix origin/main`), with a test, pushed to `main`; then remove the worktree. Never edit the primary tree. |
+| Broken machinery (a script, hook or gate) | Fix it at its owning layer in a throwaway worktree (`git worktree add --detach ../universe-os-watch-fix origin/main`), with a test, pushed to `main`; then remove the worktree. Never edit the primary tree. |
 
 **Name the target before relaying an operator instruction.** Say which session you are about to steer in the reply before sending it. When the operator's words fit more than one session ("the Claude runner" while another project's campaign also runs Claude), ask which with `AskUserQuestion`. A steer that stops or ends the run is refused by `steer.sh` unless the operator named main (`STEER_OPERATOR_NAMED=main`): on 2026-12-13 a stop meant for another session reached main, and the run idled two hours.
 
@@ -37,7 +37,7 @@ Deliver a steer with `bash scripts/watcher/steer.sh <main|listed name> '<one-lin
 
 After each steer add a line to `.claude/overnight/watcher/steering-classes.md`: time, target, issue class, whether smart mechanics (`scripts/mechanics.py`) covers that class and fired, and the outcome. That record decides what smart mechanics keeps.
 
-**Messages are signed as the watcher.** Its Heliograph address is `impossible/watcher`, never the run's `impossible/main` (operator, 2026-12-18). `watcher.sh start` sets it (`HELIO_AS`), and the inbox follows it. When `echo $HELIO_AS` prints nothing, pass `--as impossible/watcher` on every `helio` command. A question through Cadence takes `--reply-to impossible/watcher`. Leave messages addressed to `impossible/main` to the run.
+**Messages are signed as the watcher.** Its Heliograph address is `universe/watcher`, never the run's `universe/main` (operator, 2026-12-18). `watcher.sh start` sets it (`HELIO_AS`), and the inbox follows it. When `echo $HELIO_AS` prints nothing, pass `--as universe/watcher` on every `helio` command. A question through Cadence takes `--reply-to universe/watcher`. Leave messages addressed to `universe/main` to the run.
 
 ## Messages between the projects (operator, 2026-12-18)
 
@@ -51,7 +51,7 @@ Keeping the Impossible projects' Heliograph messages moving is the watcher's job
 | its row shipped and the sender was not told | Ask the owner to answer, and to send an adopt request when the sender has something to do. |
 | no repository has the lane | Find who owns that work now and send it there; when the work is gone, close it with a note that says why. |
 | finding(s) from a lane to itself | It met something it may not touch, usually a fault in its own gate, and parked. Fix it in a throwaway worktree of that repository, with a test and a review, or find who may; then tell the session. |
-| `ALERT need never asked`: programs wait for an SDK section nobody requested (from their Needs lines and `tools/sdk_needs.json`) | Ask `impossible/apps` for it, with how many sections wait, so it gets its place in the order. |
+| `ALERT need never asked`: programs wait for an SDK section nobody requested (from their Needs lines and `tools/sdk_needs.json`) | Ask `universe/apps` for it, with how many sections wait, so it gets its place in the order. |
 | finding(s) not opened | Judge whether it still matters. If so, pass the point on to the session; if it is out of date, leave it. |
 
 One reminder for each case; the second time, type it; the third time, find the mechanism that keeps dropping it and fix it. Never send the request again, never answer in another project's name, and never decide the request itself: that is its owner's.

@@ -1,7 +1,7 @@
 /* ============================================================================
  * hibernate.h -- S4 hibernation image format and LZ4 chunk codec
  *
- * The AUTHORITATIVE on-disk format for an Impossible OS hibernation image.
+ * The AUTHORITATIVE on-disk format for an Universe OS hibernation image.
  * Two independently compiled binaries WILL parse this stream: the kernel
  * (this header) and the UEFI bootloader, which discovers and validates the
  * image before the kernel exists. That bootloader mirror does not exist yet

@@ -23,7 +23,7 @@ description: Create lean project TODO files under todo/, choose the correct doma
 > - **Make it executable** -- someone (human or AI) should be able to follow §1 through §N without guessing.
 > - **Plan for credible completeness** -- do not stop at the obvious happy-path steps. Include adjacent work needed so the feature feels real, wired, testable, and not one missing piece away from a scope-gap stub.
 > - **Decide vendor-vs-build BEFORE writing the checklist.** For any subsystem that a mature project already implements (protocol stacks, interpreters, crypto, format parsers, font shaping, decompressors), state explicitly which way the plan goes and why. Specifying 200 checklist items that reimplement a BSD-licensed library is a decision, and it should be a conscious one. See CLAUDE.md "Vendor-First Evaluation". The license check comes first and GPL-2.0-only is a hard stop (Linux, NTFS-3G, lwext4) -- read the upstream LICENSE file, never its README. Record the verdict in the Goal or an Inputs line either way, including "from scratch because <upstream> is GPL-2.0-only", so nobody re-opens a settled question.
-> - **Plan for competitive advantage** -- parity with Win11 and Linux is the floor. Capture the cleaner, faster, or more refined design choices that make Impossible OS better where that is feasible.
+> - **Plan for competitive advantage** -- parity with Win11 and Linux is the floor. Capture the cleaner, faster, or more refined design choices that make Universe OS better where that is feasible.
 
 ## Workflow
 
@@ -112,7 +112,7 @@ When `create-todo` is invoked from the scope-gap protocol, the workflow is the s
 
 10. **Add the OS Comparison table (mandatory).**
     - Place before Unit Tests / Verification sections.
-    - Header: `| ⭐ | Feature | 🪟 Win11 | 🐧 Linux | 🚀 Impossible OS |`
+    - Header: `| ⭐ | Feature | 🪟 Win11 | 🐧 Linux | 🚀 Universe OS |`
     - Keep cells short: status emoji + max 5 words per cell. Prefer table rows under **~150 chars** (about **50% wider** than the old ~100 target) by tightening **words**, not by removing padding spaces. **Pad every column** so pipes line up in the raw markdown; separator row uses `-` per column (min 3) matching those widths (same rule as `validate-todo-file`).
     - Mark each row `💎` (parity) or `⭐` (exclusive/superior).
     - Status: ✅ Done, ⚠️ Partial, ⬜ Planned (with `§N` reference), ❌ Not applicable.

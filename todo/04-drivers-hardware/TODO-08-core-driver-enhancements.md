@@ -142,7 +142,7 @@ Map the HPET MMIO registers from the ACPI HPET table base address. Parse the cap
 
 **Release:** 1
 
-Port from SerenityOS BSD-2 (`Kernel/Devices/Storage/NVMe/`) and adapt to the Impossible OS driver model. Detect PCI class `0x01/0x08/0x02`, map BAR0 MMIO, initialise Admin Queue, run Identify commands, create one I/O Queue pair, and register the namespace via `blkdev_register`. Must complete before IXFS mounts.
+Port from SerenityOS BSD-2 (`Kernel/Devices/Storage/NVMe/`) and adapt to the Universe OS driver model. Detect PCI class `0x01/0x08/0x02`, map BAR0 MMIO, initialise Admin Queue, run Identify commands, create one I/O Queue pair, and register the namespace via `blkdev_register`. Must complete before IXFS mounts.
 
 **Files:** `src/kernel/drivers/nvme.c` (new), `include/kernel/drivers/nvme.h` (new)
 
@@ -195,7 +195,7 @@ Subscribe to the Hot-Plug interrupt via the PCIe Slot Control register. On a Pre
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                            | 🐧 Linux                                                             | 🚀 Impossible OS                                                   |
+| ⭐  | Feature                                            | 🪟 Win11                                            | 🐧 Linux                                                             | 🚀 Universe OS                                                   |
 | --- | -------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | 💎  | NVMe storage driver -- Admin + I/O queue           | ✅ `storport.sys` + `stornvme.sys`; multi-queue     | ✅ `drivers/nvme/host/`; multi-queue, io_uring                       | ⬜ §5 -- Admin+1×IO queue, Identify, read/write, `blkdev_register` |
 | 💎  | HPET timer -- `hpet_read_ns()` + LAPIC calibration | ✅ HAL uses HPET for TSC                            | ✅ `arch/x86/kernel/hpet.c`; LAPIC calibration reference             | ⬜ §4 -- MMIO map, `hpet_read_ns()`, LAPIC ICR                     |
@@ -204,7 +204,7 @@ Subscribe to the Hot-Plug interrupt via the PCIe Slot Control register. On a Pre
 | 💎  | MSI / MSI-X -- per-device vectors, no shared INTx  | ✅ `HalGetInterruptVectorForMsi`; all PCIe uses MSI | ✅ `pci_enable_msi()`/`pci_enable_msix()`; IRQ affinity              | ⬜ §3 -- `pci_enable_msi/msix()`, LAPIC message format, INTx       |
 | 💎  | PCIe hot-plug -- Presence Detect Changed interrupt | ✅ PCI Hot-Plug Service; device tree                | ✅ `pciehp` driver; `pciehp_isr()` → `pciehp_handle_presence_change` | ⬜ §6 -- Slot Control MSI, workqueue enumeration,                  |
 
-> **After §1–6:** Impossible OS reaches parity with Windows NT and Linux on the core built-in hardware infrastructure needed to boot on and interact with modern x86-64 hardware. NVMe enables booting from current-generation SSDs. HPET eliminates boot-time timer jitter. ECAM + capability scanning + MSI/MSI-X form the complete PCIe programming model. Hot-plug enables rack-server and enterprise workstation use cases without rebooting.
+> **After §1–6:** Universe OS reaches parity with Windows NT and Linux on the core built-in hardware infrastructure needed to boot on and interact with modern x86-64 hardware. NVMe enables booting from current-generation SSDs. HPET eliminates boot-time timer jitter. ECAM + capability scanning + MSI/MSI-X form the complete PCIe programming model. Hot-plug enables rack-server and enterprise workstation use cases without rebooting.
 
 ## Verification
 

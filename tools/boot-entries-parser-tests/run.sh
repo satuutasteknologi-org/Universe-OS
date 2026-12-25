@@ -16,7 +16,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 HERE="$REPO_ROOT/tools/boot-entries-parser-tests"
-OUT="${TMPDIR:-/tmp}/impossible-os-boot-entries-parser-tests"
+OUT="${TMPDIR:-/tmp}/universe-os-boot-entries-parser-tests"
 
 CC_BIN="${CC:-cc}"
 command -v "$CC_BIN" >/dev/null 2>&1 || {

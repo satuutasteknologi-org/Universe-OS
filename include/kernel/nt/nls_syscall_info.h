@@ -5,7 +5,7 @@
  * NtQuerySystemInformation(SystemNlsInformation) and NtGetMUIRegistryInfo
  * (SSDT 0x0263). Both the kernel marshallers (nt_syscall.c / nt_misc.c) and the
  * unit tests consume this single definition so the on-the-wire layout cannot
- * drift. Impossible OS extension class value 0x1001 sits above the Windows
+ * drift. Universe OS extension class value 0x1001 sits above the Windows
  * SYSTEM_INFORMATION_CLASS range (0x1000 is SystemKernelConfigInformation).
  *
  * These are READ-ONLY snapshots of already-published NLS state (code-page
@@ -20,7 +20,7 @@
 
 /* SYSTEM_INFORMATION_CLASS extension for NtQuerySystemInformation. There is no
  * real Windows SystemNlsInformation class value to collide with; this is a
- * deliberate Impossible OS extension in the 0x1000+ range. */
+ * deliberate Universe OS extension in the 0x1000+ range. */
 #define SystemNlsInformation  0x1001
 
 /* Read-only snapshot of the active NLS/locale policy. NlsVersion is the same

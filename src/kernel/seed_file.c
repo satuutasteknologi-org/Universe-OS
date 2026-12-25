@@ -36,7 +36,7 @@ struct seed_token {
 _Static_assert(sizeof(struct seed_token) == 48,
     "seed token is an NVRAM record -- 48 bytes exactly");
 
-static const efi_guid_t s_seed_guid = IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+static const efi_guid_t s_seed_guid = UNIVERSE_OS_VENDOR_GUID_INIT;
 static const uint16_t s_seed_token_name[] = {
     'I','P','O','S','S','e','e','d','T','o','k','e','n', 0
 };

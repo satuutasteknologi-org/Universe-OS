@@ -11,7 +11,7 @@ title: "TODO-05 -- Kernel Module System"
 > [!IMPORTANT]
 > **Decision pinned (2026-04-24):** The module loader parses ELF relocatable objects (`.kmod`) **independently of the kernel's own binary format**. The kernel image is ELF permanently (see `CLAUDE.md` -> Toolchain -> Kernel Binary Format); that has no bearing on which module formats this loader accepts. PE32+ `.sys` driver support is a legitimate future extension (tracked here when needed) and does NOT require re-targeting the kernel. Do not propose "align module format with kernel format" -- the layers are independently chosen.
 
-> **Goal:** Build the loadable `.kmod` infrastructure every non-boot driver depends on: a kernel symbol table, an ELF relocatable object loader, a module build system, a driver model with PCI match tables and HAL vtables, boot-time auto-load from `C:\Impossible\System\Drivers\`, and RTL8139 converted to the first loadable module as a proof-of-concept.
+> **Goal:** Build the loadable `.kmod` infrastructure every non-boot driver depends on: a kernel symbol table, an ELF relocatable object loader, a module build system, a driver model with PCI match tables and HAL vtables, boot-time auto-load from `C:\Universe\System\Drivers\`, and RTL8139 converted to the first loadable module as a proof-of-concept.
 
 > [!IMPORTANT]
 > Static built-in drivers (AHCI, keyboard, framebuffer) remain built-in. Only hardware discovered post-boot or non-boot-critical devices use `.kmod`. The module loader allocates PMM-backed **executable** memory -- those pages must have the NX bit cleared in the VMM page tables. Every ported `.kmod` must carry an MIT/BSD-2/BSD-3/Apache-2.0 license header; GPL-2 code is never permitted.
@@ -21,7 +21,7 @@ title: "TODO-05 -- Kernel Module System"
 - [`src/kernel/drivers/rtl8139.c`](../../src/kernel/drivers/rtl8139.c) -- RTL8139 driver being migrated to a module in §6
 - [`src/kernel/main.c`](../../src/kernel/main.c) -- auto-load hook insertion point for §5
 - [`scripts/build.sh`](../../scripts/build.sh), `Makefile` -- build system extended in §2
-- → XREF: `05-storage-filesystems` domain -- VFS and IXFS must be mounted before `module_load_all()` in §5 can scan `C:\Impossible\System\Drivers\`
+- → XREF: `05-storage-filesystems` domain -- VFS and IXFS must be mounted before `module_load_all()` in §5 can scan `C:\Universe\System\Drivers\`
 - → XREF: `TODO-01-pci-pcie-pnp-resource-manager.md` -- PCI enumeration scan completes before `driver_probe_all()` in §3; the driver model in §3 hooks into that scan callback
 - → XREF: `03-memory-concurrency/TODO-01-vmm-memory-protection.md §1` -- `vmm_map_exec(base, size)` call needed by §4 to mark module `.text` pages as executable (NX cleared)
 - → XREF: `02-kernel-core/TODO-12-native-api-ssdt.md §4` -- SSDT indices 0x0270–0x0272 reserved for Plug and Play syscalls
@@ -31,9 +31,9 @@ title: "TODO-05 -- Kernel Module System"
 
 - `EXPORT_SYMBOL(fn)` places ~60 core kernel symbols in a `.ksymtab` linker section; `ksym_lookup(name)` resolves them in O(N) for the loader.
 - `module_load(path)` parses an `ET_REL`/`EM_X86_64` ELF object from IXFS, allocates executable PMM pages, applies all four x86-64 relocation types, resolves externals against `.ksymtab`, and calls `module_init()`.
-- `src/modules/<driver>/` directories compile to `build/modules/*.kmod` with freestanding flags; the build system installs them to the IXFS partition at `C:\Impossible\System\Drivers\`.
+- `src/modules/<driver>/` directories compile to `build/modules/*.kmod` with freestanding flags; the build system installs them to the IXFS partition at `C:\Universe\System\Drivers\`.
 - `struct driver` with `pci_match[]` table, `probe()`/`remove()` lifecycle, and `blk_ops`/`net_ops`/`input_ops` vtables forms the HAL; `driver_register()` triggers a PCI device scan immediately.
-- After IXFS mounts, `module_load_all("C:\\Impossible\\System\\Drivers")` scans and loads every `.kmod`; failures are non-fatal with a `[WARN]` log entry.
+- After IXFS mounts, `module_load_all("C:\\Universe\\System\\Drivers")` scans and loads every `.kmod`; failures are non-fatal with a `[WARN]` log entry.
 - RTL8139 is removed from the static kernel build and rebuilt as `rtl8139.kmod`; networking verified end-to-end after loading from disk.
 
 ## Implementation Order
@@ -48,7 +48,7 @@ title: "TODO-05 -- Kernel Module System"
 | 💎  |   6   | §6 RTL8139 as first loadable module               | §3, §4, §2, §5                                   |  [ ]   |
 | 💎  |   7   | Plug and Play syscalls wired to SSDT              | §1, 02-kernel-core/TODO-12-native-api-ssdt.md §4 |  [ ]   |
 
-> All six rows are 💎 parity: Windows NT has `.sys` driver loading with a symbol table (HAL.dll exports); Linux has `insmod`/`modprobe` with `.ko` ELF modules and `EXPORT_SYMBOL`. Impossible OS matches both with a leaner design -- no separate HAL.dll, no kernel version magic -- but achieves the same driver isolation and hot-load capability.
+> All six rows are 💎 parity: Windows NT has `.sys` driver loading with a symbol table (HAL.dll exports); Linux has `insmod`/`modprobe` with `.ko` ELF modules and `EXPORT_SYMBOL`. Universe OS matches both with a leaner design -- no separate HAL.dll, no kernel version magic -- but achieves the same driver isolation and hot-load capability.
 
 ---
 
@@ -85,7 +85,7 @@ Export ~60 core kernel functions into a `.ksymtab` linker section. The module lo
 
 **Release:** later
 
-Add `src/modules/` to the build tree. Each subdirectory compiles to a freestanding relocatable `.kmod`. The build script installs `.kmod` files into the IXFS disk image at `C:\Impossible\System\Drivers\`.
+Add `src/modules/` to the build tree. Each subdirectory compiles to a freestanding relocatable `.kmod`. The build script installs `.kmod` files into the IXFS disk image at `C:\Universe\System\Drivers\`.
 
 **Files:** `src/modules/` (new directory), `include/kernel/module.h`, `Makefile`, `scripts/build.sh`
 
@@ -98,7 +98,7 @@ Add `src/modules/` to the build tree. Each subdirectory compiles to a freestandi
   - `MODULE_NAME(str)` -- `static const char __module_name[] __attribute__((section(".modinfo"), used)) = "name=" str`
   - `MODULE_LICENSE(str)` -- `static const char __module_license[] __attribute__((section(".modinfo"), used)) = "license=" str`
 - [ ] `scripts/build.sh`: after building kernel, build all `src/modules/*/`; `llvm-objcopy-19` strips debug from release `.kmod`
-- [ ] Disk image creation: copy `build/modules/*.kmod` to `C:\Impossible\System\Drivers\` on the IXFS partition
+- [ ] Disk image creation: copy `build/modules/*.kmod` to `C:\Universe\System\Drivers\` on the IXFS partition
 - [ ] Commit: `"build: module build system -- src/modules/, MODULE_INIT/CLEANUP macros, IXFS install"`
 
 ## 3. Driver Model + HAL Vtables + PCI Match Tables
@@ -155,7 +155,7 @@ Parse an `ET_REL`/`EM_X86_64` ELF file from disk, allocate PMM-backed executable
 
 **Release:** later
 
-After IXFS mounts `C:\`, scan `C:\Impossible\System\Drivers\` and load every `.kmod` file. Each load is non-fatal -- a failed module logs `[WARN]` and boot continues. The `[modinfo]` `.modinfo` section data is parsed to produce the log line.
+After IXFS mounts `C:\`, scan `C:\Universe\System\Drivers\` and load every `.kmod` file. Each load is non-fatal -- a failed module logs `[WARN]` and boot continues. The `[modinfo]` `.modinfo` section data is parsed to produce the log line.
 
 **Files:** `src/kernel/main.c`, `src/kernel/main/module.c`
 
@@ -163,7 +163,7 @@ After IXFS mounts `C:\`, scan `C:\Impossible\System\Drivers\` and load every `.k
 - [ ] Consult `kernel_config_get()->safe_mode` plus per-module autoload policy before loading; skip third-party, GUI-only, and network modules unless the current Safe Mode profile explicitly allows them
 - [ ] On success: `klog(LOG_INFO, "MODULE", "Loaded %s (%s, %s)", name, module_name, module_license)` -- parsed from `.modinfo` section
 - [ ] On failure: `klog(LOG_WARN, "MODULE", "Failed to load %s: %s", name, error_string)` -- continue loop
-- [ ] In `kernel_main()`: insert `module_load_all("C:\\Impossible\\System\\Drivers")` immediately after `vfs_mount("C:", ...)` succeeds
+- [ ] In `kernel_main()`: insert `module_load_all("C:\\Universe\\System\\Drivers")` immediately after `vfs_mount("C:", ...)` succeeds
 - [ ] `module_list` shell command -- prints loaded modules: name, base address, size, license
 - [ ] Boot log summary: `[OK] Modules: %u loaded, %u failed`
 - [ ] Parse `module_param` declarations from `.modinfo`, accept `module.<name>.<param>=` boot-arg injection, and register each as a `module.<name>.` tunable. -> XREF: D02 T02 §6.
@@ -209,16 +209,16 @@ PnP syscalls (`NtPlugPlayControl`, device-enumeration) are exposed through the n
 ## OS Comparison
 
 
-| ⭐  | Feature                                           | 🪟 Win11                                                   | 🐧 Linux                                                  | 🚀 Impossible OS                                                         |
+| ⭐  | Feature                                           | 🪟 Win11                                                   | 🐧 Linux                                                  | 🚀 Universe OS                                                         |
 | --- | ------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------ |
 | 💎  | Kernel symbol export table                        | ✅ `HAL.dll` + `ntoskrnl.exe` export tables                | ✅ `EXPORT_SYMBOL` → `.kallsyms`; `ksym_lookup` via       | ⬜ §1 -- `EXPORT_SYMBOL` → `.ksymtab` linker section,                    |
 | 💎  | Loadable kernel module                            | ✅ `.sys` PE/COFF loaded by I/O                            | ✅ `insmod`/`modprobe`; ELF `.ko` with relocations        | ⬜ §4 -- `ET_REL` ELF loader, 4 reloc                                    |
 | 💎  | Module build system + freestanding compiler flags | ✅ WDK/MSBuild; driver project templates                   | ✅ Kbuild `obj-m`; `-ffreestanding` per module            | ⬜ §2 -- `src/modules/`, `Makefile.module`, IXFS install                 |
 | 💎  | Driver model + PCI match tables + HAL vtables     | ✅ WDM `DRIVER_OBJECT`; `IoCreateDevice`; miniport vtables | ✅ `struct bus_type`; `driver.probe()`; `platform_driver` | ⬜ §3 -- `struct driver`, `pci_match[]`, `blk_ops`/`net_ops`/`input_ops` |
-| 💎  | Auto-load drivers at boot from filesystem         | ✅ `HKLM\SYSTEM\CurrentControlSet\Services`; SCM loads     | ✅ `initrd` + `depmod`; `modprobe` at                     | ⬜ §5 -- scan `C:\Impossible\System\Drivers\`, non-fatal on failure      |
+| 💎  | Auto-load drivers at boot from filesystem         | ✅ `HKLM\SYSTEM\CurrentControlSet\Services`; SCM loads     | ✅ `initrd` + `depmod`; `modprobe` at                     | ⬜ §5 -- scan `C:\Universe\System\Drivers\`, non-fatal on failure      |
 | 💎  | First-party driver as loadable module             | ✅ All NDIS miniport NIC drivers                           | ✅ Almost all NIC drivers are                             | ⬜ §6 -- RTL8139 migrated to `rtl8139.kmod`; networking                  |
 
-> **After §1–6:** Impossible OS reaches full parity with Windows NT and Linux for the foundational driver-loading infrastructure. The key design difference: no separate HAL binary (`HAL.dll`) -- the HAL vtables (`blk_ops`, `net_ops`) live directly in kernel address space and are accessed via standard C function-pointer dispatch, eliminating one indirection level and one binary boundary Windows drivers must cross.
+> **After §1–6:** Universe OS reaches full parity with Windows NT and Linux for the foundational driver-loading infrastructure. The key design difference: no separate HAL binary (`HAL.dll`) -- the HAL vtables (`blk_ops`, `net_ops`) live directly in kernel address space and are accessed via standard C function-pointer dispatch, eliminating one indirection level and one binary boundary Windows drivers must cross.
 
 ## Verification
 

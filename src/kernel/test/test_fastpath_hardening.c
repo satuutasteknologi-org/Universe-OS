@@ -4,7 +4,7 @@
  * Oracle-only checks against in-memory state -- no live boot calls.
  * Verifies the TWO invariants a runtime ABI handshake depends on:
  *
- *   (a) IMPOSSIBLE_OS_ABI_HASH is non-zero and readable via the same
+ *   (a) UNIVERSE_OS_ABI_HASH is non-zero and readable via the same
  *       constant the user-mode libc includes. A zero hash would mean
  *       the generator produced empty input and every user binary would
  *       trivially "match" a kernel that had been renumbered in any
@@ -13,7 +13,7 @@
  *   (b) KUSD self-describing header is populated: AbiMagic == 'KUSD',
  *       AbiVersion == KUSD_ABI_VERSION, AbiStructSize == 0x340
  *       (size of the Windows-compatible portion), AbiLayoutHash ==
- *       IMPOSSIBLE_OS_ABI_HASH. These are pure reads of the kernel
+ *       UNIVERSE_OS_ABI_HASH. These are pure reads of the kernel
  *       KUSD page after `kusd_init()` ran as part of normal boot.
  *
  * XREF: 00-infrastructure/TODO-04-usermode-test-framework.md -18 Unit Tests
@@ -34,8 +34,8 @@ extern volatile KUSER_SHARED_DATA *g_kusd;
 
 static void test_abi_hash_nonzero(void)
 {
-    TEST_ASSERT_NEQ((uint64_t)IMPOSSIBLE_OS_ABI_HASH, (uint64_t)0,
-                   "IMPOSSIBLE_OS_ABI_HASH must be non-zero");
+    TEST_ASSERT_NEQ((uint64_t)UNIVERSE_OS_ABI_HASH, (uint64_t)0,
+                   "UNIVERSE_OS_ABI_HASH must be non-zero");
 }
 
 static void test_abi_hash_generator_format(void)
@@ -48,7 +48,7 @@ static void test_abi_hash_generator_format(void)
      * We also check the top bit is not stuck clear/set to guard
      * against a generator bug that accidentally emits `| 0xFFFF...`
      * or truncates to 32 bits. */
-    uint64_t h = IMPOSSIBLE_OS_ABI_HASH;
+    uint64_t h = UNIVERSE_OS_ABI_HASH;
     TEST_ASSERT_NEQ(h, (uint64_t)0, "ABI hash is non-zero");
     TEST_ASSERT_NEQ(h, (uint64_t)-1, "ABI hash is not all-ones");
     TEST_ASSERT_NEQ(h & 0xFFFFFFFF00000000ULL, (uint64_t)0,
@@ -83,8 +83,8 @@ static void test_kusd_abi_hash_matches_kernel(void)
      * object rather than that the two headers diverged. */
     if (!g_kusd)
         return;
-    TEST_ASSERT_EQ(g_kusd->AbiLayoutHash, IMPOSSIBLE_OS_ABI_HASH,
-                   "KUSD AbiLayoutHash == IMPOSSIBLE_OS_ABI_HASH");
+    TEST_ASSERT_EQ(g_kusd->AbiLayoutHash, UNIVERSE_OS_ABI_HASH,
+                   "KUSD AbiLayoutHash == UNIVERSE_OS_ABI_HASH");
 }
 
 static void test_transition_ring_initialized(void)

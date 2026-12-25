@@ -341,7 +341,7 @@ void boot_timing_write_report(void)
 {
     if (s_tsc_freq == 0 || s_step_count == 0) return;
 
-    /* Write to X:\Perf\ (BlackBox) or C:\Impossible\System\Logs\ (fallback) */
+    /* Write to X:\Perf\ (BlackBox) or C:\Universe\System\Logs\ (fallback) */
     const char *bp_dir = klog_using_blackbox ? "X:\\Perf\\" : klog_dir;
     char bp_path[64];
     {
@@ -363,7 +363,7 @@ void boot_timing_write_report(void)
     uint64_t base = s_steps[0].tsc;
 
     /* Header */
-    static const char hdr[] = "# Impossible OS Boot Profile\n"
+    static const char hdr[] = "# Universe OS Boot Profile\n"
                                "# +NNNms [PHASEx] 0xNNNN step\n";
     vfs_write(file, offset, sizeof(hdr) - 1, (const uint8_t *)hdr);
     offset += sizeof(hdr) - 1;
@@ -467,13 +467,13 @@ void boot_postcode_write_log(void)
 
 /* ---- Boot performance regression detection ------------------------------- */
 
-/* GUID: same namespace as ImpossiblePOST -- all Impossible OS boot vars share it */
+/* GUID: same namespace as UniversePOST -- all Universe OS boot vars share it */
 static const struct boot_uefi_guid s_perf_guid = {
     0x494D504F, 0x5354, 0x4F53,
     { 0x50, 0x4F, 0x53, 0x54, 0x47, 0x55, 0x49, 0x44 }
 };
 
-/* UCS-2 variable name: "ImpossibleBootPerf" */
+/* UCS-2 variable name: "UniverseBootPerf" */
 static const uint16_t s_perf_name[] = {
     'I','m','p','o','s','s','i','b','l','e',
     'B','o','o','t','P','e','r','f', 0

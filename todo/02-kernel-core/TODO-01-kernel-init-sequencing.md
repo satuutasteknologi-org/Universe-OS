@@ -69,7 +69,7 @@ title: "TODO-01 -- Kernel Init Sequencing"
 | ⭐  |  12   | Boot performance regression detection     | §10        |  [ ]   |
 | ⭐  |  13   | Async subsystem init (SMP parallel)       | §6, §11    |  [ ]   |
 
-> 💎 = parity -- Windows NT and Linux both have formal init phase models; Impossible OS must match them.
+> 💎 = parity -- Windows NT and Linux both have formal init phase models; Universe OS must match them.
 > ⭐ = exclusive -- degraded-boot recovery UI, UEFI NVRAM POST log, boot perf regression detection, and SMP parallel init.
 
 ---
@@ -444,11 +444,11 @@ In-kernel graphical recovery UI shown when a Phase 2 subsystem fails non-fatally
 ---
 
 ## 10. POST Code + UEFI Variable Log
-Write the current POST code to a UEFI NVRAM variable (`ImpossiblePOST`) at every phase boundary via `uefi_runtime_services.SetVariable`. The value survives a reboot, allowing post-mortem boot failure diagnosis on real hardware even when serial is unavailable.
+Write the current POST code to a UEFI NVRAM variable (`UniversePOST`) at every phase boundary via `uefi_runtime_services.SetVariable`. The value survives a reboot, allowing post-mortem boot failure diagnosis on real hardware even when serial is unavailable.
 
 **Files:** `src/kernel/boot_timing.c`, `include/kernel/boot_timing.h`, `src/kernel/uefi_runtime.c`
 
-- [x] Define UEFI variable name: `ImpossiblePOST` in namespace GUID `{494D504F-5354-4F53-504F-535447554944}`
+- [x] Define UEFI variable name: `UniversePOST` in namespace GUID `{494D504F-5354-4F53-504F-535447554944}`
 - [x] Implement 16-bit POST persistence helpers: `boot_post_write16()`, `boot_post_nvram_write16()` (runtime-availability handling wired; `postcode=0` now gates both the NVRAM write and the prior-value read/banner)
 - [x] `boot_progress()` path writes POST via `boot_post_write16(postcode)` for phase progress tracking
 - [x] On successful boot completion, write final 16-bit code `0xFF00` (`POST16_BOOT_OK`) in `boot_phase3()`
@@ -458,12 +458,12 @@ Write the current POST code to a UEFI NVRAM variable (`ImpossiblePOST`) at every
 - [x] Add `boot_progress(10, "post-code-log", 0x11)` call after `uefi_runtime_init()` in Phase 0
 - [x] Add explicit `boot_post_nvram_write16()` gating for `boot.conf postcode=0` -- write skips when `config_found && !postcode`; `boot_hw.c` gates the prior-value read/banner with the same predicate
 
-**Test checkpoint:** Boot with `postcode=1` (default) -> serial shows `[POST] Last boot ...` + `ImpossiblePOST` written at each phase boundary; next boot reads `POST16_BOOT_OK`. Boot with `postcode=0` -> no NVRAM write AND no prior-value banner. Verify on QEMU WHPX, TCG, VirtualBox, bare metal (real UEFI NVRAM).
+**Test checkpoint:** Boot with `postcode=1` (default) -> serial shows `[POST] Last boot ...` + `UniversePOST` written at each phase boundary; next boot reads `POST16_BOOT_OK`. Boot with `postcode=0` -> no NVRAM write AND no prior-value banner. Verify on QEMU WHPX, TCG, VirtualBox, bare metal (real UEFI NVRAM).
 
 > **Test runner:** No dedicated unit test (the path is `uefi_set_variable`/`uefi_get_variable`-bound, validated against real firmware) -- boot-path validated via smoke test (boot reaches `C:\>`); NVRAM round-trip verified on WHPX/bare metal serial.
 >
 > **Notes:**
-> - POST persistence (`boot_init.c` `boot_post_write16`/`boot_post_nvram_write16`/`boot_post_read16`): writes `ImpossiblePOST` to UEFI NVRAM at phase boundaries for next-boot post-mortem (final `0xFF00` success / `0xFFFE` fail).
+> - POST persistence (`boot_init.c` `boot_post_write16`/`boot_post_nvram_write16`/`boot_post_read16`): writes `UniversePOST` to UEFI NVRAM at phase boundaries for next-boot post-mortem (final `0xFF00` success / `0xFFFE` fail).
 > - Implemented the §10 open item: `boot.conf postcode=0` now gates BOTH the NVRAM write and the prior-value read/banner, so a persistence-off boot neither writes nor reports a stale code.
 > - Review fix (consistency M): `boot_post_read16` rejects values with non-canonical attributes (untrusted/stale); a failed `SetVariable` now warns on serial (skipping the panic mark).
 > - Review fix (perf M): removed the redundant per-call LAPIC mask -- `uefi_set_variable` quiesces the timer after the RT mutex, so the outer mask only spanned the mutex wait.
@@ -519,20 +519,20 @@ Move non-critical subsystem init out of the blocking boot path so the desktop ap
 
 **Release:** 1
 
-Compare `boot_timing` data across reboots to detect init regressions. Win11 uses ETW boot traces with XPerf analysis; Linux uses `systemd-analyze blame` + `bootchart`. Impossible OS stores structured timing per-boot and compares automatically.
+Compare `boot_timing` data across reboots to detect init regressions. Win11 uses ETW boot traces with XPerf analysis; Linux uses `systemd-analyze blame` + `bootchart`. Universe OS stores structured timing per-boot and compares automatically.
 
 > [!TIP]
-> Neither Win11 nor Linux alerts automatically when a subsystem gets slower between boots. Impossible OS detects regressions at boot time and logs a warning -- no external tooling needed.
+> Neither Win11 nor Linux alerts automatically when a subsystem gets slower between boots. Universe OS detects regressions at boot time and logs a warning -- no external tooling needed.
 
 **Files:** `src/kernel/boot_timing.c`, `include/kernel/boot_timing.h`
 
 - [x] Extend `boot_timing.c` with `boot_perf_record_t` struct (name[16], elapsed_ms, phase) -- fixed-size for NVRAM layout
-- [x] After Phase 3 completes, `boot_perf_save()` writes header + records to UEFI NVRAM variable `ImpossibleBootPerf` (NV+BS+RT)
-- [x] On next boot, `boot_perf_read_prev()` reads `ImpossibleBootPerf` from NVRAM into `s_prev_records[]` (called in Phase 0 after uefi_runtime_init)
+- [x] After Phase 3 completes, `boot_perf_save()` writes header + records to UEFI NVRAM variable `UniverseBootPerf` (NV+BS+RT)
+- [x] On next boot, `boot_perf_read_prev()` reads `UniverseBootPerf` from NVRAM into `s_prev_records[]` (called in Phase 0 after uefi_runtime_init)
 - [x] `boot_perf_compare()` compares current vs previous: if >200% OR >500ms regression, logs `[PERF] WARNING: <step> init regressed: <prev>ms -> <cur>ms`
 - [x] `boot_perf_dump()` prints all step durations as a sorted-by-time table to serial
 - [/] Add `bootperf` shell command -- blocked on a user-mode boot-perf query path (`NtQuerySystemInformationEx` 0x0313 in `TODO-A-SSDT-Master-Table.md`, still `[ ]`); the data is already on serial + `boot_perf_dump()` today.
-- [ ] Wear-budget the unconditional `ImpossibleBootPerf` write (`boot_timing.c:630`): add a `boot.conf bootperf=0` opt-out (mirroring `postcode=0`) and/or skip-unchanged so reboot/test cycles do not burn the ~100K-cycle variable store
+- [ ] Wear-budget the unconditional `UniverseBootPerf` write (`boot_timing.c:630`): add a `boot.conf bootperf=0` opt-out (mirroring `postcode=0`) and/or skip-unchanged so reboot/test cycles do not burn the ~100K-cycle variable store
   - (Codex §12 M)
       - Was parked on the kernel image ceiling, ended 2026-11-07 (re-measure): the opt-out needs a `boot.conf` field, a parser arm, an ABI mirror entry and a skip-unchanged compare -> XREF: `02-kernel-core/TODO-33-higher-half-kernel-relocation.md` §7 (item: "Commit: `\"mm: retire 0x800000 user-base ceiling -- user owns the lower half\"`")
 - [x] Add debug POST codes: `POST16(0xDC00)` entry, `POST16(0xDC01)` NVRAM read, `POST16(0xDC02)` comparison done, `POST16(0xDC03)` NVRAM write
@@ -542,19 +542,19 @@ Compare `boot_timing` data across reboots to detect init regressions. Win11 uses
 **Test checkpoint:** Boot twice → second boot serial log shows `[PERF]` comparison lines. Inject a `sleep_ms(1000)` in a subsystem init → second boot shows `[PERF] WARNING` for that subsystem. Verify on QEMU WHPX, TCG, VirtualBox, bare metal. On bare metal, verify NVRAM read/write works with real UEFI firmware.
 
 > [!NOTE]
-> UEFI NVRAM has limited write endurance (~100K cycles). Current successful-boot path writes `ImpossiblePOST` 5 times (`POST16_SERIAL`, `POST16_SIMD_OK`, `POST16_TIMER_OK`, `POST16_REGISTRY_OK`, `POST16_BOOT_OK`) plus `ImpossibleBootPerf` once, for 6 writes/boot. This should be reduced or explicitly budgeted. (`postcode=0` now disables the 5 POST writes; the `ImpossibleBootPerf` wear budget is filed above.)
+> UEFI NVRAM has limited write endurance (~100K cycles). Current successful-boot path writes `UniversePOST` 5 times (`POST16_SERIAL`, `POST16_SIMD_OK`, `POST16_TIMER_OK`, `POST16_REGISTRY_OK`, `POST16_BOOT_OK`) plus `UniverseBootPerf` once, for 6 writes/boot. This should be reduced or explicitly budgeted. (`postcode=0` now disables the 5 POST writes; the `UniverseBootPerf` wear budget is filed above.)
 
 > **Test runner:** `scripts\debug\kernel\run-boot-tests.bat` (SUITE=boot) | 3 boot-perf tests (record size 24 bytes, `BOOT_PERF_MAGIC`, bootperf POST-code uniqueness) in `test_boot_init.c`; NVRAM round-trip validated against real firmware on WHPX/bare metal.
 >
 > **Notes:**
-> - Boot-perf regression detection (`boot_timing.c`): per-step timings to NVRAM `ImpossibleBootPerf` after Phase 3, compared next boot (>200% OR >500ms -> `[PERF] WARNING`). Gated on `boot_perf_enabled`.
+> - Boot-perf regression detection (`boot_timing.c`): per-step timings to NVRAM `UniverseBootPerf` after Phase 3, compared next boot (>200% OR >500ms -> `[PERF] WARNING`). Gated on `boot_perf_enabled`.
 > - Review fix (adversarial 2M): `boot_perf_read_prev` NUL-terminates imported names (`str_eq` overread risk on untrusted NVRAM); `boot_perf_compare` math promoted to 64-bit (overflow on untrusted values).
 > - Review fix (consistency M): the `elapsed_ms` ceiling is now a shared `BOOT_PERF_MS_SANITY_CAP` applied on save/read/compare so NVRAM records round-trip.
-> - Deferred: `ImpossibleBootPerf` wear budget (M); the `bootperf` user-mode shell command (L, blocked on `NtQuerySystemInformationEx`).
+> - Deferred: `UniverseBootPerf` wear budget (M); the `bootperf` user-mode shell command (L, blocked on `NtQuerySystemInformationEx`).
 > - Scope: §12 owns the kernel-side boot-perf NVRAM machinery; the user-mode query API + wear budget are filed follow-ups.
 >
 > **Verified:** 2026-06-20 | commit `76b076f6` | 8/10 items | build OK | smoke PASS (KVM 2.67s)
-> **Notes:** Reopened 2026-11-07, was Deferred: [M] `ImpossibleBootPerf` is an unconditional 1 write/normal-boot with no wear budget. The stamp named this section's own item; its only park was the image ceiling, which ended 2026-11-07.
+> **Notes:** Reopened 2026-11-07, was Deferred: [M] `UniverseBootPerf` is an unconditional 1 write/normal-boot with no wear budget. The stamp named this section's own item; its only park was the image ceiling, which ended 2026-11-07.
 > **Notes:** Reopened 2026-11-07, was Deferred: [L] `bootperf` shell command blocked on a user-mode boot-perf query API. The stamp named this section's own item; its only park was the image ceiling, which ended 2026-11-07.
 > **Quality reviewed:** 2026-06-20 | Codex 4x (adversarial, consistency, perf, re-adversarial) | 3M fixed, 1M+1L deferred | scope: kernel-code-quality
 
@@ -564,10 +564,10 @@ Compare `boot_timing` data across reboots to detect init regressions. Win11 uses
 
 **Release:** 1
 
-Allow independent subsystems within a phase to initialize concurrently on different CPUs. Win11 uses parallel DLL loading (1--16 worker threads). Linux has `async_schedule()` for device probing. Impossible OS can parallelize Phase 2, where many subsystems (storage, NIC, USB) have no mutual dependencies.
+Allow independent subsystems within a phase to initialize concurrently on different CPUs. Win11 uses parallel DLL loading (1--16 worker threads). Linux has `async_schedule()` for device probing. Universe OS can parallelize Phase 2, where many subsystems (storage, NIC, USB) have no mutual dependencies.
 
 > [!TIP]
-> Win11 parallelizes DLL loading but not kernel init. Linux parallelizes device probing but not initcalls. Impossible OS can parallelize subsystem init at the kernel level with correct dependency tracking -- designed for SMP from day one.
+> Win11 parallelizes DLL loading but not kernel init. Linux parallelizes device probing but not initcalls. Universe OS can parallelize subsystem init at the kernel level with correct dependency tracking -- designed for SMP from day one.
 
 **Files:** `src/kernel/main/boot_init.c`, `include/kernel/boot_init.h`
 
@@ -609,7 +609,7 @@ The default `async_init=0` path (sequential, shipped + tested) is unaffected; al
 
 ## OS Comparison
 
-| ⭐  | Feature              | 🪟 Win11            | 🐧 Linux              | 🚀 Impossible OS         |
+| ⭐  | Feature              | 🪟 Win11            | 🐧 Linux              | 🚀 Universe OS         |
 | --- | -------------------- | ------------------- | --------------------- | ------------------------ |
 | 💎  | Formal phase model   | ✅ Phase 0/1        | ✅ initcall levels    | ✅ §2--§5 4 phases       |
 | 💎  | Interrupts-off phase | ✅ Phase 0          | ✅ early start_kernel | ✅ §2 boot_phase0        |
@@ -621,13 +621,13 @@ The default `async_init=0` path (sequential, shipped + tested) is unaffected; al
 | 💎  | Boot config gating   | ✅ Registry         | ✅ cmdline            | ✅ §2 boot.conf          |
 | 💎  | Tests separated      | ✅ Separate env     | ✅ initcall_debug     | ✅ §5 debug/test gate    |
 | ⭐  | Recovery UI at boot  | ❌ Separate WinRE   | ❌ Text-only shell    | ✅ §9 graphical recovery |
-| ⭐  | POST to UEFI NVRAM   | ❌ Firmware-only    | ❌ Not implemented    | ✅ §10 ImpossiblePOST    |
+| ⭐  | POST to UEFI NVRAM   | ❌ Firmware-only    | ❌ Not implemented    | ✅ §10 UniversePOST    |
 | ⭐  | Readiness oracle API | ⚠️ Private internal | ⚠️ system_state only  | ✅ §1 public API         |
 | 💎  | Deferred init        | ✅ Delayed services | ✅ deferred_initcall  | ✅ §11 boot_defer()      |
 | ⭐  | Boot perf regression | ❌ Manual ETW       | ❌ Manual bootchart   | ✅ §12 auto NVRAM diff   |
 | ⭐  | Parallel kernel init | ⚠️ DLL load only    | ⚠️ async_schedule     | ✅ §13 IPI async group   |
 
-> After parity items, Impossible OS matches Windows NT and Linux on phased init.
+> After parity items, Universe OS matches Windows NT and Linux on phased init.
 > Exclusive: graphical recovery UI, UEFI NVRAM POST codes, public readiness oracle, auto boot perf regression, SMP parallel init.
 
 ---

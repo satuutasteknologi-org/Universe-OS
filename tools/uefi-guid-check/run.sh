@@ -13,7 +13,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-CACHE="${EDK2_CACHE_DIR:-${TMPDIR:-/tmp}/impossible-os-edk2}"
+CACHE="${EDK2_CACHE_DIR:-${TMPDIR:-/tmp}/universe-os-edk2}"
 OFFLINE=0
 [[ "${1:-}" == "--offline" ]] && OFFLINE=1
 

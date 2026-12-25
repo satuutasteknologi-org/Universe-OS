@@ -12731,9 +12731,9 @@ static void test_fat32_oem_fields_decode_whole(void)
  * inodes leave; the IXFS core roadmap owns both.) */
 static void test_ixfs_rename_names_open_file(void)
 {
-    static char dir[] = "C:\\Impossible\\S48Ren";
-    static char p_old[] = "C:\\Impossible\\S48Ren\\f01";
-    static char p_new[] = "C:\\Impossible\\S48Ren\\g01";
+    static char dir[] = "C:\\Universe\\S48Ren";
+    static char p_old[] = "C:\\Universe\\S48Ren\\f01";
+    static char p_new[] = "C:\\Universe\\S48Ren\\g01";
     static char path[48];
     static FILE_NAME_INFORMATION ni;
     IO_STATUS_BLOCK iosb;
@@ -12841,8 +12841,8 @@ static void test_ixfs_rename_names_open_file(void)
  * second open in another case does not rename what the first handle reads. */
 static void test_ixfs_lookup_keeps_spelling(void)
 {
-    static char p1[] = "C:\\Impossible\\S48Mixed.txt";
-    static char p2[] = "C:\\Impossible\\s48mixed.TXT";
+    static char p1[] = "C:\\Universe\\S48Mixed.txt";
+    static char p2[] = "C:\\Universe\\s48mixed.TXT";
     static FILE_NAME_INFORMATION ni;
     IO_STATUS_BLOCK iosb;
     HANDLE h1 = 0, h2 = 0;

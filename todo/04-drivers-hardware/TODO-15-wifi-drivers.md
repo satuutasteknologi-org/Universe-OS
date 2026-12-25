@@ -8,7 +8,7 @@ title: "TODO-15 -- WiFi Hardware Drivers"
 
 # TODO-15 -- WiFi Hardware Drivers
 
-> **Goal:** Implement the complete WiFi hardware driver layer -- a `wifi_device_t` vtable abstraction, four real-hardware drivers (RTL8188/8192 USB, RTL8821CE/8822BE PCIe, Intel AX200/AX210 iwlwifi, MediaTek MT7921/MT7922), a WPA2-PSK EAPOL supplicant with CCMP decryption, 802.11 frame layer, scan/association state machine, power management, and `netsh wlan` + `ncpa.cpl` WiFi UI integration -- making Impossible OS functional on any laptop or device that lacks Ethernet.
+> **Goal:** Implement the complete WiFi hardware driver layer -- a `wifi_device_t` vtable abstraction, four real-hardware drivers (RTL8188/8192 USB, RTL8821CE/8822BE PCIe, Intel AX200/AX210 iwlwifi, MediaTek MT7921/MT7922), a WPA2-PSK EAPOL supplicant with CCMP decryption, 802.11 frame layer, scan/association state machine, power management, and `netsh wlan` + `ncpa.cpl` WiFi UI integration -- making Universe OS functional on any laptop or device that lacks Ethernet.
 
 > [!IMPORTANT]
 > **No WiFi infrastructure exists.** The networking stack (`src/kernel/net/`) handles Ethernet frames via `net_rx()`; WiFi feeds into the same hook after stripping the 802.11 header and LLC/SNAP. The WiFi driver layer is architecturally independent of the Ethernet NIC drivers (`04-drivers-hardware/TODO-14`). The WPA2-PSK supplicant (§5) is the most security-critical piece -- it must use constant-time comparison for MIC verification to prevent timing side-channels. WiFi UI (`ncpa.cpl` §10) and connection manager live here; the `ncpa.cpl` base infrastructure belongs to `10-platform-services/TODO-08 §10`.
@@ -26,7 +26,7 @@ title: "TODO-15 -- WiFi Hardware Drivers"
 
 - `wifi_device_t` vtable in place; `wifi_manager.c` owns the active device and exposes `SYS_WIFI_*` syscalls.
 - RTL8188EUS USB WiFi: firmware uploaded via USB control transfer; RX/TX via bulk endpoints; association and WPA2 work.
-- RTL8821CE/8822BE PCIe: firmware loaded from `C:\Impossible\System\Firmware\`; DMA rings; MSI IRQ.
+- RTL8821CE/8822BE PCIe: firmware loaded from `C:\Universe\System\Firmware\`; DMA rings; MSI IRQ.
 - Intel AX200/AX210 (iwlwifi): `iwlwifi-cc-a0-72.ucode` loaded; transport layer; most common laptop WiFi chipset.
 - MediaTek MT7921/MT7922: WFDMA rings; firmware from open MediaTek firmware project; common AMD laptop chipset.
 - WPA2-PSK 4-way handshake completes; CCMP-encrypted data frames decrypted; open networks work without handshake.
@@ -49,7 +49,7 @@ title: "TODO-15 -- WiFi Hardware Drivers"
 | 💎  |  10   | §10 `ncpa.cpl` WiFi tab + `netsh wlan` commands                                 | §3 (scan/connect API), §5 (WPA2)                 |  [ ]   |
 | 💎  |  11   | §11 Airplane mode radio coordinator -- all radios together                      | --                                               |  [ ]   |
 
-> §1 `wifi_device_t` is `⭐` exclusive by architecture: Windows uses NDIS 6.x miniport with a fixed DDI; Linux uses `mac80211` + `cfg80211`. Impossible OS defines a lean 7-function vtable that any driver can satisfy, with `wifi_manager.c` as the single ownership point for scan results, preferred networks, and syscall dispatch -- no kernel socket layer or `wpa_supplicant` daemon required.
+> §1 `wifi_device_t` is `⭐` exclusive by architecture: Windows uses NDIS 6.x miniport with a fixed DDI; Linux uses `mac80211` + `cfg80211`. Universe OS defines a lean 7-function vtable that any driver can satisfy, with `wifi_manager.c` as the single ownership point for scan results, preferred networks, and syscall dispatch -- no kernel socket layer or `wpa_supplicant` daemon required.
 
 ---
 
@@ -181,11 +181,11 @@ Implement PCIe WiFi for RTL8821CE and RTL8822BE -- the most common WiFi chipset 
 **Files:** `src/kernel/drivers/rtl8821ce.c` (new), `include/kernel/drivers/rtl8821ce.h` (new)
 
 > [!NOTE]
-> Firmware file path: `C:\Impossible\System\Firmware\rtl8821cfw.bin`. Loaded via `vfs_open` / `vfs_read` at driver init. DMA rings: 256-entry RX ring at `RX_RING_BASE_REG`; 256-entry TX ring per AC (BE/BK/VI/VO) at `TX_RING_BASE_*_REG`. Each descriptor is 32 bytes: `OWN` bit, buffer physical address, length, flags. MSI IRQ triggered on `HISR` register bit `RX_OK (1<<0)`.
+> Firmware file path: `C:\Universe\System\Firmware\rtl8821cfw.bin`. Loaded via `vfs_open` / `vfs_read` at driver init. DMA rings: 256-entry RX ring at `RX_RING_BASE_REG`; 256-entry TX ring per AC (BE/BK/VI/VO) at `TX_RING_BASE_*_REG`. Each descriptor is 32 bytes: `OWN` bit, buffer physical address, length, flags. MSI IRQ triggered on `HISR` register bit `RX_OK (1<<0)`.
 
 - [ ] PCI match: `{ 0x10EC, 0xC821 }` (RTL8821CE), `{ 0x10EC, 0xB822 }` (RTL8822BE), `{ 0x10EC, 0xC822 }` (RTL8822CE)
 - [ ] BAR0 MMIO map; controller reset: write `0x01` to `REG_SYS_FUNC_EN`, then `0xFF` to `REG_CR`; wait 100 ms
-- [ ] Firmware load: `vfs_open("C:\\Impossible\\System\\Firmware\\rtl8821cfw.bin")`; read into buffer; write via MMIO firmware-download registers (`FW_8192C_START_ADDRESS`, write 4-byte chunks, poll `REG_MCUFWDL.FWDL_CHKSUM_RPT`)
+- [ ] Firmware load: `vfs_open("C:\\Universe\\System\\Firmware\\rtl8821cfw.bin")`; read into buffer; write via MMIO firmware-download registers (`FW_8192C_START_ADDRESS`, write 4-byte chunks, poll `REG_MCUFWDL.FWDL_CHKSUM_RPT`)
 - [ ] DMA ring init: `pmm_alloc_contiguous(256 * 32)` for RX ring; fill each descriptor with `OWN=1`, buffer phys addr, `len=4096`; write ring base to `RX_RING_BASE_REG`; enable DMA via `REG_CR`
 - [ ] TX ring per AC: similar; `OWN=0` (host owns until TX); write frame, set `OWN=1`, write `TX_POLLING_REG` to kick
 - [ ] MSI IRQ: configure via PCIe MSI (→ XREF `TODO-08 §3`); `rtl8821_irq_handler`: check `HISR`; on `RX_OK`: walk RX ring for `OWN=0` descriptors; extract frame; call `wifi_rx_frame()`; recycle descriptor
@@ -207,7 +207,7 @@ Implement Intel iwlwifi for AX200 and AX210 -- the most prevalent WiFi chipset i
 
 - [ ] PCI match: `{ 0x8086, 0x2723 }` (AX200), `{ 0x8086, 0x51F0 }` (AX211), `{ 0x8086, 0x2725 }` (AX210); class `0x0280`
 - [ ] BAR0 MMIO; `iwl_write32(offset, val)` / `iwl_read32(offset)` wrappers
-- [ ] Firmware load: `vfs_open("C:\\Impossible\\System\\Firmware\\iwlwifi-cc-a0-72.ucode")`; parse `.ucode` sections (header: magic `0x5A4D4F57`, version, CPU1/CPU2 sections); DMA transfer via `iwl_dma_upload(buf, len)`
+- [ ] Firmware load: `vfs_open("C:\\Universe\\System\\Firmware\\iwlwifi-cc-a0-72.ucode")`; parse `.ucode` sections (header: magic `0x5A4D4F57`, version, CPU1/CPU2 sections); DMA transfer via `iwl_dma_upload(buf, len)`
 - [ ] Transport init: write firmware to DMA buffer; `iwl_write32(CSR_RESET, CSR_RESET_REG_FLAG_SW_RESET)`; wait `HW_IF_CONFIG_REG.NIC_READY`; raise `INTERRUPT_ENABLE` register
 - [ ] Host command ring (TXQ 0): 256-entry TX descriptors for `WIDE_ID` commands; `iwl_send_cmd(opcode, params, len)` enqueues command TRB; waits for RX response ring notification
 - [ ] Key commands: `MVM_ALIVE` (verify firmware alive); `PHY_CONFIGURATION_CMD` (set channel/band); `SCAN_OFFLOAD_REQUEST_CMD` (passive/active scan); `MAC_CONTEXT_CMD` (BSSID association); `ADD_STA_CMD` (peer station for AP)
@@ -305,7 +305,7 @@ The quick settings Airplane mode tile needs one owner that switches every radio 
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                                                           | 🐧 Linux                                            | 🚀 Impossible OS                                                 |
+| ⭐  | Feature                                        | 🪟 Win11                                                           | 🐧 Linux                                            | 🚀 Universe OS                                                 |
 | --- | ---------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------------------- |
 | ⭐  | WiFi driver vtable                             | ❌ NDIS 6.x miniport DDI --                                        | ❌ `mac80211` + `cfg80211` -- two-layer             | ⬜ §1 -- 7-function vtable, `wifi_manager.c` singleton, no       |
 | 💎  | Realtek RTL8188/8192 USB WiFi                  | ✅ `rtwlane.sys` inbox; some via WU                                | ✅ `rtl8xxxu.c`; embedded firmware; USB bulk        | ⬜ §4 -- firmware embed, USB control upload,                     |
@@ -318,7 +318,7 @@ The quick settings Airplane mode tile needs one owner that switches every radio 
 | 💎  | 802.11 PS-Poll power management + wake-on-WLAN | ✅ NDIS selective suspend; `NdisMIndicateStatus(WLAN_POWER_STATE)` | ✅ `mac80211` PS mode; `rfkill`; wake-on-WLAN       | ⬜ §9 -- PS-Poll PM bit, DTIM wake,                              |
 | 💎  | WiFi UI                                        | ✅ WiFi tray flyout; Settings WiFi                                 | ✅ `nm-applet`; `nmcli`; GNOME WiFi settings        | ⬜ §10 -- `ncpa.cpl` WiFi tab, passphrase dialog,                |
 
-> **After §1–10:** Impossible OS covers the four most prevalent laptop WiFi chipsets (Realtek USB, Realtek PCIe, Intel AX200/AX210, MediaTek MT7921) plus complete WPA2-PSK in kernel. The `wifi_device_t` vtable (`⭐`) is the differentiating architecture: the entire WiFi stack -- scan, association, 4-way handshake, CCMP decryption, DHCP -- runs in the kernel without a `wpa_supplicant` daemon or NDIS intermediate driver. This eliminates the 50–200 ms handshake delays caused by user-space daemon round-trips in Linux and the NDIS miniport marshalling overhead in Windows.
+> **After §1–10:** Universe OS covers the four most prevalent laptop WiFi chipsets (Realtek USB, Realtek PCIe, Intel AX200/AX210, MediaTek MT7921) plus complete WPA2-PSK in kernel. The `wifi_device_t` vtable (`⭐`) is the differentiating architecture: the entire WiFi stack -- scan, association, 4-way handshake, CCMP decryption, DHCP -- runs in the kernel without a `wpa_supplicant` daemon or NDIS intermediate driver. This eliminates the 50–200 ms handshake delays caused by user-space daemon round-trips in Linux and the NDIS miniport marshalling overhead in Windows.
 
 ## Verification
 

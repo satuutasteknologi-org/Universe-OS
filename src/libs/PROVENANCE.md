@@ -41,10 +41,10 @@ User-facing attribution for every entry in this table lives in [CREDITS.md](../.
 
 - `src/libs/lz4/lz4_merge.ld` -- project linker glue for merging LZ4 sections
   into the kernel image. Authored here, not part of upstream LZ4.
-- `src/kernel/acpica/include/platform/acimpossible.h` -- the platform header
+- `src/kernel/acpica/include/platform/acuniverse.h` -- the platform header
   ACPICA requires per host OS. Authored here, modelled on upstream `aczephyr.h`.
 - `src/kernel/acpica/include/platform/acenv.h` -- ONE upstream line changed: an
-  `#elif defined(__IMPOSSIBLE_OS__)` branch added to the platform dispatch
+  `#elif defined(__UNIVERSE_OS__)` branch added to the platform dispatch
   chain, which otherwise ends in `#error Unknown target environment`. This is
   the entire delta against upstream ACPICA; everything else is verbatim.
 

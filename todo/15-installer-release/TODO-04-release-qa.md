@@ -94,8 +94,8 @@ Every stable release is gated on: automated regression tests all pass in QEMU he
 | `fs-crud`        | Create, write 4 KiB, read back, verify hash, delete × 100 files                  |
 | `registry-rw`    | Write 50 registry keys; read back; delete; verify absent                         |
 | `network-dhcp`   | DHCP lease acquired within 10 s (requires QEMU user-mode networking)             |
-| `network-dns`    | Resolve `impossible-os.dev` via DNS (QEMU user-mode NAT)                         |
-| `network-http`   | `http_get("https://impossible-os.dev/api/version?channel=dev", ...)` returns 200 |
+| `network-dns`    | Resolve `universe-os.dev` via DNS (QEMU user-mode NAT)                         |
+| `network-http`   | `http_get("https://universe-os.dev/api/version?channel=dev", ...)` returns 200 |
 | `compositor-fps` | Render 100 compositor frames; measure via PIT tick delta; assert ≥ 60 FPS        |
 | `process-spawn`  | Spawn + exit 50 processes via `task_create`; verify all exit cleanly             |
 | `syscall-smoke`  | Call each syscall with valid args; none panic (smoke check, not coverage)        |
@@ -136,12 +136,12 @@ Every stable release is gated on: automated regression tests all pass in QEMU he
 
 - [ ] **VM setup**:
   ```powershell
-  New-VM -Name "ImpossibleOS-Cert" -Generation 2 -MemoryStartupBytes 2GB
-  Set-VMFirmware -VMName "ImpossibleOS-Cert" -EnableSecureBoot Off
-  New-VHD -Path "ImpossibleOS-Cert.vhdx" -SizeBytes 40GB -Dynamic
-  Add-VMHardDiskDrive -VMName "ImpossibleOS-Cert" -Path "ImpossibleOS-Cert.vhdx"
-  Add-VMDvdDrive -VMName "ImpossibleOS-Cert" -Path "impossible-os-{ver}.iso"
-  Set-VMProcessor -VMName "ImpossibleOS-Cert" -Count 2
+  New-VM -Name "UniverseOS-Cert" -Generation 2 -MemoryStartupBytes 2GB
+  Set-VMFirmware -VMName "UniverseOS-Cert" -EnableSecureBoot Off
+  New-VHD -Path "UniverseOS-Cert.vhdx" -SizeBytes 40GB -Dynamic
+  Add-VMHardDiskDrive -VMName "UniverseOS-Cert" -Path "UniverseOS-Cert.vhdx"
+  Add-VMDvdDrive -VMName "UniverseOS-Cert" -Path "universe-os-{ver}.iso"
+  Set-VMProcessor -VMName "UniverseOS-Cert" -Count 2
   ```
 - [ ] **Unattended install**: attach `ci-answer.ini` (from `TODO-02 §7`); `Start-VM`; `Wait-VM -State Off -Timeout 600` (install completes + reboots)
 - [ ] **Post-install boot from VHDX**: remove ISO DVD; `Start-VM`; wait for desktop serial `[READY]`
@@ -168,24 +168,24 @@ Every stable release is gated on: automated regression tests all pass in QEMU he
 
 - [ ] **VM setup** (via `VBoxManage`):
   ```bash
-  VBoxManage createvm --name "ImpossibleOS-Cert" --ostype "Other_64" --register
-  VBoxManage modifyvm "ImpossibleOS-Cert" --memory 2048 --cpus 2 --firmware efi
-  VBoxManage modifyvm "ImpossibleOS-Cert" --nic1 bridged --bridgeadapter1 eth0
-  VBoxManage createhd --filename "ImpossibleOS-Cert.vdi" --size 40960
-  VBoxManage storagectl "ImpossibleOS-Cert" --name "SATA" --add sata
-  VBoxManage storageattach "ImpossibleOS-Cert" --storagectl "SATA" --port 0 --device 0 --type hdd --medium "ImpossibleOS-Cert.vdi"
-  VBoxManage storageattach "ImpossibleOS-Cert" --storagectl "SATA" --port 1 --device 0 --type dvddrive --medium "impossible-os-{ver}.iso"
+  VBoxManage createvm --name "UniverseOS-Cert" --ostype "Other_64" --register
+  VBoxManage modifyvm "UniverseOS-Cert" --memory 2048 --cpus 2 --firmware efi
+  VBoxManage modifyvm "UniverseOS-Cert" --nic1 bridged --bridgeadapter1 eth0
+  VBoxManage createhd --filename "UniverseOS-Cert.vdi" --size 40960
+  VBoxManage storagectl "UniverseOS-Cert" --name "SATA" --add sata
+  VBoxManage storageattach "UniverseOS-Cert" --storagectl "SATA" --port 0 --device 0 --type hdd --medium "UniverseOS-Cert.vdi"
+  VBoxManage storageattach "UniverseOS-Cert" --storagectl "SATA" --port 1 --device 0 --type dvddrive --medium "universe-os-{ver}.iso"
   ```
 - [ ] **Unattended install + first-boot validation**: same flow as Hyper-V (§3) using `ci-answer.ini`
 - [ ] **Required certification tests** (all must PASS):
   1. All `scripts/run-tests.sh` regression tests pass on VirtualBox instance
   2. VirtualBox guest detection: `HKLM\HARDWARE\VM\HypervisorVendor == "VBoxVBoxVBox"` or `"VBVBVBVBVBVB"`
   3. **VirtualBox Guest Additions detection** (→ XREF `04-drivers-hardware` guest additions): if guest additions driver loaded, confirm shared clipboard + shared folder mount visible at `Z:\`
-  4. Shared clipboard: copy text in host OS → paste in Impossible OS terminal (via clipboard protocol); verify text matches
+  4. Shared clipboard: copy text in host OS → paste in Universe OS terminal (via clipboard protocol); verify text matches
   5. Keyboard input: all keys register correctly (some VirtualBox USB HID emulation quirks)
   6. ACPI shutdown from VirtualBox Manager: VM powers off cleanly
 - [ ] **Known-issues document**: `docs/guides/virtualbox-known-issues.md`
-- [ ] **OVA import test**: `VBoxManage import impossible-os-{ver}.ova` (from `TODO-01 §7`); boot imported VM; verify `[READY]` -- validates the OVA artifact format
+- [ ] **OVA import test**: `VBoxManage import universe-os-{ver}.ova` (from `TODO-01 §7`); boot imported VM; verify `[READY]` -- validates the OVA artifact format
 
 ---
 
@@ -354,16 +354,16 @@ Two public testers of the published image (2026-12-08) ran it under KVM at 7 vCP
 
 > **Spawned-by:** root
 
-> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Impossible OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
+> **Requested-by:** the operator, 2026-12-23: "Do a full audit of the Universe OS todo system, todo plan file, todo focus plan, mechanics, mechanisms, and systems and make sure they are optimal"
 
-The [manifesto](../../docs/manifesto.md) says better than Windows and Linux combined, and that every claim is measured. 1,447 comparison rows in the roadmap are planned claims today. §6 measures Impossible OS against its own last version; this section measures it against the other two.
+The [manifesto](../../docs/manifesto.md) says better than Windows and Linux combined, and that every claim is measured. 1,447 comparison rows in the roadmap are planned claims today. §6 measures Universe OS against its own last version; this section measures it against the other two.
 
-- [ ] One script runs the same tests on Impossible OS, a Windows 11 and a Linux desktop on the same machine settings, each several times, and records versions, settings and the spread
+- [ ] One script runs the same tests on Universe OS, a Windows 11 and a Linux desktop on the same machine settings, each several times, and records versions, settings and the spread
 - [ ] Time: to a usable desktop, a program's first window, input to picture, and an update with its restarts
 - [ ] Load: idle memory, and how quickly the window in use answers while the machine is busy
 - [ ] Files: one large copy, many small files, and what is left whole after a power cut
 - [ ] Battery life waits for a real notebook and is listed as not measured until then
-- [ ] Publish the table on the site from the recorded results, also where Impossible OS loses; a value that was not measured says so
+- [ ] Publish the table on the site from the recorded results, also where Universe OS loses; a value that was not measured says so
 - [ ] A claim of "faster", "smaller" or "safer" on the site or in the README links to its number or says planned; a check refuses one that does neither
 - [ ] Read the licence terms of each system on publishing benchmarks before the first table goes out
 - [ ] Commit: `"qa: the scoreboard beside Windows 11 and Linux"`
@@ -375,7 +375,7 @@ The [manifesto](../../docs/manifesto.md) says better than Windows and Linux comb
 ## OS Comparison
 
 
-| ⭐  | Feature                                         | 🪟 Win11                                     | 🐧 Linux                                              | 🚀 Impossible OS                                                   |
+| ⭐  | Feature                                         | 🪟 Win11                                     | 🐧 Linux                                              | 🚀 Universe OS                                                   |
 | --- | ----------------------------------------------- | -------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------ |
 | 💎  | Automated regression tests in CI                | ✅ Internal Windows Test Lab (WTL);          | ✅ `kselftest`, LTP, KUnit; open public               | ⬜ §1 -- `run-tests.sh` 11-test matrix; `TEST PASS/FAIL`           |
 | 💎  | Hyper-V certification run                       | ✅ Internal HCK/HLK; WinHEC compliance       | ✅ `kvm_unit_tests`; virt-io CI                       | ⬜ §3 -- `hyperv-test.ps1`; Gen2 VM; 8 required                    |
@@ -386,7 +386,7 @@ The [manifesto](../../docs/manifesto.md) says better than Windows and Linux comb
 | 💎  | Pre-release crash analytics + KASAN QA soak     | ✅ WER crash analysis; internal crash        | ✅ `kdump` + crash triage; KASAN                      | ⬜ §8 -- KASAN=1 + sentinel pages QA                               |
 | ⭐  | Scripted first-use gate on the shipped image    | ✅ Internal OOBE and shell automation        | ✅ openQA typed-input tests (openSUSE, Fedora)        | ⬜ §9 -- typed command + click pass on 4 machine configs           |
 
-Impossible OS's `⭐` advantage: the benchmark JSON (`build/benchmark-{version}.json`) is committed to the repo and published with every release, giving the community verifiable, reproducible performance data -- something neither Windows nor Linux provides publicly in a machine-readable per-release format. The release checklist is enforced as a PR template so no stable release can be tagged without every item signed off, combining automated CI gates with human sign-off in a single auditable record.
+Universe OS's `⭐` advantage: the benchmark JSON (`build/benchmark-{version}.json`) is committed to the repo and published with every release, giving the community verifiable, reproducible performance data -- something neither Windows nor Linux provides publicly in a machine-readable per-release format. The release checklist is enforced as a PR template so no stable release can be tagged without every item signed off, combining automated CI gates with human sign-off in a single auditable record.
 
 ---
 

@@ -78,49 +78,49 @@ def _wait_cmd(sock, pane, want):
 def _run_root(tmp_path, sock, session, pane=None):
     root = tmp_path / "root"
     (root / ".claude/state").mkdir(parents=True, exist_ok=True)
-    (root / ".claude/state/run-identity").write_text(f"{sock}\n{session}\nimpossible-os-heartbeat\n")
+    (root / ".claude/state/run-identity").write_text(f"{sock}\n{session}\nuniverse-os-heartbeat\n")
     if pane:
-        _tmux(sock, "set-environment", "-t", f"={session}", "IMPOSSIBLE_OS_WRITER_PANE", pane)
+        _tmux(sock, "set-environment", "-t", f"={session}", "UNIVERSE_OS_WRITER_PANE", pane)
     return root
 
 
 def test_main_takes_the_recorded_writer_not_the_first_writer_looking_pane(tmp_path, servers):
     sock = servers("run")
     node = str(servers.bin / "node")
-    first = _session(sock, "impossible-os-run", [node, "600"])     # an operator's own claude/node split, first
-    writer = _split(sock, "impossible-os-run", [node, "600"])
+    first = _session(sock, "universe-os-run", [node, "600"])     # an operator's own claude/node split, first
+    writer = _split(sock, "universe-os-run", [node, "600"])
     _wait_cmd(sock, writer, "node")
-    root = _run_root(tmp_path, sock, "impossible-os-run", writer)
+    root = _run_root(tmp_path, sock, "universe-os-run", writer)
     got, why = panes.resolve_main(root)
-    assert why == "" and got == (sock, "impossible-os-run", writer), (got, why)
+    assert why == "" and got == (sock, "universe-os-run", writer), (got, why)
     assert writer != first
 
 
 def test_main_refuses_a_recorded_pane_that_is_gone_or_not_the_writer(tmp_path, servers):
     sock = servers("run")
     node = str(servers.bin / "node")
-    writer = _session(sock, "impossible-os-run", [node, "600"])
-    split = _split(sock, "impossible-os-run", ["sleep", "600"])   # the operator's split, a shell-ish process
+    writer = _session(sock, "universe-os-run", [node, "600"])
+    split = _split(sock, "universe-os-run", ["sleep", "600"])   # the operator's split, a shell-ish process
     _wait_cmd(sock, split, "sleep")
-    root = _run_root(tmp_path, sock, "impossible-os-run", split)
+    root = _run_root(tmp_path, sock, "universe-os-run", split)
     got, why = panes.resolve_main(root)
     assert got is None and "not a writer" in why, (got, why)
-    _tmux(sock, "set-environment", "-t", "=impossible-os-run", "IMPOSSIBLE_OS_WRITER_PANE", "%9999")
+    _tmux(sock, "set-environment", "-t", "=universe-os-run", "UNIVERSE_OS_WRITER_PANE", "%9999")
     got, why = panes.resolve_main(root)
     assert got is None and "not in session" in why, (got, why)
-    _tmux(sock, "set-environment", "-t", "=impossible-os-run", "IMPOSSIBLE_OS_WRITER_PANE", writer)
-    assert panes.resolve_main(root)[0] == (sock, "impossible-os-run", writer)
+    _tmux(sock, "set-environment", "-t", "=universe-os-run", "UNIVERSE_OS_WRITER_PANE", writer)
+    assert panes.resolve_main(root)[0] == (sock, "universe-os-run", writer)
 
 
 def test_a_custom_socket_run_beside_a_same_named_default_session(tmp_path, servers):
     decoy = servers("default")
     real = servers("custom")
     node = str(servers.bin / "node")
-    _session(decoy, "impossible-os-run", [node, "600"])            # same name on another server
-    writer = _session(real, "impossible-os-run", [node, "600"])
+    _session(decoy, "universe-os-run", [node, "600"])            # same name on another server
+    writer = _session(real, "universe-os-run", [node, "600"])
     _wait_cmd(real, writer, "node")
-    root = _run_root(tmp_path, real, "impossible-os-run", writer)
-    assert panes.resolve_main(root)[0] == (real, "impossible-os-run", writer)
+    root = _run_root(tmp_path, real, "universe-os-run", writer)
+    assert panes.resolve_main(root)[0] == (real, "universe-os-run", writer)
 
 
 def test_steer_and_check_use_the_resolver():
@@ -219,35 +219,35 @@ def _registry_root(tmp_path, entries):
 def test_a_registered_session_resolves_its_recorded_writer_not_an_operator_split(tmp_path, servers):
     sock = servers("reg")
     node = str(servers.bin / "node")
-    writer = _session(sock, "impossible-os-mechanics", [node, "600"])
-    split = _split(sock, "impossible-os-mechanics", [node, "600"])        # an operator's split running a writer
+    writer = _session(sock, "universe-os-mechanics", [node, "600"])
+    split = _split(sock, "universe-os-mechanics", [node, "600"])        # an operator's split running a writer
     _wait_cmd(sock, writer, "node")
     _wait_cmd(sock, split, "node")
     root = _registry_root(tmp_path, [{"name": "mechanics", "kind": "session", "engine": "claude",
-                                      "repository": "../m", "session": "impossible-os-mechanics", "server": sock}])
+                                      "repository": "../m", "session": "universe-os-mechanics", "server": sock}])
     got, why = panes.resolve("mechanics", root)
     assert got is None and "recorded no writer pane" in why                 # nothing recorded: never a guess
-    _tmux(sock, "set-environment", "-t", "=impossible-os-mechanics", "IMPOSSIBLE_OS_WRITER_PANE", writer)
-    assert panes.resolve("mechanics", root)[0] == (sock, "impossible-os-mechanics", writer)
+    _tmux(sock, "set-environment", "-t", "=universe-os-mechanics", "UNIVERSE_OS_WRITER_PANE", writer)
+    assert panes.resolve("mechanics", root)[0] == (sock, "universe-os-mechanics", writer)
 
 
 def test_a_campaign_resolves_on_its_own_server_by_its_run_record(tmp_path, servers):
     named, default = servers("conclave-unattended"), servers("default")
     node = str(servers.bin / "node")
-    _session(default, "impossible-brand-run", [node, "600"])             # a same-named decoy on another server
-    writer = _session(named, "impossible-brand-run", [node, "600"])
-    split = _split(named, "impossible-brand-run", [node, "600"])          # an operator split: the record decides
+    _session(default, "universe-brand-run", [node, "600"])             # a same-named decoy on another server
+    writer = _session(named, "universe-brand-run", [node, "600"])
+    split = _split(named, "universe-brand-run", [node, "600"])          # an operator split: the record decides
     _wait_cmd(named, writer, "node")
     _wait_cmd(named, split, "node")
     pid = int(_tmux(named, "display-message", "-p", "-t", writer, "#{pane_pid}").strip())
     root = _registry_root(tmp_path, [{"name": "brand", "kind": "campaign", "engine": "claude",
-                                      "repository": "../brand", "session": "impossible-brand-run", "server": named}])
+                                      "repository": "../brand", "session": "universe-brand-run", "server": named}])
     got, why = panes.resolve("brand", root)
     assert got is None and "no run record" in why
     (tmp_path / "brand/build").mkdir(parents=True)
     (tmp_path / "brand/build/unattended-launch.json").write_text(
-        f'{{"tmux_session": "impossible-brand-run", "pid": {pid}}}')
-    assert panes.resolve("brand", root)[0] == (named, "impossible-brand-run", writer)
+        f'{{"tmux_session": "universe-brand-run", "pid": {pid}}}')
+    assert panes.resolve("brand", root)[0] == (named, "universe-brand-run", writer)
     assert panes.socket_path("-L conclave-unattended").endswith("/conclave-unattended")
 
 
@@ -261,7 +261,7 @@ def test_a_target_the_registry_does_not_know_is_refused(tmp_path, monkeypatch, c
 
 def test_the_status_rows_show_every_listed_session_with_no_live_writer(tmp_path):
     root = _registry_root(tmp_path, [{"name": "sdk", "kind": "campaign", "engine": "claude",
-                                      "repository": "../sdk", "session": "impossible-sdk-run"}])
+                                      "repository": "../sdk", "session": "universe-sdk-run"}])
     rows = {r[0]: r for r in panes.status_rows(root)}
     assert set(rows) == {"main", "sdk"}
     assert rows["sdk"][1] == "campaign" and rows["sdk"][2].startswith(("stopped", "unresolved"))
@@ -270,11 +270,11 @@ def test_the_status_rows_show_every_listed_session_with_no_live_writer(tmp_path)
 def _campaign_fixture(tmp_path, servers):
     sock = servers("camp")
     node = str(servers.bin / "node")
-    writer = _session(sock, "impossible-brand-run", [node, "600"])
+    writer = _session(sock, "universe-brand-run", [node, "600"])
     _wait_cmd(sock, writer, "node")
     pid = int(_tmux(sock, "display-message", "-p", "-t", writer, "#{pane_pid}").strip())
     root = _registry_root(tmp_path, [{"name": "brand", "kind": "campaign", "engine": "claude",
-                                      "repository": "../brand", "session": "impossible-brand-run", "server": sock}])
+                                      "repository": "../brand", "session": "universe-brand-run", "server": sock}])
     (tmp_path / "brand/build").mkdir(parents=True)
     return sock, writer, pid, root, tmp_path / "brand/build"
 
@@ -285,24 +285,24 @@ def test_a_damaged_or_mismatched_campaign_record_never_reads_as_stopped_or_picks
     got, why = panes.resolve("brand", root)
     assert got is None and "cannot be trusted" in why and "is running" in why
     (build / "unattended-launch.json").write_text(
-        f'{{"session": "run-a", "tmux_session": "impossible-brand-run", "pid": {pid}, "agent": "agy"}}')
+        f'{{"session": "run-a", "tmux_session": "universe-brand-run", "pid": {pid}, "agent": "agy"}}')
     (build / "unattended-run.json").write_text(
-        '{"session": "run-b", "tmux_session": "impossible-brand-run", "pgid": 1, "agent": "agy"}')
+        '{"session": "run-b", "tmux_session": "universe-brand-run", "pgid": 1, "agent": "agy"}')
     got, why = panes.resolve("brand", root)
     assert got is None and "different runs" in why                                      # two generations
     (build / "unattended-run.json").write_text(
-        '{"session": "run-a", "tmux_session": "impossible-brand-run", "agent": "agy", "tmux_socket": "/nowhere"}')
+        '{"session": "run-a", "tmux_session": "universe-brand-run", "agent": "agy", "tmux_socket": "/nowhere"}')
     got, why = panes.resolve("brand", root)
     assert got is None and "names socket /nowhere" in why
     (build / "unattended-run.json").write_text(
-        '{"session": "run-a", "tmux_session": "impossible-brand-run", "agent": "agy", "started": "T2"}')
+        '{"session": "run-a", "tmux_session": "universe-brand-run", "agent": "agy", "started": "T2"}')
     got, why = panes.resolve("brand", root)
     assert got is None and "different runs" in why                                      # a resume: a new start
     (build / "unattended-run.json").write_text(
-        f'{{"session": "run-a", "tmux_session": "impossible-brand-run", "agent": "agy", "pgid": {pid + 1}}}')
+        f'{{"session": "run-a", "tmux_session": "universe-brand-run", "agent": "agy", "pgid": {pid + 1}}}')
     got, why = panes.resolve("brand", root)
     assert got is None and "different processes" in why                                 # pid and process group differ
-    (build / "unattended-run.json").write_text('{"session": "run-a", "tmux_session": "impossible-brand-run", "agent": "agy"}')
+    (build / "unattended-run.json").write_text('{"session": "run-a", "tmux_session": "universe-brand-run", "agent": "agy"}')
     ident, _ = panes.identify("brand", root)
     assert ident["pane"] == writer and ident["engine"] == "agy"                         # the live engine, not the registry's
 
@@ -326,7 +326,7 @@ def test_steer_refuses_an_unregistered_target_and_reports_a_codex_steer_unverifi
     shutil.copy(shutil.which("sleep"), servers.bin / "codex")
     writer = _session(sock, "lane-9-codex", [str(servers.bin / "codex"), "600"])
     _wait_cmd(sock, writer, "codex")
-    _tmux(sock, "set-environment", "-t", "=lane-9-codex", "IMPOSSIBLE_OS_WRITER_PANE", writer)
+    _tmux(sock, "set-environment", "-t", "=lane-9-codex", "UNIVERSE_OS_WRITER_PANE", writer)
     root = _registry_root(tmp_path, [{"name": "w9", "kind": "session", "engine": "codex",
                                       "repository": "../c", "session": "lane-9-codex", "server": sock}])
     steer = str(SCRIPTS / "watcher/steer.sh")
@@ -412,7 +412,7 @@ def _fake_claude(tmp_path, sock, source, session="w10"):
     fake.write_text(source.format(rule=RULE))
     writer = _session(sock, session, ["bash", "-c", f"exec -a claude {sys.executable} {fake}"])
     _wait_cmd(sock, writer, "claude")
-    _tmux(sock, "set-environment", "-t", f"={session}", "IMPOSSIBLE_OS_WRITER_PANE", writer)
+    _tmux(sock, "set-environment", "-t", f"={session}", "UNIVERSE_OS_WRITER_PANE", writer)
     return _registry_root(tmp_path, [{"name": "mechanics", "kind": "session", "engine": "claude",
                                       "repository": "../m", "session": session, "server": sock}])
 
@@ -481,16 +481,16 @@ def test_bad_campaign_fields_never_crash_the_digest_or_pick_a_pane(tmp_path, ser
     sock, writer, pid, root, build = _campaign_fixture(tmp_path, servers)
     for bad in ('["agy"]', '{"x": 1}'):
         (build / "unattended-launch.json").write_text(
-            f'{{"session": "r", "tmux_session": "impossible-brand-run", "pid": {pid}, "agent": {bad}}}')
+            f'{{"session": "r", "tmux_session": "universe-brand-run", "pid": {pid}, "agent": {bad}}}')
         rows = panes.status_rows(root)                                    # never raises
         assert [r[0] for r in rows] == ["main", "brand"]
         ident, _ = panes.identify("brand", root)
         assert ident is None or ident["engine"] == ""
     for bad in ('"1"', "true", "-5"):
         (build / "unattended-launch.json").write_text(
-            f'{{"session": "r", "tmux_session": "impossible-brand-run", "pid": {pid}}}')
+            f'{{"session": "r", "tmux_session": "universe-brand-run", "pid": {pid}}}')
         (build / "unattended-run.json").write_text(
-            f'{{"session": "r", "tmux_session": "impossible-brand-run", "pgid": {bad}}}')
+            f'{{"session": "r", "tmux_session": "universe-brand-run", "pgid": {bad}}}')
         got, why = panes.resolve("brand", root)
         assert got is None and "invalid pgid" in why, why
     (build / "unattended-run.json").unlink()
@@ -501,7 +501,7 @@ def test_a_damaged_or_blocking_main_record_never_hides_the_other_rows(tmp_path):
     root = _registry_root(tmp_path, [{"name": "a", "kind": "session", "engine": "codex", "repository": "../a",
                                       "session": "sa", "server": str(tmp_path / "none.sock")}])
     ident = root / ".claude/state/run-identity"
-    ident.write_text("/tmp/s\x00ck\nimpossible-os-run\n")
+    ident.write_text("/tmp/s\x00ck\nuniverse-os-run\n")
     rows = panes.status_rows(root)
     assert rows[0][2].startswith("unresolved") and [r[0] for r in rows] == ["main", "a"]
     ident.unlink()
@@ -515,9 +515,9 @@ def test_a_null_process_field_is_refused_not_ignored(tmp_path, servers):
     sock, writer, pid, root, build = _campaign_fixture(tmp_path, servers)
     for claim_pid, marker_pgid in ((pid, "null"), ("null", pid)):
         (build / "unattended-launch.json").write_text(
-            f'{{"session": "r", "tmux_session": "impossible-brand-run", "pid": {claim_pid}}}')
+            f'{{"session": "r", "tmux_session": "universe-brand-run", "pid": {claim_pid}}}')
         (build / "unattended-run.json").write_text(
-            f'{{"session": "r", "tmux_session": "impossible-brand-run", "pgid": {marker_pgid}}}')
+            f'{{"session": "r", "tmux_session": "universe-brand-run", "pgid": {marker_pgid}}}')
         got, why = panes.resolve("brand", root)
         assert got is None and "invalid" in why, why
 
@@ -554,16 +554,16 @@ def test_a_failed_capture_is_not_delivered(tmp_path, servers):
 def test_a_run_identity_run_sh_would_reject_is_not_main(tmp_path, servers):
     sock = servers("ident")
     node = str(servers.bin / "node")
-    writer = _session(sock, "impossible-os-mechanics", [node, "600"])
+    writer = _session(sock, "universe-os-mechanics", [node, "600"])
     _wait_cmd(sock, writer, "node")
-    _tmux(sock, "set-environment", "-t", "=impossible-os-mechanics", "IMPOSSIBLE_OS_WRITER_PANE", writer)
+    _tmux(sock, "set-environment", "-t", "=universe-os-mechanics", "UNIVERSE_OS_WRITER_PANE", writer)
     root = tmp_path / "r"
     (root / ".claude/state").mkdir(parents=True)
-    (root / ".claude/state/run-identity").write_text(f"{sock}\nimpossible-os-mechanics\n")   # two lines: truncated
+    (root / ".claude/state/run-identity").write_text(f"{sock}\nuniverse-os-mechanics\n")   # two lines: truncated
     got, why = panes.resolve_main(root)
     assert got is None and "no run identity" in why
-    (root / ".claude/state/run-identity").write_text(f"{sock}\nimpossible-os-mechanics\nimpossible-os-heartbeat\n")
-    assert panes.resolve_main(root)[0] == (sock, "impossible-os-mechanics", writer)
+    (root / ".claude/state/run-identity").write_text(f"{sock}\nuniverse-os-mechanics\nuniverse-os-heartbeat\n")
+    assert panes.resolve_main(root)[0] == (sock, "universe-os-mechanics", writer)
 
 
 def test_a_box_holding_an_operator_s_draft_gets_nothing_typed(tmp_path, servers):
@@ -631,7 +631,7 @@ def test_an_antigravity_writer_gets_alt_m_and_codex_does_not(tmp_path, servers):
         shutil.copy(shutil.which("sleep"), exe)
         writer = _session(sock, f"s-{engine}", [str(exe), "600"])
         _wait_cmd(sock, writer, name)
-        _tmux(sock, "set-environment", "-t", f"=s-{engine}", "IMPOSSIBLE_OS_WRITER_PANE", writer)
+        _tmux(sock, "set-environment", "-t", f"=s-{engine}", "UNIVERSE_OS_WRITER_PANE", writer)
         root = _registry_root(case, [{"name": "w9", "kind": "session", "engine": engine,
                                       "repository": "../c", "session": f"s-{engine}", "server": sock}])
         env = {**_steer_env(tmp_path, root), "PATH": f"{_shim(case, 99)}:{tmp_path / 'bin'}:{os.environ['PATH']}"}
@@ -671,7 +671,7 @@ def test_a_codex_box_that_dropped_the_enter_gets_it_again(tmp_path, servers):
         fake.write_text(FAKE_CODEX.format(drops=drops))
         writer = _session(sock, "s-c", ["bash", "-c", f"exec -a codex {sys.executable} {fake}"])
         _wait_cmd(sock, writer, "codex")
-        _tmux(sock, "set-environment", "-t", "=s-c", "IMPOSSIBLE_OS_WRITER_PANE", writer)
+        _tmux(sock, "set-environment", "-t", "=s-c", "UNIVERSE_OS_WRITER_PANE", writer)
         root = _registry_root(case, [{"name": "w9", "kind": "session", "engine": "codex",
                                       "repository": "../c", "session": "s-c", "server": sock}])
         env = {**_steer_env(tmp_path, root), "STEER_DEADLINE_SECS": "12",
@@ -691,7 +691,7 @@ def test_two_steers_to_one_writer_never_interleave(tmp_path, servers):
     shutil.copy(shutil.which("sleep"), exe)
     writer = _session(sock, "s-c", [str(exe), "600"])
     _wait_cmd(sock, writer, "codex")
-    _tmux(sock, "set-environment", "-t", "=s-c", "IMPOSSIBLE_OS_WRITER_PANE", writer)
+    _tmux(sock, "set-environment", "-t", "=s-c", "UNIVERSE_OS_WRITER_PANE", writer)
     root = _registry_root(tmp_path, [{"name": "w9", "kind": "session", "engine": "codex",
                                       "repository": "../c", "session": "s-c", "server": sock}])
     env = {**_steer_env(tmp_path, root), "PATH": f"{_shim(tmp_path, 99)}:{tmp_path / 'bin'}:{os.environ['PATH']}"}
@@ -704,7 +704,7 @@ def test_two_steers_to_one_writer_never_interleave(tmp_path, servers):
     assert keys == [keys[0], "Enter", keys[2], "Enter"] and {keys[0], keys[2]} == {"steer-one", "steer-two"}, keys
 
 
-AGY_CAMPAIGN = {"agent": "agy", "session": "r", "tmux_session": "impossible-brand-run"}
+AGY_CAMPAIGN = {"agent": "agy", "session": "r", "tmux_session": "universe-brand-run"}
 
 
 def test_an_antigravity_campaign_steer_ends_with_alt_m_and_fails_without_it(tmp_path, servers):
@@ -712,11 +712,11 @@ def test_an_antigravity_campaign_steer_ends_with_alt_m_and_fails_without_it(tmp_
     sock = servers("campagy")
     exe = tmp_path / "agy"
     shutil.copy(shutil.which("sleep"), exe)
-    writer = _session(sock, "impossible-brand-run", [str(exe), "600"])
+    writer = _session(sock, "universe-brand-run", [str(exe), "600"])
     _wait_cmd(sock, writer, "agy")
     pid = int(_tmux(sock, "display-message", "-p", "-t", writer, "#{pane_pid}").strip())
     root = _registry_root(tmp_path, [{"name": "brand", "kind": "campaign", "engine": "claude",
-                                      "repository": "../brand", "session": "impossible-brand-run", "server": sock}])
+                                      "repository": "../brand", "session": "universe-brand-run", "server": sock}])
     (tmp_path / "brand/build").mkdir(parents=True)
     (tmp_path / "brand/build/unattended-launch.json").write_text(_json.dumps({**AGY_CAMPAIGN, "pid": pid}))
     (tmp_path / "brand/build/unattended-run.json").write_text(_json.dumps({**AGY_CAMPAIGN, "pgid": os.getpgid(pid)}))
@@ -746,7 +746,7 @@ def test_a_steer_ending_in_a_semicolon_reaches_the_pane_whole(tmp_path, servers)
     sock = servers("semi")
     writer = _session(sock, "s-c", ["bash", "-c", "exec -a codex cat"])
     _wait_cmd(sock, writer, "codex")
-    _tmux(sock, "set-environment", "-t", "=s-c", "IMPOSSIBLE_OS_WRITER_PANE", writer)
+    _tmux(sock, "set-environment", "-t", "=s-c", "UNIVERSE_OS_WRITER_PANE", writer)
     root = _registry_root(tmp_path, [{"name": "w9", "kind": "session", "engine": "codex",
                                       "repository": "../c", "session": "s-c", "server": sock}])
     r = subprocess.run(["bash", str(SCRIPTS / "watcher/steer.sh"), "w9", "use a\\;;"], env=_steer_env(tmp_path, root),
@@ -1016,7 +1016,7 @@ def test_a_stopped_campaign_on_a_live_server_reads_as_not_running(tmp_path, serv
     sock = servers("camp")
     _session(sock, "something-else", [str(servers.bin / "node"), "600"])
     root = _registry_root(tmp_path, [{"name": "brand", "kind": "campaign", "engine": "claude",
-                                      "repository": "../brand", "session": "impossible-brand-run", "server": sock}])
+                                      "repository": "../brand", "session": "universe-brand-run", "server": sock}])
     got, why = panes.resolve("brand", root)
     assert got is None and "not running" in why and "cannot tell" not in why, why
 

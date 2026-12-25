@@ -1,4 +1,4 @@
-# Impossible OS -- Implementation Plan
+# Universe OS -- Implementation Plan
 
 The order to build every roadmap section in, from today to the release. Every numbered section of every TODO file appears in exactly one row.
 
@@ -427,7 +427,7 @@ Everything later is proven by these gates, so they come first: the build and ana
 
 ### Phase 1 -- Boot platform: firmware handoff, loader, measured boot and recovery
 
-Nothing runs until the machine boots, and a boot defect hides every defect behind it. This phase carries the loader, the boot_info handoff, boot entries and the menu, Secure Boot and TPM measurement, diagnostics, network boot, resume and recovery. Rows that wait on later work (the installer, storage repair) sit in the phase of what they wait on. The phase opens with the higher-half kernel relocation (D02 T33 sections 2 to 7): the kernel image ends within 10 KB of the 0x800000 user base, and those six rows lead every other product row until they are done (operator, 2026-12-06; `todo-plan.py --check` refuses a plan that moves them). Behind them come the first-use rows public testers hit on 2026-12-08 (keyboard input and focus, the terminal, working window buttons, and the demo-image gate that proves them; `todo/answers.md` Q118). Then the Windows 11 desktop's base (operator, 2026-12-09, Q122): the building blocks the UI engines need (theme, render targets, clip and transform state, the core tween engine, accessibility nodes, file associations), the Impossible SDK import, then the UI framework engines (D08 T18 sections 1 to 24) in order.
+Nothing runs until the machine boots, and a boot defect hides every defect behind it. This phase carries the loader, the boot_info handoff, boot entries and the menu, Secure Boot and TPM measurement, diagnostics, network boot, resume and recovery. Rows that wait on later work (the installer, storage repair) sit in the phase of what they wait on. The phase opens with the higher-half kernel relocation (D02 T33 sections 2 to 7): the kernel image ends within 10 KB of the 0x800000 user base, and those six rows lead every other product row until they are done (operator, 2026-12-06; `todo-plan.py --check` refuses a plan that moves them). Behind them come the first-use rows public testers hit on 2026-12-08 (keyboard input and focus, the terminal, working window buttons, and the demo-image gate that proves them; `todo/answers.md` Q118). Then the Windows 11 desktop's base (operator, 2026-12-09, Q122): the building blocks the UI engines need (theme, render targets, clip and transform state, the core tween engine, accessibility nodes, file associations), the Universe SDK import, then the UI framework engines (D08 T18 sections 1 to 24) in order.
 
 > **Pinned first:** `D00 T08 §99`, `D00 T12 §16`, `D02 T33 §7`, `D02 T33 §19`, `D02 T35 §12`, `D02 T35 §11`, `D02 T35 §8`, `D05 T06 §1`, `D05 T06 §12`, `D05 T06 §13`, `D05 T06 §14`, `D05 T06 §15`, `D02 T14 §18`, `D05 T06 §3`, `D05 T04 §26`, `D05 T04 §28`, `D00 T06 §64`, `D11 T15 §24`, `D11 T15 §1`, `D00 T12 §13`, `D06 T03 §2`, `D06 T03 §6`, `D06 T03 §3`, `D06 T03 §5`, `D09 T08 §1`, `D08 T08 §1`, `D08 T08 §13`, `D08 T08 §8`, `D08 T08 §9`, `D08 T08 §11`, `D01 T24 §17`, `D15 T04 §9`, `D03 T06 §1`, `D03 T06 §17`, `D03 T06 §18`, `D03 T06 §2`, `D02 T08 §23`, `D03 T06 §8`, `D03 T06 §3`, `D03 T06 §15`, `D03 T06 §16`, `D03 T06 §19`, `D03 T06 §6`, `D03 T07 §8`, `D03 T07 §1`, `D03 T07 §9`, `D03 T07 §3`, `D03 T07 §6`, `D03 T07 §4`, `D04 T02 §7`, `D08 T08 §12`, `D00 T12 §15`, `D01 T15 §1`, `D01 T15 §3`, `D01 T15 §4`, `D01 T15 §14`, `D02 T12 §53`, `D05 T02 §8`, `D05 T04 §23`, `D02 T12 §45`, `D02 T12 §46`, `D05 T04 §27`, `D05 T04 §19`, `D05 T04 §20`, `D04 T13 §12`, `D00 T11 §61`, `D02 T12 §41`, `D02 T12 §42`, `D02 T12 §36`, `D02 T12 §37`, `D02 T12 §39`, `D02 T12 §40`, `D02 T12 §3`, `D02 T12 §6`, `D02 T05 §1`, `D02 T05 §3`, `D02 T15 §4`, `D02 T05 §9`, `D02 T33 §20`, `D00 T12 §14`, `D01 T27 §9`, `D10 T07 §5`, `D00 T06 §63`, `D00 T06 §62`, `D02 T33 §11`, `D00 T02 §10`, `D08 T07 §7`, `D09 T02 §1`, `D08 T01 §11`, `D08 T01 §16`, `D08 T01 §17`, `D08 T01 §12`, `D08 T01 §13`, `D08 T01 §15`, `D08 T01 §14`, `D08 T01 §23`, `D08 T01 §20`, `D08 T01 §21`, `D08 T01 §22`, `D08 T02 §1`, `D08 T02 §8`, `D08 T02 §9`, `D08 T02 §10`, `D08 T02 §2`, `D08 T02 §11`, `D08 T02 §12`, `D08 T02 §13`, `D08 T02 §14`, `D08 T02 §15`, `D08 T02 §16`, `D08 T02 §17`, `D08 T15 §1`, `D08 T15 §28`, `D08 T02 §18`, `D10 T03 §10`, `D09 T08 §9`, `D11 T13 §10`, `D11 T13 §6`, `D09 T11 §1`, `D09 T11 §2`, `D09 T11 §6`, `D00 T11 §44`, `D11 T09 §7`, `D11 T15 §12`, `D11 T15 §19`, `D10 T05 §7`, `D10 T07 §6`, `D10 T07 §7`, `D12 T06 §9`, `D09 T02 §2`, `D10 T05 §1`, `D09 T06 §3`, `D09 T06 §4`, `D09 T06 §6`, `D08 T18 §1`, `D08 T18 §2`, `D08 T18 §3`, `D08 T18 §4`, `D08 T18 §5`, `D08 T18 §6`, `D08 T18 §7`, `D08 T18 §8`, `D08 T18 §9`, `D08 T18 §10`, `D08 T18 §11`, `D08 T18 §12`, `D08 T18 §13`, `D08 T18 §14`, `D08 T18 §15`, `D08 T18 §16`, `D08 T18 §17`, `D08 T18 §18`, `D08 T18 §19`, `D08 T18 §20`, `D08 T18 §21`, `D08 T18 §22`, `D08 T18 §23`, `D08 T18 §24`, `D08 T19 §27`, `D08 T14 §7`, `D10 T07 §1`, `D10 T07 §2`, `D10 T08 §1`, `D10 T08 §2`, `D10 T08 §5`, `D10 T08 §6`, `D10 T13 §20`, `D10 T13 §18`, `D10 T13 §11`, `D10 T13 §10`, `D10 T08 §7`, `D10 T13 §1`, `D08 T14 §2`, `D08 T14 §5`, `D08 T14 §6`, `D10 T13 §22`, `D10 T13 §21`, `D10 T13 §19`, `D10 T13 §17`, `D10 T13 §16`, `D10 T13 §14`, `D08 T14 §3`, `D10 T13 §13`, `D10 T08 §10`, `D10 T08 §11`, `D10 T13 §25`, `D10 T13 §2`, `D11 T15 §25`, `D08 T08 §2`, `D08 T09 §3`, `D08 T08 §4`, `D06 T06 §2`, `D08 T10 §1`, `D08 T10 §5`, `D08 T04 §2`, `D08 T04 §3`, `D08 T04 §6`, `D08 T04 §4`, `D08 T04 §5`, `D08 T04 §7`, `D09 T06 §7`, `D09 T06 §8`, `D10 T05 §2`, `D10 T05 §8`, `D08 T11 §1`, `D08 T11 §2`, `D08 T11 §3`, `D08 T11 §8`, `D08 T11 §4`, `D08 T12 §2`, `D08 T12 §5`, `D08 T12 §3`, `D09 T09 §1`, `D09 T09 §2`, `D09 T09 §3`, `D09 T09 §9`, `D08 T08 §10`, `D15 T04 §10`, `D08 T01 §3`, `D08 T01 §4`, `D08 T08 §3`, `D08 T08 §5`, `D08 T08 §6`, `D08 T08 §7`, `D08 T15 §7`, `D08 T15 §9`, `D10 T06 §4`, `D03 T03 §19`, `D03 T01 §17`, `D03 T01 §3`, `D03 T01 §15`, `D03 T01 §14`, `D03 T03 §2`, `D03 T04 §1`, `D03 T04 §2`, `D03 T04 §3`, `D03 T04 §4`, `D03 T04 §5`, `D03 T03 §16`, `D03 T03 §17`, `D03 T03 §4`, `D03 T03 §18`, `D03 T03 §3`, `D03 T05 §2`, `D03 T05 §12`, `D03 T05 §8`, `D03 T05 §1`, `D04 T04 §3`, `D04 T05 §1`, `D04 T05 §3`, `D04 T01 §1`, `D04 T01 §2`, `D04 T08 §1`, `D04 T01 §3`, `D04 T03 §1`, `D04 T01 §4`, `D04 T02 §1`, `D04 T02 §3`, `D04 T01 §5`, `D04 T01 §6`, `D04 T08 §2`, `D04 T08 §3`, `D04 T08 §6`, `D04 T01 §7`, `D04 T03 §2`, `D04 T03 §3`, `D04 T03 §4`, `D04 T03 §5`, `D04 T03 §6`, `D04 T03 §8`, `D04 T03 §7`, `D04 T03 §9`, `D04 T03 §10`, `D04 T01 §8`, `D04 T01 §9`, `D04 T01 §10`, `D04 T13 §5`, `D04 T08 §5`, `D04 T20 §7`, `D04 T10 §1`, `D04 T10 §4`, `D04 T10 §5`, `D04 T10 §2`, `D04 T10 §7`, `D04 T10 §8`, `D04 T10 §9`, `D04 T10 §11`, `D04 T15 §1`, `D04 T15 §2`, `D04 T15 §3`, `D04 T10 §13`, `D04 T16 §1`, `D04 T17 §1`, `D04 T17 §6`, `D04 T18 §1`, `D07 T01 §5`, `D10 T13 §9`, `D10 T13 §24`, `D10 T13 §7`, `D10 T13 §8`, `D04 T05 §2`, `D04 T05 §4`, `D04 T05 §5`, `D04 T05 §6`, `D04 T05 §7`, `D04 T17 §4`, `D10 T14 §1`, `D10 T14 §2`, `D10 T14 §3`, `D10 T14 §6`, `D10 T14 §4`, `D10 T14 §5`, `D16 T01 §1`, `D16 T01 §2`, `D16 T01 §3`, `D16 T01 §4`, `D16 T01 §5`, `D16 T02 §1`, `D16 T02 §2`, `D16 T02 §3`, `D16 T02 §4`, `D16 T02 §5`, `D16 T02 §6`, `D16 T02 §7`, `D16 T02 §8`, `D16 T02 §10`, `D16 T04 §1`, `D16 T04 §2`, `D16 T04 §3`, `D16 T04 §4`, `D16 T04 §5`, `D16 T04 §6`, `D16 T04 §7`, `D16 T04 §8`, `D16 T04 §9`, `D16 T04 §10`, `D16 T04 §11`, `D16 T04 §12`, `D16 T04 §13`, `D16 T04 §14`, `D16 T04 §15`, `D16 T04 §16`, `D16 T04 §17`, `D16 T04 §18`, `D16 T04 §19`, `D16 T04 §20`, `D16 T04 §21`, `D16 T04 §22`, `D16 T04 §23`, `D16 T04 §24`, `D16 T04 §25`, `D16 T04 §26`, `D16 T04 §27`, `D16 T04 §28`, `D16 T04 §29`
 
@@ -451,7 +451,7 @@ Nothing runs until the machine boots, and a boot defect hides every defect behin
 | [ ]  | `D05 T04 §28` | The FAT32 in-use mark is on the device before the first change                                       | none       |     5 |
 | [ ]  | `D00 T06 §64` | The First Release Is Written Down                                                                    | none       |    11 |
 | [ ]  | `D11 T15 §24` | Copy Lists Take Everything a Source Needs                                                            | none       |     7 |
-| [ ]  | `D11 T15 §1`  | Import Impossible SDK                                                                                | none       |     6 |
+| [ ]  | `D11 T15 §1`  | Import Universe SDK                                                                                | none       |     6 |
 | [ ]  | `D00 T12 §13` | Review Follow-ups Converge                                                                           | none       |     9 |
 | [ ]  | `D06 T03 §2`  | Key Event Struct + Dispatch Pipeline                                                                 | none       |    50 |
 | [ ]  | `D06 T03 §6`  | Review follow-up: Key Event Struct + Dispatch Pipeline                                               | none       |     6 |
@@ -1958,7 +1958,7 @@ Memory protection, the allocators, paging and reclaim, the scheduler, SMP and th
 | [ ]  | `D03 T09 §6`  | Win32 Ob-Backed Named Sync Objects                                                 | none  |     9 |
 | [ ]  | `D03 T09 §7`  | LPC Basic -- Local Procedure Call                                                  | none  |    10 |
 | [ ]  | `D03 T09 §8`  | ALPC Extensions                                                                    | none  |     4 |
-| [ ]  | `D03 T09 §9`  | `ImpossibleRing` -- Async Submission Rings                                         | none  |    11 |
+| [ ]  | `D03 T09 §9`  | `UniverseRing` -- Async Submission Rings                                         | none  |    11 |
 | [ ]  | `D03 T09 §10` | IPC Syscalls Wired to SSDT                                                         | none  |    12 |
 
 ### Phase 4 -- Drivers and hardware
@@ -2585,7 +2585,7 @@ GDI, the compositor, fonts, text and the controls sit on the desktop foundation 
 | [ ]  | `D08 T15 §24` | USER Multi-Monitor and Display                                          | none     |     6 |
 | [ ]  | `D08 T15 §25` | USER Shell Integration                                                  | none     |     7 |
 | [ ]  | `D08 T15 §26` | GDI/USER DirectX and DXGI Kernel Integration                            | none     |    11 |
-| [ ]  | `D08 T15 §27` | Impossible OS Exclusive Graphics Extensions                             | none     |    14 |
+| [ ]  | `D08 T15 §27` | Universe OS Exclusive Graphics Extensions                             | none     |    14 |
 | [ ]  | `D08 T16 §1`  | Dispatch split and guard rails                                          | none     |     3 |
 | [ ]  | `D08 T16 §2`  | NTSTATUS and user-buffer rules                                          | none     |     2 |
 | [ ]  | `D08 T16 §3`  | Static asserts, headers, and audits                                     | none     |     2 |
@@ -2723,7 +2723,7 @@ Audio, updates and packages, restore, accessibility, the Win32 PE loader and API
 | :--: | ------------- | ---------------------------------------------------------------------------------------------------------------------- | ----- | ----: |
 | [ ]  | `D10 T01 §1`  | Audio Abstraction Layer                                                                                                | none  |     9 |
 | [ ]  | `D10 T01 §2`  | Audio Mixer                                                                                                            | none  |    12 |
-| [ ]  | `D11 T15 §2`  | Impossible SDK's parts here                                                                                            | none  |     4 |
+| [ ]  | `D11 T15 §2`  | Universe SDK's parts here                                                                                            | none  |     4 |
 | [ ]  | `D10 T01 §3`  | WAV Decoder                                                                                                            | none  |     2 |
 | [ ]  | `D09 T02 §7`  | System Sounds                                                                                                          | none  |     7 |
 | [ ]  | `D10 T01 §4`  | MP3 Decoder                                                                                                            | none  |     2 |
@@ -2762,7 +2762,7 @@ Audio, updates and packages, restore, accessibility, the Win32 PE loader and API
 | [ ]  | `D10 T09 §1`  | SDK C Headers                                                                                                          | none  |    15 |
 | [ ]  | `D10 T09 §2`  | SDK GUI Headers                                                                                                        | none  |    11 |
 | [ ]  | `D10 T09 §3`  | SDK Import Libraries                                                                                                   | none  |     9 |
-| [ ]  | `D10 T09 §4`  | Cross-Compile TCC for Impossible OS                                                                                    | none  |    11 |
+| [ ]  | `D10 T09 §4`  | Cross-Compile TCC for Universe OS                                                                                    | none  |    11 |
 | [ ]  | `D10 T09 §5`  | Install TCC on OS Disk Image                                                                                           | none  |    10 |
 | [ ]  | `D10 T09 §6`  | TCC Self-Hosting Tests                                                                                                 | none  |     9 |
 | [ ]  | `D10 T09 §7`  | TCC IxUI Integration                                                                                                   | none  |     7 |
@@ -2886,14 +2886,14 @@ The bundled applications are the proof that the platform beneath them is complet
 | [ ]  | `D11 T05 §10` | Recto Source Import and Provenance                 | none        |     6 |
 | [ ]  | `D11 T05 §11` | C++23 User-Mode Runtime                            | none        |     7 |
 | [ ]  | `D11 T05 §12` | Recto Platform Seam                                | third-party |     5 |
-| [ ]  | `D11 T05 §13` | Recto PDF Engine on Impossible OS                  | third-party |     6 |
-| [ ]  | `D11 T05 §14` | Recto UI Backend on Impossible OS Engines          | third-party |     7 |
-| [ ]  | `D11 T05 §15` | Recto App on Impossible OS                         | third-party |     7 |
+| [ ]  | `D11 T05 §13` | Recto PDF Engine on Universe OS                  | third-party |     6 |
+| [ ]  | `D11 T05 §14` | Recto UI Backend on Universe OS Engines          | third-party |     7 |
+| [ ]  | `D11 T05 §15` | Recto App on Universe OS                         | third-party |     7 |
 | [ ]  | `D11 T05 §16` | OCR Provider                                       | third-party |     5 |
 | [ ]  | `D11 T05 §17` | Convert and Organize Features                      | third-party |     5 |
 | [ ]  | `D11 T05 §18` | System Integration                                 | none        |     6 |
 | [ ]  | `D11 T05 §19` | Packaging and Updates                              | none        |     5 |
-| [ ]  | `D11 T05 §20` | Recto Conformance on Impossible OS                 | none        |     4 |
+| [ ]  | `D11 T05 §20` | Recto Conformance on Universe OS                 | none        |     4 |
 | [ ]  | `D11 T06 §9`  | Import Media Player                                | none        |     5 |
 | [ ]  | `D11 T06 §1`  | pl_mpeg Integration                                | none        |     2 |
 | [ ]  | `D11 T06 §2`  | YCbCr → RGB Conversion                             | none        |     2 |
@@ -3003,18 +3003,18 @@ The bundled applications are the proof that the platform beneath them is complet
 | [ ]  | `D11 T15 §18` | Import Sound Recorder                              | none        |     5 |
 | [ ]  | `D11 T15 §20` | Import Weather                                     | none        |     5 |
 | [ ]  | `D11 T15 §21` | Moved Rows Carry the Old Text's Hash               | none        |     6 |
-| [ ]  | `D11 T15 §22` | Impossible SDK's cxx part here                     | none        |     6 |
+| [ ]  | `D11 T15 §22` | Universe SDK's cxx part here                     | none        |     6 |
 | [ ]  | `D11 T15 §23` | Reproducible Build Check for Imported Programs     | none        |     5 |
 | [ ]  | `D11 T05 §21` | Recto Transfer to the SDK Build                    | none        |     7 |
 | [ ]  | `D11 T16 §1`  | Office Source Import and Provenance                | none        |     7 |
 | [ ]  | `D11 T16 §2`  | Office Boundary Check on Import                    | none        |     5 |
 | [ ]  | `D11 T16 §3`  | Office Build with the SDK Toolchain                | third-party |     5 |
-| [ ]  | `D11 T16 §4`  | Office App on Impossible OS                        | third-party |     6 |
+| [ ]  | `D11 T16 §4`  | Office App on Universe OS                        | third-party |     6 |
 | [ ]  | `D11 T16 §5`  | Office Conformance and Performance                 | none        |     4 |
 | [ ]  | `D11 T17 §1`  | Isotone Source Import and Provenance               | none        |     7 |
 | [ ]  | `D11 T17 §2`  | Isotone Boundary Check on Import                   | none        |     5 |
 | [ ]  | `D11 T17 §3`  | Isotone Build with the SDK Toolchain               | third-party |     5 |
-| [ ]  | `D11 T17 §4`  | Isotone App on Impossible OS                       | third-party |     6 |
+| [ ]  | `D11 T17 §4`  | Isotone App on Universe OS                       | third-party |     6 |
 | [ ]  | `D11 T17 §5`  | Isotone Canvas on the GPU Tier                     | third-party |     4 |
 | [ ]  | `D11 T17 §6`  | Isotone Conformance and Performance                | none        |     5 |
 
@@ -3092,8 +3092,8 @@ The kernel libraries, the process ABI, ntdll, the Win32 subsystem in user mode, 
 | [ ]  | `D12 T07 §13` | Tier 9 -- WinRT + DirectX + WinUI 3 / Windows App SDK Apps                  | none        |     5 |
 | [ ]  | `D11 T14 §2`  | Inkeys API Inventory                                                        | none        |     5 |
 | [ ]  | `D11 T14 §3`  | Inkeys Compatibility Probes                                                 | none        |     7 |
-| [ ]  | `D11 T14 §4`  | Inkeys Build for Impossible OS                                              | third-party |     5 |
-| [ ]  | `D11 T14 §5`  | Inkeys App on Impossible OS                                                 | none        |     7 |
+| [ ]  | `D11 T14 §4`  | Inkeys Build for Universe OS                                              | third-party |     5 |
+| [ ]  | `D11 T14 §5`  | Inkeys App on Universe OS                                                 | none        |     7 |
 | [ ]  | `D11 T14 §6`  | Inkeys Conformance and Performance                                          | none        |     4 |
 
 ### Phase 13 -- Tools and accessories
@@ -3245,7 +3245,7 @@ A hypervisor, a GPU compositor, an AI runtime, Android app compatibility and fur
 | [ ]  | `D18 T04 §2` | Measured Boot Chain (PCR 8–10 Extensions)          | none  |     6 |
 | [ ]  | `D18 T04 §3` | UEFI Secure Boot PK/KEK/db Key Hierarchy           | none  |     5 |
 | [ ]  | `D18 T04 §4` | AES-256-XTS Full Disk Encryption (FDE)             | none  |     4 |
-| [ ]  | `D18 T04 §5` | vTPM for ImpossibleHV Guests                       | none  |     4 |
+| [ ]  | `D18 T04 §5` | vTPM for UniverseHV Guests                       | none  |     4 |
 | [ ]  | `D18 T04 §6` | Research Deliverables                              | none  |     3 |
 | [ ]  | `D18 T05 §1` | Inference Runtime Options Survey                   | none  |     5 |
 | [ ]  | `D18 T05 §2` | SIMD Enablement for User Mode                      | none  |     5 |

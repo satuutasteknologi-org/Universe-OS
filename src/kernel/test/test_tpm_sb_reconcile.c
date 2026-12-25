@@ -1,6 +1,6 @@
 /* test_tpm_sb_reconcile.c -- unit tests for the pure Secure Boot reconciliation
  * seam: uefi_var_data_parse() (TCG UEFI_VARIABLE_DATA decoder) and
- * sb_reconcile_classify() (impossible-combination logic). Both are
+ * sb_reconcile_classify() (universe-combination logic). Both are
  * side-effect-free, so these tests build byte fixtures / call the classifier
  * directly. No live boot infrastructure is touched (test policy).
  *

@@ -3,7 +3,7 @@
 
 ## Where does the repository live?
 
-The repository lives at [`rizonesoft/impossible-os`](https://github.com/rizonesoft/impossible-os) and is public. It moved to the `rizonetech` organization on 2026-04-27, then moved back and was made public on 2026-09-27; the old `rizonetech/impossible-os` path redirects here. The canonical owner, repository URL and site URL are recorded once in [`project.json`](../../project.json), and every published page derives them from there.
+The repository lives at [`satuutasteknologi-org/universe-os`](https://github.com/satuutasteknologi-org/universe-os) and is public. It moved to the `rizonetech` organization on 2026-04-27, then moved back and was made public on 2026-09-27; the old `rizonetech/impossible-os` path redirects here. The canonical owner, repository URL and site URL are recorded once in [`project.json`](../../project.json), and every published page derives them from there.
 
 ## How did the transfers work?
 
@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 - **Preflight.** [Repository Transfer Preflight](repository-transfer-preflight.md) records the starting state: repository identity, Pages source, DNS, Actions and secrets, rulesets and every hard-coded owner reference.
-- **Custom domain.** `impossibleos.co` is served by GitHub Pages. The apex uses GitHub's Pages A records and `www` is a CNAME to the owner's `github.io` host, so a transfer means re-verifying the domain and flipping the CNAME.
+- **Custom domain.** `satuutasteknologi-org.github.io/universe-os` is served by GitHub Pages. The apex uses GitHub's Pages A records and `www` is a CNAME to the owner's `github.io` host, so a transfer means re-verifying the domain and flipping the CNAME.
 - **Settings that do not travel.** Rulesets can arrive with their bypass actors emptied, and organization teams do not map onto a personal account. Each was audited by before-and-after comparison.
 - **Owner references.** First-party links were rewritten, and [`scripts/site/build.py --check`](../../scripts/site/build.py) now fails any live repository URL that names a non-canonical owner. Files that record the history on purpose are listed under `historical_owner_files` in `project.json`.
 - **The tombstone rule.** Never create a repository or fork at a previous owner's path: GitHub then deletes that path's redirect permanently.
@@ -38,12 +38,12 @@ flowchart LR
 ## How do I check the current state?
 
 ```bash
-gh repo view rizonesoft/impossible-os --json nameWithOwner,visibility
-curl -sI https://www.impossibleos.co/ | head -1   # HTTP/2 301 (to the apex)
+gh repo view satuutasteknologi-org/universe-os --json nameWithOwner,visibility
+curl -sI https://satuutasteknologi-org.github.io/universe-os/www/ | head -1   # HTTP/2 301 (to the apex)
 python3 scripts/site/build.py --check              # site: OK, no stale owner URLs
 ```
 
-On 2026-09-28 a public resolver returned `rizonesoft.github.io` as the `www` CNAME, and the `www` host answered 301. After cloning from an old URL, re-point the remote with `git remote set-url origin https://github.com/rizonesoft/impossible-os.git`.
+On 2026-09-28 a public resolver returned `rizonesoft.github.io` as the `www` CNAME, and the `www` host answered 301. After cloning from an old URL, re-point the remote with `git remote set-url origin https://github.com/satuutasteknologi-org/universe-os.git`.
 
 ## What is not implemented yet?
 

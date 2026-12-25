@@ -130,7 +130,7 @@ title: "TODO-13 -- Atom, NLS & Locale Subsystem"
 ## 4. NLS Table File Format and Loader
 
 - [x] `nls_table_v1` format in `include/kernel/nt/nls.h`: 32-byte header (magic/version/lcid/code_page/nls_version/total_size/crc32/chunk_count) + `nls_chunk_desc[]` directory + bodies; offsets pinned by `_Static_assert`.
-- [x] `nls_init()` loads `C:\Impossible\System\NLS\invariant.nls` at Phase 2 (`SUBSYS_NLS`, POST16 `0x20D0/1`, after registry); header read first, body into a `pmm_alloc_contiguous` blob (mirrors `hive_load`).
+- [x] `nls_init()` loads `C:\Universe\System\NLS\invariant.nls` at Phase 2 (`SUBSYS_NLS`, POST16 `0x20D0/1`, after registry); header read first, body into a `pmm_alloc_contiguous` blob (mirrors `hive_load`).
 - [x] Compiled invariant fallback when no valid table: `nls_upcase_char` delegates < U+0100 to the §2 `rtl_upcase_char` authority (disk never overrides that range); ASCII+Latin-1 CTYPE1 classifier. UTF-8/UTF-16 transcoding is §5.
 - [x] `nls_table_parse` (pure, no VFS) validates before publish: magic, version, `total_size == len` and `<= MAX`, chunk-count bound, CRC32, every chunk in-bounds (overflow-safe), even offset/size, no duplicate type.
 - [x] Format chunks so §7/§8 need no break: separate `CTYPE1/2/3` (Codex fix: one uint16 can't hold 3 flag namespaces), `UPCASE`, reserved `FOLD_*`, header `nls_version`; accessors guard `cp < count`. (gap-audit)
@@ -364,7 +364,7 @@ title: "TODO-13 -- Atom, NLS & Locale Subsystem"
 
 ## OS Comparison
 
-| ⭐  | Feature                        | 🪟 Win11                                          | 🐧 Linux                         | 🚀 Impossible OS                                                                |
+| ⭐  | Feature                        | 🪟 Win11                                          | 🐧 Linux                         | 🚀 Universe OS                                                                |
 | --- | ------------------------------ | ------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- |
 | 💎  | Global + local atom tables     | ✅ Global/Local `AddAtom`                         | ⚠️ no direct equivalent          | 🔄 global NLS-folded + bounded (§3); local user-mode (ntdll, see §3)            |
 | 💎  | Unicode case-fold authority    | ✅ `RtlUpcaseUnicodeString` NLS                   | ✅ ICU / glibc `towupper`        | 🔄 invariant ASCII+Latin-1 fold + Rtl compare (§2/§4); full-BMP §10-deferred    |
@@ -379,7 +379,7 @@ title: "TODO-13 -- Atom, NLS & Locale Subsystem"
 | ⭐  | MUI UI-language fallback chain | ✅ `SetThreadPreferredUILanguages`                | ✅ gettext `LANGUAGE` list       | ✅ `nls_locale_ui_fallback` ordered chain (§6)                                  |
 | 💎  | NLS/MUI native query syscalls  | ✅ `NtQuerySystemInformation` / `GetNLSVersionEx` | ⚠️ `/proc` + `localedef`         | 🔄 SystemNlsInformation + MUI trio (§8); section-ptr deferred                   |
 
-Win11 provides the deepest NLS surface (per-locale `.nls` tables, linguistic collation, normalization) but couples case-insensitivity into the kernel object manager. Linux pushes locale to userspace (ICU/glibc) and keeps the VFS bytewise. Impossible OS centralizes one kernel case-fold authority (§2) that OB, registry, and environment all consume (§9), keeps culture-aware collation in user-mode (§7), and refuses silent normalization of object names.
+Win11 provides the deepest NLS surface (per-locale `.nls` tables, linguistic collation, normalization) but couples case-insensitivity into the kernel object manager. Linux pushes locale to userspace (ICU/glibc) and keeps the VFS bytewise. Universe OS centralizes one kernel case-fold authority (§2) that OB, registry, and environment all consume (§9), keeps culture-aware collation in user-mode (§7), and refuses silent normalization of object names.
 
 ---
 

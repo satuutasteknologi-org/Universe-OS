@@ -227,7 +227,7 @@ def _is_self_teardown(cmd):
     # The one-session run's controller and its tmux sessions.
     if re.search(r"\brun\.sh\b", c) and re.search(r"\bstop\b", c):
         return True
-    if "tmux" in c and "kill" in c and "impossible-os" in c:
+    if "tmux" in c and "kill" in c and "universe-os" in c:
         return True
     # Killing the run's writer process (Claude Code or Antigravity CLI).
     if re.search(r"\b(pkill|killall|kill)\b", c) and re.search(r"\b(claude|agy)\b", c):
@@ -1696,7 +1696,7 @@ def selftest():
         ("G=.claude/hooks/run_phase_guard.py; python3 \"$G\" clear", True,
          "guard path in a variable not blocked"),
         ("bash scripts/run.sh stop", True, "run.sh stop not blocked"),
-        ("tmux kill-session -t =impossible-os-run", True, "tmux kill not blocked"),
+        ("tmux kill-session -t =universe-os-run", True, "tmux kill not blocked"),
         ("bash scripts/run.sh status", False, "run.sh status read as a teardown"),
     ):
         check(_is_self_teardown(cmd) is want, why)

@@ -254,7 +254,7 @@ def _triggers(todo, section, pin, manifest=MANIFEST, window=None, upto=None):
 
 _CAPPED = {}          # todo#section -> {head: wave} the live pass cap refused (cap exits, never detector stops)
 _UNATTRIBUTABLE = {}
-LANE2 = ROOT.parent / "impossible-os-lane-2" / ".claude" / "overnight" / "reviews" / "manifest.jsonl"
+LANE2 = ROOT.parent / "universe-os-lane-2" / ".claude" / "overnight" / "reviews" / "manifest.jsonl"
 T01 = "todo/01-boot-platform/TODO-01-boot-protocol-abi-handoff.md"
 T03 = "todo/01-boot-platform/TODO-03-bootloader-error-recovery.md"
 T33 = "todo/02-kernel-core/TODO-33-higher-half-kernel-relocation.md"

@@ -6,7 +6,7 @@ pushd "%~dp0"
 :: call boot_fatal() before loading the kernel. Shows:
 ::   - Blue BSOD-style error screen with "Error screen test"
 ::   - Error code: 0x0003 (BOOT_ERR_KERNEL_NOT_FOUND)
-::   - QR code in bottom-right linking to https://impossibleos.co/err/0003
+::   - QR code in bottom-right linking to https://satuutasteknologi-org.github.io/universe-os/err/0003
 ::   - 10-second timeout then cold reboot (QEMU exits with -no-reboot)
 ::
 :: NVRAM BootError variable is written with 0x0003. On the NEXT normal

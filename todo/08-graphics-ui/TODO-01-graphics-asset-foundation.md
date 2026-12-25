@@ -70,7 +70,7 @@ title: "TODO-01 -- Advanced 2D Graphics and Visual Asset Foundation"
 | 💎  |  23   | §23 The sound sets in the image                                                          | §13, §14     |  [ ]   |
 
 > 💎 = parity work -- matches the reusable graphics and asset layers that Windows 11 and Linux already have.
-> ⭐ = exclusive work -- Impossible OS goes beyond both with a simpler and more deterministic foundation.
+> ⭐ = exclusive work -- Universe OS goes beyond both with a simpler and more deterministic foundation.
 
 ---
 
@@ -255,10 +255,10 @@ Move preview generation and thumbnail reuse into one shared service so File Mana
 
 **Release:** later
 
-Add a retained "record once, replay many" graphics layer that lets Impossible OS outperform the ad hoc immediate-mode redraw patterns common in legacy stacks.
+Add a retained "record once, replay many" graphics layer that lets Universe OS outperform the ad hoc immediate-mode redraw patterns common in legacy stacks.
 
 > [!TIP]
-> Windows GDI and most Linux UI toolkits expose rich immediate-mode drawing, but they still leave a lot of invalidation and replay policy to each framework. Impossible OS can do better by making deterministic scene recording a first-class primitive for shell and Win32k consumers.
+> Windows GDI and most Linux UI toolkits expose rich immediate-mode drawing, but they still leave a lot of invalidation and replay policy to each framework. Universe OS can do better by making deterministic scene recording a first-class primitive for shell and Win32k consumers.
 
 - [ ] Add `gfx_cmd_buf_t` / `gfx_scene_t` with record/replay for rect, rounded rect, path, text-run, icon, image, and layer operations
 - [ ] Store dirty-region ownership at the command or layer level so scene replay can skip unaffected subtrees instead of repainting entire overlays
@@ -279,7 +279,7 @@ Add a retained "record once, replay many" graphics layer that lets Impossible OS
 
 **Design:** [`icons.md#system-icons`](../../docs/design/icons.md#system-icons)
 
-Impossible OS is SVG-first: icons, cursors and shell glyphs are drawn from SVG at whatever size and DPI they are needed. Vendor-first evaluation (2026-09-28) chose plutovg (the general 2D vector canvas) plus plutosvg (the SVG parser and renderer on top of it): pure C, no C++ runtime, active upstreams, licences MIT plus FreeType FTL and stb public-domain/MIT for bundled files, all GPL-3.0 compatible. Rejected: ThorVG (the widest SVG coverage, but about 28,000 lines of C++ to port freestanding), lunasvg (C++ with the STL), nanosvg (unmaintained by its own README, no `use` or `clipPath`).
+Universe OS is SVG-first: icons, cursors and shell glyphs are drawn from SVG at whatever size and DPI they are needed. Vendor-first evaluation (2026-09-28) chose plutovg (the general 2D vector canvas) plus plutosvg (the SVG parser and renderer on top of it): pure C, no C++ runtime, active upstreams, licences MIT plus FreeType FTL and stb public-domain/MIT for bundled files, all GPL-3.0 compatible. Rejected: ThorVG (the widest SVG coverage, but about 28,000 lines of C++ to port freestanding), lunasvg (C++ with the STL), nanosvg (unmaintained by its own README, no `use` or `clipPath`).
 
 - [ ] Vendor plutovg and plutosvg under `src/libs/`, pinned to a release; read each LICENSE file (and plutovg's `FTL.TXT`) before committing; add rows to `src/libs/PROVENANCE.md` and `CREDITS.md` in the same commit
 - [ ] Freestanding port: `malloc`/`realloc`/`free` onto `kmalloc` (with `pmm_alloc_contiguous` for large surfaces), `math.h` onto the kernel's float math, atomics for reference counts; no stdio; build with the kernel's flags
@@ -300,7 +300,7 @@ Impossible OS is SVG-first: icons, cursors and shell glyphs are drawn from SVG a
 
 > **Spawned-by:** root
 
-Moving to [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons), which took the icon drawings and their engine over from Impossible Brand on 2026-12-23: the OS keeps the interface and Impossible Icons builds the art tools. §13 registers the source and marks this section `**Moved:** impossible-icons`, after which its items are kept in Impossible Icons' roadmap; until then this section is not built here, which is why it depends on §13.
+Moving to [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons), which took the icon drawings and their engine over from Impossible Brand on 2026-12-23: the OS keeps the interface and Impossible Icons builds the art tools. §13 registers the source and marks this section `**Moved:** universe-icons`, after which its items are kept in Impossible Icons' roadmap; until then this section is not built here, which is why it depends on §13.
 
 **Design:** [`icons.md#the-set`](../../docs/design/icons.md#the-set), [`icons.md#adding-or-changing-an-icon`](../../docs/design/icons.md#adding-or-changing-an-icon)
 
@@ -327,7 +327,7 @@ A host tool that builds the icon set from shared parts, so the set stays consist
 
 > **Spawned-by:** root
 
-Moving to [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons), which took the icon drawings and their engine over from Impossible Brand on 2026-12-23: the OS keeps the interface and Impossible Icons builds the art tools. §13 registers the source and marks this section `**Moved:** impossible-icons`, after which its items are kept in Impossible Icons' roadmap; until then this section is not built here, which is why it depends on §13.
+Moving to [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons), which took the icon drawings and their engine over from Impossible Brand on 2026-12-23: the OS keeps the interface and Impossible Icons builds the art tools. §13 registers the source and marks this section `**Moved:** universe-icons`, after which its items are kept in Impossible Icons' roadmap; until then this section is not built here, which is why it depends on §13.
 
 **Design:** [`icons.md#what-happens-when-an-icon-is-missing`](../../docs/design/icons.md#what-happens-when-an-icon-is-missing), [`icons.md#drafts-awaiting-polish`](../../docs/design/icons.md#drafts-awaiting-polish)
 
@@ -358,7 +358,7 @@ Decided 2026-09-28: when any section, the unattended run included, needs an icon
 
 > **Spawned-by:** root
 
-Moving to [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons), which took the icon drawings and their engine over from Impossible Brand on 2026-12-23: the OS keeps the interface and Impossible Icons builds the art tools. §13 registers the source and marks this section `**Moved:** impossible-icons`, after which its items are kept in Impossible Icons' roadmap; until then this section is not built here, which is why it depends on §13.
+Moving to [Impossible Icons](https://github.com/rizonesoft/ImpossibleIcons), which took the icon drawings and their engine over from Impossible Brand on 2026-12-23: the OS keeps the interface and Impossible Icons builds the art tools. §13 registers the source and marks this section `**Moved:** universe-icons`, after which its items are kept in Impossible Icons' roadmap; until then this section is not built here, which is why it depends on §13.
 
 **Design:** [`icons.md#what-happens-when-an-icon-is-missing`](../../docs/design/icons.md#what-happens-when-an-icon-is-missing), [`icons.md#small-size-rules`](../../docs/design/icons.md#small-size-rules)
 
@@ -375,7 +375,7 @@ Decided 2026-11-14 (owner direction: no manual icon work, and icons are finished
   - One that fails the last round stays a draft with the failing points written in its drafts row
 - [ ] A section that draws a surface is not done while an icon it added is a draft: `icon-engine drafts --needed-by <todo#section>` must print none before the section's commit, unless the drafts row records a failed final round
 - [ ] Rejection without editing: `icon-engine reject <name> "<reason>"` returns a promoted icon to draft with the reason as an extra rubric point, and the next polish pass must satisfy it
-- [ ] Icon gallery page: `gh-pages/design/icons.html`, generated by the site build from the icon set and `build/icons/*.score.json`, published at impossibleos.co/design/icons.html on every push
+- [ ] Icon gallery page: `gh-pages/design/icons.html`, generated by the site build from the icon set and `build/icons/*.score.json`, published at satuutasteknologi-org.github.io/universe-os/design/icons.html on every push
   - Every icon at every size in light and dark, with its state (draft, generated, hand-authored), its score per rubric point and the section that needed it; drafts and rejected icons listed first
   - The same file opens locally from `_site/design/icons.html` after `python3 scripts/site/build.py`, so it can be read without the network
 - [ ] Unit tests: an off-palette icon and an off-grid icon each fail scoring and name the point; a passing icon is promoted and its row removed; a rejected icon returns to draft and keeps the reason
@@ -452,11 +452,11 @@ The art of the OS comes from five public repositories, each pinned by its own co
 
 | Source                  | Repository             | Mapping                                                                                                                                |
 | ----------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `impossible-icons`      | `ImpossibleIcons`      | `icons/src`, `icons/color` and `icons/apps` (the program icons), each to the same name under `resources/icons`                         |
-| `impossible-cursors`    | `ImpossibleCursors`    | `cursors` to `resources/cursors`                                                                                                       |
-| `impossible-wallpapers` | `ImpossibleWallpapers` | `wallpapers` to `resources/backgrounds`                                                                                                |
-| `impossible-sounds`     | `ImpossibleSounds`     | `sounds/<set>/os-format` to `resources/sounds/<set>`, one mapping for each of the three sets                                           |
-| `impossible-brand`      | `ImpossibleBrand`      | only `identity/...`: `identity/png` to `resources/logo`; the logo, wordmarks, preview, sources and shortcut icons to `resources/brand` |
+| `universe-icons`      | `UniverseIcons`      | `icons/src`, `icons/color` and `icons/apps` (the program icons), each to the same name under `resources/icons`                         |
+| `universe-cursors`    | `UniverseCursors`    | `cursors` to `resources/cursors`                                                                                                       |
+| `universe-wallpapers` | `UniverseWallpapers` | `wallpapers` to `resources/backgrounds`                                                                                                |
+| `universe-sounds`     | `UniverseSounds`     | `sounds/<set>/os-format` to `resources/sounds/<set>`, one mapping for each of the three sets                                           |
+| `universe-brand`      | `UniverseBrand`      | only `identity/...`: `identity/png` to `resources/logo`; the logo, wordmarks, preview, sources and shortcut icons to `resources/brand` |
 
 - [ ] `art` kind in `scripts/imports.py` and `todo/imports.json`: a source of this kind carries `paths`, an object mapping each path of its repository to one destination under `resources/`
   - The mappings are the table above; each source's `LICENSE`, its `manifest.json` where it has one, and Brand's `defaults.json` go to `resources/packs/<source>/`
@@ -479,7 +479,7 @@ The art of the OS comes from five public repositories, each pinned by its own co
 
 > **Spawned-by:** root
 > **Requested-by:** the operator, 2026-12-23 (through Cadence, Heliograph 1798054262561268-418286)
-> **Requested-by:** impossible/brand 1798117756944752-914f89 (this section stamped, so Impossible Brand can remove its old copies; send them a request then)
+> **Requested-by:** universe/brand 1798117756944752-914f89 (this section stamped, so Impossible Brand can remove its old copies; send them a request then)
 
 **Design:** [`icons.md#what-happens-when-an-icon-is-missing`](../../docs/design/icons.md#what-happens-when-an-icon-is-missing), [`icons.md#adding-or-changing-an-icon`](../../docs/design/icons.md#adding-or-changing-an-icon)
 
@@ -494,8 +494,8 @@ The art left this repository at OS commit `75c468c32` on 2026-11-25 ([brand spli
 - [ ] Register the five sources with this section as their import section, in the same commit as their first pull, each with its own `**Import:**` line here and its own pinned commit
   - Not earlier: the copies here cannot equal a pin before the reconciliation above
   - The pin of Impossible Icons holds `folder_fonts` (16, 24 and 48 px): it goes to the Fonts folder, and `app_fonts` stays the program's
-  - **Requested-by:** impossible/brand 1798039717349478-7d7925
-- [ ] Mark §8, §9 and §10 `**Moved:** impossible-icons` with their rows under `moved` in `todo/imports.json`
+  - **Requested-by:** universe/brand 1798039717349478-7d7925
+- [ ] Mark §8, §9 and §10 `**Moved:** universe-icons` with their rows under `moved` in `todo/imports.json`
   - As the app sections were closed behind their import on 2026-11-23; their items are then kept in Impossible Icons' roadmap
   - The inventory item of §9 stays here with §11
 - [ ] `CREDITS.md` has a row for each source and licence: MIT for the icons and cursors, CC BY 4.0 for the wallpapers and sounds, Adwaita's own licence for the Linux cursors, and Brand's
@@ -505,7 +505,7 @@ The art left this repository at OS commit `75c468c32` on 2026-11-25 ([brand spli
 - [ ] Split `docs/design/icons.md` into the interface half, which stays, and links to Impossible Icons' `docs/` for the art
   - Stays: names, provider, the SVG profile, tokens, sizes, rendering, and how a name is wired into the shell
   - Goes: the grid, light, small-size rules and drawings to Impossible Icons; the palette and the drawing rules every product shares to Impossible Brand
-- [ ] Missing-icon flow through the pinned Impossible Icons engine, drafting into `resources/icon-drafts/`, recorded in `docs/design/icon-requests.json` and asked of lane `impossible/icons`
+- [ ] Missing-icon flow through the pinned Impossible Icons engine, drafting into `resources/icon-drafts/`, recorded in `docs/design/icon-requests.json` and asked of lane `universe/icons`
   - The §11 inventory finds a `colour` name the pinned icons lack; the engine from the pinned commit drafts it from existing parts only, and the build packs it like any icon
   - The request records name, kind, what, metaphor, needed by and the draft digest
   - Sync on a pin move: an unmodified draft the source now holds as finished is removed with its request in the same commit; an edited draft is kept and reported, never deleted
@@ -527,7 +527,7 @@ The art left this repository at OS commit `75c468c32` on 2026-11-25 ([brand spli
 
 **Design:** [`icons.md#what-about-cursors`](../../docs/design/icons.md#what-about-cursors), [brand split design](https://github.com/rizonesoft/ImpossibleBrand/blob/main/docs/specs/2026-11-25-brand-split-design.md#what-is-the-brand-pack)
 
-Which wallpaper, cursor theme and sound set the OS ships as its default is one decision, kept in Impossible Brand's `defaults.json`, so a redesign reaches users by moving a pin, never by hand-copying files. The file names them (`wallpaper`, `cursor_theme`, `sound_set`); the files themselves come from the pinned Wallpapers, Cursors and Sounds sources (§12). Where the file has no such key, the `default` of the product's own manifest is taken: on 2026-12-23 it has no `sound_set`, and Impossible Sounds names Four notes. Today the default wallpaper is the literal `C:\Impossible\Web\Wallpaper\default.jpg`, written by `src/kernel/registry.c` into `HKLM\SYSTEM\Theme\Wallpaper` and `HKU\Default\Desktop\Wallpaper` and read by `src/desktop/desktop.c`; the cursor is one fixed Adwaita set named in `src/kernel/drivers/cursor.c` `cursor_filenames[]`, with no theme setting at all.
+Which wallpaper, cursor theme and sound set the OS ships as its default is one decision, kept in Impossible Brand's `defaults.json`, so a redesign reaches users by moving a pin, never by hand-copying files. The file names them (`wallpaper`, `cursor_theme`, `sound_set`); the files themselves come from the pinned Wallpapers, Cursors and Sounds sources (§12). Where the file has no such key, the `default` of the product's own manifest is taken: on 2026-12-23 it has no `sound_set`, and Impossible Sounds names Four notes. Today the default wallpaper is the literal `C:\Universe\Web\Wallpaper\default.jpg`, written by `src/kernel/registry.c` into `HKLM\SYSTEM\Theme\Wallpaper` and `HKU\Default\Desktop\Wallpaper` and read by `src/desktop/desktop.c`; the cursor is one fixed Adwaita set named in `src/kernel/drivers/cursor.c` `cursor_filenames[]`, with no theme setting at all.
 
 - [ ] Moving any of the five pins (§12) reads Brand's `defaults.json` and refuses a default that its product's pinned source does not hold
   - The error names the default, the source and its pin; a key found neither there nor in the product's manifest is an error too
@@ -536,7 +536,7 @@ Which wallpaper, cursor theme and sound set the OS ships as its default is one d
   - The light or dark member follows the theme, as `08-graphics-ui/TODO-03-theme-system.md` specifies
 - [ ] Shipped default cursor theme comes from `cursor_theme`, stored as `HKLM\SYSTEM\Theme\CursorTheme`
   - Three themes ship: "Windows 11 style" (the new default), "Mac style" and "Linux style" (Adwaita)
-  - Each theme is a folder under `C:\Impossible\System\Cursors\<theme>\`
+  - Each theme is a folder under `C:\Universe\System\Cursors\<theme>\`
 - [ ] Cursor loader reads the theme folder named by `CursorTheme`, falling back to the default theme, then to the built-in cursors
   - Owned in `src/kernel/drivers/cursor.c` (`cursor_filenames[]` becomes a per-theme path); -> XREF: §15 for the hardened parser it loads through
 - [ ] Upgrade keeps an explicit user choice: only an unset value or a fresh install takes the new default
@@ -555,7 +555,7 @@ Which wallpaper, cursor theme and sound set the OS ships as its default is one d
 - [ ] Unit tests: a fixture `defaults.json` with a new default wallpaper changes the shipped default, leaves an explicit choice alone, and keeps the old wallpaper in the installed list; a default its source does not hold fails the import
 - [ ] Commit: `"art: shipped defaults follow Brand's defaults.json"`
 
-**Test checkpoint:** with a fixture `defaults.json` whose `wallpaper` names a new pair, a fresh image boots to that wallpaper, an image whose user set a wallpaper keeps it after the upgrade, and the installed list holds both pairs; a fixture whose default names a set that is not there makes `python3 scripts/imports.py --pull impossible-brand` exit 1 naming it. Test on: QEMU TCG.
+**Test checkpoint:** with a fixture `defaults.json` whose `wallpaper` names a new pair, a fresh image boots to that wallpaper, an image whose user set a wallpaper keeps it after the upgrade, and the installed list holds both pairs; a fixture whose default names a set that is not there makes `python3 scripts/imports.py --pull universe-brand` exit 1 naming it. Test on: QEMU TCG.
 
 ## 15. Asset Loader and Packer Integrity
 
@@ -729,7 +729,7 @@ The Xcursor loader in `src/kernel/drivers/cursor.c` (`xcur_parse`) keeps only th
 **Release:** 1
 
 > **Spawned-by:** root
-> **Requested-by:** impossible/fonts 1797595130555277-36c29d (adopt v2.016: Iodine 1.002 with the approved SDK symbols)
+> **Requested-by:** universe/fonts 1797595130555277-36c29d (adopt v2.016: Iodine 1.002 with the approved SDK symbols)
 
 **Design:** n/a -- imports files, it designs nothing
 
@@ -738,19 +738,19 @@ Impossible Fonts is the system font pack: 262 static files, 35 families, one fla
 - [ ] `fonts` kind in `scripts/imports.py` and `todo/imports.json`: `system` maps to one destination under `resources/fonts/`, outside the files kept there today
   - The Bismuth PSF folder (`families/bismuth/fonts/psf`) is a second mapping of the same entry at the same commit; `path` stays the key for `system`, which the sync check in Impossible Fonts reads
   - Test: a destination outside `resources/fonts/`, one that overlaps another mapping and one that holds the FluentSystemIcons files are each refused
-- [ ] Check 42 refuses a copy whose git tree differs from the pin, and `--pull impossible-fonts` restores it
+- [ ] Check 42 refuses a copy whose git tree differs from the pin, and `--pull universe-fonts` restores it
   - Test: one changed byte, one added file and one removed file each fail the check; after the pull it passes and every other file under `resources/` is unchanged
-- [ ] Register and pull `impossible-fonts` at tag v2.016, with this section as its import section (`**Import:** impossible-fonts`)
-  - Repository `ImpossibleFonts`, commit `120ab7dc63279b1e92de626e97f97a92879cbb56`, `system/` tree `41fe3b1ee4f62d0892f3284792f671b4d103c75a`
+- [ ] Register and pull `universe-fonts` at tag v2.016, with this section as its import section (`**Import:** universe-fonts`)
+  - Repository `UniverseFonts`, commit `120ab7dc63279b1e92de626e97f97a92879cbb56`, `system/` tree `41fe3b1ee4f62d0892f3284792f671b4d103c75a`
   - Test: `python3 scripts/imports.py --check` exits 0, and the sha256 of every imported font equals its value in `manifest.json`
 - [ ] `CREDITS.md` row for each licence of the pack: OFL 1.1, MIT, LPPL 1.3c (GUST), Bitstream Vera, and Argon Narrow as separate data (`todo/answers.md` Q159)
   - Test: a check fails when a family in `manifest.json` has no `licences/` folder or its licence has no row
-- [ ] Write down how the pack stays in step: releases arrive by Heliograph, the copy is never edited, a change is proposed on an `impossible-os/` branch of ImpossibleFonts
-  - The lane `impossible/fonts` is named beside the SDK, Brand and art lanes in `CLAUDE.md` and `docs/infrastructure/sessions.md`; no work waits for its answer
+- [ ] Write down how the pack stays in step: releases arrive by Heliograph, the copy is never edited, a change is proposed on an `universe-os/` branch of UniverseFonts
+  - The lane `universe/fonts` is named beside the SDK, Brand and art lanes in `CLAUDE.md` and `docs/infrastructure/sessions.md`; no work waits for its answer
   - Test: the fixture for a moved pin reports the old and new commit, and `python3 scripts/site/build.py --check` exits 0
 - [ ] Commit: `"imports: fonts kind, Impossible Fonts pinned"`
 
-**Test checkpoint:** `python3 scripts/imports.py --check` exits 0 with `impossible-fonts` registered and fails after one byte of the copy changes. Test on: WSL2 dev host.
+**Test checkpoint:** `python3 scripts/imports.py --check` exits 0 with `universe-fonts` registered and fails after one byte of the copy changes. Test on: WSL2 dev host.
 
 ## 22. Image Sized by Its Content, With Every Font
 
@@ -762,7 +762,7 @@ Impossible Fonts is the system font pack: 262 static files, 35 families, one fla
 
 `Makefile` sets `SYSTEM_DISK_SIZE := 768M` by hand, and the fonts are copied by a wildcard over `resources/fonts/*.ttf`. `tools/mkfs-ixfs.c` stops with "out of blocks" when a slot is full but names no numbers, stops a folder at four separate runs of entries, drops the rest of a file that needs more than four runs, and skips a file it cannot read.
 
-- [ ] The build installs the fonts of all 35 families in `C:\Impossible\Fonts`, and their licences under `C:\Impossible\License` (→ XREF `15-installer-release/TODO-01` §9)
+- [ ] The build installs the fonts of all 35 families in `C:\Universe\Fonts`, and their licences under `C:\Universe\License` (→ XREF `15-installer-release/TODO-01` §9)
   - Test: a host check reads the built image back; the 262 font files, `manifest.json` and the substitutes file have the sha256 of the import
 - [ ] The disk size is worked out from the sysroot plus free space for updates, for both slots; no size is typed by hand
   - Test: a fixture sysroot that is 100 MB larger gives a larger image with the same free space in each slot
@@ -789,7 +789,7 @@ Impossible Fonts is the system font pack: 262 static files, 35 families, one fla
 
 Impossible Sounds is pinned by §12: three sets of six sounds (startup, shutdown, notify, error, recycle, click), and a `manifest.json` that names each event, file, length, format and SHA-256. Each sound comes as a master (48 kHz, 24 bit, stereo, for people who edit) and in the OS format (22,050 Hz, 16 bit, mono). The import takes the OS format and the manifest, not the masters. This section puts them into the image; `09-desktop-shell/TODO-02-file-associations-resources.md` §7 plays them once there is an audio path.
 
-- [ ] The build installs the `os` files of every set under `C:\Impossible\Media\<set>\` and `manifest.json` in `C:\Impossible\Media\`, from the pinned copy
+- [ ] The build installs the `os` files of every set under `C:\Universe\Media\<set>\` and `manifest.json` in `C:\Universe\Media\`, from the pinned copy
   - Which files are installed is read from `manifest.json`, never a list typed here
 - [ ] Every installed file is byte for byte the pinned one: the content-credentials chunk (`C2PA`) stays in it
 - [ ] The CC BY 4.0 notice of the sounds is installed beside them and has its `CREDITS.md` row
@@ -802,7 +802,7 @@ Impossible Sounds is pinned by §12: three sets of six sounds (startup, shutdown
 
 ## OS Comparison
 
-| ⭐  | Feature                            | 🪟 Win11                    | 🐧 Linux                     | 🚀 Impossible OS                    |
+| ⭐  | Feature                            | 🪟 Win11                    | 🐧 Linux                     | 🚀 Universe OS                    |
 | --- | ---------------------------------- | --------------------------- | ---------------------------- | ----------------------------------- |
 | 💎  | PMM-safe render targets            | ✅ DComp/D2D surfaces       | ✅ Cairo/Skia surfaces       | ✅ Views, PMM and glass caches (§1) |
 | 💎  | Clip + transform state             | ✅ GDI/D2D state            | ✅ Cairo/Qt painter          | ✅ Clip and Q16 stack (§2)          |
@@ -813,7 +813,7 @@ Impossible Sounds is pinned by §12: three sets of six sounds (startup, shutdown
 | ⭐  | SVG-first system icons and cursors | ⚠️ ICO bitmaps, fixed sizes | ⚠️ SVG themes, bitmap caches | ⬜ Planned - §7                     |
 | ⭐  | Icon engine with polish guarantees | ❌ Hand-made per size       | ❌ Hand-made per theme       | ⬜ Planned - §8                     |
 
-After §1-§5, Impossible OS reaches parity with the reusable graphics and asset layers that modern Windows and Linux desktop stacks already depend on. After §6, it gains a cleaner replay model that keeps shell and Win32k code fast without spreading invalidation policy across every consumer.
+After §1-§5, Universe OS reaches parity with the reusable graphics and asset layers that modern Windows and Linux desktop stacks already depend on. After §6, it gains a cleaner replay model that keeps shell and Win32k code fast without spreading invalidation policy across every consumer.
 
 ## Unit Tests
 

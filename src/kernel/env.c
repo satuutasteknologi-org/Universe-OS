@@ -467,7 +467,7 @@ static int env_find_index(struct task *t, const char *name, uint32_t namelen)
  * process must never observe or export, mirroring glibc secure_getenv() /
  * AT_SECURE: LD_PRELOAD and LD_LIBRARY_PATH are DLL/loader-hijack vectors the
  * Linux compat layer honors for NORMAL processes but must ignore under
- * elevation; any name beginning "_IMPOSSIBLE_DEBUG_" is a debug knob that must
+ * elevation; any name beginning "_UNIVERSE_DEBUG_" is a debug knob that must
  * not be inheritable into a privileged process. Matching is case-INSENSITIVE
  * because the env store itself is (env_name_cmp lowercases via env_lc), so a
  * mixed-case spelling ("ld_preload") is the SAME stored entry and cannot bypass
@@ -492,7 +492,7 @@ int env_name_is_privilege_sensitive(const char *name, uint32_t namelen)
         return 0;
     return env_name_span_ci_eq(name, namelen, "LD_PRELOAD")
         || env_name_span_ci_eq(name, namelen, "LD_LIBRARY_PATH")
-        || env_name_span_ci_prefix(name, namelen, "_IMPOSSIBLE_DEBUG_");
+        || env_name_span_ci_prefix(name, namelen, "_UNIVERSE_DEBUG_");
 }
 
 /* Same test against a stored "name=value" entry (name is the key span). */
@@ -3283,13 +3283,13 @@ int env_get_drive_cwd(struct task *t, char drive, char *out, uint32_t out_size)
 #define ENV_REG_CPU          "HARDWARE\\CPU"
 
 /* Synth default values (freestanding string literals; see the TODO OS table). */
-#define ENV_DEF_COMPUTERNAME "IMPOSSIBLE-PC"
+#define ENV_DEF_COMPUTERNAME "UNIVERSE-PC"
 #define ENV_DEF_USERNAME     "Default"
 #define ENV_DEF_SYSTEMDRIVE  "C:"
 #define ENV_DEF_SYSTEMROOT   ENV_SYSTEMROOT_DIR   /* single source of truth: include/kernel/env.h */
 #define ENV_DEF_TEMP         "C:\\Temp"
 #define ENV_DEF_PROC_ARCH    "AMD64"
-#define ENV_DEF_OS           "Impossible_OS"
+#define ENV_DEF_OS           "Universe_OS"
 /* Composed from the immutable install-root constants (env.h) so a future root
  * move never leaves the live PATH pointing at an obsolete System32 tree. */
 #define ENV_DEF_PATH_BASE    ENV_SYSTEMROOT_DIR "\\Bin;" ENV_SYSTEM32_DIR ";C:\\Programs"
@@ -3863,7 +3863,7 @@ int env_init_kernel_task(void)
      * shell still has PATH/SYSTEMROOT/TEMP. `static const` -> no lock needed. */
     {
         static const struct { const char *name, *value; } bootstrap_env[] = {
-            { "PATH",       "C:\\Impossible\\Bin" },
+            { "PATH",       "C:\\Universe\\Bin" },
             { "SYSTEMROOT", ENV_DEF_SYSTEMROOT },
             { "TEMP",       ENV_DEF_TEMP },
         };

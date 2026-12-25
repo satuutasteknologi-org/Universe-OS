@@ -9,7 +9,7 @@ title: "TODO-10 -- Linux ELF Compatibility Layer"
 # TODO-10 -- Linux ELF Compatibility Layer
 
 **Domain:** `10-platform-services`
-**Goal:** Add a secondary ELF/POSIX compatibility layer so statically-linked Linux x86-64 binaries (busybox, coreutils, musl-static apps) run unmodified on Impossible OS -- "WSL in reverse", without modifying the host binary.
+**Goal:** Add a secondary ELF/POSIX compatibility layer so statically-linked Linux x86-64 binaries (busybox, coreutils, musl-static apps) run unmodified on Universe OS -- "WSL in reverse", without modifying the host binary.
 
 > [!IMPORTANT]
 > **Depends on:** `TODO-07 §1–8` -- ring-3 execution, `SYSCALL`/`SYSRET`, `exec_load_fmt()` magic-byte format dispatch. The Linux compat layer hooks the ELF result rather than registering a new loader (the registry is sealed at boot).
@@ -50,8 +50,8 @@ title: "TODO-10 -- Linux ELF Compatibility Layer"
 
 ## Outcome
 
-- Statically-linked Linux x86-64 ELF binaries execute on Impossible OS via `exec_load()`.
-- ~30 core Linux syscalls (`read`, `write`, `open`, `close`, `mmap`, `brk`, `exit`, `getpid`, `uname`, etc.) translate to native Impossible OS equivalents.
+- Statically-linked Linux x86-64 ELF binaries execute on Universe OS via `exec_load()`.
+- ~30 core Linux syscalls (`read`, `write`, `open`, `close`, `mmap`, `brk`, `exit`, `getpid`, `uname`, etc.) translate to native Universe OS equivalents.
 - Linux path strings (`/home/user/file`) are translated to Windows paths (`C:\Users\Default\file`) transparently.
 - Per-process integer file descriptor table maps Linux fds (0/1/2 = stdin/stdout/stderr) to native HANDLEs.
 - Basic signal stubs (`SIGINT`, `SIGCHLD`, `SIGKILL`) work for foreground process control.
@@ -114,7 +114,7 @@ Create `src/compat/linux/elf_linux.c` with `elf_linux_load()`. Unlike the kernel
 - [ ] Build SYSV initial stack (grows down from top of user stack, typically `0x7FFFFFFFE000`):
   - `[rsp]` = `argc` (uint64_t)
   - `[rsp+8]` = `argv[0]` ... `argv[argc-1]` (pointers to strings), then NULL
-  - Then `envp[0]` ... `envp[n]` NULL-terminated (at minimum: `PATH=C:\\Impossible\\Bin`, `HOME=C:\\Users\\Default`, `TERM=xterm`)
+  - Then `envp[0]` ... `envp[n]` NULL-terminated (at minimum: `PATH=C:\\Universe\\Bin`, `HOME=C:\\Users\\Default`, `TERM=xterm`)
   - Then auxiliary vector (auxv) `AT_key, AT_val` pairs:
     - `AT_PHDR` = ELF `e_phoff` + image base
     - `AT_PHENT` = `sizeof(Elf64_Phdr)`
@@ -222,9 +222,9 @@ Create `src/compat/linux/linux_path.c`. All file-related Linux syscalls call `li
   - `/` (exact) → `C:\`
   - `/home/<user>/` → `C:\Users\Default\`
   - `/tmp/` → `C:\Temp\`
-  - `/bin/`, `/usr/bin/`, `/usr/local/bin/` → `C:\Impossible\Bin\`
-  - `/lib/`, `/usr/lib/` → `C:\Impossible\Lib\`
-  - `/etc/` → `C:\Impossible\System\Config\`
+  - `/bin/`, `/usr/bin/`, `/usr/local/bin/` → `C:\Universe\Bin\`
+  - `/lib/`, `/usr/lib/` → `C:\Universe\Lib\`
+  - `/etc/` → `C:\Universe\System\Config\`
   - `/proc/self/exe` → current process image path
   - `/proc/self/maps` → synthesize from VMM page table (format: `addr-addr rwxp ...`)
   - `/proc/self/fd/N` → stub → `-ENOENT`
@@ -311,7 +311,7 @@ Basic signal delivery for foreground process control. Full POSIX signal semantic
 
 - [ ] Cross-compile static hello: `x86_64-linux-gnu-gcc -static -o hello_linux hello.c`; place at `C:\` on disk image
 - [ ] QEMU: `hello_linux` in shell → prints "Hello, World!" via `sys_write(1, ...)`
-- [ ] Cross-compile static busybox: `make defconfig && make LDFLAGS="--static" CROSS_COMPILE=x86_64-linux-gnu-`; place `busybox` at `C:\Impossible\Bin\busybox`
+- [ ] Cross-compile static busybox: `make defconfig && make LDFLAGS="--static" CROSS_COMPILE=x86_64-linux-gnu-`; place `busybox` at `C:\Universe\Bin\busybox`
 - [ ] `busybox ls /` → lists root-translated directory contents
 - [ ] `busybox cat C:\test.txt` (or `/tmp/test.txt`) → prints file contents
 - [ ] `busybox echo hello world` → writes to stdout via `sys_write`
@@ -329,10 +329,10 @@ Basic signal delivery for foreground process control. Full POSIX signal semantic
 
 > Out of scope for initial implementation. Tracked here for planning. Do not start until §2–8 are complete and busybox runs.
 
-- `PT_INTERP` handling: detect dynamic linker path, load `ld-linux.so` or an Impossible OS equivalent
+- `PT_INTERP` handling: detect dynamic linker path, load `ld-linux.so` or an Universe OS equivalent
 - Shared library loader: `dlopen()`/`dlclose()`/`dlsym()` backed by PE export directory re-use
 - `LD_PRELOAD` environment variable support
-- `libc.so.6` emulation shim (musl-based) that redirects to native Impossible OS kernel calls
+- `libc.so.6` emulation shim (musl-based) that redirects to native Universe OS kernel calls
 - `libm.so`, `libpthread.so` stub libraries
 - Position-independent executables (`ET_DYN`): load at randomized base, apply `R_X86_64_*` relocations
 - Commit: `"compat: dynamic ELF loader + shared library support"`
@@ -342,7 +342,7 @@ Basic signal delivery for foreground process control. Full POSIX signal semantic
 ## OS Comparison
 
 
-| ⭐  | Feature                                          | 🪟 Win11                 | 🐧 Linux      | 🚀 Impossible OS                 |
+| ⭐  | Feature                                          | 🪟 Win11                 | 🐧 Linux      | 🚀 Universe OS                 |
 | --- | ------------------------------------------------ | ------------------------ | ------------- | -------------------------------- |
 | 💎  | Run static Linux ELF binaries                    | ✅ WSL2 (full VM)        | ✅ Native     | ⬜ in-kernel compat, no VM       |
 | 💎  | 🐧 Linux syscall translation                     | ✅ WSL2 NT layer         | ✅ Native     | ⬜ `linux_syscall_table[]`       |
@@ -355,7 +355,7 @@ Basic signal delivery for foreground process control. Full POSIX signal semantic
 | ⭐  | `[Linux]` tag in process list for ELF processes  | ❌ No tagging            | ❌ No tagging | ⬜ `tasklist` shows format       |
 | ❌  | Dynamic ELF / `dlopen` / `libc.so`               | ✅ WSL2                  | ✅ Native     | ⬜ §11 -- Future only            |
 
-**Impossible OS advantage:** Linux ELF compat runs in-kernel with no hypervisor, no separate VHD, and no process namespace boundary -- a static Linux binary simply runs in ring-3 alongside PE binaries using the same scheduler, memory manager, and VFS. This is architecturally lighter than WSL2 and unique among OS designs.
+**Universe OS advantage:** Linux ELF compat runs in-kernel with no hypervisor, no separate VHD, and no process namespace boundary -- a static Linux binary simply runs in ring-3 alongside PE binaries using the same scheduler, memory manager, and VFS. This is architecturally lighter than WSL2 and unique among OS designs.
 
 ---
 
@@ -370,7 +370,7 @@ Basic signal delivery for foreground process control. Full POSIX signal semantic
 
 **§5: Path translation**
 - `open("/tmp/test.txt", O_RDWR|O_CREAT)` → translated to `C:\Temp\test.txt` → file appears on IXFS
-- `open("/bin/sh", O_RDONLY)` → translated to `C:\Impossible\Bin\sh`, correct HANDLE or `ENOENT`
+- `open("/bin/sh", O_RDONLY)` → translated to `C:\Universe\Bin\sh`, correct HANDLE or `ENOENT`
 
 **§8: Signals**
 - Ctrl+C in terminal while Linux ELF is running → `SIGINT` delivered; default handler terminates process

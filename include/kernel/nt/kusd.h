@@ -205,7 +205,7 @@ typedef struct __attribute__((packed)) {
     /* 0x340 */ uint32_t     AbiMagic;         /* 'KUSD' = 0x4453554B */
     /* 0x344 */ uint16_t     AbiVersion;       /* layout version number */
     /* 0x346 */ uint16_t     AbiStructSize;    /* sizeof(KUSER_SHARED_DATA) pre-pad */
-    /* 0x348 */ uint64_t     AbiLayoutHash;    /* IMPOSSIBLE_OS_ABI_HASH */
+    /* 0x348 */ uint64_t     AbiLayoutHash;    /* UNIVERSE_OS_ABI_HASH */
     /* 0x350 */ uint64_t     AbiBuildTimestamp;/* unix epoch at kernel build */
     /* 0x358 */ uint32_t     AbiReserved0;     /* future */
     /* 0x35C */ uint32_t     AbiReserved1;     /* future */

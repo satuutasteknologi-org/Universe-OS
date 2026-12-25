@@ -16,7 +16,7 @@ def test_the_tier_runs_ci_s_image_as_ci_s_uid():
     toolchain; it installs nothing; and it runs as uid 1001, as the jobs do."""
     assert '["jobs"]["build"]["container"]["image"]' in TIER
     image = yaml.safe_load(WF)["jobs"]["build"]["container"]["image"]
-    assert re.fullmatch(r"ghcr\.io/[a-z0-9-]+/impossible-os-ci@sha256:[0-9a-f]{64}", image), image
+    assert re.fullmatch(r"ghcr\.io/[a-z0-9-]+/universe-os-ci@sha256:[0-9a-f]{64}", image), image
     assert "apt-get" not in TIER and "ci_container_setup" not in TIER
     assert "--init -u 1001:1001" in TIER, "CI runs the container with an init (check-pinned-image.py), so the tier does too"
     assert not (REPO / "scripts/ci_container_setup.py").exists(), "retired with the install steps"
@@ -32,13 +32,13 @@ def test_split_keeps_required_check_and_the_pack_still_runs():
     # The ruleset requires this name, and it must answer for both jobs even when one
     # fails or is skipped, or a failing pack could merge.
     gate = jobs["required-check"]
-    assert gate["name"] == "Build Impossible OS"
+    assert gate["name"] == "Build Universe OS"
     assert set(gate["needs"]) == {"build", "tooling-pack"}
     assert gate["if"] == "always()"
     script = gate["steps"][0]["run"]
     assert 'OS_RESULT" = success' in script and 'PACK_RESULT" = success' in script
     assert not [j for k, j in jobs.items() if k != "required-check"
-                and j.get("name") == "Build Impossible OS"]
+                and j.get("name") == "Build Universe OS"]
     names = [s.get("name") for s in jobs["tooling-pack"]["steps"]]
     assert "Run tooling regression pack" in names
     assert not [s for s in jobs["build"]["steps"] if s.get("name") == "Run tooling regression pack"]

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# write-usb.sh -- Write Impossible OS to a USB flash drive (Linux/WSL)
+# write-usb.sh -- Write Universe OS to a USB flash drive (Linux/WSL)
 #
 # Writes the raw system-disk.img directly to a USB block device.
 # The image already contains a GPT partition table with EFI + System + Logs.
@@ -88,7 +88,7 @@ IMG_SIZE=$(stat -c%s "$DISK_IMG")
 IMG_SIZE_MB=$((IMG_SIZE / 1048576))
 
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}  Impossible OS -- USB Writer (Linux)${NC}"
+echo -e "${CYAN}  Universe OS -- USB Writer (Linux)${NC}"
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
 echo ""
 echo -e "  ${DIM}Image: $DISK_IMG (${IMG_SIZE_MB} MB)${NC}"
@@ -191,7 +191,7 @@ fi
 # Source-image ESP starts at LBA 2048 (1 MiB) for build-image.sh outputs
 # and the legacy Makefile system-disk pipeline; both share byte-offset
 # 1048576 so @@1048576 works for either layout.
-for esp_path in "EFI/BOOT/BOOTX64.EFI" "boot/kernel.exe" "EFI/ImpossibleOS/boot.conf"; do
+for esp_path in "EFI/BOOT/BOOTX64.EFI" "boot/kernel.exe" "EFI/UniverseOS/boot.conf"; do
     sha="$(MTOOLS_SKIP_CHECK=1 mtype -i "$DISK_IMG@@1048576" "::$esp_path" 2>/dev/null \
              | sha256sum | awk '{print $1}')"
     if [ -z "$sha" ] || [ "$sha" = "$EMPTY_SHA" ]; then
@@ -205,7 +205,7 @@ done
 
 # ---- Unmount any mounted partitions ----
 echo ""
-echo -e "${CYAN}Writing Impossible OS to USB...${NC}"
+echo -e "${CYAN}Writing Universe OS to USB...${NC}"
 echo ""
 
 echo -e "  ${DIM}[1/4] Unmounting partitions on $TARGET_DEV...${NC}"
@@ -265,7 +265,7 @@ verify_failures=0
 if [ -b "$EFI_PART" ]; then
     MOUNT_DIR=$(mktemp -d)
     if mount -t vfat "$EFI_PART" "$MOUNT_DIR" 2>/dev/null; then
-        for esp_path in "EFI/BOOT/BOOTX64.EFI" "boot/kernel.exe" "EFI/ImpossibleOS/boot.conf"; do
+        for esp_path in "EFI/BOOT/BOOTX64.EFI" "boot/kernel.exe" "EFI/UniverseOS/boot.conf"; do
             usb_file="$MOUNT_DIR/$esp_path"
             if [ ! -f "$usb_file" ]; then
                 echo -e "  ${RED}*${NC} $esp_path not present on USB"
@@ -314,5 +314,5 @@ echo -e "  ${CYAN}To boot:${NC}"
 echo -e "  ${DIM}1. Insert USB into target machine${NC}"
 echo -e "  ${DIM}2. Enter BIOS/UEFI boot menu (usually F12, F2, or Del)${NC}"
 echo -e "  ${DIM}3. Select the USB drive (UEFI mode)${NC}"
-echo -e "  ${DIM}4. Impossible OS should boot!${NC}"
+echo -e "  ${DIM}4. Universe OS should boot!${NC}"
 echo ""

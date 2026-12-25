@@ -61,7 +61,7 @@ static void test_split_full_payload(void)
 {
     boot_entry_decoded_t dec;
     int rc = run_validate_kind(BOOT_ENTRY_KIND_SPLIT,
-        "{\"kernel\": \"\\\\EFI\\\\ImpossibleOS\\\\kernel.exe\","
+        "{\"kernel\": \"\\\\EFI\\\\UniverseOS\\\\kernel.exe\","
         "\"cmdline\": \"quiet splash\","
         "\"root\": \"slot-a\","
         "\"initrd\": [\"\\\\boot\\\\initrd.img\"]}",
@@ -195,9 +195,9 @@ static void test_uki_path_impossibleos_prefix_accepted(void)
 {
     boot_entry_decoded_t dec;
     int rc = run_validate_kind(BOOT_ENTRY_KIND_UKI,
-        "{\"uki_path\": \"\\\\EFI\\\\ImpossibleOS\\\\boot.efi\"}", &dec);
+        "{\"uki_path\": \"\\\\EFI\\\\UniverseOS\\\\boot.efi\"}", &dec);
     TEST_ASSERT_EQ((uint32_t)rc, (uint32_t)BOOT_ENTRY_KIND_OK,
-        "UKI with ImpossibleOS prefix accepted");
+        "UKI with UniverseOS prefix accepted");
 }
 
 static void test_uki_path_bad_prefix_rejected(void)
@@ -296,7 +296,7 @@ static void test_uki_uki_path_accepted(void)
      * are not demoted at boot. */
     boot_entry_decoded_t dec;
     int rc = run_validate_kind(BOOT_ENTRY_KIND_UKI,
-        "{\"uki_path\": \"\\\\EFI\\\\Linux\\\\impossible.efi\"}", &dec);
+        "{\"uki_path\": \"\\\\EFI\\\\Linux\\\\universe.efi\"}", &dec);
     TEST_ASSERT_EQ((uint32_t)rc, (uint32_t)BOOT_ENTRY_KIND_OK,
         "UKI with documented uki_path accepted");
 }
@@ -305,7 +305,7 @@ static void test_uki_uki_path_with_profile(void)
 {
     boot_entry_decoded_t dec;
     int rc = run_validate_kind(BOOT_ENTRY_KIND_UKI,
-        "{\"uki_path\": \"\\\\EFI\\\\Linux\\\\impossible.efi\","
+        "{\"uki_path\": \"\\\\EFI\\\\Linux\\\\universe.efi\","
         "\"profile\": 2}",
         &dec);
     TEST_ASSERT_EQ((uint32_t)rc, (uint32_t)BOOT_ENTRY_KIND_OK,
@@ -332,7 +332,7 @@ static void test_safe_with_custom_kernel_path(void)
 {
     boot_entry_decoded_t dec;
     int rc = run_validate_kind(BOOT_ENTRY_KIND_SAFE,
-        "{\"kernel\": \"\\\\EFI\\\\ImpossibleOS\\\\safe-kernel.exe\"}",
+        "{\"kernel\": \"\\\\EFI\\\\UniverseOS\\\\safe-kernel.exe\"}",
         &dec);
     TEST_ASSERT_EQ((uint32_t)rc, (uint32_t)BOOT_ENTRY_KIND_OK,
         "SAFE with custom kernel path accepted");
@@ -442,7 +442,7 @@ void test_register_boot_entry_kind(void)
         test_uki_kernel_override_rejected, TEST_CAT_BOOT);
     test_suite_register_cat("boot_entry_kind UKI accepts uki_path (Linux prefix)",
         test_uki_uki_path_accepted, TEST_CAT_BOOT);
-    test_suite_register_cat("boot_entry_kind UKI accepts uki_path (ImpossibleOS prefix)",
+    test_suite_register_cat("boot_entry_kind UKI accepts uki_path (UniverseOS prefix)",
         test_uki_path_impossibleos_prefix_accepted, TEST_CAT_BOOT);
     test_suite_register_cat("boot_entry_kind UKI rejects \\boot\\ prefix",
         test_uki_path_bad_prefix_rejected, TEST_CAT_BOOT);

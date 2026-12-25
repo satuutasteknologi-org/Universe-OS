@@ -5,14 +5,14 @@
  * how to apply them via the VENDOR's update path (Lenovo Vantage, Dell
  * Command Update, fwupd from a Linux live USB, BIOS Setup, etc.).
  *
- * Impossible OS does NOT call UpdateCapsule(), does NOT write the
+ * Universe OS does NOT call UpdateCapsule(), does NOT write the
  * OsIndications capsule bit, does NOT stage capsule images on the ESP, and
  * does NOT trigger reboot-and-flash.  This is a deliberate "advisory only"
  * scope decision: write enforcement (compile-time _Static_assert sentinel
  * + linker-time symbol refusal) lives in src/kernel/firmware_capsule_refused.c.
  *
  * Init runs BSP-only in Phase 3 after VFS / ESRT / registry are ready so the
- * registry surface (HKLM\SOFTWARE\Impossible\FirmwareAdvisor\*) is populated
+ * registry surface (HKLM\SOFTWARE\Universe\FirmwareAdvisor\*) is populated
  * before any desktop notification daemon starts.  Eager init beats lazy
  * because the boot-time cost is bounded by ESRT count (typically <8
  * components) and the registry surface is the canonical consumer.
@@ -36,7 +36,7 @@ enum firmware_advisor_severity {
     FW_ADVISOR_SEVERITY_CRITICAL    = 2  /* update available, CVE_ID present */
 };
 
-/* Cache file load state (mirrored to HKLM\SOFTWARE\Impossible\FirmwareAdvisor
+/* Cache file load state (mirrored to HKLM\SOFTWARE\Universe\FirmwareAdvisor
  * \_Header\CacheState as a REG_SZ for the sysinfo CLI to render). */
 enum firmware_advisor_cache_state {
     FW_ADVISOR_CACHE_MISSING   = 0, /* X:\Diag\lvfs-metadata.json absent */

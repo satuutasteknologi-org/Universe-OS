@@ -115,15 +115,15 @@ def git(repo, *args):
 
 def checkouts(base):
     """lane -> the checkout that answers for it. Programs without a lane of their own sit in the SDK's, so the SDK is named."""
-    lanes = {"impossible/apps": base / "SDK", "impossible/main": base / "OS"}
+    lanes = {"universe/apps": base / "SDK", "universe/main": base / "OS"}
     for conf in sorted(base.glob("*/helio.conf")):
         lane = re.search(r"^lane: *(\S+)", conf.read_text(encoding="utf-8"), re.M)
-        if lane and not re.match(r"impossible-os-", conf.parent.name):
+        if lane and not re.match(r"universe-os-", conf.parent.name):
             lanes.setdefault(f"impossible/{lane[1]}", conf.parent)
     return lanes
 
 
-WATCHER = "impossible/watcher"                             # the watcher's own address: no repository has it, and it reads this ledger
+WATCHER = "universe/watcher"                             # the watcher's own address: no repository has it, and it reads this ledger
 
 
 def ticked(text, section):
@@ -178,7 +178,7 @@ def ledger(base, since, store=None):
             r["stage"] = "published"
             for lane in sorted(users):
                 pin = lanes[lane] / "sdk.json"
-                if r["to"] == "impossible/apps" and pin.is_file():
+                if r["to"] == "universe/apps" and pin.is_file():
                     commit = json.loads(pin.read_text(encoding="utf-8")).get("commit", "")
                     r["consumers"][lane] = all(has(owner, c, commit) for c in r["commits"])
             if r["consumers"] and all(r["consumers"].values()):
@@ -232,7 +232,7 @@ def unasked(base, store=None):
                 for ref in {s for k in said.split(",") for s in needs.get(k.strip(), {}).get("sections", [])}:
                     waits.setdefault(ref, {}).setdefault(repo.name, set()).add(f"{path.name[:7]} {n}")
     asked = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in (store or base / "Heliograph-signals/messages").glob("*.post")
-                      if head(p).get("kind") == "request" and head(p).get("to") == "impossible/apps")
+                      if head(p).get("kind") == "request" and head(p).get("to") == "universe/apps")
     for ref, by in sorted(waits.items(), key=lambda w: (-sum(map(len, w[1].values())), w[0])):
         m = re.fullmatch(r"D(\d\d) T(\d\d) \u00a7(\d+)", ref)
         path = next(iter(sdk.glob(f"todo/{m[1]}-*/TODO-{m[2]}-*.md")), None) if m else None

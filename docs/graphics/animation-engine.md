@@ -14,7 +14,7 @@ The animation engine will make the desktop move: windows that fade and scale whe
 1. **Tween.** A `gfx_tween_t` holds from, to and current values, a duration, elapsed time, an easing function and a completion callback. Progress `t` runs from 0 to 65536 (1.0 in 16.16), and values are interpolated with a 64-bit multiply.
 2. **Easing.** Linear, quadratic and cubic in, out and in-out, bounce and back, all integer, plus the three design curves.
 3. **Manager.** A fixed table of 64 tweens advanced once per frame; while any is active the compositor keeps repainting, and an idle desktop costs nothing.
-4. **Controls.** `EnableAnimations` set to 0 makes every animation jump to its end (the reduced-motion setting), and `AnimationSpeed` (50 to 200 percent) scales every duration. The roadmap places both under `HKCU\Software\Impossible\Theme`, while today's seeded value is under `HKLM\SYSTEM\Theme`.
+4. **Controls.** `EnableAnimations` set to 0 makes every animation jump to its end (the reduced-motion setting), and `AnimationSpeed` (50 to 200 percent) scales every duration. The roadmap places both under `HKCU\Software\Universe\Theme`, while today's seeded value is under `HKLM\SYSTEM\Theme`.
 5. **Window transitions.** Open, close, minimize, restore, maximize, snap and menu animations driven by per-window animation state.
 6. **Springs.** An integer spring for snap and restore that can be retargeted mid-flight.
 7. **Compositor integration.** The checklist that ties the manager tick and dirty marking into the frame loop.
@@ -56,7 +56,7 @@ It cannot be used yet.
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11's Desktop Window Manager animates every window state change, WinUI offers easing functions and natural-motion springs, and Settings has an Animation effects switch. GNOME's Mutter and KDE's KWin animate windows through plugins, with an `enable-animations` setting in GNOME. The planned Impossible OS engine matches that feature set and adds an integer spring usable anywhere in the kernel's desktop, where the others offer springs only in high-level toolkits.
+Windows 11's Desktop Window Manager animates every window state change, WinUI offers easing functions and natural-motion springs, and Settings has an Animation effects switch. GNOME's Mutter and KDE's KWin animate windows through plugins, with an `enable-animations` setting in GNOME. The planned Universe OS engine matches that feature set and adds an integer spring usable anywhere in the kernel's desktop, where the others offer springs only in high-level toolkits.
 
 ## See also
 

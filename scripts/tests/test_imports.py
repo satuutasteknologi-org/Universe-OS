@@ -280,7 +280,7 @@ class Imports(unittest.TestCase):
         self.assertIn("propose the change", self.faults())
         imports.propose(self.root, "calculator", "engine: changed here")
         self.assertEqual(self.faults(), "")
-        branch = self.git("for-each-ref", "--format=%(refname)", "refs/heads/impossible-os", root=remote)
+        branch = self.git("for-each-ref", "--format=%(refname)", "refs/heads/universe-os", root=remote)
         self.assertEqual(self.git("show", f"{branch}:engine/a.c", root=remote), "int changed;")
         self.assertEqual(self.git("show", f"{branch}:AGENTS.md", root=remote), "not imported")
         self.assertEqual(self.git("diff", "--name-only", "main", branch, root=remote), "engine/a.c")
@@ -361,7 +361,7 @@ class Imports(unittest.TestCase):
         with self.assertRaises(SystemExit):
             imports.propose(self.root, "calculator", "x")
         self.assertIsNone(self.now()["open"])
-        self.assertEqual(self.git("for-each-ref", "--format=%(refname)", "refs/heads/impossible-os", root=remote), "")
+        self.assertEqual(self.git("for-each-ref", "--format=%(refname)", "refs/heads/universe-os", root=remote), "")
 
     def test_a_try_that_stopped_after_the_push_goes_on(self):
         theirs, remote = self.linked()
@@ -379,7 +379,7 @@ class Imports(unittest.TestCase):
         self.git("rm", "-q", "src/apps/calculator/run.sh")
         with self.assertRaisesRegex(SystemExit, "run.sh is in the copy or under from"):
             imports.propose(self.root, "calculator", "x")
-        self.assertEqual(self.git("for-each-ref", "--format=%(refname)", "refs/heads/impossible-os", root=remote), "")
+        self.assertEqual(self.git("for-each-ref", "--format=%(refname)", "refs/heads/universe-os", root=remote), "")
 
     def test_attributes_neither_drop_nor_change_a_file(self):
         theirs, remote = self.linked()
@@ -398,7 +398,7 @@ class Imports(unittest.TestCase):
         self.git("update-index", "--cacheinfo", f"100644,{blob},src/apps/calculator/engine/a.c")
         self.git("checkout", "-q", "--", "src")
         imports.propose(self.root, "calculator", "x")
-        branch = self.git("for-each-ref", "--format=%(refname)", "refs/heads/impossible-os", root=remote)
+        branch = self.git("for-each-ref", "--format=%(refname)", "refs/heads/universe-os", root=remote)
         self.assertEqual(self.git("diff", "--name-only", "main", branch, root=remote), "engine/a.c")
 
     def test_a_staged_ledger_that_differs_from_the_file_is_not_overwritten(self):
@@ -464,26 +464,26 @@ class Imports(unittest.TestCase):
 
     def test_what_a_program_declares_and_nobody_builds_is_named(self):
         repos, source = self.arrive()
-        for name in ("Calculator", "ImpossibleSDK"):
+        for name in ("Calculator", "UniverseSDK"):
             (repos / name).mkdir(exist_ok=True)
-        self.start(repos / "ImpossibleSDK")
-        self.write("abi/tiers.json", json.dumps({"tiers": [{"tier": 1, "functions": {"kernel32.dll": ["FunctionNamedHere", "FunctionOfNobody"]}}]}), root=repos / "ImpossibleSDK")
-        self.commit(root=repos / "ImpossibleSDK")
+        self.start(repos / "UniverseSDK")
+        self.write("abi/tiers.json", json.dumps({"tiers": [{"tier": 1, "functions": {"kernel32.dll": ["FunctionNamedHere", "FunctionOfNobody"]}}]}), root=repos / "UniverseSDK")
+        self.commit(root=repos / "UniverseSDK")
         self.write("app.json", json.dumps({"needs": [{"id": "calculator-sound", "what": "a sound"}]}), root=repos / "Calculator")
-        self.ledger["sources"]["impossible-sdk"] = {**self.ledger["sources"]["calculator"], "repository": "ImpossibleSDK", "kind": "part", "path": "src/libs/sdk", "commit": None, "tree": None, "section": f"{FILE} {imports.SIGN}2"}
-        tier = {"id": "impossible-sdk-tier-1", "source": "impossible-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}
+        self.ledger["sources"]["universe-sdk"] = {**self.ledger["sources"]["calculator"], "repository": "UniverseSDK", "kind": "part", "path": "src/libs/sdk", "commit": None, "tree": None, "section": f"{FILE} {imports.SIGN}2"}
+        tier = {"id": "universe-sdk-tier-1", "source": "universe-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}
         self.ledger["needs"] = [tier]
         self.save()
         self.write(FILE, TEXT.replace("text", "FunctionOfNobody in prose answers nothing"))
-        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** impossible-sdk-tier-1\n\n- [ ] `kernel32.dll`: `FunctionNamedHere`\n- [ ] `user32.dll`: `FunctionOfNobody`\n```\n- [ ] `kernel32.dll`: `FunctionOfNobody`\n```\n\n## 2. Another tier\n\n- [ ] `kernel32.dll`: `FunctionOfNobody`\n")
+        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** universe-sdk-tier-1\n\n- [ ] `kernel32.dll`: `FunctionNamedHere`\n- [ ] `user32.dll`: `FunctionOfNobody`\n```\n- [ ] `kernel32.dll`: `FunctionOfNobody`\n```\n\n## 2. Another tier\n\n- [ ] `kernel32.dll`: `FunctionOfNobody`\n")
         self.git("add", "-A")
         with mock.patch.dict(os.environ, {"IMPOSSIBLE_REPOS": str(repos)}):
             # The program's need is not committed there yet.
-            self.assertEqual(imports.wanted(self.root), ["impossible-sdk needs 1 more Windows function(s) of tier 1: FunctionOfNobody"])
+            self.assertEqual(imports.wanted(self.root), ["universe-sdk needs 1 more Windows function(s) of tier 1: FunctionOfNobody"])
             self.commit(root=repos / "Calculator")
             self.assertIn("calculator needs a sound (calculator-sound)", imports.wanted(self.root))
-            self.write(imports.NEEDS, "# T\n\n## Implementation Order\n\n| a | Order | Deliverable | Depends On | Status |\n| --- | --- | --- | --- | --- |\n| x | 1 | " + imports.SIGN + "1 one | -- | [ ] |\n\n---\n\n## 1. One\n\n```\n**Release:** 1\n```\n\n**Release:**  later\n\n**Need:** impossible-sdk-tier-1\n\n- [ ] `kernel32.dll`: `FunctionNamedHere`\n\n---\n\n## Verification\n")
-            self.write(FILE, TEXT.replace("text", "**Import:** impossible-sdk"))
+            self.write(imports.NEEDS, "# T\n\n## Implementation Order\n\n| a | Order | Deliverable | Depends On | Status |\n| --- | --- | --- | --- | --- |\n| x | 1 | " + imports.SIGN + "1 one | -- | [ ] |\n\n---\n\n## 1. One\n\n```\n**Release:** 1\n```\n\n**Release:**  later\n\n**Need:** universe-sdk-tier-1\n\n- [ ] `kernel32.dll`: `FunctionNamedHere`\n\n---\n\n## Verification\n")
+            self.write(FILE, TEXT.replace("text", "**Import:** universe-sdk"))
             self.save()
             with self.assertRaisesRegex(SystemExit, "not staged"):
                 imports.file_needs(self.root)
@@ -518,7 +518,7 @@ class Imports(unittest.TestCase):
             (repos / name).mkdir(parents=True)
             self.start(repos / name)
             self.git("remote", "add", "origin", origin, root=repos / name)
-        self.assertEqual(imports.checkout(repos, "ImpossibleSDK"), repos / "SDK")
+        self.assertEqual(imports.checkout(repos, "UniverseSDK"), repos / "SDK")
         self.assertEqual(imports.checkout(repos, "Calculator"), repos / "Calc")
         self.assertFalse(imports.checkout(repos, "Notepad").exists(), "another owner's repository or a longer name is not it")
         for name, origin in (("Elsewhere", "https://gitlab.com/rizonesoft/Paint.git"), ("Lower", "https://github.com/rizonesoft/clock")):
@@ -529,9 +529,9 @@ class Imports(unittest.TestCase):
         self.assertEqual(imports.checkout(repos, "Clock"), repos / "Lower", "GitHub's names ignore case")
         (repos / "Locked").mkdir(mode=0)
         self.addCleanup((repos / "Locked").chmod, 0o755)
-        self.assertEqual(imports.checkout(repos, "ImpossibleSDK"), repos / "SDK", "a folder it may not read is passed over")
-        (repos / "ImpossibleSDK").mkdir()
-        self.assertEqual(imports.checkout(repos, "ImpossibleSDK"), repos / "ImpossibleSDK", "the folder of its name comes first")
+        self.assertEqual(imports.checkout(repos, "UniverseSDK"), repos / "SDK", "a folder it may not read is passed over")
+        (repos / "UniverseSDK").mkdir()
+        self.assertEqual(imports.checkout(repos, "UniverseSDK"), repos / "UniverseSDK", "the folder of its name comes first")
         (repos / "Calc2").mkdir()
         self.start(repos / "Calc2")
         self.git("remote", "add", "origin", "https://github.com/rizonesoft/Calculator", root=repos / "Calc2")
@@ -544,12 +544,12 @@ class Imports(unittest.TestCase):
         self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=sdk)
         self.write("abi/tiers.json", json.dumps({"tiers": [{"tier": 1, "functions": {"kernel32.dll": ["FunctionOfNobody"]}}]}), root=sdk)
         self.commit(root=sdk)
-        self.ledger["sources"]["impossible-sdk"] = {**self.ledger["sources"]["calculator"], "repository": "ImpossibleSDK", "kind": "part", "path": "src/libs/sdk", "commit": None, "tree": None, "section": f"{FILE} {imports.SIGN}2"}
-        self.ledger["needs"] = [{"id": "impossible-sdk-tier-1", "source": "impossible-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}]
+        self.ledger["sources"]["universe-sdk"] = {**self.ledger["sources"]["calculator"], "repository": "UniverseSDK", "kind": "part", "path": "src/libs/sdk", "commit": None, "tree": None, "section": f"{FILE} {imports.SIGN}2"}
+        self.ledger["needs"] = [{"id": "universe-sdk-tier-1", "source": "universe-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}]
         self.save()
-        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** impossible-sdk-tier-1\n")
+        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** universe-sdk-tier-1\n")
         self.git("add", "-A")
-        self.assertEqual(imports.wanted(self.root), ["impossible-sdk needs 1 more Windows function(s) of tier 1: FunctionOfNobody"])
+        self.assertEqual(imports.wanted(self.root), ["universe-sdk needs 1 more Windows function(s) of tier 1: FunctionOfNobody"])
 
     def test_a_new_function_is_planned_before_its_tier(self):
         row = {n: f"| [ ] | `D{10} T{13} {imports.SIGN}{n}` | x |" for n in (4, 7, 47)}
@@ -582,11 +582,11 @@ class Imports(unittest.TestCase):
 
         Path.iterdir = guard_iterdir
         try:
-            res = imports.checkout(tmpdir, "ImpossibleNonexistentRepoXYZ", allow_tempdir=False)
+            res = imports.checkout(tmpdir, "UniverseNonexistentRepoXYZ", allow_tempdir=False)
         finally:
             Path.iterdir = orig_iterdir
         self.assertEqual(called, [], "implicit checkout() must not scan the system tempdir")
-        self.assertEqual(res, tmpdir / "ImpossibleNonexistentRepoXYZ")
+        self.assertEqual(res, tmpdir / "UniverseNonexistentRepoXYZ")
 
     def test_checkout_prefers_primary_over_linked_worktree(self):
         repos = Path(self.temp.name, "repos-wt")
@@ -598,20 +598,20 @@ class Imports(unittest.TestCase):
         self.commit(root=sdk)
         wt = repos / "SDK-codex"
         self.git("worktree", "add", "--detach", "-q", str(wt), "HEAD", root=sdk)
-        self.assertEqual(imports.checkout(repos, "ImpossibleSDK"), sdk)
-        self.assertEqual(imports.find_checkouts(repos, "ImpossibleSDK", strict=True), [sdk])
+        self.assertEqual(imports.checkout(repos, "UniverseSDK"), sdk)
+        self.assertEqual(imports.find_checkouts(repos, "UniverseSDK", strict=True), [sdk])
 
-        # Even if a linked worktree is literally named ImpossibleSDK, strict discovery prefers primary SDK.
-        wt_named = repos / "ImpossibleSDK"
+        # Even if a linked worktree is literally named UniverseSDK, strict discovery prefers primary SDK.
+        wt_named = repos / "UniverseSDK"
         self.git("worktree", "add", "--detach", "-q", str(wt_named), "HEAD", root=sdk)
-        self.assertEqual(imports.find_checkouts(repos, "ImpossibleSDK", strict=True), [sdk])
+        self.assertEqual(imports.find_checkouts(repos, "UniverseSDK", strict=True), [sdk])
 
         # A second independent clone is still reported as ambiguous under strict discovery.
         second = repos / "SDK-second"
         second.mkdir(parents=True)
         self.start(second)
         self.git("remote", "add", "origin", "https://github.com/rizonesoft/ImpossibleSDK.git", root=second)
-        self.assertEqual(len(imports.find_checkouts(repos, "ImpossibleSDK", strict=True)), 2)
+        self.assertEqual(len(imports.find_checkouts(repos, "UniverseSDK", strict=True)), 2)
 
     def _run_check_42_block(self, repo_root: Path, env_extra: dict | None = None) -> subprocess.CompletedProcess:
         repo = Path(__file__).resolve().parents[2]
@@ -643,18 +643,18 @@ class Imports(unittest.TestCase):
         self.write("abi/tiers.json", json.dumps({"tiers": [{"tier": 1, "functions": {"kernel32.dll": ["NewNeededFunc"]}}]}), root=sdk)
         self.commit(root=sdk)
 
-        self.ledger["sources"]["impossible-sdk"] = {
+        self.ledger["sources"]["universe-sdk"] = {
             **self.ledger["sources"]["calculator"],
-            "repository": "ImpossibleSDK",
+            "repository": "UniverseSDK",
             "kind": "part",
             "path": "src/libs/sdk",
             "commit": None,
             "tree": None,
             "section": f"{FILE} {imports.SIGN}2",
         }
-        self.ledger["needs"] = [{"id": "impossible-sdk-tier-1", "source": "impossible-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}]
-        self.write(FILE, TEXT.replace("text", "**Import:** impossible-sdk"))
-        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** impossible-sdk-tier-1\n\n- [ ] `kernel32.dll`: `ExistingFunc`\n")
+        self.ledger["needs"] = [{"id": "universe-sdk-tier-1", "source": "universe-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}]
+        self.write(FILE, TEXT.replace("text", "**Import:** universe-sdk"))
+        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** universe-sdk-tier-1\n\n- [ ] `kernel32.dll`: `ExistingFunc`\n")
         self.save()
         self.commit()
 
@@ -666,8 +666,8 @@ class Imports(unittest.TestCase):
 
         # 1b. Moving an SDK tier answer to another owning roadmap file still counts as answered (no duplicate filing).
         other_doc = "todo/10-platform-services/TODO-08-win32-api-surface.md"
-        self.write(other_doc, "# Win32\n\n## 2. Core\n\n**Need:** impossible-sdk-tier-1-moved\n\n- [ ] `kernel32.dll`: `NewNeededFunc`\n")
-        self.ledger["needs"].append({"id": "impossible-sdk-tier-1-moved", "source": "impossible-sdk", "what": "moved", "section": f"{other_doc} {imports.SIGN}2"})
+        self.write(other_doc, "# Win32\n\n## 2. Core\n\n**Need:** universe-sdk-tier-1-moved\n\n- [ ] `kernel32.dll`: `NewNeededFunc`\n")
+        self.ledger["needs"].append({"id": "universe-sdk-tier-1-moved", "source": "universe-sdk", "what": "moved", "section": f"{other_doc} {imports.SIGN}2"})
         self.save()
         self.git("add", "-A")
         with mock.patch.dict(os.environ, {"IMPOSSIBLE_REPOS": str(repos)}):
@@ -723,7 +723,7 @@ class Imports(unittest.TestCase):
             self.commit()
             with self.assertRaisesRegex(SystemExit, "cannot be read"):
                 imports.unanswered(self.root, ref="HEAD")
-        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** impossible-sdk-tier-1\n\n- [ ] `kernel32.dll`: `ExistingFunc`\n")
+        self.write(imports.NEEDS, "# T\n\n## 1. One\n\n**Need:** universe-sdk-tier-1\n\n- [ ] `kernel32.dll`: `ExistingFunc`\n")
         self.commit()
 
         # 4. Application-only need warns and directs callers to manual --file-needs; malformed app.json errors.
@@ -760,7 +760,7 @@ class Imports(unittest.TestCase):
             "import sys\n"
             "if '--needs' in sys.argv:\n"
             "    for i in range(1500):\n"
-            "        print(f'imports: impossible-sdk needs function {i:04d} ' + 'x' * 120)\n"
+            "        print(f'imports: universe-sdk needs function {i:04d} ' + 'x' * 120)\n"
             "    sys.exit(1)\n"
             "sys.exit(0)\n"
         ))
@@ -792,7 +792,7 @@ class Imports(unittest.TestCase):
         sdk_origin = base / "sdk-origin.git"
         self.git("init", "--bare", "-q", "-b", "main", str(sdk_origin))
         repos = base / "repos"
-        sdk_local = repos / "ImpossibleSDK"
+        sdk_local = repos / "UniverseSDK"
         sdk_local.mkdir(parents=True)
         self.start(sdk_local)
         self.git("branch", "-M", "main", root=sdk_local)
@@ -807,10 +807,10 @@ class Imports(unittest.TestCase):
             "schema": 1,
             "removed": [],
             "moved": [],
-            "needs": [{"id": "impossible-sdk-tier-1", "source": "impossible-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}],
+            "needs": [{"id": "universe-sdk-tier-1", "source": "universe-sdk", "what": "tier 1", "section": f"{imports.NEEDS} {imports.SIGN}1"}],
             "sources": {
-                "impossible-sdk": {
-                    "repository": "ImpossibleSDK",
+                "universe-sdk": {
+                    "repository": "UniverseSDK",
                     "from": ["abi"],
                     "kind": "part",
                     "path": "src/libs/sdk",
@@ -821,7 +821,7 @@ class Imports(unittest.TestCase):
                 }
             },
         }
-        self.write(FILE, TEXT.replace("text", "**Import:** impossible-sdk"), root=os_local)
+        self.write(FILE, TEXT.replace("text", "**Import:** universe-sdk"), root=os_local)
         self.write(imports.NEEDS, (
             "# Program Needs\n\n## Implementation Order\n\n"
             "| a | Order | Deliverable | Depends On | Status |\n"
@@ -829,7 +829,7 @@ class Imports(unittest.TestCase):
             f"| x | 1 | {imports.SIGN}1 Tier 1 | -- | [ ] |\n\n"
             "---\n\n"
             "## 1. Tier 1\n\n"
-            "**Need:** impossible-sdk-tier-1\n\n"
+            "**Need:** universe-sdk-tier-1\n\n"
             "- [ ] `kernel32.dll`: `OldFunc`\n\n"
             "---\n\n"
             "## Verification\n"
@@ -861,7 +861,7 @@ class Imports(unittest.TestCase):
         shutil.rmtree(unrelated_wt)
 
         state_home = base / "state"
-        push_lock = state_home / "impossible-os" / "lanes" / "bus" / "push.lock"
+        push_lock = state_home / "universe-os" / "lanes" / "bus" / "push.lock"
         isolated_env = {
             "XDG_STATE_HOME": str(state_home),
             "GIT_CONFIG_GLOBAL": os.devnull,
@@ -916,7 +916,7 @@ class Imports(unittest.TestCase):
             pushed_ledger = json.loads(self.git("show", f"{os_after1}:{imports.LEDGER}", root=os_origin))
             pushed_plan = self.git("show", f"{os_after1}:{imports.PLAN}", root=os_origin)
             self.assertIn("`FreshRemoteFunc` of `kernel32.dll`", pushed_needs)
-            self.assertTrue(any(r["id"] == "impossible-sdk-tier-1-freshremotefunc" for r in pushed_ledger["needs"]))
+            self.assertTrue(any(r["id"] == "universe-sdk-tier-1-freshremotefunc" for r in pushed_ledger["needs"]))
             self.assertIn(f"`{plan_token_prefix} {imports.SIGN}2`", pushed_plan)
             # Unrelated missing worktree must still be registered (never globally pruned).
             self.assertIn("unrelated-wt", self.git("worktree", "list", "--porcelain", root=os_local))
@@ -980,8 +980,8 @@ class Imports(unittest.TestCase):
             ledger3 = json.loads(self.git("show", f"{os_after3}:{imports.LEDGER}", root=os_origin))
             ids3 = [r["id"] for r in ledger3["needs"]]
             self.assertEqual(len(ids3), len(set(ids3)), f"duplicate ledger IDs: {ids3}")
-            self.assertIn("impossible-sdk-tier-1-sharedname", ids3)
-            self.assertIn("impossible-sdk-tier-1-sharedname-user32", ids3)
+            self.assertIn("universe-sdk-tier-1-sharedname", ids3)
+            self.assertIn("universe-sdk-tier-1-sharedname-user32", ids3)
 
             # 6c. Failed commit hook and delayed push hook timeout clean up owned worktree, reap child group,
             #     preserve unrelated worktree, release locks, and allow subsequent retry to succeed.
@@ -1121,7 +1121,7 @@ class Imports(unittest.TestCase):
                 with mock.patch.object(imports_needs_job, "_run_group", side_effect=expire_after_fetch):
                     with self.assertRaisesRegex(SystemExit, "execution deadline expired"):
                         imports_needs_job._fetch_commit(os_local, "origin", "main", "expiretest", deadline=time.monotonic() + 30.0)
-            leftover_refs = self.git("for-each-ref", "--format=%(refname)", "refs/impossible-os/needs-job/", root=os_local).strip()
+            leftover_refs = self.git("for-each-ref", "--format=%(refname)", "refs/universe-os/needs-job/", root=os_local).strip()
             self.assertEqual(leftover_refs, "", f"temporary private ref leaked after deadline expiry: {leftover_refs}")
 
             # 6d. Distinct fetch and push URLs on the configured remote are refused before publication.
@@ -1612,7 +1612,7 @@ class Imports(unittest.TestCase):
         base = Path(self.temp.name, "relocated")
         os_repo = base / "OS"
         repos = base / "repos"
-        sdk_repo = repos / "ImpossibleSDK"
+        sdk_repo = repos / "UniverseSDK"
         os_repo.mkdir(parents=True)
         sdk_repo.mkdir(parents=True)
         self.start(os_repo)
@@ -1625,10 +1625,10 @@ class Imports(unittest.TestCase):
             "schema": 1,
             "removed": [],
             "moved": [],
-            "needs": [{"id": "impossible-sdk-tier-1", "source": "impossible-sdk", "what": "tier 1", "section": f"{other_todo} {imports.SIGN}2"}],
+            "needs": [{"id": "universe-sdk-tier-1", "source": "universe-sdk", "what": "tier 1", "section": f"{other_todo} {imports.SIGN}2"}],
             "sources": {
-                "impossible-sdk": {
-                    "repository": "ImpossibleSDK",
+                "universe-sdk": {
+                    "repository": "UniverseSDK",
                     "from": ["abi"],
                     "kind": "part",
                     "path": "src/libs/sdk",
@@ -1639,7 +1639,7 @@ class Imports(unittest.TestCase):
                 }
             },
         }
-        self.write(FILE, TEXT.replace("text", "**Import:** impossible-sdk"), root=os_repo)
+        self.write(FILE, TEXT.replace("text", "**Import:** universe-sdk"), root=os_repo)
         self.write(other_todo, (
             "# Other Subsystem\n\n## Implementation Order\n\n"
             "| a | Order | Deliverable | Depends On | Status |\n"
@@ -1649,7 +1649,7 @@ class Imports(unittest.TestCase):
             "---\n\n"
             "## 1. Unrelated\n\n- [x] Done\n\n---\n\n"
             "## 2. Relocated Tier 1\n\n"
-            "**Need:** impossible-sdk-tier-1\n\n"
+            "**Need:** universe-sdk-tier-1\n\n"
             "- [ ] `kernel32.dll`: `BaseFunc`\n\n---\n\n## Verification\n"
         ), root=os_repo)
         self.write(imports.NEEDS, (

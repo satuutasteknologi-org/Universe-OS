@@ -5,7 +5,7 @@
  * Derived from TODO-12-native-api-ssdt.md section 4 allocation table.
  *
  * 475 entries across 34 functional ranges -- full Windows 11 parity
- * plus Impossible OS exclusive extensions.  Shadow SSDT (Win32k)
+ * plus Universe OS exclusive extensions.  Shadow SSDT (Win32k)
  * uses a separate index space starting at 0x1000.
  */
 
@@ -590,7 +590,7 @@
 #define SSDT_NtQueryInformationThreadEx       0x039D
 
 /* ====================================================================
- * 0x03C0-0x03D8: Impossible OS Exclusive Extensions (25)
+ * 0x03C0-0x03D8: Universe OS Exclusive Extensions (25)
  * ==================================================================== */
 #define SSDT_NtQueryKernelModuleInfo          0x03C0
 #define SSDT_NtQueryBootConfiguration         0x03C1

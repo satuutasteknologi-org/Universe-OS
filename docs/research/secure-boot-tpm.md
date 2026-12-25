@@ -3,7 +3,7 @@
 
 ## What is it?
 
-This research spike scoped an enterprise security chain for Impossible OS: a self-owned UEFI Secure Boot key hierarchy, TPM 2.0 measured boot, full-disk encryption sealed to the TPM, a virtual TPM for hypervisor guests, and a remote-attestation story. It was written before the TPM work started. Much of what it asked for has since shipped under [TPM Measured Boot and Attestation](../boot/tpm-measured-boot.md) and the [Secure Boot hardening roadmap](../../todo/01-boot-platform/TODO-02-uefi-hardening-secureboot.md), so this page separates what is done elsewhere from what is still only research.
+This research spike scoped an enterprise security chain for Universe OS: a self-owned UEFI Secure Boot key hierarchy, TPM 2.0 measured boot, full-disk encryption sealed to the TPM, a virtual TPM for hypervisor guests, and a remote-attestation story. It was written before the TPM work started. Much of what it asked for has since shipped under [TPM Measured Boot and Attestation](../boot/tpm-measured-boot.md) and the [Secure Boot hardening roadmap](../../todo/01-boot-platform/TODO-02-uefi-hardening-secureboot.md), so this page separates what is done elsewhere from what is still only research.
 
 ## How does it work?
 
@@ -15,7 +15,7 @@ This research spike scoped an enterprise security chain for Impossible OS: a sel
 - **Secure Boot signing.** Boot binaries are signed for the shim and MOK path by [`scripts/sign-efi.sh`](../../scripts/sign-efi.sh); the procedure is in [Secure Boot Keys](../guides/secure-boot-keys.md).
 - **Development TPM.** [`scripts/test-swtpm.sh`](../../scripts/test-swtpm.sh) boots QEMU with `swtpm` and a CRB TPM device and runs the security suite, which covers the spike's swtpm setup item.
 
-**Still research.** Five pieces have no code: measuring the kernel, module and first-process images into PCRs (section 2), enrolling a self-generated Platform Key, Key Exchange Key and `db` (section 3), whole-disk AES-256-XTS encryption with a TPM-sealed volume key and an Argon2 recovery key (section 4), a per-guest virtual TPM for ImpossibleHV (section 5), and the planning document (section 6).
+**Still research.** Five pieces have no code: measuring the kernel, module and first-process images into PCRs (section 2), enrolling a self-generated Platform Key, Key Exchange Key and `db` (section 3), whole-disk AES-256-XTS encryption with a TPM-sealed volume key and an Argon2 recovery key (section 4), a per-guest virtual TPM for UniverseHV (section 5), and the planning document (section 6).
 
 ```mermaid
 flowchart LR
@@ -46,12 +46,12 @@ It needs `swtpm` installed on the host. The research sections have nothing to ru
 - [Measured Boot Chain (PCR 8 to 10 Extensions)](../../todo/18-future-research/TODO-04-secureboot-tpm.md#2-measured-boot-chain-pcr-810-extensions): quotes ship under [section 13 of the TPM roadmap](../../todo/01-boot-platform/TODO-13-tpm-measured-boot-attestation.md#13-attestation-key-provisioning-and-tpm2-quote), but the image measurements are open. The loader's hash of the kernel image stays owned by this section, as the TPM roadmap's section 16 records; the kernel's own runtime measurement belongs to [Boot-Time Kernel Integrity Check in the security hardware roadmap](../../todo/04-drivers-hardware/TODO-04-security-hardware.md#7-boot-time-kernel-integrity-check).
 - [UEFI Secure Boot PK/KEK/db Key Hierarchy](../../todo/18-future-research/TODO-04-secureboot-tpm.md#3-uefi-secure-boot-pkkekdb-key-hierarchy): not started; the shim path is [Secure Boot Shim Chain-Loading](../../todo/01-boot-platform/TODO-02-uefi-hardening-secureboot.md#6-secure-boot-shim-chain-loading).
 - [AES-256-XTS Full Disk Encryption (FDE)](../../todo/18-future-research/TODO-04-secureboot-tpm.md#4-aes-256-xts-full-disk-encryption-fde): not started beyond the sealing hook; per-file encryption is a separate plan in the IXFS roadmap.
-- [vTPM for ImpossibleHV Guests](../../todo/18-future-research/TODO-04-secureboot-tpm.md#5-vtpm-for-impossiblehv-guests): not started; it waits on [the hypervisor](hypervisor.md).
+- [vTPM for UniverseHV Guests](../../todo/18-future-research/TODO-04-secureboot-tpm.md#5-vtpm-for-universehv-guests): not started; it waits on [the hypervisor](hypervisor.md).
 - [Research Deliverables](../../todo/18-future-research/TODO-04-secureboot-tpm.md#6-research-deliverables): not started.
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 requires Secure Boot and a TPM, seals BitLocker keys to PCRs, uses the TPM's generator, attests through its Health Attestation service and gives Hyper-V guests a virtual TPM. Linux chains through shim and MOK, measures with IMA, seals LUKS2 keys with `clevis`, attests with `tpm2-quote` and Keylime, and runs `swtpm` for guests. Impossible OS has the shim chain, replay-based measured boot, sealing and quotes; it lacks image measurement, enterprise key enrollment, disk encryption and a virtual TPM (sections 2 to 5).
+Windows 11 requires Secure Boot and a TPM, seals BitLocker keys to PCRs, uses the TPM's generator, attests through its Health Attestation service and gives Hyper-V guests a virtual TPM. Linux chains through shim and MOK, measures with IMA, seals LUKS2 keys with `clevis`, attests with `tpm2-quote` and Keylime, and runs `swtpm` for guests. Universe OS has the shim chain, replay-based measured boot, sealing and quotes; it lacks image measurement, enterprise key enrollment, disk encryption and a virtual TPM (sections 2 to 5).
 
 ## See also
 

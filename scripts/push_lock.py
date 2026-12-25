@@ -28,7 +28,7 @@ EXIT_PUSH_TIMEOUT = 124      # the locked command ran past PUSH_SECS and its gro
 PUSH_SECS = 3600             # the pre-push gates (the CI-parity suite among them) run before the push
 LOCK_POLL = 1.0
 QUEUE_SECS = 3600            # the most time in bosun's queue that a push may add to PUSH_SECS
-WAIT_DIR_ENV = "IMPOSSIBLE_OS_PUSH_WAIT_DIR"    # scripts/hooks/heavy.sh keeps a non-empty file here while it queues
+WAIT_DIR_ENV = "UNIVERSE_OS_PUSH_WAIT_DIR"    # scripts/hooks/heavy.sh keeps a non-empty file here while it queues
 GROUP_GRACE = 2.0            # seconds a finished command's group has to empty
 LOCK_BOUND_SLACK = 5.0       # how much longer the wrapper waits on the lock-bound command than its bound
 STOP_SIGNALS = {signal.SIGINT, signal.SIGTERM}
@@ -228,7 +228,7 @@ def _run_locked(argv: list[str], fd: int, end: float) -> int:
     old = signal.signal(signal.SIGTERM, lambda *_: sys.exit(128 + signal.SIGTERM))
     # The bound leads the group and holds the lock descriptor with it: if this wrapper is killed outright, the
     # bound still stops the command at `end` and the lock is freed then.
-    env = {**os.environ, "IMPOSSIBLE_OS_PUSH_LOCK_HELD": "1", "IMPOSSIBLE_OS_PUSH_LOCK_FD": str(fd),
+    env = {**os.environ, "UNIVERSE_OS_PUSH_LOCK_HELD": "1", "UNIVERSE_OS_PUSH_LOCK_FD": str(fd),
            WAIT_DIR_ENV: waits.name}
     proc = subprocess.Popen(bound, pass_fds=(fd,), process_group=0, env=env)  # LIFECYCLE-WAIVER: stopped with its group below
     try:
@@ -260,8 +260,8 @@ def held() -> bool:
     the lock file, at the descriptor push_locked handed down. A supervisor may keep that descriptor to itself so that
     what it starts cannot outlive the lock (imports_needs_job.py does): its child runs under the lock all the same.
     Reads /proc only: it never acquires or upgrades a lock."""
-    raw_fd = os.environ.get("IMPOSSIBLE_OS_PUSH_LOCK_FD", "").strip()
-    if os.environ.get("IMPOSSIBLE_OS_PUSH_LOCK_HELD") != "1" or not raw_fd.isdigit() or int(raw_fd) <= 2:
+    raw_fd = os.environ.get("UNIVERSE_OS_PUSH_LOCK_FD", "").strip()
+    if os.environ.get("UNIVERSE_OS_PUSH_LOCK_HELD") != "1" or not raw_fd.isdigit() or int(raw_fd) <= 2:
         return False
     try:
         lock = os.stat(session_state.push_lock_path())

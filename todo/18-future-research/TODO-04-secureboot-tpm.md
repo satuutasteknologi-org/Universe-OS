@@ -10,7 +10,7 @@ title: "TODO-04 -- Secure Boot, TPM 2.0 & Measured Boot"
 
 > **Goal:** Research spike for the enterprise-grade security chain: UEFI Secure Boot
 > PK/KEK/db key hierarchy, TPM 2.0 measured boot chain (PCR 8–10), AES-256-XTS full
-> disk encryption sealed to TPM PCR policy, vTPM emulation for ImpossibleHV guests,
+> disk encryption sealed to TPM PCR policy, vTPM emulation for UniverseHV guests,
 > and a research document covering the full attestation story.
 
 > [!NOTE]
@@ -34,10 +34,10 @@ title: "TODO-04 -- Secure Boot, TPM 2.0 & Measured Boot"
 > adjacent to existing GCM mode). **Argon2i** for password-based key derivation is
 > already in monocypher (`crypto_argon2i()`).
 >
-> **vTPM for ImpossibleHV** (§5 here) complements
+> **vTPM for UniverseHV** (§5 here) complements
 > `18-future-research/TODO-02 §7` (hypervisor deliverables); the two TODOs are
 > designed together. This is research-level only -- no production vTPM code until
-> ImpossibleHV Phase 2 lands.
+> UniverseHV Phase 2 lands.
 
 ---
 
@@ -47,7 +47,7 @@ title: "TODO-04 -- Secure Boot, TPM 2.0 & Measured Boot"
 - `04-drivers-hardware/TODO-04-security-hardware.md §6` (→ XREF) -- TPM 2.0 command driver (CRB/FIFO, STARTUP, PCR_Read/Extend, GetRandom, PCR[10] kernel integrity); §2 here adds CSPRNG feed + QEMU swtpm
 - `09-desktop-shell/TODO-07-cng-crypto.md §1` (→ XREF) -- `cng_sha256()`, AES-256-GCM, `csprng_read()`; §4 FDE adds AES-256-XTS (XTS mode extension to §1) + Argon2i KDF
 - `12-user-platform-sdk/TODO-01` (→ XREF, if CSPRNG integration) -- entropy pool that `tpm2_get_random()` feeds into -- §2 CSPRNG integration
-- `18-future-research/TODO-02-hypervisor.md` (→ XREF) -- ImpossibleHV Phase 2 multi-vCPU; §3 vTPM is a companion feature for that phase
+- `18-future-research/TODO-02-hypervisor.md` (→ XREF) -- UniverseHV Phase 2 multi-vCPU; §3 vTPM is a companion feature for that phase
 - `src/kernel/tpm.c` -- existing 312-line PCR event log parser; §2 extends it with command driver (cross-ref `TODO-11 §8`)
 - `include/libs/monocypher.h` -- `crypto_argon2i()` for password-based key derivation in §4 FDE recovery key
 - `src/boot/uefi/bootx64.c` -- bootloader; §1 and §3 add signature verification + PCR extension calls here
@@ -68,7 +68,7 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
 | 2    | Measured boot chain (PCR 8–10 extensions)         | ⭐    | §1 TPM commands; bootloader PCR extend                        |
 | 3    | UEFI Secure Boot PK/KEK/db hierarchy              | ⭐    | `TODO-01` shim; `D09T07 §7` code signing                      |
 | 4    | AES-256-XTS full disk encryption (FDE)            | ⭐    | §1 TPM sealing; §2 PCR policy; `cng_sha256`; `crypto_argon2i` |
-| 5    | vTPM for ImpossibleHV guests                      | ⭐    | `TODO-02` ImpossibleHV Phase 2; §1–§5 TPM architecture        |
+| 5    | vTPM for UniverseHV guests                      | ⭐    | `TODO-02` UniverseHV Phase 2; §1–§5 TPM architecture        |
 | 6    | Research deliverables (`secure-boot-tpm-plan.md`) | ⭐    | §1–§5 complete                                                |
 
 ---
@@ -159,11 +159,11 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
 - [ ] **Key generation** (host-side, run once per deployment; keys stored securely):
   ```bash
   # Generate 4096-bit RSA PK
-  openssl req -newkey rsa:4096 -nodes -keyout PK.key -new -x509 -sha256 -days 3650 -subj "/CN=Impossible OS Platform Key/" -out PK.crt
+  openssl req -newkey rsa:4096 -nodes -keyout PK.key -new -x509 -sha256 -days 3650 -subj "/CN=Universe OS Platform Key/" -out PK.crt
   # Generate KEK
-  openssl req -newkey rsa:4096 -nodes -keyout KEK.key -new -x509 -sha256 -days 3650 -subj "/CN=Impossible OS KEK/" -out KEK.crt
+  openssl req -newkey rsa:4096 -nodes -keyout KEK.key -new -x509 -sha256 -days 3650 -subj "/CN=Universe OS KEK/" -out KEK.crt
   # Generate db signing key
-  openssl req -newkey rsa:4096 -nodes -keyout db.key -new -x509 -sha256 -days 3650 -subj "/CN=Impossible OS Signing Key/" -out db.crt
+  openssl req -newkey rsa:4096 -nodes -keyout db.key -new -x509 -sha256 -days 3650 -subj "/CN=Universe OS Signing Key/" -out db.crt
   # Sign BOOTX64.EFI with db key
   sbsign --key db.key --cert db.crt --output BOOTX64.EFI.signed BOOTX64.EFI
   ```
@@ -179,7 +179,7 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
   - If verification fails and `HKLM\SYSTEM\SecureBoot\Enforce = 1`: `Print(L"[SECURITY] Kernel signature invalid"); return EFI_ABORTED`
   - If `Enforce = 0`: log warning but continue (development mode)
   - Store result in `boot_info.secure_boot_enforced` and `boot_info.kernel_sig_valid`
-- [ ] **Long-term: shim-review submission** (stretch): submit shim binary to Microsoft shim-review process; enables Impossible OS to boot on retail hardware with Secure Boot on without user enrolling keys -- reference `TODO-01` shim cross-link
+- [ ] **Long-term: shim-review submission** (stretch): submit shim binary to Microsoft shim-review process; enables Universe OS to boot on retail hardware with Secure Boot on without user enrolling keys -- reference `TODO-01` shim cross-link
 
 ---
 
@@ -189,7 +189,7 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
 
 **Design:** [`shell.md#settings-and-control-panel-frame`](../../docs/design/shell.md#settings-and-control-panel-frame), [`controls.md#cards-and-settings-rows`](../../docs/design/controls.md#cards-and-settings-rows)
 
-> Novel: full disk encryption sealed to TPM PCR policy. No prior Impossible OS FDE.
+> Novel: full disk encryption sealed to TPM PCR policy. No prior Universe OS FDE.
 > Security-critical: volume key exposure = data loss. AES-256-XTS is the NIST-standard
 > mode for disk encryption (IEEE P1619).
 
@@ -224,12 +224,12 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
 
 ---
 
-## 5. vTPM for ImpossibleHV Guests
+## 5. vTPM for UniverseHV Guests
 
 **Release:** later
 
-> Each VM guest in ImpossibleHV gets an isolated virtual TPM with independent PCR
-> hierarchy and sealed key material. Extends `18-future-research/TODO-02` (ImpossibleHV
+> Each VM guest in UniverseHV gets an isolated virtual TPM with independent PCR
+> hierarchy and sealed key material. Extends `18-future-research/TODO-02` (UniverseHV
 > Phase 2); §5 is design-only in this spike.
 
 - [ ] **vTPM architecture**:
@@ -241,7 +241,7 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
   - Porting assessment: `libtpms` uses `openssl` and `stdlib` -- needs shims; alternative: use `swtpm` as a co-process (host-side) forwarding commands via socket, same as QEMU's `chardev socket` approach
   - Recommended for research phase: **co-process model** (vTPM requests forwarded from VMM to host `swtpm` via Unix socket) -- avoids porting `libtpms` into the kernel
 - [ ] **vTPM isolation**: each VM's `vtpm_t` has independent PCR state; a compromised guest cannot read another guest's sealed material; PCR values persist across VM save/restore via §4 snapshot mechanism (→ XREF `TODO-02 §3`)
-- [ ] **Use case**: guest Impossible OS instance runs FDE (§4 here); seals its volume key to guest TPM PCRs; live migration (§5 of `TODO-02`) migrates both guest RAM + `vtpm_t` PCR state → FDE unlocks on destination host without user intervention
+- [ ] **Use case**: guest Universe OS instance runs FDE (§4 here); seals its volume key to guest TPM PCRs; live migration (§5 of `TODO-02`) migrates both guest RAM + `vtpm_t` PCR state → FDE unlocks on destination host without user intervention
 
 ---
 
@@ -269,7 +269,7 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
   - **FDE architecture diagram**: boot flow (TPM unseal → volume key → FDE blkdev → VFS); recovery key path; `bitlocker.cpl` UI
   - **vTPM per-VM architecture**: `vtpm_t` isolation; co-process vs. in-kernel `libtpms` trade-offs
   - **Blocking dependencies**: ACPI `\_SB.TPM` device enumeration (for real hardware -- `swtpm` bypasses); AES-256-XTS in `TODO-07 §1`; `kmod_load` PCR extend requires `TODO-11 §8` complete
-  - **Effort estimate**: TPM + measured boot: `[X person-weeks]`; FDE: `[Y person-weeks]`; vTPM: `[Z person-weeks]` (post-ImpossibleHV Phase 2)
+  - **Effort estimate**: TPM + measured boot: `[X person-weeks]`; FDE: `[Y person-weeks]`; vTPM: `[Z person-weeks]` (post-UniverseHV Phase 2)
 - [ ] **`swtpm` QEMU prototype**: `scripts/start-swtpm.sh` + patched `scripts/build.sh run` with TPM args; serial shows `tpm2_startup() OK`, `tpm2_get_random(32)` returns 32 non-zero bytes, PCR[8] logged with kernel hash; proves driver works before any bare-metal TPM testing
 - [ ] **Tracking GitHub Issues**: "Secure Boot PK/KEK/db enrollment" (blocks enterprise deployment); "AES-256-XTS FDE" (major security feature); both link to `secure-boot-tpm-plan.md`
 
@@ -278,16 +278,16 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
 ## OS Comparison
 
 
-| ⭐  | Feature                                   | 🪟 Win11                                    | 🐧 Linux                                        | 🚀 Impossible OS                                                              |
+| ⭐  | Feature                                   | 🪟 Win11                                    | 🐧 Linux                                        | 🚀 Universe OS                                                              |
 | --- | ----------------------------------------- | ------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
 | 💎  | UEFI Secure Boot chain of trust           | ✅ Required for Win11; PK/KEK/db +          | ✅ shim + MOK (distro-signed); grub2            | ⬜ §3 -- PK/KEK/db hierarchy; `sbsign`; `TODO-01` shim                        |
 | 💎  | TPM 2.0 measured boot                     | ✅ Bitlocker PCR policy; Windows VSB        | ✅ IMA (Integrity Measurement Architecture) PCR | ⬜ §2 -- PCR 8–10 extended by bootloader                                      |
 | 💎  | Full disk encryption sealed to TPM PCR    | ✅ BitLocker TPM 2.0 PCR policy             | ✅ `cryptsetup` LUKS2 with `clevis-tpm2` TPM    | ⬜ §4 -- AES-256-XTS; TPM2 `CC_Create` PCR policy                             |
 | 💎  | Remote attestation via TPM Quote          | ✅ Windows Health Attestation Service; WDAC | ✅ `tpm2-quote` + Keylime remote attestation    | ⬜ §2 -- `tpm2_quote()` + `attest.exe`; `HKLM\SYSTEM\SecureBoot\ExpectedPCRs` |
 | ⭐  | Hardware entropy from TPM fed into CSPRNG | ✅ Windows uses TPM RNG in                  | ✅ Linux: `hwrng` → `/dev/random`; `tpm_core`   | ⬜ §1 -- `tpm2_get_random()` → `csprng_add_entropy()` every 30                |
-| 💎  | vTPM per VM guest                         | ✅ Hyper-V vTPM (1.2 + 2.0                  | ✅ QEMU `swtpm` + `libtpms` per-VM              | ⬜ §5 -- `vtpm_t` per ImpossibleHV VM; co-process                             |
+| 💎  | vTPM per VM guest                         | ✅ Hyper-V vTPM (1.2 + 2.0                  | ✅ QEMU `swtpm` + `libtpms` per-VM              | ⬜ §5 -- `vtpm_t` per UniverseHV VM; co-process                             |
 
-Impossible OS's `⭐` advantage: the `tpm2_get_random()` → CSPRNG entropy feed runs on a background task every 30 minutes -- not just at boot -- so entropy quality improves throughout uptime even on systems where RDRAND is unavailable or distrusted. The `bitlocker.cpl` FDE UI deliberately mirrors BitLocker's UX (Enable, Suspend, Backup recovery key) so enterprise administrators already trained on Windows can manage Impossible OS encryption with zero retraining.
+Universe OS's `⭐` advantage: the `tpm2_get_random()` → CSPRNG entropy feed runs on a background task every 30 minutes -- not just at boot -- so entropy quality improves throughout uptime even on systems where RDRAND is unavailable or distrusted. The `bitlocker.cpl` FDE UI deliberately mirrors BitLocker's UX (Enable, Suspend, Backup recovery key) so enterprise administrators already trained on Windows can manage Universe OS encryption with zero retraining.
 
 ---
 

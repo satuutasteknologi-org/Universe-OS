@@ -54,7 +54,7 @@ _COND = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif|define|undef
 # each -D name against the Makefile.
 TEST_BUILD_DEFINES = {"KERNEL_TESTS": (1, False), "CONFIG_SMP": (1, False),
                       "CONFIG_EXCEPT_TELEMETRY": (1, False), "BUILD_ALT_BOOT_OFF": (1, False),
-                      "__IMPOSSIBLE_OS__": (1, False), "__x86_64__": (1, False)}
+                      "__UNIVERSE_OS__": (1, False), "__x86_64__": (1, False)}
 # The user-mode build (USER_CFLAGS) passes no -D at all; the compiler predefines
 # __x86_64__ for --target=x86_64-elf. A test checks USER_CFLAGS against this.
 USER_BUILD_DEFINES = {"__x86_64__": (1, False)}

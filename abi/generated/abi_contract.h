@@ -42,8 +42,8 @@
  * macros (keeps parse surface minimal for future tooling).
  * ============================================================================ */
 
-#ifndef IMPOSSIBLE_OS_ABI_CONTRACT_H
-#define IMPOSSIBLE_OS_ABI_CONTRACT_H
+#ifndef UNIVERSE_OS_ABI_CONTRACT_H
+#define UNIVERSE_OS_ABI_CONTRACT_H
 
 /* ---- ABI fingerprint (FNV-1a 64-bit) --------------------------------------------------------- */
 /* Hash over the sorted tuple of (SYS_*, ARGC_*, SSDT_*, FAULT_*, exported
@@ -58,7 +58,7 @@
  * disagreement. A kernel-side renumber that slipped through review
  * but skipped this generator surfaces at process start, not at the
  * first syscall with corrupted semantics. */
-#define IMPOSSIBLE_OS_ABI_HASH   0xF372DC8633225C33ULL
+#define UNIVERSE_OS_ABI_HASH   0xF372DC8633225C33ULL
 
 /* ---- Native service argument counts (ARGC_SSDT_*), read from the handlers ---------- */
 #define ARGC_SSDT_NtAddAtom                          3
@@ -445,10 +445,10 @@
     X(SSDT_NtYieldExecution, 0) \
 
 
-#endif /* IMPOSSIBLE_OS_ABI_CONTRACT_H */
+#endif /* UNIVERSE_OS_ABI_CONTRACT_H */
 
-#if defined(ABI_CONTRACT_WANT_NUMBERS) && !defined(IMPOSSIBLE_OS_ABI_NUMBERS_H)
-#define IMPOSSIBLE_OS_ABI_NUMBERS_H
+#if defined(ABI_CONTRACT_WANT_NUMBERS) && !defined(UNIVERSE_OS_ABI_NUMBERS_H)
+#define UNIVERSE_OS_ABI_NUMBERS_H
 
 /* ---- INT 0x80 syscall numbers (SYS_*, FAULT_*) --------------------------------------------------------- */
 #define SYS_WRITE                1

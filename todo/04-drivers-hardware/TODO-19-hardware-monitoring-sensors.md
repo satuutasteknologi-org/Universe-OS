@@ -122,7 +122,7 @@ title: "TODO-19 -- Hardware Monitoring, Sensors & Environmental Devices"
 
 ## OS Comparison
 
-| Priority  | Feature                  | Windows                | Linux           | Impossible OS |
+| Priority  | Feature                  | Windows                | Linux           | Universe OS |
 | --------- | ------------------------ | ---------------------- | --------------- | ------------- |
 | Parity    | Sensor class             | Sensor Class Extension | hwmon/iio/input | TODO-19       |
 | Parity    | Thermal/fan              | ACPI/WMI               | thermal/hwmon   | TODO-19 §2-§4 |

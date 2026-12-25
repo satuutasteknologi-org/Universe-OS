@@ -53,7 +53,7 @@ Run C is a control: it proves the gate did not advance the counter "eventually" 
 ## Setup
 
 ```bash
-cd /path/to/impossible-os
+cd /path/to/universe-os
 mkdir -p build/fixtures/rollback-timing
 cp /usr/share/OVMF/OVMF_VARS_4M.fd build/fixtures/rollback-timing/OVMF_VARS.fd
 OVMF_CODE=/usr/share/OVMF/OVMF_CODE_4M.fd

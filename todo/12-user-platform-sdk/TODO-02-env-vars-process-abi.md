@@ -113,8 +113,8 @@ int         env_expand_path(struct task *t, const char *templ,
 
 | Variable                 | Default value                                           | Source                                    |
 | ------------------------ | ------------------------------------------------------- | ----------------------------------------- |
-| `PATH`                   | `C:\Impossible\Bin;C:\Impossible\System32;C:\Programs\` | Registry + user `HKCU\Environment` append |
-| `SYSTEMROOT` / `WINDIR`  | `C:\Impossible\`                                        | Registry                                  |
+| `PATH`                   | `C:\Universe\Bin;C:\Universe\System32;C:\Programs\` | Registry + user `HKCU\Environment` append |
+| `SYSTEMROOT` / `WINDIR`  | `C:\Universe\`                                        | Registry                                  |
 | `SYSTEMDRIVE`            | `C:\`                                                   | Hardcoded                                 |
 | `TEMP` / `TMP`           | `C:\Temp\`                                              | Registry                                  |
 | `USERPROFILE`            | `C:\Users\{USERNAME}\`                                  | Computed from token                       |
@@ -122,7 +122,7 @@ int         env_expand_path(struct task *t, const char *templ,
 | `LOCALAPPDATA`           | `C:\Users\{USERNAME}\AppData\Local\`                    | Computed                                  |
 | `USERNAME`               | current user account name                               | Token lookup                              |
 | `COMPUTERNAME`           | `HKLM\SYSTEM\ComputerName\ActiveComputerName`           | Registry                                  |
-| `OS`                     | `"Impossible_OS"`                                       | Hardcoded                                 |
+| `OS`                     | `"Universe_OS"`                                       | Hardcoded                                 |
 | `PROCESSOR_ARCHITECTURE` | `"AMD64"`                                               | Hardcoded                                 |
 | `NUMBER_OF_PROCESSORS`   | CPU count string                                        | `acpi_get_cpu_count()`                    |
 
@@ -152,7 +152,7 @@ int         env_expand_path(struct task *t, const char *templ,
   - Return bytes written (not including null); if output would overflow `max`, truncate + null
 - [ ] **`%%` rule**: single `%` escape; works in both `env_expand` and `env_expand_path`
 - [ ] Single pass, as shipped in `env_expand()`: a substituted value containing `%OTHER%` stays literal (no recursion); work beyond `ENV_EXPAND_WORK_MAX` is refused
-- [ ] Write `env_expand_path` test: template `"C:\\Impossible\\System32\\notepad.exe %1"`, filepath `"C:\\Users\\Default\\doc.txt"` → output `"C:\\Impossible\\System32\\notepad.exe \"C:\\Users\\Default\\doc.txt\""`
+- [ ] Write `env_expand_path` test: template `"C:\\Universe\\System32\\notepad.exe %1"`, filepath `"C:\\Users\\Default\\doc.txt"` → output `"C:\\Universe\\System32\\notepad.exe \"C:\\Users\\Default\\doc.txt\""`
 
 ---
 
@@ -226,7 +226,7 @@ int         env_expand_path(struct task *t, const char *templ,
 
 **Source file:** `src/desktop/shell.c` → `shell_run_profile()`
 
-- [ ] On shell startup: check `HKCU\Software\Impossible\Shell\SkipProfile` (DWORD 1 = skip); if not set, open `C:\Users\{name}\.profile` via `vfs_open`
+- [ ] On shell startup: check `HKCU\Software\Universe\Shell\SkipProfile` (DWORD 1 = skip); if not set, open `C:\Users\{name}\.profile` via `vfs_open`
 - [ ] Parse line-by-line (max 4096 chars/line):
   - Lines starting with `#` → skip (comments)
   - `SET NAME=VALUE` → `env_set(current_task, name, value)`
@@ -234,7 +234,7 @@ int         env_expand_path(struct task *t, const char *templ,
   - All other non-empty lines → `shell_execute_command(line)` (same as interactive input)
 - [ ] **Default `.profile`** content shipped in ISO (written by installer to new user home):
   ```
-  # Impossible OS default user profile
+  # Universe OS default user profile
   SET EDITOR=notepad.exe
   SET PAGER=more.exe
   ```
@@ -265,7 +265,7 @@ int         env_expand_path(struct task *t, const char *templ,
 ## OS Comparison
 
 
-| ⭐  | Feature                                                      | 🪟 Win11                                                       | 🐧 Linux                                   | 🚀 Impossible OS                                 |
+| ⭐  | Feature                                                      | 🪟 Win11                                                       | 🐧 Linux                                   | 🚀 Universe OS                                 |
 | --- | ------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------ |
 | 💎  | Per-process `KEY=VALUE` environ array                        | ✅ `PEB->ProcessParameters->Environment` UTF-16 block          | ✅ `execve` `envp[]`; `environ` global     | ⬜ §1 -- `D02T22 `; `struct task` environ        |
 | 💎  | System default variables                                     | ✅ Registry `HKLM\SYSTEM\...\Environment` + `HKCU\Environment` | ✅ `/etc/environment` + PAM + `~/.profile` | ⬜ §2 -- `D02T22 `; same dual-hive Registry      |
@@ -278,7 +278,7 @@ int         env_expand_path(struct task *t, const char *templ,
 | 💎  | `.profile` sourced on shell startup                          | ✅ `HKCU\...\Run` / PowerShell profile                         | ✅ `~/.profile` / `~/.bashrc`              | ⬜ §8 -- `D02T22 ` + §8; default                 |
 | 💎  | `set`/`echo`/`env`/`where` shell built-ins                   | ✅ CMD `set`/`echo`/`where`                                    | ✅ `export`/`echo`/`env`/`which`           | ⬜ §8 -- `echo.` blank-line idiom + `set         |
 
-Impossible OS merges the Windows `%1`–`%9` file-association template model with `env_expand` into a single `env_expand_path` pass -- so a command template like `"player.exe %1 /fullscreen"` both substitutes the filepath **and** resolves any `%VAR%` references in the path, in one function call, without the shell or file manager needing separate expansion steps.
+Universe OS merges the Windows `%1`–`%9` file-association template model with `env_expand` into a single `env_expand_path` pass -- so a command template like `"player.exe %1 /fullscreen"` both substitutes the filepath **and** resolves any `%VAR%` references in the path, in one function call, without the shell or file manager needing separate expansion steps.
 
 ---
 
@@ -287,11 +287,11 @@ Impossible OS merges the Windows `%1`–`%9` file-association template model wit
 Run `bash scripts/build.sh run` for each verification step.
 
 - [ ] **env_get/set**: `env_set(task, "FOO", "bar")` → `env_get(task, "FOO") == "bar"`; `env_get(task, "foo") == "bar"` (case-insensitive); `env_unset` → `env_get` returns NULL
-- [ ] **env_init_defaults**: fresh `task_exec` → `env_get("PATH")` non-null, contains `C:\Impossible\Bin`; `env_get("TEMP")` = `C:\Temp\`; `env_get("USERNAME")` = `"Default"` (or current user)
+- [ ] **env_init_defaults**: fresh `task_exec` → `env_get("PATH")` non-null, contains `C:\Universe\Bin`; `env_get("TEMP")` = `C:\Temp\`; `env_get("USERNAME")` = `"Default"` (or current user)
 - [ ] **`%VAR%` expansion**: shell `echo %PATH%` → prints PATH value; `echo %%` → prints `%`; undefined `echo %NOPE%` → prints `%NOPE%` literal; a value containing `%OTHER%` prints literally (single pass)
 - [ ] **`env_expand_path`**: template `"notepad.exe %1"`, filepath `"C:\file.txt"` → `"notepad.exe \"C:\\file.txt\""`; `%0` → argv0; `%2` with only one arg → empty string substitution
 - [ ] **`SYS_SETENV`**: user-mode `SetEnvironmentVariableA("X", "42")` → `GetEnvironmentVariableA("X", buf, 8)` → `buf == "42"`, return 2; `SetEnvironmentVariableA("X", NULL)` → subsequent `GetEnvironmentVariableA` returns 0 + `ERROR_ENVVAR_NOT_FOUND`
-- [ ] **PATH lookup**: `where notepad` → prints `C:\Impossible\System32\notepad.exe`; `where nonexistent_cmd` → exit code 1; session cache: second `where notepad` uses cache (serial log shows "cache hit")
+- [ ] **PATH lookup**: `where notepad` → prints `C:\Universe\System32\notepad.exe`; `where nonexistent_cmd` → exit code 1; session cache: second `where notepad` uses cache (serial log shows "cache hit")
 - [ ] **`cmd_tokenize`**: `cmd_tokenize("foo \"bar baz\" qux")` → 3 tokens: `foo`, `bar baz`, `qux`; `"a\"b"` → token `a"b`; `%%1` → literal `%1`
 - [ ] **argv in process**: launch `hello.exe foo bar` → `argc == 3`; `argv[0]` = full path; `argv[1]` = `"foo"`; `argv[2]` = `"bar"`; `GetCommandLineA()` returns `"hello.exe foo bar"` flat string
 - [ ] **`.profile`**: create `C:\Users\Default\.profile` with `SET MYVAR=hello`; start shell → `echo %MYVAR%` → prints `hello`; `SkipProfile=1` in Registry → var not set

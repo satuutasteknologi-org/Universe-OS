@@ -32,7 +32,7 @@ flowchart TB
 1. **Sending and receiving.** SMTP with STARTTLS and `AUTH LOGIN`, retrying on a 421 reply and reporting a 550 rejection; POP3 over TLS on port 995, saving each message as an `.eml` file; IMAP with `IDLE` as a stretch.
 2. **Three-panel window.** An account and folder tree with unread counts, a message list with read and attachment markers, and a viewer that wraps the body and shows inline images, plus a search bar.
 3. **Compose.** To-field autocomplete, attachments sent as MIME multipart, reply and forward pre-filled, and a draft saved every 60 seconds.
-4. **Accounts.** Settings under `HKCU\Software\Impossible\Mail\Accounts\{name}\`, with the password encrypted by AES-256-GCM under a key held by the CNG key store.
+4. **Accounts.** Settings under `HKCU\Software\Universe\Mail\Accounts\{name}\`, with the password encrypted by AES-256-GCM under a key held by the CNG key store.
 5. **Notifications.** A scheduled check every five minutes, a toast for new mail, a taskbar badge and an envelope tray icon.
 6. **Contacts** with autocomplete, and a **spam filter** that scores keywords, keeps allow and block lists, and learns from Mark as Spam and Not Spam.
 
@@ -68,7 +68,7 @@ Nothing in this roadmap has started:
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 ships the new Outlook, which stores credentials with Credential Manager and DPAPI and relies on the server for junk filtering. On Linux, Thunderbird and Evolution are the usual clients, with passwords in their own store or the desktop keyring and spam filtering through a local learning filter or SpamAssassin. The Impossible OS plan keeps everything on the OS's own stack: its TLS, its Registry for settings, its CNG key store for passwords, and a small local spam filter. It does not exist yet.
+Windows 11 ships the new Outlook, which stores credentials with Credential Manager and DPAPI and relies on the server for junk filtering. On Linux, Thunderbird and Evolution are the usual clients, with passwords in their own store or the desktop keyring and spam filtering through a local learning filter or SpamAssassin. The Universe OS plan keeps everything on the OS's own stack: its TLS, its Registry for settings, its CNG key store for passwords, and a small local spam filter. It does not exist yet.
 
 ## See also
 

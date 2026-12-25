@@ -22,7 +22,7 @@
  *                                t2 >= t1 (KUSD writer is 32-bit
  *                                atomic on x64 so no torn reads).
  *
- * This is Impossible OS's first user-mode probe of the Win32 API
+ * This is Universe OS's first user-mode probe of the Win32 API
  * surface -- it proves the CLAUDE.md "Win32 native" orientation works
  * end-to-end at the source level WITHOUT the PE32+ dynamic linker
  *, because user/lib/win32.c is linked statically with the ELF
@@ -44,7 +44,7 @@ UTEST_DEFINE_STATE();
 /* Canonical hello.txt payload. Mirror of test_fileio.c / the Makefile
  * `userland:` rule. `sizeof - 1` strips the compiler-added NUL so the
  * literal byte count matches what the kernel actually stores. */
-#define HELLO_EXPECTED     "Hello from Impossible OS!"
+#define HELLO_EXPECTED     "Hello from Universe OS!"
 #define HELLO_EXPECTED_LEN (sizeof(HELLO_EXPECTED) - 1)
 
 /* Bounded 64-byte buffer: 2x the 25-byte payload so an over-read
@@ -107,7 +107,7 @@ int main(void)
                 }
             }
             UTEST_ASSERT(match == 1,
-                         "hello.txt content matches 'Hello from Impossible OS!'");
+                         "hello.txt content matches 'Hello from Universe OS!'");
         }
 
         /* ---- 3b. EOF probe: second read drains to EOF ---------- *

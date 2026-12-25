@@ -20,7 +20,7 @@ calls a "mark successful" API. Failed boots leave the counter decremented;
 the rollback / demote logic in the bootloader takes over once `tries_left`
 hits zero.
 
-Impossible OS implements the same model, with three differences:
+Universe OS implements the same model, with three differences:
 
 1. **State-bound consume.** The mark-good record carries the exact
    `{entry_id, tries_left, tries_done}` triple the bootloader wrote
@@ -57,7 +57,7 @@ Kernel Phase 3
     -> aggregate == PASS
       -> boot_status_note_health_pass()  <- records the verdict only
          <- the boot-status accepted transition later calls
-            mark_entry_successful(entry_id) -> ImpossibleOS-MarkGood, but only
+            mark_entry_successful(entry_id) -> UniverseOS-MarkGood, but only
             once the boot also reaches its acceptance stage (single bless owner)
 
 Next bootloader
@@ -70,21 +70,21 @@ Every path that discards a MarkGood without deleting a counter logs why on seria
 
 ## Cross-boot UEFI variables
 
-All under `IMPOSSIBLE_OS_VENDOR_GUID`:
+All under `UNIVERSE_OS_VENDOR_GUID`:
 
 | Variable | Attrs | Writer | Reader | Lifetime |
 |---|---|---|---|---|
-| `ImpossibleOS-CurBootCtr`   | BS+RT      | bootloader pre-EBS (post-decrement) | kernel post-EBS  | this boot only |
-| `ImpossibleOS-HealthSubset` | BS+RT      | bootloader pre-EBS (if envelope has subset) | kernel post-EBS | this boot only |
-| `ImpossibleOS-MarkGood`     | NV+BS+RT   | kernel mid-boot (health pass) | bootloader next boot | across reboot |
+| `UniverseOS-CurBootCtr`   | BS+RT      | bootloader pre-EBS (post-decrement) | kernel post-EBS  | this boot only |
+| `UniverseOS-HealthSubset` | BS+RT      | bootloader pre-EBS (if envelope has subset) | kernel post-EBS | this boot only |
+| `UniverseOS-MarkGood`     | NV+BS+RT   | kernel mid-boot (health pass) | bootloader next boot | across reboot |
 
 Layout, magic, version, and CRC fields are pinned in
 [`include/boot/boot_health_handoff.h`](../../include/boot/boot_health_handoff.h).
 
 A kernel-side reserved-name guard in `NtSetSystemEnvironmentValueEx`
 refuses user-mode writes to the four variable names in the
-`{ImpossibleOS-MarkGood, ImpossibleOS-CurBootCtr,
-ImpossibleOS-HealthSubset, ImpossibleOS-BootSticky}` set. Defense in
+`{UniverseOS-MarkGood, UniverseOS-CurBootCtr,
+UniverseOS-HealthSubset, UniverseOS-BootSticky}` set. Defense in
 depth on top of the state-binding -- an attacker who could bypass
 the syscall guard would still have to guess the live counter triple
 to win.
@@ -131,7 +131,7 @@ cached value without re-running.
 
 A boot entry can include an optional `health_check_subset` array to
 restrict the gate to a subset of registered checks. The bootloader
-copies the array into the `ImpossibleOS-HealthSubset` UEFI variable;
+copies the array into the `UniverseOS-HealthSubset` UEFI variable;
 the kernel reads it at gate time and runs only the named checks
 (intersection with the registry).
 
@@ -172,7 +172,7 @@ Each `boot_health_check_run()` writes one JSONL line to
 `history.jsonl`).
 
 ```jsonl
-{"schema_version":1,"event":"health_gate","aggregate":"pass","selected_entry_id":"impossible-os-a","cur_boot_ctr_present":true,"tries_left":2,"tries_done":1,"subset_present":false,"checks":[...],"counts":{...}}
+{"schema_version":1,"event":"health_gate","aggregate":"pass","selected_entry_id":"universe-os-a","cur_boot_ctr_present":true,"tries_left":2,"tries_done":1,"subset_present":false,"checks":[...],"counts":{...}}
 ```
 
 `bootcfg health <path>` tabulates the last line of the JSONL file for
@@ -226,7 +226,7 @@ Userland entry is never blocked by a failure in this module.
   binding stops matching.
 - **Forgery via `NtSetSystemEnvironmentValueEx`.** The kernel-side
   reserved-name guard refuses user-mode writes to the four
-  Impossible OS-owned variable names. Combined with the state-binding,
+  Universe OS-owned variable names. Combined with the state-binding,
   an attacker would need to bypass the syscall guard AND guess the
   live counter triple to forge a successful mark-good.
 - **Var write failures.** Treated as "no opinion": kernel falls back

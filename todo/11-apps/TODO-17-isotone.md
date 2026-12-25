@@ -8,20 +8,20 @@ title: "TODO-17 -- Isotone"
 
 # TODO-17 -- Isotone
 
-> **Goal:** Bundle Isotone (`github.com/rizonesoft/Isotone`, public) as a permanent app of Impossible OS. Isotone runs as an Impossible SDK program: it is built from imported source with the pinned SDK toolchain, calls the operating system only through the functions listed in the SDK's `abi/tiers.json`, and has no backend of its own on this OS. Its canvas draws on the SDK's GPU tier with a CPU path, and its interface is `isotone::ui` drawing on the SDK. Impossible OS imports its source at a pinned commit, builds it, and compares each executable it built with the hash the Isotone release recorded for it.
+> **Goal:** Bundle Isotone (`github.com/rizonesoft/Isotone`, public) as a permanent app of Universe OS. Isotone runs as an Universe SDK program: it is built from imported source with the pinned SDK toolchain, calls the operating system only through the functions listed in the SDK's `abi/tiers.json`, and has no backend of its own on this OS. Its canvas draws on the SDK's GPU tier with a CPU path, and its interface is `isotone::ui` drawing on the SDK. Universe OS imports its source at a pinned commit, builds it, and compares each executable it built with the hash the Isotone release recorded for it.
 
 > [!IMPORTANT]
-> **Current state:** Measured 2026-11-27, against Isotone at `ff1a42e`. Nothing in this file is built. Isotone has a C++23 foundation (`isotone::core`, `isotone::ui`) built with MSVC and clang-cl with the static runtime, and no DirectX code yet; its stack design plans Win32, Direct2D, DirectWrite and Direct3D. Under the approved design (`impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`), Isotone moves `isotone::core` and `isotone::ui` onto Impossible SDK and puts its canvas on the `gpu` tier, so new drawing starts on the SDK. Impossible OS user mode has a C library and no C++ runtime (the SDK's `cxx` part arrives through `11-apps/TODO-15-imported-programs.md` §22) and no Direct3D 11 (`10-platform-services/TODO-13-program-needs.md` §7 and §8). So §1 and §2 are ours now, §3 waits for Isotone's move onto the SDK, and §4 and §5 follow.
+> **Current state:** Measured 2026-11-27, against Isotone at `ff1a42e`. Nothing in this file is built. Isotone has a C++23 foundation (`isotone::core`, `isotone::ui`) built with MSVC and clang-cl with the static runtime, and no DirectX code yet; its stack design plans Win32, Direct2D, DirectWrite and Direct3D. Under the approved design (`universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md`), Isotone moves `isotone::core` and `isotone::ui` onto Universe SDK and puts its canvas on the `gpu` tier, so new drawing starts on the SDK. Universe OS user mode has a C library and no C++ runtime (the SDK's `cxx` part arrives through `11-apps/TODO-15-imported-programs.md` §22) and no Direct3D 11 (`10-platform-services/TODO-13-program-needs.md` §7 and §8). So §1 and §2 are ours now, §3 waits for Isotone's move onto the SDK, and §4 and §5 follow.
 
 > [!NOTE]
-> **Owner direction, 2026-11-22:** Isotone is a permanent part of Impossible OS, like Recto, Inkeys and Office. Each is made to work on Windows first, then Impossible OS is made compatible with it. **Owner decisions, 2026-11-27:** one shared seam, built into Impossible SDK; apps that need the GPU get a Direct3D 11 tier in the SDK; no double work, so Impossible OS builds no per-app backend and no drawing library, text engine, control set or C++ runtime for Isotone. **Approach decision (this file):** Isotone runs as an Impossible SDK program built from imported source with the pinned SDK toolchain; it gets no Impossible OS backend, and its build is reproducible, so what this repository builds is the executable the release shipped. Why: every call Isotone makes is a listed SDK call, each listed call is a roadmap section here, and the GPU work is shared with Inkeys' Direct3D 11 needs. Reversal cost: medium; a backend would add a section between §3 and §4. **Vendor verdict:** Isotone's licence is read from its `LICENSE` at the pinned commit by §1 and recorded before anything is copied.
+> **Owner direction, 2026-11-22:** Isotone is a permanent part of Universe OS, like Recto, Inkeys and Office. Each is made to work on Windows first, then Universe OS is made compatible with it. **Owner decisions, 2026-11-27:** one shared seam, built into Universe SDK; apps that need the GPU get a Direct3D 11 tier in the SDK; no double work, so Universe OS builds no per-app backend and no drawing library, text engine, control set or C++ runtime for Isotone. **Approach decision (this file):** Isotone runs as an Universe SDK program built from imported source with the pinned SDK toolchain; it gets no Universe OS backend, and its build is reproducible, so what this repository builds is the executable the release shipped. Why: every call Isotone makes is a listed SDK call, each listed call is a roadmap section here, and the GPU work is shared with Inkeys' Direct3D 11 needs. Reversal cost: medium; a backend would add a section between §3 and §4. **Vendor verdict:** Isotone's licence is read from its `LICENSE` at the pinned commit by §1 and recorded before anything is copied.
 
 ---
 
 ## Inputs
 
 - `github.com/rizonesoft/Isotone` -- the source, its `sdk.json`, `app.json`, stack design and release record -- imported by §1
-- `impossible-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` -- the approved design: the boundary rules, the `cxx` part, the GPU tier and who builds what
+- `universe-sdk` `docs/specs/2026-11-27-sdk-as-platform-design.md` -- the approved design: the boundary rules, the `cxx` part, the GPU tier and who builds what
 - -> XREF: `11-apps/TODO-15-imported-programs.md §1,§2,§22,§23` -- the SDK import, its parts, the `cxx` part here and the reproducible build check this file's §3 uses; one copy of each, never repeated in this file
 - -> XREF: `10-platform-services/TODO-13-program-needs.md §7,§8,§9` -- the GPU tier: the Direct3D 11 and DXGI functions, resolved names and methods the canvas calls (§4)
 - -> XREF: `11-apps/TODO-14-inkeys.md §3,§5` -- Inkeys' Direct3D 11 canvas needs the same device, swap chain, buffers, textures, shaders and draw calls; the GPU sections are shared, never filed twice
@@ -29,13 +29,13 @@ title: "TODO-17 -- Isotone"
 - -> XREF: `03-memory-concurrency/TODO-06-scheduler-enhancement.md §16` -- per-thread vector state, which must be in place before Isotone runs threaded here (§4)
 - `src/libs/PROVENANCE.md`, `CREDITS.md` -- vendoring records (§1)
 - Isotone `todo/00-workspace/TODO-08-sdk-platform-build.md` and `todo/01-core/TODO-28-foundation-sdk-platform.md` -- the sections that build Isotone on the SDK
-- `impossible-sdk` `todo/09-platform/` -- the SDK sections Isotone waits for (C++ `TODO-01`, boundary `TODO-02`, GPU `TODO-03`)
+- `universe-sdk` `todo/09-platform/` -- the SDK sections Isotone waits for (C++ `TODO-01`, boundary `TODO-02`, GPU `TODO-03`)
 
 ---
 
 ## Outcome
 
-`C:\Program Files\Isotone\Isotone.exe` starts from the Start menu and opens its canvas, built here with the SDK toolchain from Isotone's own source. The canvas draws on the GPU tier when Impossible OS provides it and on the CPU when it does not. The SDK's check refuses a build that calls anything not on the list, and the hash of each executable equals the one the Isotone release recorded. A newer Isotone arrives by re-importing a pinned commit and passing §5.
+`C:\Program Files\Isotone\Isotone.exe` starts from the Start menu and opens its canvas, built here with the SDK toolchain from Isotone's own source. The canvas draws on the GPU tier when Universe OS provides it and on the CPU when it does not. The SDK's check refuses a build that calls anything not on the list, and the hash of each executable equals the one the Isotone release recorded. A newer Isotone arrives by re-importing a pinned commit and passing §5.
 
 ---
 
@@ -46,7 +46,7 @@ title: "TODO-17 -- Isotone"
 | 1    | Isotone Source Import and Provenance | ⭐    | --                                |
 | 2    | Isotone Boundary Check on Import     | ⭐    | §1, D11 T15 §1                    |
 | 3    | Isotone Build with the SDK Toolchain | 💎    | §2, D11 T15 §2,§22,§23            |
-| 4    | Isotone App on Impossible OS         | 💎    | §3, D10 T13 §1,§2,§3, D03 T06 §16 |
+| 4    | Isotone App on Universe OS         | 💎    | §3, D10 T13 §1,§2,§3, D03 T06 §16 |
 | 5    | Isotone Canvas on the GPU Tier       | 💎    | §4, D10 T13 §7,§8                 |
 | 6    | Isotone Conformance and Performance  | ⭐    | §4, §5                            |
 
@@ -84,7 +84,7 @@ Isotone is developed in its own repository and proved on Windows first. It is im
 
 **Design:** n/a -- a check over source and a built file, it draws nothing
 
-An Isotone program may call Windows only through Impossible SDK. The SDK checks that in Isotone's own CI; this section runs the same checks again when Isotone is imported, with the SDK's own tools, and writes no second checker.
+An Isotone program may call Windows only through Universe SDK. The SDK checks that in Isotone's own CI; this section runs the same checks again when Isotone is imported, with the SDK's own tools, and writes no second checker.
 
 - [ ] Run the SDK's source check (no Windows, COM or DirectX header in Isotone or its dependencies) over `src/apps/isotone/` on import, using the tool imported by `11-apps/TODO-15-imported-programs.md` §1
 - [ ] Measure the tier of Isotone's programs with the SDK's effective-tier calculation (imports, plus the tiers its linked parts declare in `parts.json`, the `gpu` part declaring the GPU tier) and list every Windows function it can reach
@@ -114,7 +114,7 @@ Isotone is built from the imported tree with the pinned SDK toolchain (`toolchai
 
 **Test checkpoint:** `bash scripts/build.sh` ends with `=== BUILD OK ===`; the log prints `isotone: <exe> hash matches the release` for each executable; changing one byte of an imported source file makes the hash comparison fail.
 
-## 4. Isotone App on Impossible OS
+## 4. Isotone App on Universe OS
 
 **Release:** later
 
@@ -122,7 +122,7 @@ Isotone is built from the imported tree with the pinned SDK toolchain (`toolchai
 
 **Needs:** third-party
 
-**Design:** n/a -- Isotone draws its own interface with `isotone::ui` on the SDK; Impossible OS supplies the window, input and files it runs on
+**Design:** n/a -- Isotone draws its own interface with `isotone::ui` on the SDK; Universe OS supplies the window, input and files it runs on
 
 This section runs Isotone on its CPU path, which every GPU feature has; §5 adds the GPU surface.
 
@@ -131,7 +131,7 @@ This section runs Isotone on its CPU path, which every GPU feature has; §5 adds
 - [ ] Open, edit, save and reopen a document, with the save atomic (a simulated power cut leaves the original intact)
 - [ ] Threaded work runs only after per-thread vector state is in place: `03-memory-concurrency/TODO-06-scheduler-enhancement.md` §16 is done and its SSE2 isolation test passes
 - [ ] A fault inside Isotone ends Isotone only and is logged with its module and offset
-- [ ] Commit: `"apps: Isotone runs on Impossible OS"`
+- [ ] Commit: `"apps: Isotone runs on Universe OS"`
 
 **Test checkpoint:** the serial log contains `isotone: started` and, after a scripted stroke, `isotone: stroke committed`; the desktop stays responsive throughout. Test on: QEMU TCG and KVM at 1 and 2 CPUs, QEMU WHPX.
 
@@ -143,7 +143,7 @@ This section runs Isotone on its CPU path, which every GPU feature has; §5 adds
 
 **Needs:** third-party
 
-**Design:** n/a -- the canvas is Isotone's own; Impossible OS supplies the Direct3D 11 subset it presents through
+**Design:** n/a -- the canvas is Isotone's own; Universe OS supplies the Direct3D 11 subset it presents through
 
 - [ ] The `gpu` part finds the Direct3D 11 and DXGI calls of the tier on this OS and the canvas draws on them (`10-platform-services/TODO-13-program-needs.md` §7 and §8 supply them)
 - [ ] With the GPU absent or failing at start-up, the same executable reaches the same canvas on the CPU path, reported by `im_gpu_open` and never as a crash
@@ -173,14 +173,14 @@ This section runs Isotone on its CPU path, which every GPU feature has; §5 adds
 
 ## OS Comparison
 
-| ⭐  | Feature                                | 🪟 Win11            | 🐧 Linux            | 🚀 Impossible OS |
+| ⭐  | Feature                                | 🪟 Win11            | 🐧 Linux            | 🚀 Universe OS |
 | --- | -------------------------------------- | ------------------- | ------------------- | ---------------- |
 | 💎  | Layered canvas app in the image        | ⚠️ Paint, no layers | ❌ Not inbox        | ⬜ Planned -- §4 |
 | ⭐  | Same source and hash on Windows and OS | ❌ Separate builds  | ❌ Per distro build | ⬜ Planned -- §3 |
 | ⭐  | GPU canvas with a CPU path             | ⚠️ Per app          | ⚠️ Per toolkit      | ⬜ Planned -- §5 |
 | ⭐  | Bundled app measured by CI             | ❌ No               | ❌ No               | ⬜ Planned -- §6 |
 
-> **After §1-§2:** Isotone's source is in the tree and every call it makes is checked against the list. **After §3-§4:** Impossible OS ships Isotone built from the same source and toolchain as the Windows release, on the CPU path. **After §5-§6:** the canvas runs on the GPU tier, and every Isotone update and every OS change is measured against the same session.
+> **After §1-§2:** Isotone's source is in the tree and every call it makes is checked against the list. **After §3-§4:** Universe OS ships Isotone built from the same source and toolchain as the Windows release, on the CPU path. **After §5-§6:** the canvas runs on the GPU tier, and every Isotone update and every OS change is measured against the same session.
 
 ---
 
@@ -188,8 +188,8 @@ This section runs Isotone on its CPU path, which every GPU feature has; §5 adds
 
 > Isotone's own tests at the pinned commit are the unit tests: they run on Windows first and inside the OS. No kernel test category is needed.
 
-- [ ] Isotone's automated test suite at the pinned commit builds and passes on Impossible OS under the user-mode test launcher
-- [ ] Commit: `"test: Isotone suites on Impossible OS"`
+- [ ] Isotone's automated test suite at the pinned commit builds and passes on Universe OS under the user-mode test launcher
+- [ ] Commit: `"test: Isotone suites on Universe OS"`
 
 ## Verification
 

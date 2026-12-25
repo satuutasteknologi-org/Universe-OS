@@ -7,7 +7,7 @@ The Bluetooth roadmap plans a complete Bluetooth stack in the kernel: the HCI tr
 
 ## How will it work?
 
-**HCI, the radio link.** Most laptop Bluetooth radios sit on an internal USB port. A USB transport (planned as `bt_hci_usb.c` in the [USB stack roadmap](../../todo/04-drivers-hardware/TODO-10-usb-stack.md#13-bluetooth-hci-via-usb)) carries HCI packets: commands out, events and ACL data in. The HCI layer above it sends the start-up sequence (reset, read version, read the local address, enable scanning), keeps a table of 16 connections and dispatches events. Intel and Realtek radios first need a firmware patch from `C:\Impossible\System\Firmware\bt\`. The firmware section plans to open those files directly, and the firmware roadmap's [Driver Conversion Pass](../../todo/04-drivers-hardware/TODO-06-firmware-loader-device-blobs.md#9-driver-conversion-pass) later moves them to the shared [Firmware Loader](firmware-loader.md) and its integrity and provenance checks.
+**HCI, the radio link.** Most laptop Bluetooth radios sit on an internal USB port. A USB transport (planned as `bt_hci_usb.c` in the [USB stack roadmap](../../todo/04-drivers-hardware/TODO-10-usb-stack.md#13-bluetooth-hci-via-usb)) carries HCI packets: commands out, events and ACL data in. The HCI layer above it sends the start-up sequence (reset, read version, read the local address, enable scanning), keeps a table of 16 connections and dispatches events. Intel and Realtek radios first need a firmware patch from `C:\Universe\System\Firmware\bt\`. The firmware section plans to open those files directly, and the firmware roadmap's [Driver Conversion Pass](../../todo/04-drivers-hardware/TODO-06-firmware-loader-device-blobs.md#9-driver-conversion-pass) later moves them to the shared [Firmware Loader](firmware-loader.md) and its integrity and provenance checks.
 
 **Protocols on top.** L2CAP multiplexes channels over each connection. SDP discovers what a remote device offers. Profiles then turn channels into devices: HID feeds keyboard and mouse reports into the existing input path, RFCOMM exposes serial ports, A2DP streams SBC-encoded audio to headphones with AVRCP for play and volume keys, and BLE with GATT reads values such as battery level.
 
@@ -51,7 +51,7 @@ Everything:
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 splits Bluetooth between kernel drivers (`BTHUSB.sys`, `bthport.sys`, `hidbth.sys`) and the user-mode `bthserv` service. Linux keeps HCI, L2CAP and RFCOMM in the kernel and the rest in the BlueZ daemon `bluetoothd`, driven by `bluetoothctl`. Impossible OS plans the whole stack in the kernel with no daemon, plus a `btctl` command, and has no Bluetooth support today.
+Windows 11 splits Bluetooth between kernel drivers (`BTHUSB.sys`, `bthport.sys`, `hidbth.sys`) and the user-mode `bthserv` service. Linux keeps HCI, L2CAP and RFCOMM in the kernel and the rest in the BlueZ daemon `bluetoothd`, driven by `bluetoothctl`. Universe OS plans the whole stack in the kernel with no daemon, plus a `btctl` command, and has no Bluetooth support today.
 
 ## See also
 

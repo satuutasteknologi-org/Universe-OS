@@ -20,7 +20,7 @@ title: "TODO-09 -- Email Client"
 - `include/desktop/controls.h` -- `ctrl_create_button/label/textbox/scrollbar`, `ctrl_draw_all`, `ctrl_handle_mouse/key` for all GUI sections
 - `include/desktop/wm.h` -- `wm_create_window()` for main mail window, compose window, search dialog
 - `src/kernel/fs/vfs.c` -- `vfs_open/read/write/readdir` for `.eml` storage and contacts JSON
-- `include/registry.h` -- account settings in `HKCU\Software\Impossible\Mail\Accounts\{name}\*`
+- `include/registry.h` -- account settings in `HKCU\Software\Universe\Mail\Accounts\{name}\*`
 - → XREF: `07-networking/TODO-03-http-tls.md` -- Mbed TLS (`tls_connect`) is the mandatory prerequisite for all three protocol sections
 - → XREF: `07-networking/TODO-02-dns-sockets.md` -- `dns_resolve()` for SMTP/POP3/IMAP server IPs; extend with `dns_resolve_mx()` for §5 autodiscover
 - → XREF: `07-networking/TODO-06-ntp-status-winsock.md` -- tray icon pattern from §3 (network tray) is reused by §9 mail tray envelope icon
@@ -155,18 +155,18 @@ TCP port 993 + TLS. Tagged command protocol: `A001 CAPABILITY`, `A002 LOGIN`, `A
 
 **Design:** [`shell.md#window-chrome`](../../docs/design/shell.md#window-chrome), [`controls.md#dialog`](../../docs/design/controls.md#dialog), [`controls.md#text-box-password-box-and-search-box`](../../docs/design/controls.md#text-box-password-box-and-search-box)
 
-Account settings (server host, port, TLS mode, username, password in credential store). Multiple accounts. `HKCU\Software\Impossible\Mail\Accounts\{name}\*` Registry. Account setup wizard with MX autodiscover from domain.
+Account settings (server host, port, TLS mode, username, password in credential store). Multiple accounts. `HKCU\Software\Universe\Mail\Accounts\{name}\*` Registry. Account setup wizard with MX autodiscover from domain.
 
 **Files:** `src/apps/mail/accounts.c` (new), `include/apps/mail/accounts.h` (new)
 
 > [!NOTE]
-> Registry layout per account (the key path and value names are specified by `11-apps/TODO-04` §6, which wins where these differ): `HKCU\Software\Impossible\Mail\Accounts\<name>\` with DWORD/SZ values: `SMTPHost`, `SMTPPort`, `SMTPTLS` (0=none, 1=STARTTLS, 2=SSL), `POPHost`, `POPPort`, `IMAPHost`, `IMAPPort`, `Username`. Password stored separately in a credential store: `HKCU\Software\ImpossibleMail\Credentials\<account>` as a SZ -- superseded: the password is never stored in plaintext, it goes in the CNG AES-256-GCM credential store owned by `11-apps/TODO-04` §6 (Account Management + Credential Store), and `accounts_get_password`/`accounts_set_password` below call that store. MX autodiscover (RFC 7208): `dns_resolve_mx(domain, mx_host_out)` -- add to `dns.c`: send DNS query with QTYPE=15 (MX); parse `PREFERENCE EXCHANGE` rdata; sort by preference; return lowest-preference MX host. Try common SMTP ports (587, 465, 25) and IMAP ports (993, 143) using EHLO/CAPABILITY probe to confirm server. Maximum 8 accounts.
+> Registry layout per account (the key path and value names are specified by `11-apps/TODO-04` §6, which wins where these differ): `HKCU\Software\Universe\Mail\Accounts\<name>\` with DWORD/SZ values: `SMTPHost`, `SMTPPort`, `SMTPTLS` (0=none, 1=STARTTLS, 2=SSL), `POPHost`, `POPPort`, `IMAPHost`, `IMAPPort`, `Username`. Password stored separately in a credential store: `HKCU\Software\UniverseMail\Credentials\<account>` as a SZ -- superseded: the password is never stored in plaintext, it goes in the CNG AES-256-GCM credential store owned by `11-apps/TODO-04` §6 (Account Management + Credential Store), and `accounts_get_password`/`accounts_set_password` below call that store. MX autodiscover (RFC 7208): `dns_resolve_mx(domain, mx_host_out)` -- add to `dns.c`: send DNS query with QTYPE=15 (MX); parse `PREFERENCE EXCHANGE` rdata; sort by preference; return lowest-preference MX host. Try common SMTP ports (587, 465, 25) and IMAP ports (993, 143) using EHLO/CAPABILITY probe to confirm server. Maximum 8 accounts.
 
 - [ ] `mail_account_t { char name[64]; char smtp_host[256]; uint16_t smtp_port; uint8_t smtp_tls; char pop_host[256]; uint16_t pop_port; char imap_host[256]; uint16_t imap_port; char username[256]; char display_name[128]; }` + `mail_accounts[8]` + `mail_account_count`
-- [ ] `accounts_load()`: enumerate `HKCU\Software\Impossible\Mail\Accounts\`; read each account's subkeys; populate `mail_accounts[]`
+- [ ] `accounts_load()`: enumerate `HKCU\Software\Universe\Mail\Accounts\`; read each account's subkeys; populate `mail_accounts[]`
 - [ ] `accounts_save(account)`: `RegCreateKeyEx` + `RegSetValueEx` for all fields
 - [ ] `accounts_get_password(account_name, pw_out)`: calls `acct_load()` of `11-apps/TODO-04` §6 (AES-256-GCM `EncPass`/`EncPassNonce`/`EncPassTag`); no plaintext Registry value
-- [ ] `accounts_set_password(account_name, pw)`: stores through the `11-apps/TODO-04` §6 encrypted store; account keys use that section's `HKCU\Software\Impossible\Mail\Accounts` layout
+- [ ] `accounts_set_password(account_name, pw)`: stores through the `11-apps/TODO-04` §6 encrypted store; account keys use that section's `HKCU\Software\Universe\Mail\Accounts` layout
 - [ ] `dns_resolve_mx(domain, mx_host_out)` → 0 or -errno: in `dns.c`; QTYPE=15 query; parse MX RDATA (2-byte preference + encoded exchange name); return lowest-preference host
 - [ ] `accounts_autodiscover(email_address, &account)`: extract domain from `@`; `dns_resolve_mx(domain, &mx_host)`; probe SMTP/IMAP ports; fill account struct; prompt user to confirm + enter password
 - [ ] `accounts_wizard_open()`: `wm_create_window("Add Email Account", ...)`; fields: email, password; button "Auto-configure"; fallback to manual fields; Save → `accounts_save()` + `accounts_set_password()`
@@ -266,7 +266,7 @@ Full-text search over local message cache (grep headers + body). `SEARCH <term>`
 ## OS Comparison
 
 
-| ⭐  | Feature                                   | 🪟 Win11                                                 | 🐧 Linux                                              | 🚀 Impossible OS                                                   |
+| ⭐  | Feature                                   | 🪟 Win11                                                 | 🐧 Linux                                              | 🚀 Universe OS                                                   |
 | --- | ----------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------ |
 | 💎  | Message parser                            | ✅ Windows Mail / Outlook: full                          | ✅ Thunderbird/Evolution: full MIME; `libmime` /      | ⬜ §1 -- hand-written MIME parser; `base64_decode` reused          |
 | 💎  | SMTP client                               | ✅ `System.Net.Mail.SmtpClient`; Outlook SMTP; full AUTH | ✅ `sendmail`/`postfix` + `libesmtp`; Thunderbird     | ⬜ §2 -- STARTTLS via Mbed TLS; QP                                 |
@@ -279,7 +279,7 @@ Full-text search over local message cache (grep headers + body). `SEARCH <term>`
 | 💎  | Contacts integration                      | ✅ Outlook/People app; Exchange GAL; vCard               | ✅ GNOME Contacts + Evolution integration;            | ⬜ §9 -- `contacts.json`; count-sorted autocomplete; batch harvest |
 | 💎  | Full-text search                          | ✅ Windows Search indexes mail; Outlook                  | ✅ Thunderbird search; `notmuch` / `mu`               | ⬜ §10 -- local header+body grep; IMAP `SEARCH`                    |
 
-> **After §1–§10:** Impossible OS has a kernel-native email client rivalling Windows 11 Mail and Linux Thunderbird -- SMTP/POP3/IMAP with TLS, three-panel GUI, compose with attachments, IMAP IDLE push, contacts autocomplete, and full-text search. All built on the Mbed TLS and DNS infrastructure already in place, with zero external email library dependencies.
+> **After §1–§10:** Universe OS has a kernel-native email client rivalling Windows 11 Mail and Linux Thunderbird -- SMTP/POP3/IMAP with TLS, three-panel GUI, compose with attachments, IMAP IDLE push, contacts autocomplete, and full-text search. All built on the Mbed TLS and DNS infrastructure already in place, with zero external email library dependencies.
 
 ## Verification
 

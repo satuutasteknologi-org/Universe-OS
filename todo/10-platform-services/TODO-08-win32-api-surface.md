@@ -9,7 +9,7 @@ title: "TODO-08 -- Win32 API Surface Completion"
 # TODO-08 -- Win32 API Surface Completion
 
 **Domain:** `10-platform-services`
-**Goal:** Complete the Win32 API surface so unmodified Win32 programs compiled with MinGW run on Impossible OS -- console apps, GUI apps, process/memory/sync APIs, DLL loading, the IxUI toolkit, and the developer SDK.
+**Goal:** Complete the Win32 API surface so unmodified Win32 programs compiled with MinGW run on Universe OS -- console apps, GUI apps, process/memory/sync APIs, DLL loading, the IxUI toolkit, and the developer SDK.
 
 > [!IMPORTANT]
 > **Depends on:** `TODO-07 §1–9` -- ring-3 execution, `SYSCALL`/`SYSRET`, and the PE loader must be working before this TODO begins.
@@ -22,15 +22,15 @@ title: "TODO-08 -- Win32 API Surface Completion"
 
 ## Important Notes
 
-- `ImpossibleSDK/` paths are in the separate Impossible SDK repository, which replaced this repository's `sdk/` folder on 2026-11-23 (`todo/answers.md` Q55).
+- `UniverseSDK/` paths are in the separate Universe SDK repository, which replaced this repository's `sdk/` folder on 2026-11-23 (`todo/answers.md` Q55).
 - Registry API (`RegOpenKeyExA/W`, `RegQueryValueExA/W`, `RegSetValueExA/W`, `RegCloseKey`, `RegCreateKeyExA/W`, `RegEnumKeyExA/W`) is **already implemented** via the native Registry API -- expose as pass-throughs only.
 - Kernel already has `mutex_t` (`include/kernel/sched/mutex.h`), `semaphore_t` (`include/kernel/sched/semaphore.h`), `event_t` (`include/kernel/sched/event.h`) -- Win32 sync primitives wrap these directly.
 - `wm_create_window()` and `wm_destroy_window()` exist in `include/desktop/wm.h`; `CTRL_BUTTON`, `CTRL_LABEL`, `CTRL_TEXTBOX`, `CTRL_SCROLLBAR` exist in `include/desktop/controls.h`. Win32 window/control classes map to these.
 - `kmalloc`/`kfree` in `include/kernel/mm/heap.h` are the backing store for `HeapAlloc`/`HeapFree`. User-mode `VirtualAlloc` maps to `vmm_alloc_user()` (defined in `TODO-07`).
-- File I/O exports (`CreateFile`, `ReadFile`, `WriteFile`, `CloseHandle`, etc.) are **native** Impossible OS API -- `kernel32.dll` simply re-exports the same function pointers.
+- File I/O exports (`CreateFile`, `ReadFile`, `WriteFile`, `CloseHandle`, etc.) are **native** Universe OS API -- `kernel32.dll` simply re-exports the same function pointers.
 - `GetLastError`/`SetLastError` store the error code in `TEB.LastErrorValue` (per-thread, set up in `TODO-07 §7`).
 - `CTRL_LISTVIEW`, `CTRL_TREEVIEW`, `CTRL_TABSTRIP`, `CTRL_CHECKBOX`, `CTRL_RADIO` widgets are defined in `TODO-04` (08-graphics-ui domain); this TODO may reference but not implement them.
-- The IxUI toolkit (`ImpossibleSDK/include/ixui.h`) is the **native** Impossible OS GUI framework -- it wraps `wm_create_window()` and the compositor directly, not a Win32 emulation layer.
+- The IxUI toolkit (`UniverseSDK/include/ixui.h`) is the **native** Universe OS GUI framework -- it wraps `wm_create_window()` and the compositor directly, not a Win32 emulation layer.
 
 ---
 
@@ -60,7 +60,7 @@ title: "TODO-08 -- Win32 API Surface Completion"
 - Process, memory, sync, and DLL-loading APIs (`CreateProcess`, `VirtualAlloc`, `CreateMutex`, `LoadLibrary`, `GetProcAddress`) function correctly.
 - `user32.dll` and `gdi32.dll` route to the native WM/GFX stack.
 - IxUI toolkit (`ixui.h`) provides a native Win32-compatible GUI API for native apps.
-- SDK (`windows.h`, `impossible.h`, `kernel32.lib`, `impossible-cc`) lets developers cross-compile PE apps.
+- SDK (`windows.h`, `universe.h`, `kernel32.lib`, `universe-cc`) lets developers cross-compile PE apps.
 - Unimplemented functions log to serial and return safe stubs instead of crashing.
 
 ---
@@ -81,9 +81,9 @@ title: "TODO-08 -- Win32 API Surface Completion"
 | 10  | Window Management (`user32.dll`)                            | `[Sonnet]` | §1, TODO-07 §7 | 💎   |
 | 11  | GDI Rendering (`gdi32.dll`)                                 | `[Sonnet]` | §10            | 💎   |
 | 12  | Shell & Icon API (`shell32.dll`)                            | `[Sonnet]` | §10            | 💎   |
-| 13  | IxUI Native Toolkit (`ImpossibleSDK/include/ixui.h`)        | `[Opus]`   | §10–11         | ⭐   |
+| 13  | IxUI Native Toolkit (`UniverseSDK/include/ixui.h`)        | `[Opus]`   | §10–11         | ⭐   |
 | 14  | Win32 Shell Integration (`ShellExecute`, `SHGetFolderPath`) | `[Sonnet]` | §12            | 💎   |
-| 15  | Developer SDK (`windows.h`, `impossible-cc`)                | `[Sonnet]` | §1–14          | ⭐   |
+| 15  | Developer SDK (`windows.h`, `universe-cc`)                | `[Sonnet]` | §1–14          | ⭐   |
 
 ---
 
@@ -91,7 +91,7 @@ title: "TODO-08 -- Win32 API Surface Completion"
 
 **Release:** 1
 
-Create `include/win32/types.h` (included by `include/win32.h`). All Windows types map to Impossible OS primitives -- no stdlib required.
+Create `include/win32/types.h` (included by `include/win32.h`). All Windows types map to Universe OS primitives -- no stdlib required.
 
 - [ ] Create `include/win32/types.h`:
   - `HANDLE = void*`, `DWORD = uint32_t`, `BOOL = int`, `WORD = uint16_t`, `BYTE = uint8_t`
@@ -172,7 +172,7 @@ Create `src/win32/ntdll.c`. These are minimal stubs that satisfy the import reso
 - [ ] `RtlInitUnicodeString(dest, src)` → populate `Length` and `Buffer` fields; no-op if `src == NULL`
 - [ ] `RtlFreeUnicodeString(str)` → `HeapFree` the Buffer if non-NULL
 - [ ] `NtCurrentTeb()` → return `FS_BASE` MSR value (current thread's TEB pointer)
-- [ ] `RtlGetVersion(lpVersionInfo)` → populate `OSVERSIONINFOEXW` with Impossible OS version info
+- [ ] `RtlGetVersion(lpVersionInfo)` → populate `OSVERSIONINFOEXW` with Universe OS version info
 - [ ] `RtlAllocateHeap(heap, flags, size)` / `RtlFreeHeap(heap, flags, ptr)` → forward to `HeapAlloc`/`HeapFree`
 - [ ] `NtAllocateVirtualMemory` / `NtFreeVirtualMemory` → thin wrappers over `vmm_alloc_user`/`vmm_free_user`
 - [ ] `NtQuerySystemInformation(class, buf, len, retlen)` → partial: `SystemBasicInformation`, `SystemProcessorInformation`
@@ -254,7 +254,7 @@ Add to `src/win32/kernel32.c` and extend `src/win32/pe_loader.c`. Enables loadin
 
 **Release:** 1
 
-Prevents crashes when a PE calls a function not yet implemented. Maps to Impossible OS's superior diagnostics story.
+Prevents crashes when a PE calls a function not yet implemented. Maps to Universe OS's superior diagnostics story.
 
 - [ ] Create `src/win32/unimpl.c`: `win32_unimpl_stub(const char *dll, const char *fn)` → `klog_warn("UNIMPL: %s!%s", dll, fn)`; increment call count in a static table (max 256 entries: `dll!fn` → count)
 - [ ] All stub entries in export tables (Section 2, Sections 10 through 12) route to `win32_unimpl_stub(dll, fn)` when the real implementation is missing
@@ -308,9 +308,9 @@ Create `src/win32/shell32.c`.
 
 **Release:** 1
 
-IxUI is Impossible OS's **native** Win32-compatible GUI framework. Unlike Wine's user32 emulation, IxUI is a first-class, kernel-backed GUI toolkit for native app development. Apps link `ImpossibleSDK/lib/libixui.a` or use Win32 `#include <windows.h>`.
+IxUI is Universe OS's **native** Win32-compatible GUI framework. Unlike Wine's user32 emulation, IxUI is a first-class, kernel-backed GUI toolkit for native app development. Apps link `UniverseSDK/lib/libixui.a` or use Win32 `#include <windows.h>`.
 
-- [ ] Create `ImpossibleSDK/include/ixui.h`:
+- [ ] Create `UniverseSDK/include/ixui.h`:
   - `IxCreateWindow(className, title, style, x, y, w, h, parent)` → `SYS_CREATEWINDOW` → `wm_create()`
   - `IxRegisterWindowClass(className, wndProc)` → register WndProc callback in per-process class table
   - `IxGetMessage(lpMsg)` → `SYS_GETMESSAGE` → block on WM event queue
@@ -325,7 +325,7 @@ IxUI is Impossible OS's **native** Win32-compatible GUI framework. Unlike Wine's
   - `"COMBOBOX"` → `ctrl_create_listview()` + dropdown overlay
   - `"SCROLLBAR"` → `ctrl_create_scrollbar()`
 - [ ] Add `SYS_CREATEWINDOW`, `SYS_DESTROYWINDOW`, `SYS_GETMESSAGE`, `SYS_POSTMESSAGE`, `SYS_SHOWWINDOW` syscall numbers (extend `include/kernel/sched/abi.h`)
-- [ ] Build `ImpossibleSDK/lib/libixui.a` (static library for userland programs)
+- [ ] Build `UniverseSDK/lib/libixui.a` (static library for userland programs)
 - [ ] Test: native PE app with window + BUTTON + EDIT + message loop → renders on desktop, button click fires WM_COMMAND
 - [ ] Commit: `"sdk: IxUI native GUI toolkit"`
 
@@ -356,29 +356,29 @@ Add to `src/win32/shell32.c`. Enables `ShellExecute` and file-association-aware 
 
 **Release:** 1
 
-Provides the cross-compilation toolchain for targeting Impossible OS from a host Linux system.
+Provides the cross-compilation toolchain for targeting Universe OS from a host Linux system.
 
-- [ ] Create `ImpossibleSDK/include/windows.h` -- aggregates all Win32 headers:
+- [ ] Create `UniverseSDK/include/windows.h` -- aggregates all Win32 headers:
   - File I/O, process, memory, sync, console, registry declarations
   - GUI: `CreateWindowEx`, `RegisterClassEx`, `GetMessage`, `DispatchMessage`, `MessageBox`
   - Wraps IxUI: `#include "ixui.h"` for native `IxCreate*` extensions
-- [ ] Create `ImpossibleSDK/include/impossible.h` -- Impossible OS extensions: `GetImpossibleVersion()`, `IxUI types`, `IRES icon handles`, OS feature flags
-- [ ] Create `ImpossibleSDK/lib/kernel32.lib` -- import library (`__imp__*` symbols) for PE linker
-- [ ] Create `ImpossibleSDK/lib/user32.lib`, `ImpossibleSDK/lib/gdi32.lib`, `ImpossibleSDK/lib/shell32.lib`, `ImpossibleSDK/lib/msvcrt.lib` -- import libraries
-- [ ] Create `ImpossibleSDK/lib/libixui.a` -- static IxUI library (from §13)
-- [ ] Create `tools/impossible-cc` wrapper script:
+- [ ] Create `UniverseSDK/include/universe.h` -- Universe OS extensions: `GetUniverseVersion()`, `IxUI types`, `IRES icon handles`, OS feature flags
+- [ ] Create `UniverseSDK/lib/kernel32.lib` -- import library (`__imp__*` symbols) for PE linker
+- [ ] Create `UniverseSDK/lib/user32.lib`, `UniverseSDK/lib/gdi32.lib`, `UniverseSDK/lib/shell32.lib`, `UniverseSDK/lib/msvcrt.lib` -- import libraries
+- [ ] Create `UniverseSDK/lib/libixui.a` -- static IxUI library (from §13)
+- [ ] Create `tools/universe-cc` wrapper script:
   - `x86_64-w64-mingw32-gcc -I$SDK/include -L$SDK/lib -lkernel32 -luser32 "$@"`
   - Auto-selects CRT (`-lmsvcrt`) and sets correct subsystem (`-Wl,--subsystem,console` or `windows`)
-- [ ] Test: `impossible-cc hello.c -o hello.exe` → produces valid PE; runs on Impossible OS and prints "Hello, Win32!"
-- [ ] Test: `impossible-cc gui_app.c -o app.exe -Wl,--subsystem,windows` → window app runs on desktop
-- [ ] Commit: `"sdk: Impossible OS developer SDK"`
+- [ ] Test: `universe-cc hello.c -o hello.exe` → produces valid PE; runs on Universe OS and prints "Hello, Win32!"
+- [ ] Test: `universe-cc gui_app.c -o app.exe -Wl,--subsystem,windows` → window app runs on desktop
+- [ ] Commit: `"sdk: Universe OS developer SDK"`
 
 ---
 
 ## OS Comparison
 
 
-| ⭐  | Feature                                                 | 🪟 Win11                 | 🐧 Linux                      | 🚀 Impossible OS                               |
+| ⭐  | Feature                                                 | 🪟 Win11                 | 🐧 Linux                      | 🚀 Universe OS                               |
 | --- | ------------------------------------------------------- | ------------------------ | ----------------------------- | ---------------------------------------------- |
 | 💎  | Console API                                             | ✅ Win32                 | ✅ POSIX tty                  | ⬜ routes to terminal emulator                 |
 | 💎  | Process management                                      | ✅ Win32                 | ✅ `fork`/`waitpid`           | ⬜ wraps native task scheduler                 |
@@ -395,7 +395,7 @@ Provides the cross-compilation toolchain for targeting Impossible OS from a host
 | ⭐  | Unimplemented function logger with call-count telemetry | ❌ Crashes or silent     | ❌ Crashes                    | ⬜ safe stubs + serial diagnostics             |
 | ⭐  | Developer SDK                                           | ❌ Windows only          | ❌ No Win32 SDK               | ⬜ MinGW cross-compiler + native headers       |
 
-**Impossible OS advantage:** Win32 is implemented natively in the kernel -- no translation layer, no Wine, no DLL emulation. IxUI is a first-class toolkit that gives Win32 programs a native compositor-backed window system with zero overhead. The unimplemented-function logger gives a unique observability story not available on any other platform.
+**Universe OS advantage:** Win32 is implemented natively in the kernel -- no translation layer, no Wine, no DLL emulation. IxUI is a first-class toolkit that gives Win32 programs a native compositor-backed window system with zero overhead. The unimplemented-function logger gives a unique observability story not available on any other platform.
 
 
 ## History
@@ -435,5 +435,5 @@ Provides the cross-compilation toolchain for targeting Impossible OS from a host
 - Native PE with `#include <ixui.h>`: `IxCreateWindow("BUTTON", ...)` → button appears in window; click fires `WM_COMMAND`
 
 **§15: SDK Round-Trip**
-- `impossible-cc hello.c -o hello.exe` completes without errors
-- Resulting PE runs on Impossible OS and on Windows (dual compatibility test)
+- `universe-cc hello.c -o hello.exe` completes without errors
+- Resulting PE runs on Universe OS and on Windows (dual compatibility test)

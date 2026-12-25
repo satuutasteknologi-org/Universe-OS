@@ -201,7 +201,7 @@ HAND = [
         "label": "Touchpad",
         "order": 900,
         "openedBy": "ms-settings:devices-touchpad",
-        "behaviour": "Absent on the reference VM, stand-in and host (no emulated precision touchpad exists for QEMU or Hyper-V); Impossible OS designs Touchpad (taps, scroll and zoom, three-finger, four-finger and advanced gestures) from the captured settings/devices sibling. Fixed gesture choice lists remain unverified until a build-matched physical touchpad capture is available.",
+        "behaviour": "Absent on the reference VM, stand-in and host (no emulated precision touchpad exists for QEMU or Hyper-V); Universe OS designs Touchpad (taps, scroll and zoom, three-finger, four-finger and advanced gestures) from the captured settings/devices sibling. Fixed gesture choice lists remain unverified until a build-matched physical touchpad capture is available.",
     },
     {
         "id": "devices.pen",
@@ -210,7 +210,7 @@ HAND = [
         "label": "Pen & Windows Ink",
         "order": 901,
         "openedBy": "ms-settings:pen",
-        "behaviour": "Absent on the reference VM, stand-in and host (no emulated pen digitizer has a Windows driver); Impossible OS designs Pen settings from the captured settings/devices sibling.",
+        "behaviour": "Absent on the reference VM, stand-in and host (no emulated pen digitizer has a Windows driver); Universe OS designs Pen settings from the captured settings/devices sibling.",
     },
     {
         "id": "devices.touch",
@@ -219,7 +219,7 @@ HAND = [
         "label": "Touch",
         "order": 902,
         "openedBy": "ms-settings:devices-touch",
-        "behaviour": "Absent on the reference VM, stand-in and host (QEMU virtio multitouch fails to start under virtio-win 0.1.302 with code 10); Impossible OS designs Touch settings from the captured settings/devices sibling.",
+        "behaviour": "Absent on the reference VM, stand-in and host (QEMU virtio multitouch fails to start under virtio-win 0.1.302 with code 10); Universe OS designs Touch settings from the captured settings/devices sibling.",
     },
 ]
 

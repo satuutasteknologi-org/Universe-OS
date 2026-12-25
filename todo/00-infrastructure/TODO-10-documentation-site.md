@@ -18,7 +18,7 @@ file_patterns:
 > **Validated:** 2026-09-28 | validate-todo-file clean (structure / IO table / XREF / test wiring)
 > **Gap-audited:** 2026-09-28 | gap-audit + codex-gap-audit; 8 findings filed (§23 link check, new §24 versioned docs, new §25 search + accessibility, reciprocal D12 T06 §2/§8)
 
-> **Goal:** Every roadmap file under `todo/` gets real documentation, published at [impossibleos.co/docs](https://impossibleos.co/docs/) and generated from Markdown in `docs/`, and no published fact (release date, repository owner, counts, design tokens, links) can drift from its source. A TODO file is the plan; its docs page is what a user, contributor or operator reads to understand what shipped.
+> **Goal:** Every roadmap file under `todo/` gets real documentation, published at [satuutasteknologi-org.github.io/universe-os/docs](https://satuutasteknologi-org.github.io/universe-os/docs/) and generated from Markdown in `docs/`, and no published fact (release date, repository owner, counts, design tokens, links) can drift from its source. A TODO file is the plan; its docs page is what a user, contributor or operator reads to understand what shipped.
 
 > [!IMPORTANT]
 > **Current state (2026-09-27):** `scripts/site/build.py` builds the landing page (`gh-pages/` templates) and renders all `docs/**/*.md` into the site; `.github/workflows/pages.yml` runs `--check`, builds and deploys on every push (Pages now deploys from the workflow, not the stale `gh-pages` branch). `project.json` holds project facts; README.md carries `<!-- project:key -->` regions re-synced by `.githooks/post-commit`. Coverage is computed from `<!-- docs: covers=... -->` directives and tracked against the shrink-only baseline `docs/.coverage-baseline.json`. Lint Check 30 fails a commit on a dead doc link or anchor, a stale region, a live repo URL naming the wrong owner, a README line-count badge that disagrees with COUNT.md, a stale `include/desktop/theme_tokens.h`, or a new undocumented roadmap file. What is missing is the content: most roadmap files have no documentation page yet (see the coverage page), there is no written contract for what a docs page contains, and nothing notices when the code a page describes changes.
@@ -87,7 +87,7 @@ file_patterns:
 | 💎  |  34   | §34 Links to SDK, Brand and Fonts on the site and in the README          | --                          |  [ ]   |
 
 > 💎 = parity work -- matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work -- Impossible OS is superior or first.
+> ⭐ = exclusive work -- Universe OS is superior or first.
 
 ---
 
@@ -111,7 +111,7 @@ One generator owns every published surface, so no fact is maintained in two plac
 - [x] The Pages workflow triggers on every published input (icon, brand and wallpaper assets, the theme header)
 - [x] Commit: `"site: generated docs site, project facts, coverage and drift gate"`
 
-**Test checkpoint:** `python3 scripts/site/build.py --check` prints `site: OK`; `bash scripts/lint.sh` reports no Check 30 error; the Pages workflow run for the commit is green and `https://impossibleos.co/docs/coverage.html` lists every roadmap file. Test on: WSL2 dev host; GitHub Actions `ubuntu-latest`.
+**Test checkpoint:** `python3 scripts/site/build.py --check` prints `site: OK`; `bash scripts/lint.sh` reports no Check 30 error; the Pages workflow run for the commit is green and `https://satuutasteknologi-org.github.io/universe-os/docs/coverage.html` lists every roadmap file. Test on: WSL2 dev host; GitHub Actions `ubuntu-latest`.
 
 > **Test runner:** host-side `python3 scripts/site/tests/test_build.py` (16 tests, wired into `scripts/test-tooling.sh`) | validation: `python3 scripts/site/build.py --check`, lint Check 30, the Pages workflow
 
@@ -1131,7 +1131,7 @@ A page that was right when written goes wrong when its code changes. Neither Win
   - Found 10 dead anchors across 1,897 checked links (`boot-menu.md`, `boot-protocol-changelog.md`, `bootstrap.md` x3, `ai-system.md` x3, `skill-authoring.md` x2), all repointed.
 - [x] Commit: `"site: sitemap, last-updated dates, external link check, OpenGraph"`
 
-**Test checkpoint:** the deployed site serves `https://impossibleos.co/sitemap.xml` listing every docs page; each docs page footer shows its last-updated date; the link-check workflow reports a planted dead external link in a fixture and passes on the real tree. Test on: WSL2 dev host; GitHub Actions `ubuntu-latest`.
+**Test checkpoint:** the deployed site serves `https://satuutasteknologi-org.github.io/universe-os/sitemap.xml` listing every docs page; each docs page footer shows its last-updated date; the link-check workflow reports a planted dead external link in a fixture and passes on the real tree. Test on: WSL2 dev host; GitHub Actions `ubuntu-latest`.
 
 > **Test runner:** host-side `python3 scripts/site/tests/test_build.py` (classes `SitePolish` 12 cases, `LinkCheck` 17 cases against a local HTTP server) | validation: `python3 scripts/site/build.py --check`, `python3 scripts/site/linkcheck.py` (network)
 
@@ -1271,7 +1271,7 @@ Write docs pages that meet the §3 contract for the 9 roadmap files below. Read 
   - `todo/16-architecture-ports/TODO-03-smp-scaling-processor-groups.md` (TODO-03 -- SMP Scaling & Processor Groups): `smp-scaling-processor-groups.md`
 - [x] Pages in `docs/research/` for the next 3 roadmap files, each with its `covers=` directive
   - `todo/18-future-research/TODO-01-multi-arch-port.md` (TODO-01 -- ARM64 & RISC-V Architecture Port): `multi-arch-port.md`
-  - `todo/18-future-research/TODO-02-hypervisor.md` (TODO-02 -- Type-1 Hypervisor (ImpossibleHV)): `hypervisor.md`
+  - `todo/18-future-research/TODO-02-hypervisor.md` (TODO-02 -- Type-1 Hypervisor (UniverseHV)): `hypervisor.md`
   - `todo/18-future-research/TODO-03-gpu-compositor.md` (TODO-03 -- GPU-Accelerated Compositor): `gpu-compositor.md`
 - [x] Pages in `docs/research/` for the next 3 roadmap files, each with its `covers=` directive
   - `todo/18-future-research/TODO-04-secureboot-tpm.md` (TODO-04 -- Secure Boot, TPM 2.0 & Measured Boot): `secure-boot-tpm.md`
@@ -1396,14 +1396,14 @@ The SDK has its own release line (`sdk/v*` tags from D12 T06 §8 `release-sdk.sh
 
 - [/] Two version namespaces: OS `v*` and SDK `sdk/v*` (created by D12 T06 §8 `release-sdk.sh`) each trigger a snapshot under their own path; blocked: no `sdk/v*` producer yet -> XREF: `D12 T06 §8`
   - §29's store takes one-segment `v*` versions only (`releases.VERSION_RE`, `valid_version`); `sdk/v*` widens that rule and the tag listing in `tag_commits()`, keeping `collisions()`'s ancestor check.
-- [/] Publish the SDK API reference that D12 T06 §2 `gendoc` writes to `ImpossibleSDK/docs/api-reference/` under `docs/sdk/api/` for `main` and per SDK tag; blocked: `gendoc` absent -> XREF: `D12 T06 §2`
+- [/] Publish the SDK API reference that D12 T06 §2 `gendoc` writes to `UniverseSDK/docs/api-reference/` under `docs/sdk/api/` for `main` and per SDK tag; blocked: `gendoc` absent -> XREF: `D12 T06 §2`
 - [/] Tests: an `sdk/v*` fixture tag publishes reference pages matching its headers, under the SDK path and not the OS path; blocked on the two items above (D12 T06 §2, §8)
 - [/] Commit: `"site: SDK release docs and API reference"`; blocked with the items above
 
 **Test checkpoint:** `docs/sdk/api/` renders on the local build; an `sdk/v*` fixture tag lands under its own path. Test on: WSL2 dev host; GitHub Actions `ubuntu-latest`.
 
 > **Verified:** 2026-09-30 | 0/4 items (deferred) | build N/A | both producers absent: no `tools/gendoc.c`, no `scripts/release-sdk.sh`, and D12 T06 is unvalidated
-> **Deferred:** [M] publishing needs the generated reference and the `sdk/v*` tag line, neither of which exists; widening §29's `VERSION_RE` with no producer would add an untested namespace to the retained-release store with nothing to exercise it -> XREF: 12-user-platform-sdk/TODO-06 §2 (item: "Keep `ImpossibleSDK/docs/api-reference/` renderable by the docs site") + 12-user-platform-sdk/TODO-06 §8 (item: "The pushed `sdk/v${VERSION}` tag triggers the versioned docs snapshot")
+> **Deferred:** [M] publishing needs the generated reference and the `sdk/v*` tag line, neither of which exists; widening §29's `VERSION_RE` with no producer would add an untested namespace to the retained-release store with nothing to exercise it -> XREF: 12-user-platform-sdk/TODO-06 §2 (item: "Keep `UniverseSDK/docs/api-reference/` renderable by the docs site") + 12-user-platform-sdk/TODO-06 §8 (item: "The pushed `sdk/v${VERSION}` tag triggers the versioned docs snapshot")
 
 ---
 
@@ -1515,9 +1515,9 @@ Promotion of two review classes into automation under the reviewer-to-automation
 **Release:** later
 
 > **Spawned-by:** root
-> **Requested-by:** impossible/fonts 1797369218033099-8182a9 (Fonts D01 T01 section 4 waits on both Fonts website links)
+> **Requested-by:** universe/fonts 1797369218033099-8182a9 (Fonts D01 T01 section 4 waits on both Fonts website links)
 
-The site and `README.md` link Impossible SDK. Impossible Brand and Impossible Fonts are its siblings and get the same links. The request is Heliograph 1797363053056270-adde98; the Fonts site is `https://fonts.impossibleos.co/`.
+The site and `README.md` link Universe SDK. Impossible Brand and Impossible Fonts are its siblings and get the same links. The request is Heliograph 1797363053056270-adde98; the Fonts site is `https://satuutasteknologi-org.github.io/universe-os/fonts/`.
 
 - [x] `brand_url` and `fonts_url` in `project.json`, each checked to answer before it is written
   - Test: `python3 scripts/site/linkcheck.py` reports both as reachable, and no page holds either address by hand
@@ -1525,19 +1525,19 @@ The site and `README.md` link Impossible SDK. Impossible Brand and Impossible Fo
   - Test: the site test finds the three links in both places, and the navigation fits at 320 px
 - [x] The menu button of a narrow window opens the links: until 2026-12-24 it did nothing, so a phone had no navigation (`test_the_navigation_fits_and_opens_on_a_narrow_window`)
 - [x] `README.md` lists both repositories in "Programs and SDK", with the Fonts website linked beside its repository
-  - Test: in ImpossibleFonts, `python3 tools/links.py` finds `https://fonts.impossibleos.co/` in `README.md` and `gh-pages/index.html` on `main`
+  - Test: in UniverseFonts, `python3 tools/links.py` finds `https://satuutasteknologi-org.github.io/universe-os/fonts/` in `README.md` and `gh-pages/index.html` on `main`
   - Test: `python3 scripts/site/build.py --check` exits 0
-- [ ] The site and `README.md` link the whole family from one list: SDK, Fonts, Brand (`https://brand.impossibleos.co/`), Icons, Cursors, Wallpapers, Sounds, Calculator, Sudoku, Minesweeper, Screensavers and Iodine (`rizonesoft/Iodine`)
+- [ ] The site and `README.md` link the whole family from one list: SDK, Fonts, Brand (`https://satuutasteknologi-org.github.io/universe-os/brand/`), Icons, Cursors, Wallpapers, Sounds, Calculator, Sudoku, Minesweeper, Screensavers and Iodine (`rizonesoft/Iodine`)
   - Icons, Cursors, Wallpapers and Sounds are linked by hand since 2026-12-23 (`icons_url` and its siblings in `project.json`); the list replaces those links
-  - Requested by the operator 2026-12-22. Impossible SDK publishes the list; a pull that fails keeps the last good copy, and an address or repository that does not answer in public is not linked
-  - **Requested-by:** impossible/apps 1798058997182622-99df80, for the README first: icons, cursors, wallpapers, sounds, brand, fonts, iodine and sdk at `https://<name>.impossibleos.co/`, and screensavers once it answers. Answer with the commit
-- [ ] What this repository takes from the family reports into the one map Impossible SDK will own: a row for each entry of `todo/imports.json`, and the results of the docs check (`build.py --freshness`) and `site-live.yml`
+  - Requested by the operator 2026-12-22. Universe SDK publishes the list; a pull that fails keeps the last good copy, and an address or repository that does not answer in public is not linked
+  - **Requested-by:** universe/apps 1798058997182622-99df80, for the README first: icons, cursors, wallpapers, sounds, brand, fonts, iodine and sdk at `https://<name>.satuutasteknologi-org.github.io/universe-os/`, and screensavers once it answers. Answer with the commit
+- [ ] What this repository takes from the family reports into the one map Universe SDK will own: a row for each entry of `todo/imports.json`, and the results of the docs check (`build.py --freshness`) and `site-live.yml`
   - Requested by the operator 2026-12-22: "everything should be kept in sync, and there should be no drift". Each repository repairs only itself. The map and its tool are there since SDK `8a4589b77` (`site/family.json`, `python3 tools/family_sync.py status`)
   - Test: a planted stale import, stale page and changed live page each show as behind in the map's status
 - [ ] A daily workflow calls the SDK's `program-repair.yml` without a proof, so it keeps one issue for what is behind and commits nothing: a commit from a workflow would race the run
-  - **Requested-by:** impossible/apps 1798015429099170-2ee500. The two rows behind today are the icons (`08-graphics-ui/TODO-01` §12) and the SDK pin (`00-infrastructure/TODO-11` §44)
+  - **Requested-by:** universe/apps 1798015429099170-2ee500. The two rows behind today are the icons (`08-graphics-ui/TODO-01` §12) and the SDK pin (`00-infrastructure/TODO-11` §44)
 - [x] The site publishes `/site.json` with the commit and the SHA-256 of every published file but itself, and its first page links that commit on GitHub
-  - **Requested-by:** impossible/apps 1798057111874870-b9bfd3. The SDK then compares the live site with this repository; answer with the commit, and say that `build.py` is reproducible and `verify_live.py` compares it
+  - **Requested-by:** universe/apps 1798057111874870-b9bfd3. The SDK then compares the live site with this repository; answer with the commit, and say that `build.py` is reproducible and `verify_live.py` compares it
   - Test: `verify_live.py` fails on a `site.json` that names another commit or a wrong hash (`test_the_site_names_its_commit_and_every_published_file`)
 - [ ] The site and `README.md` are read against what ships today, and every stale claim is corrected
 - [ ] Commit: `"site: link Impossible Brand and Impossible Fonts"`
@@ -1548,7 +1548,7 @@ The site and `README.md` link Impossible SDK. Impossible Brand and Impossible Fo
 
 ## OS Comparison
 
-| ⭐  | Feature                          | 🪟 Win11                 | 🐧 Linux                   | 🚀 Impossible OS          |
+| ⭐  | Feature                          | 🪟 Win11                 | 🐧 Linux                   | 🚀 Universe OS          |
 | --- | -------------------------------- | ------------------------ | -------------------------- | ------------------------- |
 | 💎  | Docs generated from in-tree text | ⚠️ Learn, separate repos | ✅ Sphinx `Documentation/` | ✅ §1 `docs/` to site     |
 | ⭐  | Build fails on dead doc links    | ❌ Not enforced          | ⚠️ Warnings only           | ✅ §1 Check 30 error      |
@@ -1592,7 +1592,7 @@ The site and `README.md` link Impossible SDK. Impossible Brand and Impossible Fo
 - [ ] `python3 scripts/site/build.py --check` -> `site: OK (... N/M TODO files documented)` with N equal to M (every roadmap file) at completion
 - [ ] `bash scripts/lint.sh` -> no Check 30 error
 - [ ] `bash scripts/test-tooling.sh --quiet` -> the site suite passes
-- [ ] The latest `GitHub Pages` run is green and `https://impossibleos.co/docs/` serves the current `main`
+- [ ] The latest `GitHub Pages` run is green and `https://satuutasteknologi-org.github.io/universe-os/docs/` serves the current `main`
 - [ ] `docs/.coverage-baseline.json` lists no files
 - [ ] Commit: `"00-infrastructure/TODO-10: documentation site and corpus complete"`
 

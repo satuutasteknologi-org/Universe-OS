@@ -43,7 +43,7 @@ DIM='\033[0;90m'
 NC='\033[0m'
 
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
-echo -e "${CYAN}  Impossible OS -- Filesystem Test Suite${NC}"
+echo -e "${CYAN}  Universe OS -- Filesystem Test Suite${NC}"
 echo -e "${CYAN}══════════════════════════════════════════════════${NC}"
 echo ""
 

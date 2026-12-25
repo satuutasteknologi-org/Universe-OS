@@ -19,8 +19,8 @@ title: "TODO-03 -- HTTP/HTTPS Client & TLS"
 - `include/kernel/mm/heap.h` -- `kmalloc()`/`kfree()` for Mbed TLS memory redirects
 - -> XREF: `02-kernel-core/TODO-03-kernel-libraries.md` section 7 -- canonical freestanding Mbed TLS + CSPRNG; this file section 5 consumes that port (no re-vendor of upstream Mbed sources here)
 - `include/kernel/sched/syscall.h` -- syscall table reference; no new syscall numbers needed (HTTP/TLS is kernel-library only for now; user-mode calls go through socket syscalls)
-- `src/kernel/fs/vfs.c` -- `vfs_open()`/`vfs_read()` to load `C:\Impossible\System\Certs\ca-bundle.crt` at runtime
-- `resources/certs/ca-bundle.crt` (to be added) -- Mozilla CA bundle (MPL-2.0, ~130 root CAs); installed to `C:\Impossible\System\Certs\ca-bundle.crt` on disk image
+- `src/kernel/fs/vfs.c` -- `vfs_open()`/`vfs_read()` to load `C:\Universe\System\Certs\ca-bundle.crt` at runtime
+- `resources/certs/ca-bundle.crt` (to be added) -- Mozilla CA bundle (MPL-2.0, ~130 root CAs); installed to `C:\Universe\System\Certs\ca-bundle.crt` on disk image
 - `src/shell/` -- `cmd_wget.c` + `cmd_curl.c` new shell commands (§4); shell integration as in existing shell command pattern
 - → XREF: `07-networking/TODO-02-dns-sockets.md` -- DNS (`dns_resolve`) and socket layer (§3–§8) are mandatory prerequisites for §2–§4 and §7–§8
 - → XREF: `07-networking/TODO-04-ipv6-dual-stack.md` section 9. The URL parser accepts bracketed IPv6 literals. The dual-stack socket API will carry HTTP and HTTPS over IPv6 without a separate HTTP entry point.
@@ -32,7 +32,7 @@ title: "TODO-03 -- HTTP/HTTPS Client & TLS"
 - `http_get(url, buf, max)` and `http_post(url, ct, body, blen, buf, max)` work over plain TCP with redirect following (up to 5 hops) and chunked transfer decoding.
 - `wget <url> [-o file]` and `curl <url>` shell commands with progress bars.
 - Mbed TLS compiled and linked as a freestanding kernel static library (`lib/libmbedtls.a`).
-- Mozilla CA bundle loaded from `C:\Impossible\System\Certs\ca-bundle.crt`; PEM chain verify passes for top-100 HTTPS sites in QEMU with internet NAT.
+- Mozilla CA bundle loaded from `C:\Universe\System\Certs\ca-bundle.crt`; PEM chain verify passes for top-100 HTTPS sites in QEMU with internet NAT.
 - `https_get(url, buf, max)` / `https_post(url, ct, body, blen, buf, max)` with full TLS 1.2/1.3 handshake.
 - HTTP/1.1 keep-alive pool of 8 connections per host; re-used across `http_get`/`https_get` calls.
 
@@ -87,7 +87,7 @@ The caller supplies storage of at least the input length plus one byte, which ca
 **Files:** `src/kernel/net/http.c` (new), `include/kernel/net/http.h` (extend)
 
 > [!NOTE]
-> Request format: `"GET /path HTTP/1.1\r\nHost: hostname\r\nConnection: close\r\nUser-Agent: ImpossibleOS/1.0\r\n\r\n"`. Status line parse: `"HTTP/1.1 NNN reason\r\n"` -- extract 3-digit code as integer. Header parsing: scan lines until `\r\n\r\n`; look for `Content-Length: N`, `Content-Type: ...`, `Location: url` (for redirects), `Transfer-Encoding: chunked`. Body read: if `Content-Length` known: `kern_recv()` loop until all bytes received; if chunked: delegate to `http_read_chunked()` (§3 prerequisite, call stub returning -ENOTSUP until §3 complete). Redirect: if status 301 or 302 and `Location` header present: re-parse Location URL; recurse up to 5 times; return -ELOOP if exceeded. Caller buffer must hold headers + body; if response exceeds `max_len`: truncate and return -ENOSPC (do not overflow).
+> Request format: `"GET /path HTTP/1.1\r\nHost: hostname\r\nConnection: close\r\nUser-Agent: UniverseOS/1.0\r\n\r\n"`. Status line parse: `"HTTP/1.1 NNN reason\r\n"` -- extract 3-digit code as integer. Header parsing: scan lines until `\r\n\r\n`; look for `Content-Length: N`, `Content-Type: ...`, `Location: url` (for redirects), `Transfer-Encoding: chunked`. Body read: if `Content-Length` known: `kern_recv()` loop until all bytes received; if chunked: delegate to `http_read_chunked()` (§3 prerequisite, call stub returning -ENOTSUP until §3 complete). Redirect: if status 301 or 302 and `Location` header present: re-parse Location URL; recurse up to 5 times; return -ELOOP if exceeded. Caller buffer must hold headers + body; if response exceeds `max_len`: truncate and return -ENOSPC (do not overflow).
 
 - [ ] `http_response_t { int status; char content_type[64]; size_t content_length; uint8_t chunked; char location[512]; }` in `http.h`
 - [ ] `http_send_request(fd, method, host, path, extra_headers, body, body_len)` → 0 or -errno: write formatted HTTP request to socket fd
@@ -161,16 +161,16 @@ Integrate Mbed TLS (Apache-2.0, ~60 K lines) as a static kernel library (`lib/li
 
 **Release:** 1
 
-Embed Mozilla CA bundle at `resources/certs/ca-bundle.crt` (MPL-2.0, ~130 root CAs). Install to `C:\Impossible\System\Certs\ca-bundle.crt` on the disk image. `tls_load_ca_bundle(path)` PEM parser. `tls_verify_cert()` validates chain against trust store.
+Embed Mozilla CA bundle at `resources/certs/ca-bundle.crt` (MPL-2.0, ~130 root CAs). Install to `C:\Universe\System\Certs\ca-bundle.crt` on the disk image. `tls_load_ca_bundle(path)` PEM parser. `tls_verify_cert()` validates chain against trust store.
 
 **Files:** `resources/certs/ca-bundle.crt` (new), `src/kernel/net/tls.c` (new), `include/kernel/net/tls.h` (new)
 
 > [!NOTE]
-> PEM format: base64-encoded DER between `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` markers. Parser: scan line-by-line; when marker found: accumulate base64 lines; on `END` marker: base64-decode to DER buffer; call `mbedtls_x509_crt_parse_der()` on the DER; append to the trust store chain. Trust store: a global `mbedtls_x509_crt` chain; `tls_load_ca_bundle()` called once during kernel init. `tls_verify_cert()` wraps `mbedtls_x509_crt_verify()` with the trust store chain and `mbedtls_ssl_conf_verify()` callback. Build-time disk image packing: add `resources/certs/ca-bundle.crt` → `C:\Impossible\System\Certs\ca-bundle.crt` to the build script's IXFS copy list.
+> PEM format: base64-encoded DER between `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` markers. Parser: scan line-by-line; when marker found: accumulate base64 lines; on `END` marker: base64-decode to DER buffer; call `mbedtls_x509_crt_parse_der()` on the DER; append to the trust store chain. Trust store: a global `mbedtls_x509_crt` chain; `tls_load_ca_bundle()` called once during kernel init. `tls_verify_cert()` wraps `mbedtls_x509_crt_verify()` with the trust store chain and `mbedtls_ssl_conf_verify()` callback. Build-time disk image packing: add `resources/certs/ca-bundle.crt` → `C:\Universe\System\Certs\ca-bundle.crt` to the build script's IXFS copy list.
 
 - [ ] `resources/certs/ca-bundle.crt`: download current Mozilla CA bundle (curl-format, MPL-2.0); commit stripped of expired roots
-- [ ] Build script: copy `resources/certs/ca-bundle.crt` → `C:\Impossible\System\Certs\ca-bundle.crt` in IXFS pack step
-- [ ] `tls_init()`: call `mbedtls_x509_crt_init(&tls_ca_chain)`; `tls_load_ca_bundle("C:\\Impossible\\System\\Certs\\ca-bundle.crt")`; log count of loaded CAs
+- [ ] Build script: copy `resources/certs/ca-bundle.crt` → `C:\Universe\System\Certs\ca-bundle.crt` in IXFS pack step
+- [ ] `tls_init()`: call `mbedtls_x509_crt_init(&tls_ca_chain)`; `tls_load_ca_bundle("C:\\Universe\\System\\Certs\\ca-bundle.crt")`; log count of loaded CAs
 - [ ] `tls_load_ca_bundle(path)` → loaded CA count or -errno: `vfs_open` → scan PEM markers → base64-decode → `mbedtls_x509_crt_parse_der()` loop
 - [ ] `base64_decode(input, in_len, out, &out_len)` helper in `tls.c` (standalone; no std library)
 - [ ] `tls_verify_cert(mbedtls_ssl_context *ssl)` → 0 or error flags: wrap `mbedtls_ssl_conf_verify()` + `mbedtls_x509_crt_verify()`; log CN of cert being verified
@@ -225,7 +225,7 @@ Pool of 8 connections per host (`host:port` key). Reuse existing TCP (or TLS) co
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                                                             | 🐧 Linux                                                             | 🚀 Impossible OS                                               |
+| ⭐  | Feature                                        | 🪟 Win11                                                             | 🐧 Linux                                                             | 🚀 Universe OS                                               |
 | --- | ---------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------- |
 | 💎  | URL parser                                     | ✅ `wininet.dll` `InternetCrackUrl()`; heap-based                    | ✅ glibc `getaddrinfo()`; various userspace URL                      | ✅ §1 HTTP and HTTPS in caller storage, IPv6 literals, no heap |
 | 💎  | HTTP GET                                       | ✅ `winhttp.dll` `WinHttpSendRequest()`; full redirect follow        | ✅ `libcurl`/`wget`/glibc; kernel HTTP via eBPF                      | ⬜ §2 -- kernel-native `http_get()`; no userspace DLL          |
@@ -236,7 +236,7 @@ Pool of 8 connections per host (`host:port` key). Reuse existing TCP (or TLS) co
 | 💎  | HTTPS GET/POST                                 | ✅ `WinHttpSendRequest()` with TLS via SChannel;                     | ✅ `libcurl`/`wget` with OpenSSL; TLS 1.3                            | ⬜ §7 -- Mbed TLS handshake; SNI; CN/SAN                       |
 | 💎  | HTTP/1.1 keep-alive pool                       | ✅ `WinHTTP` session-level connection pooling; transparent           | ✅ `libcurl` multi-handle persistent connections; kernel             | ⬜ §8 -- kernel-native pool shared by `http_get`+`https_get`   |
 
-> **After §1–§8:** Impossible OS has a fully self-contained, kernel-native HTTP/HTTPS client with zero userspace library dependencies. The combination of `wget` + `curl` built into the base OS (`⭐`), Mbed TLS as a freestanding kernel library (`⭐`), and the in-kernel connection pool positions the networking stack to directly support a browser, package manager, and OS update service without any additional runtime libraries.
+> **After §1–§8:** Universe OS has a fully self-contained, kernel-native HTTP/HTTPS client with zero userspace library dependencies. The combination of `wget` + `curl` built into the base OS (`⭐`), Mbed TLS as a freestanding kernel library (`⭐`), and the in-kernel connection pool positions the networking stack to directly support a browser, package manager, and OS update service without any additional runtime libraries.
 
 ## Verification
 

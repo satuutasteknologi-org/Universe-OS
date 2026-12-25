@@ -5,11 +5,11 @@
 # digest change in the workflows is the only way the toolchain moves. Build it
 # from the repository root:
 #
-#     docker build -f scripts/ci/image/Dockerfile -t impossible-os-ci .
+#     docker build -f scripts/ci/image/Dockerfile -t universe-os-ci .
 FROM ubuntu:26.04@sha256:065aa8626841f16057b78b027b464cd59c4fac36c204c72dcbf48d66f5fa8a96
 
-LABEL org.opencontainers.image.source="https://github.com/rizonesoft/impossible-os" \
-      org.opencontainers.image.description="Impossible OS CI toolchain" \
+LABEL org.opencontainers.image.source="https://github.com/satuutasteknologi-org/universe-os" \
+      org.opencontainers.image.description="Universe OS CI toolchain" \
       org.opencontainers.image.licenses="GPL-3.0-only"
 
 COPY scripts/ci/toolchain.sh scripts/ci/apt-install.sh scripts/ci/toolchain-packages.txt /tmp/ci/

@@ -198,7 +198,7 @@ Allocate the PEB in the user address space and fill it before the first instruct
 - [/] `CommandLine` fidelity: the 4 KiB RTLPP page truncates a full-argv `CommandLine` (TODO-22 §4) and `peb_build_ustr` widens bytes 1:1 so UTF-8 mojibakes -- map enough ProcessParameters pages + UTF-8->UTF-16, or reject oversize
   - BLOCKED: §20 owns the bounded `peb_build_ustr` this needs; `task.c` `peb_build_ustr` still has no capacity and widens bytes 1:1, and the RTLPP is one page. -> XREF: §20 (item: "[HIGH] peb_build_ustr (1332) has no page bound")
 - [x] Std handles: UHANDLE_INVALID (console wiring in future)
-- [x] Environment block: `PATH=C:\Impossible\System32\` + `SystemRoot=C:\Impossible` (UTF-16, double-NUL terminated)
+- [x] Environment block: `PATH=C:\Universe\System32\` + `SystemRoot=C:\Universe` (UTF-16, double-NUL terminated)
 - [x] `tasks[pid].peb` and `tasks[pid].teb` fields added to `struct task`
 - [x] Commit: `"kernel: peb -- PEB allocation and population at exec"`
 
@@ -341,7 +341,7 @@ Windows maps a single physical page at fixed virtual address `0x7FFE0000` (user 
 - [x] 16 `_Static_assert` offset checks for all key fields (TickCountMultiplier, InterruptTime, SystemTime, TimeZoneBias, NtSystemRoot, NtBuildNumber, NtProductType, NtMajorVersion, NtMinorVersion, ProcessorFeatures, NumberOfPhysicalPages, QpcFrequency, SystemCall, TickCount, Cookie, sizeof == 4096)
 - [x] Physical page allocated, mapped at `0x7FFE0000` user read-only + NX, kernel writes via identity alias
 - [x] `kusd_init()`: populates all static fields:
-  - `NtSystemRoot` = `L"C:\\Impossible"` (WCHAR), `ImageNumber` = 0x8664 (AMD64)
+  - `NtSystemRoot` = `L"C:\\Universe"` (WCHAR), `ImageNumber` = 0x8664 (AMD64)
   - `NtMajorVersion` = 10, `NtMinorVersion` = 0, `NtBuildNumber` from build_info.h
   - `NtProductType` = NtProductWinNt, `NativeProcessorArchitecture` = 9 (AMD64)
   - `ProcessorFeatures[64]` populated from cpuid.c (MMX, SSE, SSE2-4.2, AVX, AVX2, RDRAND)
@@ -791,7 +791,7 @@ A 2-CPU `SUITE=exec` run halted at the FIRST user-mode binary with `[CRIT] sched
 
 ## OS Comparison
 
-| ⭐  | Feature                     | 🪟 Win11                  | 🐧 Linux                 | 🚀 Impossible OS                |
+| ⭐  | Feature                     | 🪟 Win11                  | 🐧 Linux                 | 🚀 Universe OS                |
 | --- | --------------------------- | ------------------------- | ------------------------ | ------------------------------- |
 | 💎  | Per-process env block       | ✅ PEB at gs:[0x60]       | ❌ argv/envp on stack    | ✅ §2+§5 PEB allocated          |
 | 💎  | Per-thread block (TEB)      | ✅ TEB at gs:[0x30]       | ⚠️ glibc pthread TLS     | ⚠️ §1+§6 task-level (-> §15)    |
@@ -811,7 +811,7 @@ A 2-CPU `SUITE=exec` run halted at the FIRST user-mode binary with `[CRIT] sched
 | 💎  | Real user threads (ring 3)  | ✅ NtCreateThread ring 3  | ✅ clone() ring 3        | ✅ §14 uthread_create done      |
 | 💎  | Per-thread TEB / GS swap    | ✅ Per-thread TEB         | ✅ Per-thread FS_BASE    | ✅ §15 per-thread TEB+MSR       |
 
-> **Current parity:** Impossible OS matches Windows NT on the core user-mode ABI contract for PEB/TEB, TLS, and user threads, with one remaining `KUSER_SHARED_DATA` policy-publication gap in §11. `NtCurrentTeb()`, `GetLastError()`, TLS slots, and PEB->ProcessParameters all work at correct GS offsets -- ntdll and Win32 DLLs initialise without patching.
+> **Current parity:** Universe OS matches Windows NT on the core user-mode ABI contract for PEB/TEB, TLS, and user threads, with one remaining `KUSER_SHARED_DATA` policy-publication gap in §11. `NtCurrentTeb()`, `GetLastError()`, TLS slots, and PEB->ProcessParameters all work at correct GS offsets -- ntdll and Win32 DLLs initialise without patching.
 > **§10** goes beyond both Windows and Linux by making PEB and TEB first-class named objects in the Ob namespace.
 > **§14 + §15** close the remaining gap for multi-threaded user processes: §14 splits `thread_create` so secondary threads run in ring 3, §15 layers per-thread TEBs on that foundation.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# loop.sh <data-dir>: the recorder, a permanent fixture run by the impossible-os-recorder systemd user
+# loop.sh <data-dir>: the recorder, a permanent fixture run by the universe-os-recorder systemd user
 # service (watcher.sh install). A snapshot every 10 minutes; alerts go to alerts.log for check.sh.
 # Stopping the service ends the whole cgroup, so no snapshot outlives it.
 set -u

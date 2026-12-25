@@ -18,7 +18,7 @@ title: "TODO-01 -- Audio System & Media Player"
 - `include/kernel/drivers/audio_device.h` (`04-drivers-hardware/TODO-18` §1, planned) -- `audio_device_t` vtable -- §1 driver registration
 - `include/kernel/mm/pmm.h` -- `pmm_alloc_contiguous()`, `pmm_free_contiguous()` -- §2 PCM DMA buffers, §3-6 decoded clip buffers
 - `include/kernel/fs/vfs.h` -- `vfs_open/read/close()` -- §3-6 codec file loading
-- `include/registry.h` -- `HKLM\SYSTEM\Sound\Volume`, `HKCU\Software\Impossible\MediaPlayer\*` -- §1 volume persist, §8 playlist persist
+- `include/registry.h` -- `HKLM\SYSTEM\Sound\Volume`, `HKCU\Software\Universe\MediaPlayer\*` -- §1 volume persist, §8 playlist persist
 - `include/kernel/sched/syscall.h` -- `SYS_AUDIO_PLAY`, `SYS_AUDIO_VOLUME` (add; numbers assigned at implementation)
 - `include/kernel/timer.h` -- `sched_task_add()` -- §8 next-track, §9 OSD dismiss
 - `include/desktop/controls.h` (TODO-05) -- `CTRL_SLIDER`, `CTRL_LISTVIEW`, `CTRL_TABSTRIP` -- §8 seek/vol slider, playlist, §10 mmsys.cpl
@@ -107,45 +107,45 @@ title: "TODO-01 -- Audio System & Media Player"
 
 **Release:** 1
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §2 brings it
-- [ ] Commit: `"imports: impossible-sdk brings WAV Decoder"`
+- [ ] Commit: `"imports: universe-sdk brings WAV Decoder"`
 
 ## 4. MP3 Decoder
 
 **Release:** 1
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §2 brings it
-- [ ] Commit: `"imports: impossible-sdk brings MP3 Decoder"`
+- [ ] Commit: `"imports: universe-sdk brings MP3 Decoder"`
 
 ## 5. OGG Vorbis Decoder
 
 **Release:** 1
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §2 brings it
-- [ ] Commit: `"imports: impossible-sdk brings OGG Vorbis Decoder"`
+- [ ] Commit: `"imports: universe-sdk brings OGG Vorbis Decoder"`
 
 ## 6. FLAC Decoder (Stretch)
 
 **Release:** 1
 
-**Moved:** impossible-sdk
+**Moved:** universe-sdk
 
-Built in Impossible SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
+Built in Universe SDK, where the items of this section are kept in `docs/os-roadmap`. The section keeps its place here and stays open until `11-apps/TODO-15` §2 has brought it and it is shown to work.
 
 - [ ] Shown to work here on the imported copy, as `11-apps/TODO-15` §2 brings it
-- [ ] Commit: `"imports: impossible-sdk brings FLAC Decoder (Stretch)"`
+- [ ] Commit: `"imports: universe-sdk brings FLAC Decoder (Stretch)"`
 
 ## 7. Unified Audio Loader
 
@@ -231,7 +231,7 @@ Control Panel Sound applet: master volume slider + mute + output device selector
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                                           | 🐧 Linux                                             | 🚀 Impossible OS                                                           |
+| ⭐  | Feature                                        | 🪟 Win11                                           | 🐧 Linux                                             | 🚀 Universe OS                                                           |
 | --- | ---------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
 | 💎  | Audio abstraction layer -- driver-agnostic API | ✅ WDM kernel streaming; WASAPI; Core              | ✅ ALSA kernel API; PulseAudio/PipeWire userspace;   | ⬜ §1 -- `struct audio_device` fn-ptr dispatch; `audio_play/stop/volume()` |
 | ⭐  | Audio mixer                                    | ✅ KMixer (kernel); WASAPI exclusive/shared; HDA   | ✅ PulseAudio/PipeWire: userspace daemon; ALSA dmix: | ⬜ §2 -- `⭐` INT32 accumulate + clamp                                     |
@@ -244,7 +244,7 @@ Control Panel Sound applet: master volume slider + mute + output device selector
 | 💎  | Volume slider, mute, keyboard OSD              | ✅ System tray volume flyout; OSD                  | ✅ PulseAudio / PipeWire tray icon                   | ⬜ §9 -- in-kernel compositor OSD (no notify                               |
 | 💎  | Sound Control Panel (`mmsys.cpl`)              | ✅ Sound control panel; per-app volume             | ✅ PulseAudio Volume Control; PipeWire settings;     | ⬜ §10 -- CPL applet (TODO-11 framework); `CTRL_DROPDOWN`                  |
 
-> **After §1–§10:** Impossible OS has a self-contained in-kernel audio stack with no userspace daemon (unlike PulseAudio/PipeWire). The `⭐` advantages: the mixer runs INT32 accumulate + clamp directly in the DMA completion ISR (zero-copy, no scheduling latency); `audio_load()` is the only OS to provide a single in-kernel format-agnostic loader with no library dependencies; the volume OSD dismisses via a PIT-ticked scheduler task rather than a userspace notification daemon.
+> **After §1–§10:** Universe OS has a self-contained in-kernel audio stack with no userspace daemon (unlike PulseAudio/PipeWire). The `⭐` advantages: the mixer runs INT32 accumulate + clamp directly in the DMA completion ISR (zero-copy, no scheduling latency); `audio_load()` is the only OS to provide a single in-kernel format-agnostic loader with no library dependencies; the volume OSD dismisses via a PIT-ticked scheduler task rather than a userspace notification daemon.
 
 ## Verification
 

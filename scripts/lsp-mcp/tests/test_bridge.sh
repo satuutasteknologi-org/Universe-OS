@@ -4595,7 +4595,7 @@ saved = os.environ.get('LSP_MCP_WORKSPACE_ROOT')
 try:
     os.environ['LSP_MCP_WORKSPACE_ROOT'] = ''
     got = bridge._workspace_root_from_argv(argparse.Namespace(repo_root=None))
-    # Should land at the impossible-os repo root (this script's tree).
+    # Should land at the universe-os repo root (this script's tree).
     assert (got / 'scripts' / 'lsp-mcp').is_dir(), got
 finally:
     if saved is None: os.environ.pop('LSP_MCP_WORKSPACE_ROOT', None)

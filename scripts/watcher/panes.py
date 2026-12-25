@@ -4,9 +4,9 @@
 Each writer's pane comes from its own record, never from the first pane that looks like a writer:
 
 - main: the run identity (`.claude/state/run-identity`: socket, session) and the pane the run recorded as its
-  writer when it started (`IMPOSSIBLE_OS_WRITER_PANE` in that session, `.claude/state/run-pane-id` beside it);
+  writer when it started (`UNIVERSE_OS_WRITER_PANE` in that session, `.claude/state/run-pane-id` beside it);
 - a listed session (.conclave/sessions.toml: the watcher, the Codex runners, the operator's terminals): the pane its
-  launcher recorded in the session as IMPOSSIBLE_OS_WRITER_PANE;
+  launcher recorded in the session as UNIVERSE_OS_WRITER_PANE;
 - a campaign of another repository: the pane, on the campaign's own tmux server and session, whose process is the pid
   (or in the process group) its run records (build/unattended-launch.json, build/unattended-run.json).
 
@@ -140,7 +140,7 @@ def resolve_main(root):
             session_state.read_record(pathlib.Path(root, ".claude/state/run-identity"), max_bytes=4096))
     except (OSError, ValueError):
         return None, "no run identity run.sh wrote"
-    env = _tmux(sock, "show-environment", "-t", f"={session}", "IMPOSSIBLE_OS_WRITER_PANE") or ""
+    env = _tmux(sock, "show-environment", "-t", f"={session}", "UNIVERSE_OS_WRITER_PANE") or ""
     pane = env.strip().partition("=")[2]
     if not pane.startswith("%"):
         pane = (_small_text(pathlib.Path(root, ".claude/state/run-pane-id")) or "").strip()
@@ -159,7 +159,7 @@ def resolve_entry(entry, root):
     _out, state = _query(sock, "has-session", "-t", f"={session}")
     if state != "ok":
         return None, _gone(state, session, sock)
-    env = _tmux(sock, "show-environment", "-t", f"={session}", "IMPOSSIBLE_OS_WRITER_PANE") or ""
+    env = _tmux(sock, "show-environment", "-t", f"={session}", "UNIVERSE_OS_WRITER_PANE") or ""
     pane = env.strip().partition("=")[2]
     if not pane.startswith("%"):
         return None, f"session {session} recorded no writer pane (start it with its launcher to record one)"

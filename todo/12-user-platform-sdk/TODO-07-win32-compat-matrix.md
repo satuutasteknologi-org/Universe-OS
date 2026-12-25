@@ -212,7 +212,7 @@ title: "TODO-07 -- Win32 Compatibility Matrix & Bring-Up Ladder"
 
 - [ ] **`tier4/tier4_spawn.c`**: `CreateProcess(NULL, "notepad.exe", ...)` (or simpler child); `WaitForSingleObject(hProc, INFINITE)`; `GetExitCodeProcess` → print; exit
   - Expected: child spawns + exits; parent prints child exit code
-- [ ] **`tier4/tier4_regread.c`**: `RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Impossible\\Version", ...)` → `RegQueryValueExA` → print string; `RegCloseKey`
+- [ ] **`tier4/tier4_regread.c`**: `RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Universe\\Version", ...)` → `RegQueryValueExA` → print string; `RegCloseKey`
   - Expected: prints OS version string (e.g., `1.0.0`)
 - [ ] **`tier4/tier4_env.c`**: `SetEnvironmentVariableA("MYVAR", "test123")`; `GetEnvironmentVariableA("MYVAR", buf, 64)`; `WriteConsoleA(stdout, buf, ...)` → verify round-trip
   - Expected: prints `test123`
@@ -383,7 +383,7 @@ Modern Windows 11 apps (WinUI 3, Windows App SDK, and the .NET / C++ apps built 
 - [ ] **Prerequisite inventory**: each needs an owning section before this tier is scheduled; file it in the domain-correct TODO with a reciprocal XREF here, never a `-part-2` file
   - COM apartments + WinRT activation: `combase.dll` (`CoInitializeEx`, `CoCreateInstance`, `RoInitialize`, `RoGetActivationFactory`, `RoActivateInstance`), `.winmd` metadata lookup, `HKLM\Software\Microsoft\WindowsRuntime\ActivatableClassId` -- owner candidate `10-platform-services/TODO-08-win32-api-surface.md`
   - `ucrtbase.dll` + `vcruntime140.dll` + `msvcp140.dll` semantics for MSVC-built binaries, including MSVC C++ EH (`__CxxFrameHandler4`) over the SEH machinery -- owner candidate `12-user-platform-sdk/TODO-04-ntdll-user-runtime.md`
-  - D3D11 device + swapchain: owned by `10-platform-services/TODO-13-program-needs.md` §7 and §8, the Direct3D 11 and DXGI subset of Impossible SDK's GPU tier (software rasterizer first, shared with Inkeys; the list is `abi/tiers.json`, never grown here) -> XREF: `10-platform-services/TODO-13-program-needs.md` §7, §8
+  - D3D11 device + swapchain: owned by `10-platform-services/TODO-13-program-needs.md` §7 and §8, the Direct3D 11 and DXGI subset of Universe SDK's GPU tier (software rasterizer first, shared with Inkeys; the list is `abi/tiers.json`, never grown here) -> XREF: `10-platform-services/TODO-13-program-needs.md` §7, §8
   - Direct2D, DirectWrite on a software rasterizer (WARP-equivalent) -- owner candidate `18-future-research/TODO-03-gpu-compositor.md` (software path first; text via `08-graphics-ui/TODO-02 §7` FreeType/HarfBuzz)
   - DirectComposition / `Windows.UI.Composition` visual tree over the compositor (`dcomp.dll`, `DCompositionCreateDevice`, visuals, surfaces, animations) -- owner candidate `18-future-research/TODO-03-gpu-compositor.md`
   - Windows App SDK runtime services: `Microsoft.UI.Windowing` over HWNDs, `DispatcherQueue`, UI Automation (`UIAutomationCore.dll`, `08-graphics-ui/TODO-07`), TSF (`msctf.dll`) for IME
@@ -401,7 +401,7 @@ Modern Windows 11 apps (WinUI 3, Windows App SDK, and the .NET / C++ apps built 
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                                            | 🐧 Linux                                     | 🚀 Impossible OS                                                                |
+| ⭐  | Feature                                        | 🪟 Win11                                            | 🐧 Linux                                     | 🚀 Universe OS                                                                |
 | --- | ---------------------------------------------- | --------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
 | ⭐  | Win32 API coverage tracker                     | ✅ MSDN + Windows App Compat                        | ✅ Wine AppDB; ReactOS compat table          | ⬜ §1 -- per-function status in `win32-compat.md`; `compat-scan.sh`             |
 | ⭐  | `compat_stub` shmem counter + live report tool | ✅ ETW provider; `win32u!NtUser*` logging; AppVerif | ✅ Wine `WINEDEBUG=+relay`; strace           | ⬜ §1 -- shmem counter map; `win32compat report`                                |
@@ -413,7 +413,7 @@ Modern Windows 11 apps (WinUI 3, Windows App SDK, and the .NET / C++ apps built 
 | ⭐  | CI compat gate with % score in sysinfo         | ❌ Not applicable                                   | ✅ ReactOS TestBot; Wine CI                  | ⬜ §12 -- `make compat-check`; score in `HKLM\SYSTEM\Win32Compat\Score`         |
 | 💎  | Runs WinUI 3 / Windows App SDK apps            | ✅ Native                                           | ❌ Wine: no WinRT / DComp                    | ⬜ §13 -- Tier 9; four platform prerequisites inventoried with owner candidates |
 
-Impossible OS's `⭐` advantage over Wine/ReactOS: the compat tracking is **kernel-native** (stub counters in shmem, score in Registry, visible in System Information), the bring-up ladder is **prescriptive** (explicit gate conditions tied to TODO numbers), and the stub log analysis **automatically updates the compat matrix** -- closing the loop between running a binary and knowing exactly what to implement next.
+Universe OS's `⭐` advantage over Wine/ReactOS: the compat tracking is **kernel-native** (stub counters in shmem, score in Registry, visible in System Information), the bring-up ladder is **prescriptive** (explicit gate conditions tied to TODO numbers), and the stub log analysis **automatically updates the compat matrix** -- closing the loop between running a binary and knowing exactly what to implement next.
 
 ---
 
@@ -425,7 +425,7 @@ Run `bash scripts/build.sh` then each tier's test in order.
 - [ ] **Tier 1**: `run_tier.sh 1 tier1_exit.exe` → `[PASS]`; serial shows clean task exit
 - [ ] **Tier 2**: `tier2_hello.exe` prints `Hello, World!`; `tier2_getlasterr.exe` exits 0; XP `cmd.exe /C echo hi` prints `hi`
 - [ ] **Tier 3**: `tier3_dir.exe` lists `C:\` directory; `tier3_copy.exe` copies a file correctly; `busybox cat` prints file contents
-- [ ] **Tier 4**: `tier4_regread.exe` reads and prints `HKLM\SOFTWARE\Impossible\Version`; TCC self-hosting: `tcc.exe hello.c -o hello.exe` on-OS → `hello.exe` prints `Hello`
+- [ ] **Tier 4**: `tier4_regread.exe` reads and prints `HKLM\SOFTWARE\Universe\Version`; TCC self-hosting: `tcc.exe hello.c -o hello.exe` on-OS → `hello.exe` prints `Hello`
 - [ ] **Tier 5**: `tier5_heap.exe` exits 0; `tier5_mutex.exe` prints `Counter: 20000`; SQLite `.version` works
 - [ ] **Tier 6**: `tier6_msgbox.exe` dialog appears; OK → exit 0; Winfile main window renders
 - [ ] **Tier 7**: `tier7_window.exe` window with text appears; ESC closes; PuTTY Session dialog opens

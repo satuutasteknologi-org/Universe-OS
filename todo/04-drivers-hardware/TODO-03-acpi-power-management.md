@@ -36,7 +36,7 @@ title: "TODO-03 -- ACPI Full Subsystem & Power Management"
 - Power button SCI fires vector from FADT `SCI_INT`; triggers `system_shutdown()` orchestrator: WM_CLOSE → 5 s force-kill → flush → `acpi_poweroff()`.
 - Per-core temperature read from `IA32_THERM_STATUS`; color-coded bars in Task Manager; emergency shutdown above 100 °C.
 - Idle CPU enters deepest available C-state (`hlt` for C1, `mwait` for C2/C3); idle depth tracked in `/sys/cpuidle`.
-- S4 hibernate serialises RAM to `C:\Impossible\System\hiberfil.sys`, powers off; bootloader detects and restores image on next boot.
+- S4 hibernate serialises RAM to `C:\Universe\System\hiberfil.sys`, powers off; bootloader detects and restores image on next boot.
 - `system_shutdown()` is a deterministic orchestrator with per-step timeouts and Registry-configurable power profiles (Balanced, Performance, Power Saver).
 
 ## Implementation Order
@@ -54,7 +54,7 @@ title: "TODO-03 -- ACPI Full Subsystem & Power Management"
 | 💎  |   9   | §9 S3 suspend/resume -- trampoline, state save/restore | §1, §2 (flush), APIC re-init                                                                |  [ ]   |
 | 💎  |  10   | §10 Hibernate (S4) -- hiberfil.sys, bootloader restore | §9 (S3 path), filesystem                                                                    |  [ ]   |
 
-> All ten rows are 💎 parity: Windows NT and Linux both ship a complete ACPI OSPM, AML interpreter, S3/S4, DVFS, thermal, and C-state implementation. Closing these gaps is required to run Impossible OS on real laptops and power-managed hardware.
+> All ten rows are 💎 parity: Windows NT and Linux both ship a complete ACPI OSPM, AML interpreter, S3/S4, DVFS, thermal, and C-state implementation. Closing these gaps is required to run Universe OS on real laptops and power-managed hardware.
 
 ---
 
@@ -62,7 +62,7 @@ title: "TODO-03 -- ACPI Full Subsystem & Power Management"
 
 **Release:** 1
 
-Integrate ACPICA (Intel's open-source AML interpreter; triple-licensed Intel ACPI CA / BSD-3-Clause / GPL-2.0, BSD arm taken) as a static library. Replace the current hand-rolled table parsing stubs with ACPICA's `AcpiInitializeSubsystem()` → `AcpiLoadTables()` → `AcpiEnableSubsystem()` sequence. Provide the required OS Services Layer (`acpi_osl.c`) to connect ACPICA to Impossible OS memory, I/O, and synchronisation primitives.
+Integrate ACPICA (Intel's open-source AML interpreter; triple-licensed Intel ACPI CA / BSD-3-Clause / GPL-2.0, BSD arm taken) as a static library. Replace the current hand-rolled table parsing stubs with ACPICA's `AcpiInitializeSubsystem()` → `AcpiLoadTables()` → `AcpiEnableSubsystem()` sequence. Provide the required OS Services Layer (`acpi_osl.c`) to connect ACPICA to Universe OS memory, I/O, and synchronisation primitives.
 
 **Files:** `src/kernel/acpica/` (imported), `src/kernel/acpi_osl.c` (new), `src/kernel/acpi_global_lock.{c,h}` (new), `include/freestanding/ctype.h` (new)
 
@@ -71,7 +71,7 @@ Integrate ACPICA (Intel's open-source AML interpreter; triple-licensed Intel ACP
 
 - [x] Import ACPICA source tree to `src/kernel/acpica/`; add to Makefile with `-DACPI_DEBUG_OUTPUT=0 -DACPI_APPLICATION=0 -ffreestanding`
   - Vendored 2026-08-17 at upstream `077d74a4`, ACPI_CA_VERSION 20260408: 164 `.c` files across dispatcher/events/executer/hardware/namespace/parser/resources/tables/utilities, plus 62 headers
-  - Platform header `acimpossible.h` authored (modelled on `aczephyr.h`); the ONLY upstream edit is one `#elif defined(__IMPOSSIBLE_OS__)` branch in `acenv.h`
+  - Platform header `acuniverse.h` authored (modelled on `aczephyr.h`); the ONLY upstream edit is one `#elif defined(__UNIVERSE_OS__)` branch in `acenv.h`
   - `ACPI_USE_SYSTEM_CLIBRARY` + `ACPI_USE_STANDARD_HEADERS` so ACPICA uses the kernel's SSE/AVX-tuned mem/str rather than shipping a second `memcpy`; needed a new `include/freestanding/ctype.h` shim
   - `ACPI_SINGLE_THREADED` deliberately NOT set (SMP-safe by default); `rsdump.c` and `utprint.c` excluded, see the Makefile for the measured reasons
   - Release image links 753 ACPICA symbols + 47 `AcpiOs*` and ends at 0x52C000, 2.8 MiB under the firmware floor
@@ -290,7 +290,7 @@ Enter S3 (Suspend to RAM): flush filesystem caches and Registry, save CPU regist
 
 **Release:** 1
 
-Serialise all physical RAM pages to `C:\Impossible\System\hiberfil.sys`, write an S4 signature header, then power off via S5. On next boot, the bootloader detects the hiberfil signature and passes `BOOT_HIBERNATE_RESUME=1` in `boot_info`; the kernel reads the file, restores all pages, and jumps to the saved resume instruction pointer.
+Serialise all physical RAM pages to `C:\Universe\System\hiberfil.sys`, write an S4 signature header, then power off via S5. On next boot, the bootloader detects the hiberfil signature and passes `BOOT_HIBERNATE_RESUME=1` in `boot_info`; the kernel reads the file, restores all pages, and jumps to the saved resume instruction pointer.
 
 **Files:** `src/kernel/acpi/acpi_hibernate.c` (new), `src/boot/uefi/bootx64.c`, `include/kernel/acpi/acpi_hibernate.h` (new)
 
@@ -300,10 +300,10 @@ Serialise all physical RAM pages to `C:\Impossible\System\hiberfil.sys`, write a
 - [ ] `acpi_hibernate()`:
   - `system_flush()` (→ §2): VFS flush, Registry flush
   - Park all APs; disable interrupts on BSP
-  - Open `C:\Impossible\System\hiberfil.sys` for write; write `HIBERFIL_HEADER { magic, version, total_pages, resume_rip, resume_cr3 }`
+  - Open `C:\Universe\System\hiberfil.sys` for write; write `HIBERFIL_HEADER { magic, version, total_pages, resume_rip, resume_cr3 }`
   - Walk PMM: for each present physical page, write page data sequentially; skip ACPI reclaimable and reserved regions
   - Write `SLP_TYP_S5 | SLP_EN` to PM1a_CNT (power off)
-- [ ] Bootloader §1 check: at boot, after VFS init, open `C:\Impossible\System\hiberfil.sys`; if `magic` matches: set `boot_info.flags |= BOOT_HIBERNATE_RESUME`; pass file handle
+- [ ] Bootloader §1 check: at boot, after VFS init, open `C:\Universe\System\hiberfil.sys`; if `magic` matches: set `boot_info.flags |= BOOT_HIBERNATE_RESUME`; pass file handle
 - [ ] `acpi_hibernate_resume()` (called early in `kernel_main` if flag set): read pages back to their physical addresses; restore GDT/IDT/CR3/EFER from header; `jmp resume_rip`
 - [ ] After successful hibernate: delete hiberfil.sys (or truncate) to prevent stale resume on next cold boot
 - [ ] Boot log on cold boot: no hiberfil → normal boot; on resume: `[ACPI] Hibernate resume: restoring %u MB...`
@@ -312,7 +312,7 @@ Serialise all physical RAM pages to `C:\Impossible\System\hiberfil.sys`, write a
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                                           | 🚀 Impossible OS                                                             |
+| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                                           | 🚀 Universe OS                                                             |
 | --- | -------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | 💎  | AML interpreter                                    | ✅ `ACPI.sys` -- Microsoft AML interpreter                         | ✅ `drivers/acpi/` -- ACPICA static                                | 🔶 §1 -- ACPICA + OSL vendored/linked (release flavor), `AcpiEvaluateObject` |
 | 💎  | S3 suspend/resume -- trampoline + state restore    | ✅ `ntoskrnl` power manager; `PO_S3_RESUME` wakeup                 | ✅ `kernel/power/suspend.c`; `arch/x86/power/hibernate_asm_64.S`   | ⬜ §9 -- 1 MiB real-mode trampoline, `cpu_sleep_state`,                      |
@@ -325,7 +325,7 @@ Serialise all physical RAM pages to `C:\Impossible\System\hiberfil.sys`, write a
 | 💎  | Clean shutdown sequence with per-step timeout      | ✅ Session Manager orchestrates WM_CLOSE →                         | ✅ `systemd` shutdown: `SIGTERM` → `SIGKILL`                       | ⬜ §2 -- `system_shutdown()`, WM_CLOSE, 5 s kill,                            |
 | 💎  | Named power profiles -- Balanced/Performance/Saver | ✅ Windows power plans; `powercfg /setactive`                      | ✅ `cpupower` / `tlp`; `power_profile` kernel                      | ⬜ §7 -- 3 built-in profiles, Registry `SYSTEM\Power\Profile`,               |
 
-> **After §1–10:** Impossible OS achieves full ACPI OSPM parity with Windows 11 and Linux for laptop and desktop hardware. Every gap -- AML evaluation, S3/S4, battery, DVFS, thermal, C-states, clean shutdown -- is closed. The Task Manager temperature display (§4) provides a visual differentiator: per-core color-coded bars that neither Linux `sensors` nor Windows Task Manager's basic CPU pane expose in a single integrated view.
+> **After §1–10:** Universe OS achieves full ACPI OSPM parity with Windows 11 and Linux for laptop and desktop hardware. Every gap -- AML evaluation, S3/S4, battery, DVFS, thermal, C-states, clean shutdown -- is closed. The Task Manager temperature display (§4) provides a visual differentiator: per-core color-coded bars that neither Linux `sensors` nor Windows Task Manager's basic CPU pane expose in a single integrated view.
 
 ## Verification
 

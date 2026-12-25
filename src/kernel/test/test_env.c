@@ -431,7 +431,7 @@ static void test_env_defaults_synth_base(void)
     TEST_ASSERT_EQ(env_init_defaults(&s_env_fixture), ENV_OK,
                    "env_init_defaults populates the fixture");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "SYSTEMROOT", out, sizeof(out)) > 0 &&
-                env_streq(out, "C:\\Impossible"), "SYSTEMROOT default lands");
+                env_streq(out, "C:\\Universe"), "SYSTEMROOT default lands");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "SYSTEMDRIVE", out, sizeof(out)) > 0 &&
                 env_streq(out, "C:"), "SYSTEMDRIVE default lands");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "TEMP", out, sizeof(out)) > 0 &&
@@ -441,9 +441,9 @@ static void test_env_defaults_synth_base(void)
     TEST_ASSERT(env_get_copy(&s_env_fixture, "USERNAME", out, sizeof(out)) > 0 &&
                 env_streq(out, "Default"), "USERNAME default account");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "COMPUTERNAME", out, sizeof(out)) > 0 &&
-                env_streq(out, "IMPOSSIBLE-PC"), "COMPUTERNAME default/registry");
+                env_streq(out, "UNIVERSE-PC"), "COMPUTERNAME default/registry");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "PATH", out, sizeof(out)) > 0 &&
-                env_starts_with(out, "C:\\Impossible\\Bin"), "PATH base present");
+                env_starts_with(out, "C:\\Universe\\Bin"), "PATH base present");
     env_free(&s_env_fixture);
 }
 
@@ -462,7 +462,7 @@ static void test_env_defaults_derived(void)
                 env_streq(out, "C:\\Users\\Default\\AppData\\Local"),
                 "LOCALAPPDATA derived from USERNAME");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "OS", out, sizeof(out)) > 0 &&
-                env_streq(out, "Impossible_OS"), "OS default");
+                env_streq(out, "Universe_OS"), "OS default");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "PROCESSOR_ARCHITECTURE", out,
                              sizeof(out)) > 0 && env_streq(out, "AMD64"),
                 "PROCESSOR_ARCHITECTURE default");
@@ -519,7 +519,7 @@ static void test_env_defaults_user_path_append(void)
     env_get_copy(&s_env_fixture, "PATH", out, sizeof(out));
     RegDeleteValue(hk, "PATH");
     RegCloseKey(hk);
-    TEST_ASSERT(env_starts_with(out, "C:\\Impossible\\Bin"),
+    TEST_ASSERT(env_starts_with(out, "C:\\Universe\\Bin"),
                 "PATH retains the base after user append");
     TEST_ASSERT(env_ends_with(out, ";C:\\Users\\Default\\bin"),
                 "user HKCU PATH is appended with ';'");
@@ -4089,7 +4089,7 @@ static void test_env_create_block_machine(void)
 
     TEST_ASSERT_EQ(env_create_block(&s_env_fixture, NULL, 0, &block), ENV_OK, "made, less a name that is refused");
     TEST_ASSERT(block && env_test_block_has_ascii(block, "ComSpec=C:\\cmd.exe") &&
-                    env_test_block_has_ascii(block, "EnvMachine=Impossible_OS!") &&
+                    env_test_block_has_ascii(block, "EnvMachine=Universe_OS!") &&
                     env_test_block_has_ascii(block, "SYSTEMDRIVE=C:"), "the machine's variables, expanded");
     TEST_ASSERT(block && !env_test_block_has_ascii(block, "EnvCaller=c") &&
                     !env_test_block_has_ascii(block, "EnvUserOnly=u") &&
@@ -4113,7 +4113,7 @@ static void test_env_create_block_machine(void)
     }
     block = (void *)0;
     TEST_ASSERT(env_create_block(&s_env_fixture, NULL, 0, &block) == ENV_OK && block &&
-                    env_test_block_has_ascii(block, "EnvMachine=Impossible_OS!") &&
+                    env_test_block_has_ascii(block, "EnvMachine=Universe_OS!") &&
                     env_test_block_has_name(block, "EnvF00", filler) &&
                     env_test_block_has_name(block, "EnvF09", filler), "a key grown large is read whole");
     env_destroy_block(block);
@@ -4140,7 +4140,7 @@ static void test_env_create_block_machine(void)
             failed += rc == ENV_ERR_NOMEM && block == NULL;
         }
         TEST_ASSERT(n > (pages ? 2u : 10u) && n < 400u && failed == n - 1u, "without memory there is no block");
-        TEST_ASSERT(block && env_test_block_has_ascii(block, "EnvMachine=Impossible_OS!"), "with it there is");
+        TEST_ASSERT(block && env_test_block_has_ascii(block, "EnvMachine=Universe_OS!"), "with it there is");
         env_destroy_block(block);
         TEST_ASSERT_EQ(pmm_get_free_frames(), frames, "and every frame is back");
     }
@@ -4151,7 +4151,7 @@ static void test_env_create_block_machine(void)
     TEST_ASSERT(env_create_block(&s_env_fixture, NULL, 0, &block) == ENV_OK && block &&
                     env_test_block_has_name(block, "EnvF00", filler) &&
                     env_test_block_has_name(block, "EnvF09", filler) &&
-                    env_test_block_has_ascii(block, "EnvMachine=Impossible_OS!"), "the eighth read is whole");
+                    env_test_block_has_ascii(block, "EnvMachine=Universe_OS!"), "the eighth read is whole");
     env_destroy_block(block);
     block = (void *)0x1;
     env_test_snapshot_short(8u);
@@ -4173,12 +4173,12 @@ static void test_env_defaults_path_types(void)
 {
     static const struct { uint32_t machine, user; const char *base, *text, *expect; } rows[] = {
         { REG_SZ, REG_EXPAND_SZ, "C:\\%OS%", "", "C:\\%OS%" },
-        { REG_EXPAND_SZ, REG_SZ, "C:\\%OS%", "", "C:\\Impossible_OS" },
+        { REG_EXPAND_SZ, REG_SZ, "C:\\%OS%", "", "C:\\Universe_OS" },
         { REG_SZ, REG_SZ, "C:\\%OS%", "D:\\%OS%", "C:\\%OS%;D:\\%OS%" },
-        { REG_SZ, REG_EXPAND_SZ, "C:\\%OS%", "D:\\%OS%", "C:\\%OS%;D:\\Impossible_OS" },
-        { REG_EXPAND_SZ, REG_SZ, "C:\\%OS%", "D:\\%OS%", "C:\\Impossible_OS;D:\\%OS%" },
-        { REG_EXPAND_SZ, REG_EXPAND_SZ, "C:\\%OS%", "D:\\%OS%", "C:\\Impossible_OS;D:\\Impossible_OS" },
-        { REG_EXPAND_SZ, REG_EXPAND_SZ, "C:\\100%", "%OS%\\B", "C:\\100%;Impossible_OS\\B" },
+        { REG_SZ, REG_EXPAND_SZ, "C:\\%OS%", "D:\\%OS%", "C:\\%OS%;D:\\Universe_OS" },
+        { REG_EXPAND_SZ, REG_SZ, "C:\\%OS%", "D:\\%OS%", "C:\\Universe_OS;D:\\%OS%" },
+        { REG_EXPAND_SZ, REG_EXPAND_SZ, "C:\\%OS%", "D:\\%OS%", "C:\\Universe_OS;D:\\Universe_OS" },
+        { REG_EXPAND_SZ, REG_EXPAND_SZ, "C:\\100%", "%OS%\\B", "C:\\100%;Universe_OS\\B" },
         { REG_SZ, REG_EXPAND_SZ, "C:\\%OS%", "%EnvEmpty%", "C:\\%OS%" },
         { REG_EXPAND_SZ, REG_SZ, "%EnvEmpty%", "D:\\%OS%", "D:\\%OS%" },
         { REG_EXPAND_SZ, REG_EXPAND_SZ, "%EnvEmpty%", "%EnvEmpty%", "" },
@@ -4478,9 +4478,9 @@ static void test_env_searchpath_finds_system32(void)
     uint32_t err = 0, rc;
 
     env_fixture_reset();
-    if (sp_test_mkdir("C:\\Impossible") != 0 ||
-        sp_test_mkdir("C:\\Impossible\\System32") != 0 ||
-        sp_test_touch("C:\\Impossible\\System32\\sp_sys.exe") != 0) {
+    if (sp_test_mkdir("C:\\Universe") != 0 ||
+        sp_test_mkdir("C:\\Universe\\System32") != 0 ||
+        sp_test_touch("C:\\Universe\\System32\\sp_sys.exe") != 0) {
         env_free(&s_env_fixture);
         TEST_SKIP("VFS unavailable for SearchPath probe");
         return;
@@ -4488,10 +4488,10 @@ static void test_env_searchpath_finds_system32(void)
     rc = env_search_path(&s_env_fixture, (const char *)0, "sp_sys.exe",
                          (const char *)0, out, sizeof(out), (uint32_t *)0, &err);
     TEST_ASSERT(rc > 0, "SearchPath finds a System32 binary");
-    TEST_ASSERT(env_streq(out, "C:\\Impossible\\System32\\sp_sys.exe"),
+    TEST_ASSERT(env_streq(out, "C:\\Universe\\System32\\sp_sys.exe"),
                 "returns the System32 path");
     TEST_ASSERT_EQ(err, (uint32_t)ERROR_SUCCESS, "no error on success");
-    vfs_unlink("C:\\Impossible\\System32\\sp_sys.exe");
+    vfs_unlink("C:\\Universe\\System32\\sp_sys.exe");
     env_free(&s_env_fixture);
 }
 
@@ -4537,25 +4537,25 @@ static void test_env_searchpath_qualified(void)
     uint32_t err = 0, rc;
 
     env_fixture_reset();
-    if (sp_test_mkdir("C:\\Impossible") != 0 ||
-        sp_test_touch("C:\\Impossible\\sp_q.exe") != 0) {
+    if (sp_test_mkdir("C:\\Universe") != 0 ||
+        sp_test_touch("C:\\Universe\\sp_q.exe") != 0) {
         env_free(&s_env_fixture);
         TEST_SKIP("VFS unavailable for SearchPath probe");
         return;
     }
     /* A qualified name is probed directly, no directory iteration. */
     rc = env_search_path(&s_env_fixture, (const char *)0,
-                         "C:\\Impossible\\sp_q.exe", (const char *)0,
+                         "C:\\Universe\\sp_q.exe", (const char *)0,
                          out, sizeof(out), (uint32_t *)0, &err);
-    TEST_ASSERT(rc > 0 && env_streq(out, "C:\\Impossible\\sp_q.exe"),
+    TEST_ASSERT(rc > 0 && env_streq(out, "C:\\Universe\\sp_q.exe"),
                 "qualified path probed directly");
     rc = env_search_path(&s_env_fixture, (const char *)0,
-                         "C:\\Impossible\\sp_q_absent.exe", (const char *)0,
+                         "C:\\Universe\\sp_q_absent.exe", (const char *)0,
                          out, sizeof(out), (uint32_t *)0, &err);
     TEST_ASSERT_EQ(rc, 0u, "qualified missing path -> 0");
     TEST_ASSERT_EQ(err, (uint32_t)ERROR_FILE_NOT_FOUND,
                    "qualified missing -> FILE_NOT_FOUND");
-    vfs_unlink("C:\\Impossible\\sp_q.exe");
+    vfs_unlink("C:\\Universe\\sp_q.exe");
     env_free(&s_env_fixture);
 }
 
@@ -4569,10 +4569,10 @@ static void test_env_searchpath_relative_subpath(void)
      * directly against the CWD -- so it cannot bypass an explicit lpPath or the
      * trusted default-search legs. The file exists only under System32\plug, and
      * the fixture CWD is empty, so finding it proves the beneath-each-dir search. */
-    if (sp_test_mkdir("C:\\Impossible") != 0 ||
-        sp_test_mkdir("C:\\Impossible\\System32") != 0 ||
-        sp_test_mkdir("C:\\Impossible\\System32\\plug") != 0 ||
-        sp_test_touch("C:\\Impossible\\System32\\plug\\tool.exe") != 0) {
+    if (sp_test_mkdir("C:\\Universe") != 0 ||
+        sp_test_mkdir("C:\\Universe\\System32") != 0 ||
+        sp_test_mkdir("C:\\Universe\\System32\\plug") != 0 ||
+        sp_test_touch("C:\\Universe\\System32\\plug\\tool.exe") != 0) {
         env_free(&s_env_fixture);
         TEST_SKIP("VFS unavailable for SearchPath probe");
         return;
@@ -4580,14 +4580,14 @@ static void test_env_searchpath_relative_subpath(void)
     rc = env_search_path(&s_env_fixture, (const char *)0, "plug\\tool.exe",
                          (const char *)0, out, sizeof(out), (uint32_t *)0, &err);
     TEST_ASSERT(rc > 0 &&
-                env_streq(out, "C:\\Impossible\\System32\\plug\\tool.exe"),
+                env_streq(out, "C:\\Universe\\System32\\plug\\tool.exe"),
                 "relative subpath searched beneath the System32 leg (not against CWD)");
     /* Explicit lpPath: the subpath is honored beneath the given directory. */
     err = 0;
-    rc = env_search_path(&s_env_fixture, "C:\\Impossible\\System32", "plug\\tool.exe",
+    rc = env_search_path(&s_env_fixture, "C:\\Universe\\System32", "plug\\tool.exe",
                          (const char *)0, out, sizeof(out), (uint32_t *)0, &err);
     TEST_ASSERT(rc > 0 &&
-                env_streq(out, "C:\\Impossible\\System32\\plug\\tool.exe"),
+                env_streq(out, "C:\\Universe\\System32\\plug\\tool.exe"),
                 "relative subpath honored beneath explicit lpPath");
     /* An interior ".." in an unqualified name is REFUSED -- it would canonicalize
      * out of the trusted/explicit directory. Both separator forms, default + explicit. */
@@ -4598,12 +4598,12 @@ static void test_env_searchpath_relative_subpath(void)
     TEST_ASSERT_EQ(err, (uint32_t)ERROR_INVALID_PARAMETER,
                    "interior .. -> ERROR_INVALID_PARAMETER (no escape from trusted leg)");
     err = 0;
-    rc = env_search_path(&s_env_fixture, "C:\\Impossible\\System32", "a/../../evil.exe",
+    rc = env_search_path(&s_env_fixture, "C:\\Universe\\System32", "a/../../evil.exe",
                          (const char *)0, out, sizeof(out), (uint32_t *)0, &err);
     TEST_ASSERT_EQ(rc, 0u, "interior .. under explicit lpPath refused (forward-slash)");
     TEST_ASSERT_EQ(err, (uint32_t)ERROR_INVALID_PARAMETER,
                    "interior .. under explicit lpPath -> INVALID_PARAMETER");
-    vfs_unlink("C:\\Impossible\\System32\\plug\\tool.exe");
+    vfs_unlink("C:\\Universe\\System32\\plug\\tool.exe");
     env_free(&s_env_fixture);
 }
 
@@ -4613,10 +4613,10 @@ static void test_env_searchpath_mode_precedence(void)
     uint32_t err = 0, rc;
 
     env_fixture_reset();
-    if (sp_test_mkdir("C:\\Impossible") != 0 ||
-        sp_test_mkdir("C:\\Impossible\\System32") != 0 ||
+    if (sp_test_mkdir("C:\\Universe") != 0 ||
+        sp_test_mkdir("C:\\Universe\\System32") != 0 ||
         sp_test_mkdir("C:\\sp_cwd") != 0 ||
-        sp_test_touch("C:\\Impossible\\System32\\dup.exe") != 0 ||
+        sp_test_touch("C:\\Universe\\System32\\dup.exe") != 0 ||
         sp_test_touch("C:\\sp_cwd\\dup.exe") != 0) {
         env_free(&s_env_fixture);
         TEST_SKIP("VFS unavailable for SearchPath probe");
@@ -4627,7 +4627,7 @@ static void test_env_searchpath_mode_precedence(void)
     /* Safe/unset ordering: the system directory precedes the current directory. */
     rc = env_search_path(&s_env_fixture, (const char *)0, "dup.exe",
                          (const char *)0, out, sizeof(out), (uint32_t *)0, &err);
-    TEST_ASSERT(rc > 0 && env_streq(out, "C:\\Impossible\\System32\\dup.exe"),
+    TEST_ASSERT(rc > 0 && env_streq(out, "C:\\Universe\\System32\\dup.exe"),
                 "safe mode: System32 precedes CWD");
 
     /* Unsafe ordering: the current directory wins. */
@@ -4639,7 +4639,7 @@ static void test_env_searchpath_mode_precedence(void)
     TEST_ASSERT(rc > 0 && env_streq(out, "C:\\sp_cwd\\dup.exe"),
                 "unsafe mode: CWD precedes System32");
 
-    vfs_unlink("C:\\Impossible\\System32\\dup.exe");
+    vfs_unlink("C:\\Universe\\System32\\dup.exe");
     vfs_unlink("C:\\sp_cwd\\dup.exe");
     env_free(&s_env_fixture);
 }
@@ -4716,14 +4716,14 @@ static void test_env_searchpath_cwd_not_gated_by_exe_var(void)
 static void test_env_searchpath_a_sizing(void)
 {
     char buf[64];
-    const char *expect = "C:\\Impossible\\sp_a.exe";
+    const char *expect = "C:\\Universe\\sp_a.exe";
     uint32_t elen = 0, rc, i;
 
     while (expect[elen])
         elen++;                                 /* ASCII: ACP bytes == char count */
     env_fixture_reset();
-    if (sp_test_mkdir("C:\\Impossible") != 0 ||
-        sp_test_touch("C:\\Impossible\\sp_a.exe") != 0) {
+    if (sp_test_mkdir("C:\\Universe") != 0 ||
+        sp_test_touch("C:\\Universe\\sp_a.exe") != 0) {
         env_free(&s_env_fixture);
         TEST_SKIP("VFS unavailable for SearchPath probe");
         return;
@@ -4732,7 +4732,7 @@ static void test_env_searchpath_a_sizing(void)
     /* EXACT fit (capacity == elen + 1): returns length excl NUL, buffer filled. */
     for (i = 0; i < sizeof(buf); i++)
         buf[i] = '#';
-    rc = SearchPathA(&s_env_fixture, (const char *)0, "C:\\Impossible\\sp_a.exe",
+    rc = SearchPathA(&s_env_fixture, (const char *)0, "C:\\Universe\\sp_a.exe",
                      (const char *)0, elen + 1u, buf, (char **)0);
     TEST_ASSERT_EQ(rc, elen, "SearchPathA exact fit returns length excl NUL");
     TEST_ASSERT(env_streq(buf, expect), "SearchPathA exact fit fills the buffer");
@@ -4741,7 +4741,7 @@ static void test_env_searchpath_a_sizing(void)
      * size INCL NUL and leaves EVERY byte of the buffer untouched. */
     for (i = 0; i < sizeof(buf); i++)
         buf[i] = '#';
-    rc = SearchPathA(&s_env_fixture, (const char *)0, "C:\\Impossible\\sp_a.exe",
+    rc = SearchPathA(&s_env_fixture, (const char *)0, "C:\\Universe\\sp_a.exe",
                      (const char *)0, elen, buf, (char **)0);
     TEST_ASSERT_EQ(rc, elen + 1u, "SearchPathA one-short returns required incl NUL");
     for (i = 0; i < elen; i++)
@@ -4749,7 +4749,7 @@ static void test_env_searchpath_a_sizing(void)
             break;
     TEST_ASSERT_EQ(i, elen, "SearchPathA one-short leaves the whole buffer untouched");
 
-    vfs_unlink("C:\\Impossible\\sp_a.exe");
+    vfs_unlink("C:\\Universe\\sp_a.exe");
     env_free(&s_env_fixture);
 }
 
@@ -4764,8 +4764,8 @@ static void test_env_searchpath_w_filepart(void)
     uint32_t need, rc, i;
 
     env_fixture_reset();
-    if (sp_test_mkdir("C:\\Impossible") != 0 ||
-        sp_test_touch("C:\\Impossible\\sp_w.exe") != 0) {
+    if (sp_test_mkdir("C:\\Universe") != 0 ||
+        sp_test_touch("C:\\Universe\\sp_w.exe") != 0) {
         env_free(&s_env_fixture);
         TEST_SKIP("VFS unavailable for SearchPath probe");
         return;
@@ -4795,7 +4795,7 @@ static void test_env_searchpath_w_filepart(void)
     TEST_ASSERT(filepart != (uint16_t *)0 &&
                 filepart[0] == (uint16_t)'s' && filepart[1] == (uint16_t)'p',
                 "lpFilePart points at the file-name component");
-    vfs_unlink("C:\\Impossible\\sp_w.exe");
+    vfs_unlink("C:\\Universe\\sp_w.exe");
     env_free(&s_env_fixture);
 }
 
@@ -4810,8 +4810,8 @@ static void test_env_searchpath_w_ignored_bad_ext(void)
     uint32_t rc;
 
     env_fixture_reset();
-    if (sp_test_mkdir("C:\\Impossible") != 0 ||
-        sp_test_touch("C:\\Impossible\\hasext.dll") != 0) {
+    if (sp_test_mkdir("C:\\Universe") != 0 ||
+        sp_test_touch("C:\\Universe\\hasext.dll") != 0) {
         env_free(&s_env_fixture);
         TEST_SKIP("VFS unavailable for SearchPath probe");
         return;
@@ -4822,7 +4822,7 @@ static void test_env_searchpath_w_ignored_bad_ext(void)
     rc = SearchPathW(&s_env_fixture, (const uint16_t *)0, wname, wbadext,
                      sizeof(out16) / sizeof(out16[0]), out16, (uint16_t **)0);
     TEST_ASSERT(rc > 0, "malformed ignored extension does not fail SearchPathW");
-    vfs_unlink("C:\\Impossible\\hasext.dll");
+    vfs_unlink("C:\\Universe\\hasext.dll");
 
     /* A LEADING-dot filename also counts as having an extension: the malformed
      * lpExtension must be ignored (not converted) by the W wrapper. */
@@ -4831,13 +4831,13 @@ static void test_env_searchpath_w_ignored_bad_ext(void)
             'C', ':', '\\', 'I', 'm', 'p', 'o', 's', 's', 'i', 'b', 'l', 'e',
             '\\', '.', 'p', 'r', 'o', 'f', 'i', 'l', 'e', 0
         };
-        if (sp_test_touch("C:\\Impossible\\.profile") == 0) {
+        if (sp_test_touch("C:\\Universe\\.profile") == 0) {
             rc = SearchPathW(&s_env_fixture, (const uint16_t *)0, wdot, wbadext,
                              sizeof(out16) / sizeof(out16[0]), out16,
                              (uint16_t **)0);
             TEST_ASSERT(rc > 0,
                         "leading-dot filename ignores malformed extension in SearchPathW");
-            vfs_unlink("C:\\Impossible\\.profile");
+            vfs_unlink("C:\\Universe\\.profile");
         }
     }
     env_free(&s_env_fixture);
@@ -5212,10 +5212,10 @@ static void test_env_privilege_sensitive_names(void)
     TEST_ASSERT(env_name_is_privilege_sensitive("LD_LIBRARY_PATH", 15u),
                 "LD_LIBRARY_PATH is blocklisted");
     /* Prefix match for the debug family, case-insensitive. */
-    TEST_ASSERT(env_name_is_privilege_sensitive("_IMPOSSIBLE_DEBUG_", 18u),
-                "_IMPOSSIBLE_DEBUG_ (exact prefix) is blocklisted");
-    TEST_ASSERT(env_name_is_privilege_sensitive("_IMPOSSIBLE_DEBUG_TRACE", 23u),
-                "_IMPOSSIBLE_DEBUG_TRACE is blocklisted (prefix)");
+    TEST_ASSERT(env_name_is_privilege_sensitive("_UNIVERSE_DEBUG_", 18u),
+                "_UNIVERSE_DEBUG_ (exact prefix) is blocklisted");
+    TEST_ASSERT(env_name_is_privilege_sensitive("_UNIVERSE_DEBUG_TRACE", 23u),
+                "_UNIVERSE_DEBUG_TRACE is blocklisted (prefix)");
     TEST_ASSERT(env_name_is_privilege_sensitive("_impossible_debug_trace", 23u),
                 "lowercase debug prefix is blocklisted");
     /* Negatives: near-misses must NOT be blocklisted. */
@@ -5319,8 +5319,8 @@ static void test_env_sanitize_for_elevation(void)
     env_fixture_reset();
     env_set(&s_env_fixture, "LD_PRELOAD", "a.so");
     env_set(&s_env_fixture, "LD_LIBRARY_PATH", "/lib");
-    env_set(&s_env_fixture, "_IMPOSSIBLE_DEBUG_A", "1");
-    env_set(&s_env_fixture, "_IMPOSSIBLE_DEBUG_B", "1");
+    env_set(&s_env_fixture, "_UNIVERSE_DEBUG_A", "1");
+    env_set(&s_env_fixture, "_UNIVERSE_DEBUG_B", "1");
     env_set(&s_env_fixture, "PATH", "C:\\Bin");
     env_set(&s_env_fixture, "GREETING", "hi");
 
@@ -5333,9 +5333,9 @@ static void test_env_sanitize_for_elevation(void)
     tok.IntegrityLevelSid = (SID *)SeILMedium;
     TEST_ASSERT_EQ(env_get_copy(&s_env_fixture, "LD_PRELOAD", buf, sizeof(buf)),
                    ENV_ERR_NOTFOUND, "LD_PRELOAD physically stripped");
-    TEST_ASSERT_EQ(env_get_copy(&s_env_fixture, "_IMPOSSIBLE_DEBUG_A", buf, sizeof(buf)),
+    TEST_ASSERT_EQ(env_get_copy(&s_env_fixture, "_UNIVERSE_DEBUG_A", buf, sizeof(buf)),
                    ENV_ERR_NOTFOUND, "adjacent debug var A stripped");
-    TEST_ASSERT_EQ(env_get_copy(&s_env_fixture, "_IMPOSSIBLE_DEBUG_B", buf, sizeof(buf)),
+    TEST_ASSERT_EQ(env_get_copy(&s_env_fixture, "_UNIVERSE_DEBUG_B", buf, sizeof(buf)),
                    ENV_ERR_NOTFOUND, "adjacent debug var B stripped");
     TEST_ASSERT(env_get_copy(&s_env_fixture, "PATH", buf, sizeof(buf)) > 0
                 && env_streq(buf, "C:\\Bin"), "PATH survives sanitize");

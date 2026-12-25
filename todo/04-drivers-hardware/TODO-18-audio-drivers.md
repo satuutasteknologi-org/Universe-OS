@@ -43,7 +43,7 @@ title: "TODO-18 -- Audio Drivers"
 | 💎  |   6   | §6 Audio device hot-plug -- active device switch, Registry persist | §2–5 (drivers registered)                |  [ ]   |
 | 💎  |   7   | §7 Convert all drivers to `.kmod`                                  | §2–5, TODO-05 module loader              |  [ ]   |
 
-> §1 `audio_device_t` is `⭐` exclusive by design: Windows WaveRT/WASAPI and Linux ALSA both have multi-layer audio stacks; Impossible OS exposes a single kernel-level HAL vtable that any driver can satisfy in under 300 lines. The desktop mixer sits on top -- clean separation, no in-kernel mixing.
+> §1 `audio_device_t` is `⭐` exclusive by design: Windows WaveRT/WASAPI and Linux ALSA both have multi-layer audio stacks; Universe OS exposes a single kernel-level HAL vtable that any driver can satisfy in under 300 lines. The desktop mixer sits on top -- clean separation, no in-kernel mixing.
 
 ---
 
@@ -207,14 +207,14 @@ Move AC97, HDA, VirtIO Sound, and USB Audio out of the built-in kernel and into 
 - [ ] `EXPORT_SYMBOL(audio_register)` and `EXPORT_SYMBOL(audio_get_active)` in `audio_device.c`
 - [ ] Move each driver source to `src/modules/<name>/`; add `module_init()` / `module_exit()` entry points calling `audio_register()` / cleanup
 - [ ] Add `Makefile` rules under `src/modules/<name>/` following the module build system pattern from TODO-05
-- [ ] Remove the four drivers from the built-in kernel `Makefile` object list; confirm boot still reaches audio with modules auto-loaded from `C:\Impossible\System\Drivers\`
+- [ ] Remove the four drivers from the built-in kernel `Makefile` object list; confirm boot still reaches audio with modules auto-loaded from `C:\Universe\System\Drivers\`
 - [ ] Update `NOTICE.md` if any ported code was moved
 - [ ] Commit: `"modules: audio drivers as .kmod -- ac97, hda, virtio_sound, usb_audio module_init/exit"`
 
 ## OS Comparison
 
 
-| ⭐  | Feature                                      | 🪟 Win11                                              | 🐧 Linux                                            | 🚀 Impossible OS                                                                |
+| ⭐  | Feature                                      | 🪟 Win11                                              | 🐧 Linux                                            | 🚀 Universe OS                                                                |
 | --- | -------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------- |
 | ⭐  | Single `audio_device_t` HAL vtable           | ❌ WaveRT→WASAPI; mixing in user-mode engine          | ❌ ALSA PCM + mixer layers;                         | ⬜ §1 -- 6-function vtable, passthrough only, desktop                           |
 | 💎  | AC97 PCM playback                            | ✅ `msac97.sys` inbox AC97 WDM audio                  | ✅ `snd_intel8x0` ALSA driver; BDL DMA;             | ⬜ §2 -- cold reset, NAM/NAB I/O, 32-entry                                      |
@@ -224,7 +224,7 @@ Move AC97, HDA, VirtIO Sound, and USB Audio out of the built-in kernel and into 
 | 💎  | Audio drivers as loadable `.kmod` modules    | ✅ All WDM audio drivers are                          | ✅ All ALSA drivers are loadable                    | ⬜ §7 -- `module_init/exit`, `src/modules/ac97/` etc., after TODO-05            |
 | 💎  | Audio device hot-plug + active device switch | ✅ Windows Audio Session API; device                  | ✅ `udev` + PulseAudio/PipeWire; `PA_SINK_ADDED` /  | ⬜ §6 -- `audio_notify_attach/detach`, `WM_AUDIO_DEVICE_CHANGED`, Registry pref |
 
-> **After §1–7:** Impossible OS has PCM playback across all four common audio surfaces (AC97, HDA, VirtIO, USB). The `audio_device_t` vtable (`⭐`) is the OS's architectural differentiator: Windows mixes in its user-mode audio engine behind a multi-layer WaveRT/WASAPI stack (the kernel `KMixer` was retired with Vista); Linux ships `dmix` as an ALSA plugin. Impossible OS keeps all mixing, resampling, and effects above the kernel boundary -- the driver layer is a thin, auditable PCM pipe that any device can implement in under 300 lines.
+> **After §1–7:** Universe OS has PCM playback across all four common audio surfaces (AC97, HDA, VirtIO, USB). The `audio_device_t` vtable (`⭐`) is the OS's architectural differentiator: Windows mixes in its user-mode audio engine behind a multi-layer WaveRT/WASAPI stack (the kernel `KMixer` was retired with Vista); Linux ships `dmix` as an ALSA plugin. Universe OS keeps all mixing, resampling, and effects above the kernel boundary -- the driver layer is a thin, auditable PCM pipe that any device can implement in under 300 lines.
 
 ## Verification
 

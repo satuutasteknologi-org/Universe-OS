@@ -39,7 +39,7 @@ title: "TODO-NN -- Short Name"
 | ⭐  |   3   | Exclusive differentiator     | §1, §2       |  [ ]   |
 
 > 💎 = parity work -- matches what Windows 11 and Linux already do.
-> ⭐ = exclusive work -- Impossible OS is superior or first.
+> ⭐ = exclusive work -- Universe OS is superior or first.
 
 ---
 
@@ -84,7 +84,7 @@ One-line intro explaining what this section does and why it matters.
 One-line intro explaining what this section does and why it matters.
 
 > [!TIP]
-> Neither Win11 nor Linux implements this -- Impossible OS is first.
+> Neither Win11 nor Linux implements this -- Universe OS is first.
 
 > [!WARNING]
 > **SMP safety:** This section introduces shared mutable state (`g_relevant_table`). Must use spinlock or atomics. See `kernel-code-quality` Gate 2.
@@ -100,14 +100,14 @@ One-line intro explaining what this section does and why it matters.
 
 ## OS Comparison
 
-| ⭐ | Feature              | 🪟 Win11              | 🐧 Linux              | 🚀 Impossible OS          |
+| ⭐ | Feature              | 🪟 Win11              | 🐧 Linux              | 🚀 Universe OS          |
 |----|----------------------|----------------------|----------------------|----------------------------|
 | 💎 | Core feature         | ✅ Full support      | ✅ Full support      | ⬜ Planned -- §1           |
 | 💎 | Parity feature       | ✅ Supported         | ✅ Supported         | ⬜ Planned -- §2           |
 | ⭐ | Exclusive feature    | ❌ Not available     | ❌ Not available     | ⬜ Planned -- world-first  |
 
-> **After §1-§2:** Impossible OS matches Windows 11 and Linux for core functionality.
-> **After §3:** Impossible OS surpasses both with exclusive feature.
+> **After §1-§2:** Universe OS matches Windows 11 and Linux for core functionality.
+> **After §3:** Universe OS surpasses both with exclusive feature.
 
 ## Unit Tests
 

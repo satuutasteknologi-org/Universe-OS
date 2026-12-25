@@ -655,7 +655,7 @@ Section 10 (The Cost of Saving and Loading a Hive) stopped its review chain (the
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11             | 🐧 Linux                 | 🚀 Impossible OS                        |
+| ⭐  | Feature                              | 🪟 Win11             | 🐧 Linux                 | 🚀 Universe OS                        |
 | --- | ------------------------------------ | -------------------- | ------------------------ | --------------------------------------- |
 | 💎  | Registry/config store SMP-safe       | ✅ CM lock hierarchy | ✅ per-subsystem locking | ✅ one lock over the tree (TODO-14 §14) |
 | 💎  | Settings survive a restart           | ✅ lazy writer       | ✅ files under `/etc`    | ✅ §1 saved in 5 s and at shutdown      |

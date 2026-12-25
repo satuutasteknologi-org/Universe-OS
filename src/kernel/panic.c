@@ -8,7 +8,7 @@
  *   - Source file + line
  *   - Full register dump
  *   - Stack trace via RBP chain walk
- *   - Crash dump to C:\Impossible\System\crashdump.log
+ *   - Crash dump to C:\Universe\System\crashdump.log
  *   - Auto-restart countdown (configurable via Registry)
  *
  * The blue screen uses direct framebuffer rendering (no compositor)
@@ -53,7 +53,7 @@
 
 /* --- Constants --- */
 
-/* Impossible OS blue (same hue as Windows BSOD but richer) */
+/* Universe OS blue (same hue as Windows BSOD but richer) */
 #define PANIC_BG_COLOR    0x00003380
 #define PANIC_FG_COLOR    0x00FFFFFF
 #define PANIC_DIM_COLOR   0x00A0B0D0
@@ -1500,7 +1500,7 @@ static int write_crash_dump(struct interrupt_frame *frame, uint32_t ctx,
      * a crash report from. A capacity-aware helper is the only shape where that
      * cannot come back: there is no unbounded write left to overlook. */
     {
-        cd_put(buf, sizeof buf, &pos, "=== IMPOSSIBLE OS CRASH DUMP ===\n");
+        cd_put(buf, sizeof buf, &pos, "=== UNIVERSE OS CRASH DUMP ===\n");
 
         cd_put(buf, sizeof buf, &pos, "Description: ");
         cd_put(buf, sizeof buf, &pos, description);
@@ -1556,20 +1556,20 @@ static int write_crash_dump(struct interrupt_frame *frame, uint32_t ctx,
 
     /* Ensure the directory exists and write the crash dump */
     {
-        struct vfs_node *sys_dir = vfs_open("C:\\Impossible\\System", VFS_O_READ);
+        struct vfs_node *sys_dir = vfs_open("C:\\Universe\\System", VFS_O_READ);
         if (sys_dir) {
             vfs_close(sys_dir);
         }
     }
 
-    vfs_create("C:\\Impossible\\System\\crashdump.log", 1);
+    vfs_create("C:\\Universe\\System\\crashdump.log", 1);
     {
         /* TRUNC: a shorter record must not leave the previous dump's tail
          * spliced onto this one (the klog.c 2026-06 stale-bytes class).
          * Success requires the full write AND a durable flush -- the BSOD
          * "saved" line must not vouch for bytes still in a cache. */
         struct vfs_node *dump_file = vfs_open(
-            "C:\\Impossible\\System\\crashdump.log",
+            "C:\\Universe\\System\\crashdump.log",
             VFS_O_WRITE | VFS_O_TRUNC);
         if (dump_file) {
             int wrote = vfs_write(dump_file, 0, pos,
@@ -2818,7 +2818,7 @@ void panic_evidence_write_blackbox(void)
     const uint32_t cap = pages * 4096u;
     uint32_t pos = 0u;
 
-    pos = pe_put(b, pos, cap, "Impossible OS -- Previous Crash Evidence\n");
+    pos = pe_put(b, pos, cap, "Universe OS -- Previous Crash Evidence\n");
     pos = pe_put(b, pos, cap, "========================================\n");
     pos = pe_put(b, pos, cap, "stop:    0x");
     pos = pe_hex(b, pos, cap, e->bugcheck_code, 8);
@@ -2877,7 +2877,7 @@ void panic_evidence_write_blackbox(void)
 
     extern int klog_using_blackbox;
     const char *path = klog_using_blackbox ? "X:\\Crash\\last-panic.txt"
-                                           : "C:\\Impossible\\System\\Logs\\last-panic.txt";
+                                           : "C:\\Universe\\System\\Logs\\last-panic.txt";
     struct vfs_node *f = vfs_open(path, VFS_O_WRITE | VFS_O_CREATE | VFS_O_TRUNC);
     if (f) {
         int wrote = vfs_write(f, 0, pos, (const uint8_t *)b);
@@ -3642,7 +3642,7 @@ static void panic_screen_impl(struct interrupt_frame *frame, uint64_t error_code
     }
 
     /* Title */
-    printk("    Your Impossible OS ran into a problem and needs to restart.\n");
+    printk("    Your Universe OS ran into a problem and needs to restart.\n");
     printk("    We're just collecting some error info, and then we'll restart for you.\n\n");
 
     /* Stop code */
@@ -3725,7 +3725,7 @@ static void panic_screen_impl(struct interrupt_frame *frame, uint64_t error_code
     /* === Version footer === */
     printk("\n");
     fb_set_color(PANIC_DIM_COLOR, PANIC_BG_COLOR);
-    printk("    Impossible OS v%s (build %u, %s@%s)\n",
+    printk("    Universe OS v%s (build %u, %s@%s)\n",
            (uint64_t)(uintptr_t)version_short(),
            (uint64_t)version_build_number(),
            (uint64_t)(uintptr_t)version_branch(),
@@ -3770,7 +3770,7 @@ static void panic_screen_impl(struct interrupt_frame *frame, uint64_t error_code
     {
         fb_set_color(PANIC_DIM_COLOR, PANIC_BG_COLOR);
         if (dump_written)
-            printk("\n    Crash dump saved to C:\\Impossible\\System\\crashdump.log\n");
+            printk("\n    Crash dump saved to C:\\Universe\\System\\crashdump.log\n");
         else if (vfs_is_mounted('C'))
             printk("\n    Crash dump write FAILED (see serial/klog persist for the record)\n");
     }

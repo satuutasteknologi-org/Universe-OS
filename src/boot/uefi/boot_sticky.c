@@ -1,7 +1,7 @@
 /* ============================================================================
  * boot_sticky.c -- bootloader-side reader for the boot policy NVRAM sticky
  *
- * Reads the `ImpossibleOS-BootSticky` UEFI variable (single 256-byte
+ * Reads the `UniverseOS-BootSticky` UEFI variable (single 256-byte
  * record) and surfaces the cross-boot trigger bits to the rest of the
  * bootloader. NEVER WRITES. The kernel acks consumed triggers
  * (clears bits) post-publish via uefi_var_set; a reset between observe
@@ -24,12 +24,12 @@
 #include "../../../include/boot/boot_audit_codes.h"
 
 extern EFI_SYSTEM_TABLE *gST;
-extern EFI_GUID g_impossible_os_guid;
+extern EFI_GUID g_universe_os_guid;
 extern void serial_early_print(const char *s);
 
 /* CHAR16 var name. Kept file-local to keep the writer (kernel-side) the
  * only producer of this token. */
-static CHAR16 g_sticky_var[] = u"ImpossibleOS-BootSticky";
+static CHAR16 g_sticky_var[] = u"UniverseOS-BootSticky";
 
 #define BOOT_STICKY_EXPECTED_ATTRS (EFI_VARIABLE_NON_VOLATILE | \
                                     EFI_VARIABLE_BOOTSERVICE_ACCESS | \
@@ -106,7 +106,7 @@ boot_sticky_read_into_boot_info(struct boot_info *bi)
     UINTN size = sizeof(rec);
     UINT32 attrs = 0;
     EFI_STATUS s = gST->RuntimeServices->GetVariable(
-        g_sticky_var, &g_impossible_os_guid, &attrs, &size, &rec);
+        g_sticky_var, &g_universe_os_guid, &attrs, &size, &rec);
 
     if (s == EFI_NOT_FOUND) {
         /* First boot or post-wipe. Not a degradation; flag as

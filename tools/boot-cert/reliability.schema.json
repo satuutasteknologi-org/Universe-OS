@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://impossible-os/tools/boot-cert/reliability.schema.json",
+  "$id": "https://universe-os/tools/boot-cert/reliability.schema.json",
   "title": "Boot Reliability Aggregate",
   "description": "Boot certification matrix (TODO-28 boot validation). The aggregate a boot-reliability run emits: N cold + M warm reboot iterations of one launcher on one (row, platform_class, tier), classified per iteration and reduced to a flake decision. Each iterations[] entry mirrors a result.schema.json run plus its iteration index and cold/warm phase. The release gate (S9) consumes decision + flake_count + flake_threshold; result.schema.json (S1) is the single-run shape and stays frozen.",
   "type": "object",

@@ -73,7 +73,7 @@ def _fence():
     TODO file. That is not hypothetical: `scan_file` did exactly that at the
     `is_h2` boundary test and it took this check from ~1s to 133.7s over the
     281-file corpus, which in turn took `scripts/lint.sh` from 22s to 148s and
-    pushed CI's 25-minute `Build Impossible OS` job over its budget -- 16 of 30
+    pushed CI's 25-minute `Build Universe OS` job over its budget -- 16 of 30
     runs cancelled, no green build between 2026-08-12 05:35 and the repair.
     The caller-side fix (use the already-bound `fence`) is the real one; this
     cache makes the whole defect class cost nothing.

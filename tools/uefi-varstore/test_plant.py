@@ -11,7 +11,7 @@ import plant  # noqa: E402
 
 STORE = "/usr/share/OVMF/OVMF_VARS_4M.fd"
 GUID = uuid.UUID("494d504f-5354-4f53-504f-535447554944")
-NAME = "ImpossibleCrashLog"
+NAME = "UniverseCrashLog"
 
 pytestmark = pytest.mark.skipif(not os.path.exists(STORE), reason="no OVMF store on this host")
 

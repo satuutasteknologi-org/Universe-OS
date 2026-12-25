@@ -26,7 +26,7 @@ BUILD="$REPO_ROOT/build"
 
 DISK="$BUILD/release/disk.vdi"
 TIMEOUT_SEC="${TIMEOUT_SEC:-60}"
-VM_NAME="impossible-os-boot-test-$$"
+VM_NAME="universe-os-boot-test-$$"
 # Per-invocation directory holds both the UNIX socket (VBox dial-target)
 # and the serial log so two concurrent runs cannot cross-wire VMs to each
 # other's listener or grep each other's log. Without this, a fixed

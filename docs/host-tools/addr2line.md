@@ -12,7 +12,7 @@
 - `build/kernel.map` is the text output of `llvm-nm-19 -n build/kernel.exe`: one `address type name` line per symbol, sorted by address.
 - `build/kernel.sym` is a packed binary table made from it by [`tools/convert_symmap.py`](../../tools/convert_symmap.py): the magic `KSYM`, a 32-bit entry count, then entries of a 64-bit address and a 32-byte name truncated to 31 characters.
 
-The kernel loads `kernel.sym` from `C:\Impossible\System\kernel.sym` at boot ([`src/kernel/symtab.c`](../../src/kernel/symtab.c)), and `symtab_resolve()` gives the nearest preceding symbol and offset. The crash screen prints each stack frame as `#N  address  name+0xoffset`, so a kernel crash is already symbolised on screen; what it lacks is the file, line and source.
+The kernel loads `kernel.sym` from `C:\Universe\System\kernel.sym` at boot ([`src/kernel/symtab.c`](../../src/kernel/symtab.c)), and `symtab_resolve()` gives the nearest preceding symbol and offset. The crash screen prints each stack frame as `#N  address  name+0xoffset`, so a kernel crash is already symbolised on screen; what it lacks is the file, line and source.
 
 **Planned design.** The roadmap's tool builds on the same files:
 
@@ -66,7 +66,7 @@ Two design points are settled in the roadmap as of 2026-09-30. The host tool rea
 
 ## How does it compare with Windows 11 and Linux?
 
-On Windows, WinDbg resolves addresses against PDB symbols and `!analyze -v` decodes the bug check. On Linux, `addr2line`, `scripts/faddr2line` and `scripts/decode_stacktrace.sh` in the kernel tree turn an oops into file and line. Impossible OS already symbolises frames inside the kernel at crash time, which Linux does only with `CONFIG_KALLSYMS`; the planned tool adds source context, error-code decoding and region mapping in a single command.
+On Windows, WinDbg resolves addresses against PDB symbols and `!analyze -v` decodes the bug check. On Linux, `addr2line`, `scripts/faddr2line` and `scripts/decode_stacktrace.sh` in the kernel tree turn an oops into file and line. Universe OS already symbolises frames inside the kernel at crash time, which Linux does only with `CONFIG_KALLSYMS`; the planned tool adds source context, error-code decoding and region mapping in a single command.
 
 ## See also
 

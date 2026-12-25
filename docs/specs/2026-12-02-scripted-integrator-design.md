@@ -18,7 +18,7 @@ Helper lanes 4 to 8 would multiply the queue by about 2.5. The fix has to make i
 | Role | Runs as | Does |
 |---|---|---|
 | Builder | the runner, Claude, primary checkout | builds its own sections and pushes them, as today; never integrates while the integrator is live |
-| Integrator | `scripts/overnight/integrate.py`, no model, its own worktree `../impossible-os-integrator` | lands every ready handoff, batch by batch |
+| Integrator | `scripts/overnight/integrate.py`, no model, its own worktree `../universe-os-integrator` | lands every ready handoff, batch by batch |
 | Watcher | Claude, self-paced | watches all of it, including the integrator's log |
 | Lanes 1 to 8 | agy | build, review the whole chain, rebase, hand off |
 

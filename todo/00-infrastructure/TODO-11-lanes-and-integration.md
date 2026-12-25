@@ -132,7 +132,7 @@ Operator decision 2026-11-20, design in [the parallel lanes plan](../../docs/pla
 A lane reserves its directories only while it is live; when it is off, main takes its sections.
 
 - [x] `.conclave/lanes.toml` names each lane's engine, model, worktree, directories, output (commits or reports) and resource limits
-- [x] A live lane writes `~/.local/state/impossible-os/lanes/<lane>.json` (pid, heartbeat time, current task)
+- [x] A live lane writes `~/.local/state/universe-os/lanes/<lane>.json` (pid, heartbeat time, current task)
 - [x] `.githooks/pre-commit` refuses a commit touching another live lane's directories; generated files are exempt
   - An extra lane commits only inside its own paths and only while its own record is fresh; a damaged record reserves its paths against main and grants the lane nothing
   - A reports-only lane is refused before the empty-index exit, generated files included; a revert or cherry-pick is checked in `prepare-commit-msg`, which runs where pre-commit does not
@@ -329,8 +329,8 @@ The Claude runner (`scripts/run.sh`; Opus 5.5 at medium by the session model, ne
   - Replaced while the scripted integrator is live, and kept as the fallback: [§20](#20-the-scripted-integrators-shadow-cycle), [§24](#24-the-scripted-integrator-lands-live-batches) and [§21](#21-the-runner-hands-integration-to-the-integrator).
   - A worker whose findings repeat in code its own last fix added gets a redesign request through `lane_bus` instead of a merge.
   - Lock, liveness, signal, deadline, kernel and boot sections stay with the runner; bounded sections go to workers.
-- [/] Desktop shortcuts match the operator's desktop: `run-desktop.sh` creates "Impossible OS Claude campaign", keeps Watch and Stop, and removes an old "Start run"
-  - `lane-desktop.sh` creates no Orchestrator shortcut and keeps the three "Impossible OS Lane N Gemini campaign" shortcuts; `test_run_desktop_icons.py` and the lane-desktop check follow.
+- [/] Desktop shortcuts match the operator's desktop: `run-desktop.sh` creates "Universe OS Claude campaign", keeps Watch and Stop, and removes an old "Start run"
+  - `lane-desktop.sh` creates no Orchestrator shortcut and keeps the three "Universe OS Lane N Gemini campaign" shortcuts; `test_run_desktop_icons.py` and the lane-desktop check follow.
 - [x] Doc sync: CLAUDE.md "Two engines, one gate set", `parallel-lanes.md` and `GEMINI.md` describe the runner as Orchestrator with optional agy workers
   - todo/answers.md gets the evidence (agy's section 14 waves 1 to 5 against Claude's rounds) and the reversal cost (`[lane.main] engine = "agy"`, re-run `lane-desktop.sh install`).
 
@@ -495,7 +495,7 @@ Found by [§15](#15-single-transaction-lane-lifecycle-redesign)'s first performa
 
 Split on 2026-12-04 (section manifest: 7 work items): this section builds the cycle and the shadow record that gates it; live landing is [section 24](#24-the-scripted-integrator-lands-live-batches) and the culprit judge and lane wiring are [section 25](#25-the-integrator-names-a-red-batchs-culprit-and-starts-with-the-lanes).
 
-- [x] `scripts/overnight/integrate.py` runs one cycle in `../impossible-os-integrator`: up to six ready handoffs, picked oldest first, no model
+- [x] `scripts/overnight/integrate.py` runs one cycle in `../universe-os-integrator`: up to six ready handoffs, picked oldest first, no model
   - Single instance (a lock in the lane bus directory); the worktree is reset to `origin/main` at the start of each cycle.
 - [x] The batch runs its tier's checks; a red check is isolated by rebuilding the local candidate from halves, and only the failing handoff gets the failing verdict
 - [x] Shadow mode picks, checks and records each handoff's verdict, never pushes and never changes lane-bus state; live mode is refused until the shadow record passes
@@ -2333,7 +2333,7 @@ Temporary: they exist for the focus plan and are removed when its independent ph
 
 - [x] The lane map, the lane scripts, the integrator and the watcher accept lane-11 to lane-14: `TEMP_LANES` in `scripts/lanes.py`, `temporary = true` required on them and only them
   - Lanes 9 and 10 stay outside the lane system: 9 is the watcher's badge, 10 the mechanics session
-- [x] Lanes 11 to 13 run `agy --model=gemini-4-neon-medium --effort=medium`, each in `../impossible-os-lane-N` on `lane/lane-N` (`.conclave/lanes.toml`)
+- [x] Lanes 11 to 13 run `agy --model=gemini-4-neon-medium --effort=medium`, each in `../universe-os-lane-N` on `lane/lane-N` (`.conclave/lanes.toml`)
 - [x] Strict pins: a temporary lane claims only its own focus rows and their review follow-ups, and waits when none is ready (a `pin` list in its lane map entry, never the soft `affinity`)
   - A pin names focus-plan phases, narrowed by TODO files: a row is in it when `todo/focus-plan.md` lists it under a pinned phase
   - claim-next (`waiting-for-pin`, exit 3), claim-section and assign refuse a row outside the pin, rechecked under the bus lock; no other worker takes a live pinned lane's rows
@@ -2341,7 +2341,7 @@ Temporary: they exist for the focus plan and are removed when its independent ph
   - 12: phase 3 desktop (`06-desktop-foundation/TODO-03`, `08-graphics-ui/TODO-08`, `09-desktop-shell/TODO-08`, `15-installer-release/TODO-04`)
     - Since 2026-12-13 (Q149) also phase 7, the desktop in the picture, through its eight files (`08-graphics-ui/TODO-04`, `TODO-09` to `TODO-12`, `06-desktop-foundation/TODO-06`, `09-desktop-shell/TODO-09`); lane 14 takes phase 6 after phases 4 and 5
   - 13: phase 8 (`03-memory-concurrency/TODO-01`, `TODO-03`, `TODO-04`, `TODO-05`)
-- [x] Desktop shortcuts "Impossible OS Lane 11..13" (`lane-desktop.sh install`) with number badges (`campaign-icon.py number`) and the Neon runner mark
+- [x] Desktop shortcuts "Universe OS Lane 11..13" (`lane-desktop.sh install`) with number badges (`campaign-icon.py number`) and the Neon runner mark
 - [x] Removal is one command: `lane.sh retire lane-11..lane-14` stops them, removes clean worktrees and merged branches, shortcuts and map entries
   - Refused while main has the lane's work unsettled; a dirty or detached worktree or a branch main lacks is kept and reported, and the lane stays retiring (no start, claim or setup) until a later retire
 - [x] Regression: each lane claims a row in its pin, refuses a ready row outside it and waits; retire removes a clean lane and keeps an unlanded one (`test_four_lanes.py`, `test_lane_lifecycle.py`)
@@ -2459,7 +2459,7 @@ Temporary: they exist for the focus plan and are removed when its independent ph
 
 > **User impact:** today the watcher sees only main and lanes 1 to 8, and the integrator lands only lane-system handoffs, so lane 10, lane 14's session and the SDK and Brand campaigns run unwatched (operator, 2026-12-12, `todo/answers.md` Q142).
 
-One registry names every lane by number, and the integrator and the watcher both read it. The numbers: 1 to 8 and 11 to 14 are OS lane-system lanes, 9 is the watcher, 10 the mechanics session, 15 the Impossible SDK campaign and 16 the Impossible Brand campaign, each of which commits to its own repository.
+One registry names every lane by number, and the integrator and the watcher both read it. The numbers: 1 to 8 and 11 to 14 are OS lane-system lanes, 9 is the watcher, 10 the mechanics session, 15 the Universe SDK campaign and 16 the Impossible Brand campaign, each of which commits to its own repository.
 
 - [x] One registry lists lanes 1 to 16 with their kind, engine, repository and tmux session: `scripts/lane_registry.py` merges the lane map with `.conclave/registry.toml`
 - [x] The watcher records and steers every registered lane (`record.py`, `check.sh`, `panes.py`, `steer.sh`), including lane 10, lane 14's session and lanes 15 and 16
@@ -2561,14 +2561,14 @@ Lane 14 ran as a standalone Codex session (`scripts/lane14/lane14.sh`, now retir
 - [x] Lane 14's map entry, a temporary lane pinned to phase 4 (`08-graphics-ui/TODO-01`, `TODO-03`, `TODO-04`, `TODO-07`, `09-desktop-shell/TODO-02`)
   - Phase 5, the SDK import, edits orchestrator-only files and stays with main until section 46 (`todo/answers.md` Q147)
 - [x] Lane 14 runs Codex as its writer under the lane lifecycle (start, stop, idle, recovery, steer): `lanes.py` engine `codex`, recorded at start, idle by its own pane, no Alt+M; a start refuses while the standalone session runs
-- [x] Shortcut "Impossible OS Lane 14" with its number badge and the Codex runner mark (`lane-desktop.sh` reads the engine); `scripts/lane14/` and its prompt retire into the lane system
+- [x] Shortcut "Universe OS Lane 14" with its number badge and the Codex runner mark (`lane-desktop.sh` reads the engine); `scripts/lane14/` and its prompt retire into the lane system
 - [x] Regression: lane 14 starts, claims a pinned row, hands off and lands through main
 - [x] Lane 5 joins the same way: moved to section 45 (its engine as one line of the map needs a model per engine and claims after its pile)
 - [x] Commit: `"lanes: lane 14 writes with Codex in the lane system"`
 
 **Test checkpoint:** `test_four_lanes.py`, `test_lane_lifecycle.py`, `test_lane_bus_integrator.py`, `test_watcher_panes.py` and `test_lane_registry.py` pass through `bosun run --`.
 
-- [x] Retiring the registry entry removes detection of the running standalone lane 14: the start probes `impossible-os-lane-14` and refuses a detached checkout holding loose commits
+- [x] Retiring the registry entry removes detection of the running standalone lane 14: the start probes `universe-os-lane-14` and refuses a detached checkout holding loose commits
   - P1, plan pass at `4686766ae`, `scripts/lanes.py:2931-2937`
   - Recommendation: Explicitly detect the legacy session before checkout preparation and refuse migration while it runs. Preserve unpublished detached commits before switching branches. Test both a live legacy writer and a stopped writer with unpublished commits.
 - [x] Switching lane 5’s engine alone retains the wrong model: moved to section 45
@@ -2757,7 +2757,7 @@ Section 39 (Every lane, 1 to 16, is known to the integrator and the watcher) sto
 
 Every source in `todo/imports.json` is covered, not only the SDK (Q145): the art comes in through the `art` import kind, which the [graphics asset foundation](../08-graphics-ui/TODO-01-graphics-asset-foundation.md) sections 11 to 15 and 23 build, from five sources with a pin each: Impossible Icons, Cursors, Wallpapers, Sounds and Brand (operator, 2026-12-23).
 
-- [ ] A new release tag of any imported source, or its Heliograph release message (`impossible/apps` for the SDK, each art source's own lane, or new assets on its main), starts an import of that tag in a throwaway worktree
+- [ ] A new release tag of any imported source, or its Heliograph release message (`universe/apps` for the SDK, each art source's own lane, or new assets on its main), starts an import of that tag in a throwaway worktree
 - [ ] The import runs the full build, the boot matrix and the source's own checks (the SDK tests, the art checks of §12 and §14 there); all green lands it on main under the push lock, with no person
 - [ ] A red import files a section naming what broke, and the pin stays where it was
   - The owning project gets one Heliograph request with the first failing test; the same commit is never tried or reported twice
@@ -2910,8 +2910,8 @@ On 2026-12-13 three Codex sessions stopped on their own and sat idle: Impossible
   - It runs `scripts/agy-hook-bridge.py codex-stop`: Codex sends Claude's payload (`session_id`, `transcript_path`, `cwd`) and is held with `{"decision": "block"}`
   - The same guards decide as for an agy lane (`overnight_guard.py stop`, `run_phase_guard.py stop`) through one function, inside one budget; `stop_audit.py` reads Claude transcripts, so Codex's hook skips it
 - [x] The shared stop decision holds an unattended writer by the work it still holds, since the run's guards hold only the armed run
-  - A lane writer (`IMPOSSIBLE_OS_LANE`, not main) is held while it holds a claimed or assigned section, never while a stop of its lane is pending or recorded
-  - A standalone Codex writer (`IMPOSSIBLE_OS_CODEX_WRITER`, set by its launcher) is held while its checkout has uncommitted work or commits origin lacks
+  - A lane writer (`UNIVERSE_OS_LANE`, not main) is held while it holds a claimed or assigned section, never while a stop of its lane is pending or recorded
+  - A standalone Codex writer (`UNIVERSE_OS_CODEX_WRITER`, set by its launcher) is held while its checkout has uncommitted work or commits origin lacks
   - An operator's session carries neither and is never held, a reviewer `codex-dispatch.sh` marks is never held, and damaged or unreadable state holds nothing
 - [x] Codex approves the hook once per checkout through its own client: the first session in a checkout asks the person at the keyboard to trust the project hook, and Codex keeps the answer
   - The watcher answers that prompt in the lane's pane at each restart it makes; a helper script that approved through `codex app-server` was tried and removed after four review rounds kept finding process-lifecycle faults in it
@@ -2937,7 +2937,7 @@ On 2026-12-13 three Codex sessions stopped on their own and sat idle: Impossible
   - Recommendation: Include fix-requested in the actionable states and test the complete claimed, ready, rejected, repaired and resubmitted lifecycle.
 - [x] [plan-delivery] Alternate reviewer routes retain the writer's Stop hold
   - P2, completion pass at `88b2402d4`, `scripts/codex-dispatch-with-files.sh:44-49`
-  - Recommendation: Apply the reviewer environment consistently to both alternate wrappers, clearing both writer markers and setting IMPOSSIBLE_OS_REVIEWER=1. Exercise each route with a stub companion under inherited writer and run markers.
+  - Recommendation: Apply the reviewer environment consistently to both alternate wrappers, clearing both writer markers and setting UNIVERSE_OS_REVIEWER=1. Exercise each route with a stub companion under inherited writer and run markers.
 - [x] [record] The completed heartbeat item still has a standalone exception
   - P3, completion pass at `88b2402d4`, `todo/00-infrastructure/TODO-11-lanes-and-integration.md:2460-2461`
   - Recommendation: Narrow the completed item to mapped Codex lanes and explicitly record standalone heartbeat recovery as outstanding under section 45.
@@ -2946,8 +2946,8 @@ On 2026-12-13 three Codex sessions stopped on their own and sat idle: Impossible
 
 > **Notes:**
 > - `.codex/hooks.json` runs `scripts/agy-hook-bridge.py codex-stop`; agy and Codex share one stop decision (`_stop_reason`), inside one 45 s budget.
-> - A lane writer is held while it has a claimed, assigned or fix-requested section on its own repository's bus; a standalone Codex writer (`IMPOSSIBLE_OS_CODEX_WRITER`) while its checkout is dirty or ahead of origin; a reviewer (`CODEX_REVIEWER_DISPATCH=1` or `IMPOSSIBLE_OS_REVIEWER=1`) and an operator session never.
-> - Codex reads trust and `.codex/` for linked worktrees from the primary repository checkout (`~/impossible/OS`), not the worktree (verified 2026-12-13 on a scratch repo: worktree `.codex/hooks.json` never fires, whereas `main/.codex/hooks.json` fires with `cwd` set to the worktree). Therefore trust is approved once per repository (keyed on `/home/derickpayne/impossible/OS`), section 47's Stop hook reaches Codex lanes only once the primary checkout holds `.codex/hooks.json`, and an already-running Codex lane needs a restart after the primary first receives the file. The watcher's park alert matches the trust prompt and the watch-lanes skill says to trust only the bridge command. An automatic approval helper was built and removed after five rounds of findings in its own code.
+> - A lane writer is held while it has a claimed, assigned or fix-requested section on its own repository's bus; a standalone Codex writer (`UNIVERSE_OS_CODEX_WRITER`) while its checkout is dirty or ahead of origin; a reviewer (`CODEX_REVIEWER_DISPATCH=1` or `UNIVERSE_OS_REVIEWER=1`) and an operator session never.
+> - Codex reads trust and `.codex/` for linked worktrees from the primary repository checkout (`~/universe/OS`), not the worktree (verified 2026-12-13 on a scratch repo: worktree `.codex/hooks.json` never fires, whereas `main/.codex/hooks.json` fires with `cwd` set to the worktree). Therefore trust is approved once per repository (keyed on `/home/derickpayne/universe/OS`), section 47's Stop hook reaches Codex lanes only once the primary checkout holds `.codex/hooks.json`, and an already-running Codex lane needs a restart after the primary first receives the file. The watcher's park alert matches the trust prompt and the watch-lanes skill says to trust only the bridge command. An automatic approval helper was built and removed after five rounds of findings in its own code.
 > - Not exercised end to end: the full rejected-and-resubmitted handoff lifecycle and the two alternate review wrappers under a stub companion; covered by the claim-state and env-marker tests only.
 > **Verified:** 2026-12-13 | commit `3f3a253b1` | all items checked | build N/A (scripts, hooks and TODO only) | tests 284 passed on `3f3a253b1` (bosun: four-lane, lifecycle, dispatch recognition, bridge, reviewer env, broker flag guard, watcher record)
 > **Quality reviewed:** 2026-12-13 | Codex 20x returned (2 plan, 11 round, 4 performance, 1 completion, 2 reconciliation), plus one round that did not run (rc 127; the reviewer env bug it exposed was fixed with a test) and one stopped because it started on uncommitted code | every finding fixed; the round and the performance pass on `3f3a253b1`, clean tree, both clean; the reconciliation clean on `1bbc8fb9f` and again on `3f3a253b1` | scope: N/A (lane tooling; no kernel, boot or product code)
@@ -2971,12 +2971,12 @@ Section 45 (Lane 5's engine is one line of the map: Codex while it has quota, Ge
 
 > **Spawned-by:** root
 
-> **User impact:** OpenAI's cybersecurity filter refused a Codex lane 5 turn mid-section on 2026-12-13 (network interface manager: DHCP reply validation, ARP update races); work was kept on local branch `lane5/netif-handoff` (`f9e5b650e`) in `../impossible-os-lane-5-codex`. Section 45 retired `lane-5-codex.md`, so the brief can no longer carry the rule, and Codex lanes can still claim networking or security rows only to stall mid-section.
+> **User impact:** OpenAI's cybersecurity filter refused a Codex lane 5 turn mid-section on 2026-12-13 (network interface manager: DHCP reply validation, ARP update races); work was kept on local branch `lane5/netif-handoff` (`f9e5b650e`) in `../universe-os-lane-5-codex`. Section 45 retired `lane-5-codex.md`, so the brief can no longer carry the rule, and Codex lanes can still claim networking or security rows only to stall mid-section.
 
 - [/] `.conclave/lanes.toml` and `scripts/lanes.py` carry an engine-aware row exclusion rule so any `codex`-engine lane excludes network-stack and security rows (domain `07-networking`, firewall, crypto, auth)
 - [/] `scripts/lane_bus.py` enforces the engine exclusion across `claim-next`, `claim-section`, `assign`, `_pin_match`, and lane 5's debt/ready selection from the primary checkout
 - [/] `worker.md` and `lane_bus.py` define filter-refusal handoff: commit partial work to a handoff branch, release naming branch and SHA, and take the next row
-- [/] `D07 T01 §5` (Network Interface Manager) and local branch `lane5/netif-handoff` (`f9e5b650e`) in `../impossible-os-lane-5-codex` are handed to a non-Codex writer
+- [/] `D07 T01 §5` (Network Interface Manager) and local branch `lane5/netif-handoff` (`f9e5b650e`) in `../universe-os-lane-5-codex` are handed to a non-Codex writer
 - [/] Regression: Codex skips `07-networking`, firewall, crypto, and auth rows across claim routes while non-Codex lanes claim them; filter-refusal release records the handoff branch
 - [/] Commit: `"lanes: exclude networking and security rows from Codex lanes and hand off filter refusals"`
 
@@ -2988,11 +2988,11 @@ Section 45 (Lane 5's engine is one line of the map: Codex while it has quota, Ge
 
 > **Spawned-by:** root
 
-> **User impact:** lane machinery currently runs from the runner's primary checkout `~/impossible/OS`, which only fast-forwards when the runner pushes a section (2026-12-13: 94 commits behind for 11 hours during one FAT32 section). As a result `lane.sh`, the lane registry, watcher scripts (`steer`, `panes`, `record`), and launchers lag `origin/main`; lane 14 could not join the lane system, the SDK Codex entry did not resolve, and section 47 did not reach Codex lanes. The scripted integrator does not fix this.
+> **User impact:** lane machinery currently runs from the runner's primary checkout `~/universe/OS`, which only fast-forwards when the runner pushes a section (2026-12-13: 94 commits behind for 11 hours during one FAT32 section). As a result `lane.sh`, the lane registry, watcher scripts (`steer`, `panes`, `record`), and launchers lag `origin/main`; lane 14 could not join the lane system, the SDK Codex entry did not resolve, and section 47 did not reach Codex lanes. The scripted integrator does not fix this.
 
 - [/] Maintain a dedicated never-edited tools worktree (kept fast-forwarded to `origin/main` on every fetch) as the script and config root for lane machinery
-- [/] `scripts/lane.sh`, `scripts/watcher/` (`steer`, `panes`, `record`), `scripts/lane_registry.py`, and lane launchers resolve the tools checkout as their root instead of the runner's `~/impossible/OS` checkout
-- [/] Note the Codex limit: `.codex/hooks.json` and project trust still load from `~/impossible/OS`, so hook updates reach Codex lanes only once primary advances and the lane restarts
+- [/] `scripts/lane.sh`, `scripts/watcher/` (`steer`, `panes`, `record`), `scripts/lane_registry.py`, and lane launchers resolve the tools checkout as their root instead of the runner's `~/universe/OS` checkout
+- [/] Note the Codex limit: `.codex/hooks.json` and project trust still load from `~/universe/OS`, so hook updates reach Codex lanes only once primary advances and the lane restarts
 - [/] Regression: when the runner's primary checkout lags `origin/main` by one or more commits, `lane.sh`, `lane_registry.py`, and watcher `panes`/`record`/`steer` still resolve current map entries and scripts from the tools checkout
 - [/] Commit: `"lanes: resolve lane machinery from a clean tools checkout kept at origin/main"`
 
@@ -3006,9 +3006,9 @@ Section 45 (Lane 5's engine is one line of the map: Codex while it has quota, Ge
 
 > **Spawned-by:** root
 
-> **User impact:** an unregistered Codex terminal in `../impossible-os-codex` caused lane 5 to assume another lane 5 was active (2026-12-13, 08:04 to 08:36 idle). Dedicated manual lanes 17 (Claude), 18 (Codex), and 19 (Gemini) give the operator's hands-on work (weekend plan worker hosts and moving lanes to their homes) registered worktrees, badges, and row announcements without watcher interference.
+> **User impact:** an unregistered Codex terminal in `../universe-os-codex` caused lane 5 to assume another lane 5 was active (2026-12-13, 08:04 to 08:36 idle). Dedicated manual lanes 17 (Claude), 18 (Codex), and 19 (Gemini) give the operator's hands-on work (weekend plan worker hosts and moving lanes to their homes) registered worktrees, badges, and row announcements without watcher interference.
 
-- [x] Add registry kind `"manual"` in `.conclave/registry.toml` and `scripts/lane_registry.py` for lanes 17 (Claude), 18 (Codex), and 19 (Gemini) with fixed engine per number and worktree `../impossible-os-lane-<N>`
+- [x] Add registry kind `"manual"` in `.conclave/registry.toml` and `scripts/lane_registry.py` for lanes 17 (Claude), 18 (Codex), and 19 (Gemini) with fixed engine per number and worktree `../universe-os-lane-<N>`
 - [x] Raise the lane number cap from 1..16 to 1..19 across `scripts/lane_registry.py`, `scripts/watcher/panes.py` (`identify`), `scripts/watcher/record.py`, `scripts/watcher/check.sh`, and status rows
 - [x] Watcher reads and reports manual lanes 17 to 19 in status and digests, but never steers, never idle-alerts, and never nudges them
 - [x] Generate desktop shortcuts with the square badge overlay for manual lanes 17, 18, and 19 via `scripts/lane-desktop.sh` and `scripts/campaign-icon.py`
@@ -3314,11 +3314,11 @@ Section 31 (Shadow report: bounded line alignment) stopped its review chain (the
 > **Spawned-by:** root
 > **User impact:** main builds faster with nothing interrupting it, and the lane machinery stops costing sessions, reviews and landings.
 
-Operator decision 2026-12-16 (`todo/answers.md` Q160), superseding the three interchangeable lanes of 2026-12-14 (Q153). Built by the operator's own session in `../impossible-os-lane-17`, beside the run. Kept: the SDK, Brand and Fonts sessions, the watcher, smart mechanics, the push lock, and hands-on Claude, Codex and Agy terminals.
+Operator decision 2026-12-16 (`todo/answers.md` Q160), superseding the three interchangeable lanes of 2026-12-14 (Q153). Built by the operator's own session in `../universe-os-lane-17`, beside the run. Kept: the SDK, Brand and Fonts sessions, the watcher, smart mechanics, the push lock, and hands-on Claude, Codex and Agy terminals.
 
 - [x] The scripted integrator, the helper lanes and the map entries of lanes 4 to 12 are gone; the push lock stands alone (`scripts/push_lock.py`)
 - [x] The parked work is dropped and its three sections are built fresh in their planned places; the focus plan is pinned whole, then the main plan follows
-- [x] Every `lane/*` and `lane5/*` branch and worktree is deleted; copies in `~/backups/impossible-os-lane-branches-20261216.bundle`
+- [x] Every `lane/*` and `lane5/*` branch and worktree is deleted; copies in `~/backups/universe-os-lane-branches-20261216.bundle`
 - [x] `run-desktop.sh terminal <claude|codex|agy>` opens a hands-on session in its own worktree; no desktop icon carries a number
 - [x] The manual lane 17 to 19 shortcuts are replaced by the three terminals
 - [x] What the kept parts share leaves `scripts/lanes.py` for a small module of its own: bounded record reads, the run identity, the flock and the push lock's directory
@@ -3330,8 +3330,8 @@ Operator decision 2026-12-16 (`todo/answers.md` Q160), superseding the three int
   - Closed Deferred citing this section, here and in TODO-14; sections 41, 42, 44, 52, 56 and 59 stay open for findings in code that stays. The worker-hosts plan keeps only what runs suites.
 - [ ] Main finishes the review: a round over the fixes after `d7ae37c64` (`run-common.sh`, `run.sh`, `heartbeat.sh`, `run-desktop.sh`, `watcher.sh`), then performance and completion
   - Six rounds ran on 2026-12-16; the sixth one's three findings are fixed and tested, not yet read by Astra. Leave `REVIEW_BASE` unset.
-- [x] Main drops the last lane stash and removes `../impossible-os-lane-17` (2026-12-22; its review records are in `~/backups/impossible-os-lane-17-records-20261222`)
-  - The stash is `lane5 D08 T12 section 6 tested timer fixes` (`97e3f2baa`), kept in `~/backups/impossible-os-lane-branches-20261216.bundle`.
+- [x] Main drops the last lane stash and removes `../universe-os-lane-17` (2026-12-22; its review records are in `~/backups/universe-os-lane-17-records-20261222`)
+  - The stash is `lane5 D08 T12 section 6 tested timer fixes` (`97e3f2baa`), kept in `~/backups/universe-os-lane-branches-20261216.bundle`.
   - The worktree goes when no session is open in it and it holds nothing that is not on main.
 
 **Test checkpoint:** the runner suites and `scripts/test-ai-system.sh` pass; `git grep` finds no lane code outside git history, specs and closed sections; a run started from a fresh shell builds and ships a section.

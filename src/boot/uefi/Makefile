@@ -88,7 +88,7 @@ boot_history.o: boot_history.c efi.h boot_info_mirror.h \
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Boot policy NVRAM sticky reader (read-only consumer of the
-# `ImpossibleOS-BootSticky` variable). Surfaces cross-boot trigger bits
+# `UniverseOS-BootSticky` variable). Surfaces cross-boot trigger bits
 # to boot_info v20 audit fields. Bootloader never writes; kernel acks
 # consumed triggers post-publish via uefi_var_set.
 boot_sticky.o: boot_sticky.c efi.h boot_info_mirror.h \

@@ -24,7 +24,7 @@ title: "TODO-16 -- Bluetooth Full Stack"
 ## Outcome
 
 - HCI transport fully operational: HCI_RESET, BD_ADDR read, scan enable, ACL data, event demux.
-- Intel AX200-BT and Realtek RTL8761B firmware loaded from `C:\Impossible\System\Firmware\bt\`.
+- Intel AX200-BT and Realtek RTL8761B firmware loaded from `C:\Universe\System\Firmware\bt\`.
 - L2CAP channels (classic + BLE); SDP service discovery for remote devices.
 - Bluetooth HID: wireless keyboard/mouse pair, connect, inject into existing input pipeline.
 - A2DP: Bluetooth headphones stream SBC audio; AVRCP play/pause/volume controls.
@@ -47,7 +47,7 @@ title: "TODO-16 -- Bluetooth Full Stack"
 | ⭐  |   9   | §9 Bluetooth manager + pairing UI + `bluetooth.cpl`                            | §1–8 (all profiles), `hwrng` (pairing nonce) |  [ ]   |
 | 💎  |  10   | §10 `btctl` shell command                                                      | §9 (manager API)                             |  [ ]   |
 
-> §9 Bluetooth manager is `⭐` exclusive by architecture: Windows uses `bthserv` (user-space Bluetooth service) + `btpan.sys`; Linux uses `bluetoothd` (BlueZ user-space daemon). Impossible OS runs the full Bluetooth protocol stack in the kernel with no daemon -- pairing, profile negotiation, and audio routing happen inside the kernel without IPC round-trips to a user-space service.
+> §9 Bluetooth manager is `⭐` exclusive by architecture: Windows uses `bthserv` (user-space Bluetooth service) + `btpan.sys`; Linux uses `bluetoothd` (BlueZ user-space daemon). Universe OS runs the full Bluetooth protocol stack in the kernel with no daemon -- pairing, profile negotiation, and audio routing happen inside the kernel without IPC round-trips to a user-space service.
 
 ---
 
@@ -79,7 +79,7 @@ Build the HCI command/event/ACL layer on top of the `bt_hci_ops_t` stub from TOD
 
 **Release:** later
 
-Bluetooth chipsets require firmware upload on each power-on. Implement vendor-specific firmware download for Intel AX200-BT and Realtek RTL8761B. Load firmware from `C:\Impossible\System\Firmware\bt\` via VFS.
+Bluetooth chipsets require firmware upload on each power-on. Implement vendor-specific firmware download for Intel AX200-BT and Realtek RTL8761B. Load firmware from `C:\Universe\System\Firmware\bt\` via VFS.
 
 **Files:** `src/kernel/drivers/bt_hci_intel.c` (new), `src/kernel/drivers/bt_hci_realtek.c` (new)
 
@@ -87,10 +87,10 @@ Bluetooth chipsets require firmware upload on each power-on. Implement vendor-sp
 > **Intel AX200 Bluetooth** USB ID: `{ 0x8087, 0x0029 }`. Firmware: `ibt-20-1-3.sfi` (TLV format). Download: `HCI_INTEL_BOOT_PARAMS` vendor opcode `0xFC05` → get boot stage; `HCI_INTEL_FIRMWARE_VERSION` `0xFC05` → get current FW version; download TLV fragments via `HCI_INTEL_WRITE_BOOT_PARAMS` `0xFC0E`. **Realtek RTL8761B** USB ID: `{ 0x0BDA, 0x8771 }`. Firmware: `rtl_bt/rtl8761bu_fw.bin` + `rtl8761bu_config.bin`. Download: send `HCI_RESET`; then vendor opcode `0xFC6D` (ROM version); `0xFC20` (enter download mode); send firmware chunks via `0xFC20`.
 
 - [ ] Intel probe: match `{ 0x8087, 0x0029 }` and similar Intel BT IDs; call `bt_intel_fw_load()`
-- [ ] `bt_intel_fw_load()`: `vfs_open("C:\\Impossible\\System\\Firmware\\bt\\ibt-20-1-3.sfi")`; parse TLV sections (type=CSS_HEADER, FW_VERSION, SIGNED_FW_IMG); send each section via `HCI_INTEL_WRITE_BOOT_PARAMS` vendor command; wait for `HCI_INTEL_BOOT_COMPLETE` vendor event; send `HCI_RESET` to activate
+- [ ] `bt_intel_fw_load()`: `vfs_open("C:\\Universe\\System\\Firmware\\bt\\ibt-20-1-3.sfi")`; parse TLV sections (type=CSS_HEADER, FW_VERSION, SIGNED_FW_IMG); send each section via `HCI_INTEL_WRITE_BOOT_PARAMS` vendor command; wait for `HCI_INTEL_BOOT_COMPLETE` vendor event; send `HCI_RESET` to activate
 - [ ] Realtek probe: match `{ 0x0BDA, 0x8771 }`, `{ 0x0BDA, 0x8761 }`, `{ 0x0BDA, 0xB761 }` RTL8761 variants
-- [ ] `bt_realtek_fw_load()`: `vfs_open("C:\\Impossible\\System\\Firmware\\bt\\rtl8761bu_fw.bin")`; send vendor `0xFC6D` ROM query; `0xFC20` with `DOWNLOAD_PHASE=1`; stream firmware 252 bytes per `0xFC20` command; `0xFC20` with `DOWNLOAD_PHASE=2` (config); `HCI_RESET`
-- [ ] Add firmware files to build: copy `resources/firmware/bt/*.bin` to `C:\Impossible\System\Firmware\bt\` in disk image
+- [ ] `bt_realtek_fw_load()`: `vfs_open("C:\\Universe\\System\\Firmware\\bt\\rtl8761bu_fw.bin")`; send vendor `0xFC6D` ROM query; `0xFC20` with `DOWNLOAD_PHASE=1`; stream firmware 252 bytes per `0xFC20` command; `0xFC20` with `DOWNLOAD_PHASE=2` (config); `HCI_RESET`
+- [ ] Add firmware files to build: copy `resources/firmware/bt/*.bin` to `C:\Universe\System\Firmware\bt\` in disk image
 - [ ] Add to `NOTICE.md`: Intel BT firmware BSD-2, Realtek BT firmware BSD-2 (from linux-firmware)
 - [ ] Boot log: `[BT] Intel/Realtek firmware loaded, version %s`
 - [ ] Commit: `"drivers: BT firmware -- Intel AX200-BT TLV download, Realtek RTL8761B vendor opcodes"`
@@ -269,7 +269,7 @@ Implement `btctl` as a built-in shell command matching Linux `bluetoothctl` synt
 ## OS Comparison
 
 
-| ⭐  | Feature                                      | 🪟 Win11                                                 | 🐧 Linux                                                         | 🚀 Impossible OS                                                                |
+| ⭐  | Feature                                      | 🪟 Win11                                                 | 🐧 Linux                                                         | 🚀 Universe OS                                                                |
 | --- | -------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | ⚠️  | HCI transport (USB) -- commands, events, ACL | ✅ `BTHUSB.sys`; full HCI over USB                       | ✅ `btusb.c`; full HCI; `hci_register_dev()`                     | ⬜ §1 -- `bt_hci_usb.c` not written yet (TODO-10                                |
 | 💎  | Chipset firmware loading                     | ✅ Firmware embedded in `ibtusb.sys` /                   | ✅ `btintel.c`/`btrtl.c`; firmware from `linux-firmware`; loaded | ⬜ §2 -- Intel TLV vendor opcode download,                                      |
@@ -282,7 +282,7 @@ Implement `btctl` as a built-in shell command matching Linux `bluetoothctl` synt
 | ⭐  | In-kernel BT stack (no daemon)               | ⚠️ `bthserv.exe` user-space service for pairing/profiles | ❌ BlueZ `bluetoothd` user-space daemon --                       | ⬜ §9 -- `bt_manager.c` in kernel, SSP Just-Works,                              |
 | 💎  | `btctl` CLI -- scan/pair/connect/info        | ❌ No inbox `btctl`; PowerShell `Get-PnpDevice`          | ✅ `bluetoothctl`; `btmgmt`; `hcitool`; standard diagnostic      | ⬜ §10 `btctl scan/pair/connect/devices/info`, `bluetoothctl`-compatible syntax |
 
-> **After §1–10:** Impossible OS ships a complete Bluetooth stack covering all essential modern use cases -- BT HID, A2DP headphones, BLE peripherals, and serial devices. The `⭐` architectural differentiator is §9: the entire stack, including SDP, profiles, pairing, and auto-reconnect, runs in the kernel without a `bluetoothd`-equivalent daemon. Windows runs `bthserv.exe` in user space; Linux runs all of BlueZ in user space via D-Bus. Impossible OS eliminates the IPC round-trip for every HCI event, reducing BT HID input latency and A2DP underrun frequency on loaded systems.
+> **After §1–10:** Universe OS ships a complete Bluetooth stack covering all essential modern use cases -- BT HID, A2DP headphones, BLE peripherals, and serial devices. The `⭐` architectural differentiator is §9: the entire stack, including SDP, profiles, pairing, and auto-reconnect, runs in the kernel without a `bluetoothd`-equivalent daemon. Windows runs `bthserv.exe` in user space; Linux runs all of BlueZ in user space via D-Bus. Universe OS eliminates the IPC round-trip for every HCI event, reducing BT HID input latency and A2DP underrun frequency on loaded systems.
 
 ## Verification
 

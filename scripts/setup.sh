@@ -114,7 +114,7 @@ version_ge() {
 
 print_help() {
     cat <<'EOF'
-Impossible OS -- development environment setup
+Universe OS -- development environment setup
 
 Usage:
   bash scripts/setup.sh             Install dependencies, then run a verification build.
@@ -502,7 +502,7 @@ case "$MODE" in
 esac
 
 echo -e "${CYAN}==================================================${NC}"
-echo -e "${CYAN}  Impossible OS -- Development Environment Setup${NC}"
+echo -e "${CYAN}  Universe OS -- Development Environment Setup${NC}"
 echo -e "${CYAN}==================================================${NC}"
 echo ""
 

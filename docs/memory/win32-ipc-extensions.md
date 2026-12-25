@@ -51,13 +51,13 @@ bash scripts/test.sh SUITE=abi
 - **Object-backed completion ports** with file-handle association, a worker pool and a completion hook for device interrupts ([I/O Completion Ports](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#4-io-completion-ports-iocp), [IOCP Worker Thread Pool](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#5-iocp-worker-thread-pool--dma-completion-hook)).
 - **Waitable named sync objects** through the shared wait interface ([Win32 Ob-Backed Named Sync Objects](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#6-win32-ob-backed-named-sync-objects)).
 - **LPC and the ALPC extensions** ([LPC Basic](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#7-lpc-basic----local-procedure-call), [ALPC Extensions](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#8-alpc-extensions)).
-- **`ImpossibleRing`**, the asynchronous submission ring ([`ImpossibleRing`](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#9-impossiblering----async-submission-rings)).
+- **`UniverseRing`**, the asynchronous submission ring ([`UniverseRing`](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#9-universering----async-submission-rings)).
 - **The remaining IPC system calls** ([IPC Syscalls Wired to SSDT](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#10-ipc-syscalls-wired-to-ssdt)).
 - **Anonymous pipe hardening.** Slot claims are not atomic across CPUs, and `pipe_create()` returns the same `-1` for a full pool and an allocation failure ([Anonymous-Pipe Hardening](../../todo/03-memory-concurrency/TODO-09-win32-ipc-extensions.md#11-anonymous-pipe-hardening----smp-safe-slot-state-real-error-codes-honest-capacity)).
 
 ## How does it compare with Windows 11 and Linux?
 
-Windows 11 has named pipes, mailslots, completion ports, named sync objects, LPC and ALPC; Linux has byte-stream FIFOs, no mailslots, and `epoll` and `io_uring` in place of completion ports. Impossible OS has ALPC, anonymous pipes, a small completion port pool and named sync objects, with every row of the roadmap's table still open. The planned addition beyond both is `ImpossibleRing`, a submission ring in the style of `io_uring` that works for every handle type.
+Windows 11 has named pipes, mailslots, completion ports, named sync objects, LPC and ALPC; Linux has byte-stream FIFOs, no mailslots, and `epoll` and `io_uring` in place of completion ports. Universe OS has ALPC, anonymous pipes, a small completion port pool and named sync objects, with every row of the roadmap's table still open. The planned addition beyond both is `UniverseRing`, a submission ring in the style of `io_uring` that works for every handle type.
 
 ## See also
 

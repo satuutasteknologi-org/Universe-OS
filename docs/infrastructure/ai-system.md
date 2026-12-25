@@ -1,7 +1,7 @@
 <!-- docs: covers=todo/00-infrastructure/TODO-02-ai-development-system.md sources=.claude/agents,.claude/hooks/MANIFEST.md,scripts/codex-dispatch.sh,scripts/audit-ai-system.sh reviewed=2026-12-04 -->
 # AI Development System -- Ownership Map
 
-> Canonical reference for who-owns-what across the Impossible OS AI surface. `CLAUDE.md` links here from its "Skills" section; [`docs/infrastructure/index.md`](index.md) lists this doc so it is discoverable from the Infrastructure landing page. Roadmap ownership lives in the [AI Development System roadmap](../../todo/00-infrastructure/TODO-02-ai-development-system.md).
+> Canonical reference for who-owns-what across the Universe OS AI surface. `CLAUDE.md` links here from its "Skills" section; [`docs/infrastructure/index.md`](index.md) lists this doc so it is discoverable from the Infrastructure landing page. Roadmap ownership lives in the [AI Development System roadmap](../../todo/00-infrastructure/TODO-02-ai-development-system.md).
 
 ## Authority Hierarchy (read this first)
 
@@ -28,7 +28,7 @@
 
 ## Claude / Reviewer Boundary
 
-Claude Code (`claude`) and Antigravity CLI (`agy`) implement, run `scripts/run.sh`, and dispatch Astra reviews identically. Antigravity loads `.claude/skills/` via `.agents/skills.json`, runs the repo `.claude/hooks/*.py` gates via `.agents/hooks.json` and `scripts/agy-hook-bridge.py`, and exposes `todo-graph` + `lsp-bridge` via `.agents/plugins/impossible-os-mcp/mcp_config.json` ([CLAUDE.md "Two engines, one gate set"](../../CLAUDE.md#two-engines-one-gate-set)). Codex reviews only, never edits unless invoked via attended `task --write` rescue where the operator reviews the diff and authors the commit ([CLAUDE.md "Codex reviewers are read-only"](../../CLAUDE.md#model-roles)).
+Claude Code (`claude`) and Antigravity CLI (`agy`) implement, run `scripts/run.sh`, and dispatch Astra reviews identically. Antigravity loads `.claude/skills/` via `.agents/skills.json`, runs the repo `.claude/hooks/*.py` gates via `.agents/hooks.json` and `scripts/agy-hook-bridge.py`, and exposes `todo-graph` + `lsp-bridge` via `.agents/plugins/universe-os-mcp/mcp_config.json` ([CLAUDE.md "Two engines, one gate set"](../../CLAUDE.md#two-engines-one-gate-set)). Codex reviews only, never edits unless invoked via attended `task --write` rescue where the operator reviews the diff and authors the commit ([CLAUDE.md "Codex reviewers are read-only"](../../CLAUDE.md#model-roles)).
 
 - **No parallel skill sets.** Doctrine lives in `CLAUDE.md`; Claude skills live in `.claude/skills/`. `.codex/skills/` remains forbidden.
 - **Claude owns runner files and state.** Runner mechanics stay under `.claude/skills/overnight-sequencer/`, `.claude/hooks/`, and `scripts/overnight/`.
@@ -421,7 +421,7 @@ These paths exist in the repo for other reasons. Their presence does NOT imply a
 
 ### GitHub-side enablement note (regression pack cannot detect)
 
-Copilot cloud-agent can be enabled at the **repository or organization level in the GitHub UI** (Settings -> Copilot -> Access policies, or equivalent). That enablement is NOT a file in the repo; the regression suite cannot detect it. Enforcement is procedural: the project owner (`rizonesoft/impossible-os` org admin) keeps cloud-agent access policies set to "disabled for this repo" and audits the Settings pane whenever the org-wide Copilot configuration changes. A cloud-agent-authored PR appearing on the repo despite this policy is a process bug, not a repo bug; close the PR with a citation to this section and re-check the Settings pane.
+Copilot cloud-agent can be enabled at the **repository or organization level in the GitHub UI** (Settings -> Copilot -> Access policies, or equivalent). That enablement is NOT a file in the repo; the regression suite cannot detect it. Enforcement is procedural: the project owner (`satuutasteknologi-org/universe-os` org admin) keeps cloud-agent access policies set to "disabled for this repo" and audits the Settings pane whenever the org-wide Copilot configuration changes. A cloud-agent-authored PR appearing on the repo despite this policy is a process bug, not a repo bug; close the PR with a citation to this section and re-check the Settings pane.
 
 ### MCP-server corollary
 
@@ -431,7 +431,7 @@ Read-only MCP servers (filesystem read, git read, GitHub read, docs search, Micr
 
 ### Stance-change condition
 
-If Impossible OS ever opts in to autonomous-agent support, adoption ships as a **new top-level TODO** with:
+If Universe OS ever opts in to autonomous-agent support, adoption ships as a **new top-level TODO** with:
 
 - Its own review pipeline (equivalent to `/implement-todo-section` steps 13-18 running inside the autonomous-agent sandbox before a PR is opened).
 - A `.github/workflows/copilot-setup-steps.yml` (or equivalent) that wires the agent to the domain code-quality gates and mandatory Codex dispatches.

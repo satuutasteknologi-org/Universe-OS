@@ -31,7 +31,7 @@ title: "TODO-05 -- File Search & Indexing"
 
 ## Outcome
 
-- `search_index_rebuild()` walks the full VFS tree recursively; fills a PMM-allocated `search_entry_t[]`; caches to `C:\Impossible\System\Cache\search.idx`.
+- `search_index_rebuild()` walks the full VFS tree recursively; fills a PMM-allocated `search_entry_t[]`; caches to `C:\Universe\System\Cache\search.idx`.
 - `search_query(query, results, max)` returns up to `max` ranked results; apps first.
 - `SYS_SEARCH=58` exposes query API to user-mode programs.
 - `find <query>` shell command with `--type` and `--path` filters.
@@ -56,12 +56,12 @@ title: "TODO-05 -- File Search & Indexing"
 
 **Release:** 1
 
-`struct search_entry` (name[64], full_path[256], type: FILE/FOLDER/APP, size, modified_ts). `search_index_rebuild()` walks VFS tree via `vfs_readdir_entry` recursively; fills PMM-allocated flat array; caches to `C:\Impossible\System\Cache\search.idx`. Background kernel thread at boot + every 30 min via scheduler.
+`struct search_entry` (name[64], full_path[256], type: FILE/FOLDER/APP, size, modified_ts). `search_index_rebuild()` walks VFS tree via `vfs_readdir_entry` recursively; fills PMM-allocated flat array; caches to `C:\Universe\System\Cache\search.idx`. Background kernel thread at boot + every 30 min via scheduler.
 
 **Files:** `src/kernel/search.c` (new), `include/kernel/search.h` (new)
 
 > [!NOTE]
-> `[Opus]` due to: novel PMM flat-array design (no prior Impossible OS precedent for PMM-backed index), concurrent background rebuild (lock-based swap of live index pointer without stalling queries), VFS tree recursion with depth limit (guard against cycles/deep nesting), and binary cache format design. **PMM buffer**: `g_search_buf = pmm_alloc_contiguous(SEARCH_MAX_PAGES)` where `SEARCH_MAX_PAGES = (SEARCH_MAX_ENTRIES * sizeof(search_entry_t)) / 4096 + 1`. `SEARCH_MAX_ENTRIES = 65536`. Two buffers (`g_search_buf_a/b`) -- background writes to inactive buffer; on completion: `spinlock_acquire` → swap `g_active_buf` pointer → `spinlock_release` → `pmm_free_contiguous(old_buf)`. **VFS tree walk**: `search_walk_node(path_prefix, vfs_node, depth)` (max depth = 16); `vfs_readdir_entry(node, i, &ent)` in loop until NULL; for each dirent: get `vfs_finddir(node, name)` → `vfs_stat()`; if FILE: determine APP if path starts with `C:\Impossible\Bin\` or `C:\Program Files\`; append entry; if DIR: recurse. **Cache format**: `C:\Impossible\System\Cache\search.idx` -- `u32 magic=0x53524348` + `u32 version=1` + `u32 count` + `u64 built_at` + `search_entry_t[count]`. Write with `vfs_create()` + `vfs_write()`. Load on boot if cache exists and is < 2 h old (compare `built_at` to `time_now()`). **Background thread**: `search_rebuild_thread()` -- calls `search_index_rebuild()` then exits; `task_create("search_indexd", search_rebuild_thread, TASK_PRIORITY_LOW)` called from `kernel_main` after VFS is live.
+> `[Opus]` due to: novel PMM flat-array design (no prior Universe OS precedent for PMM-backed index), concurrent background rebuild (lock-based swap of live index pointer without stalling queries), VFS tree recursion with depth limit (guard against cycles/deep nesting), and binary cache format design. **PMM buffer**: `g_search_buf = pmm_alloc_contiguous(SEARCH_MAX_PAGES)` where `SEARCH_MAX_PAGES = (SEARCH_MAX_ENTRIES * sizeof(search_entry_t)) / 4096 + 1`. `SEARCH_MAX_ENTRIES = 65536`. Two buffers (`g_search_buf_a/b`) -- background writes to inactive buffer; on completion: `spinlock_acquire` → swap `g_active_buf` pointer → `spinlock_release` → `pmm_free_contiguous(old_buf)`. **VFS tree walk**: `search_walk_node(path_prefix, vfs_node, depth)` (max depth = 16); `vfs_readdir_entry(node, i, &ent)` in loop until NULL; for each dirent: get `vfs_finddir(node, name)` → `vfs_stat()`; if FILE: determine APP if path starts with `C:\Universe\Bin\` or `C:\Program Files\`; append entry; if DIR: recurse. **Cache format**: `C:\Universe\System\Cache\search.idx` -- `u32 magic=0x53524348` + `u32 version=1` + `u32 count` + `u64 built_at` + `search_entry_t[count]`. Write with `vfs_create()` + `vfs_write()`. Load on boot if cache exists and is < 2 h old (compare `built_at` to `time_now()`). **Background thread**: `search_rebuild_thread()` -- calls `search_index_rebuild()` then exits; `task_create("search_indexd", search_rebuild_thread, TASK_PRIORITY_LOW)` called from `kernel_main` after VFS is live.
 
 - [ ] `typedef struct { char name[64]; char full_path[256]; uint8_t type; uint64_t size; int64_t modified_ts; } search_entry_t;` -- `#define SEARCH_TYPE_FILE 0`, `SEARCH_TYPE_FOLDER 1`, `SEARCH_TYPE_APP 2`
 - [ ] `#define SEARCH_MAX_ENTRIES 65536` + `#define SEARCH_MAX_DEPTH 16` in `search.h`
@@ -69,7 +69,7 @@ title: "TODO-05 -- File Search & Indexing"
 - [ ] `static void search_walk_node(const char *prefix, struct vfs_node *node, int depth, search_entry_t *buf, uint32_t *count)` -- recursive walk; depth guard; detect APP by path prefix
 - [ ] `void search_index_rebuild(void)` -- alloc inactive buffer; walk from `C:\`; swap live pointer under lock; write cache to `search.idx`; `klog(LOG_INFO, "search", "index: %u entries", count)`
 - [ ] `search_index_load_cache(void)` -- read `search.idx`; verify magic/version; check `built_at` age; if fresh: load into `g_active_buf`; skip rebuild
-- [ ] `void search_init(void)` -- `vfs_mkdir("C:\\Impossible\\System\\Cache\\")` if absent; try `search_index_load_cache()`; if no cache: spawn `search_rebuild_thread()`
+- [ ] `void search_init(void)` -- `vfs_mkdir("C:\\Universe\\System\\Cache\\")` if absent; try `search_index_load_cache()`; if no cache: spawn `search_rebuild_thread()`
 - [ ] `int search_index_count(void)` -- return `g_entry_count`
 - [ ] Boot log: `klog(LOG_OK, "search", "index: %u entries (cached)", count)` or `"(rebuilding in background)"`
 - [ ] Commit: `"search: index core -- PMM flat array, VFS tree walk, binary cache, background thread, lock-swap"`
@@ -83,13 +83,13 @@ title: "TODO-05 -- File Search & Indexing"
 **Files:** `src/kernel/search.c` (extend), `include/kernel/search.h` (extend), `include/kernel/sched/syscall.h` (extend)
 
 > [!NOTE]
-> Score calculation per entry: `if kstrcasecmp(entry->name, query) == 0 → score = 3`; `else if kstrncasecmp(entry->name, query, len) == 0 → score = 2`; `else if kstrcasestr(entry->name, query) != NULL → score = 1`; `else score = 0` (skip). Sort result list: primary sort key = type (APP < FOLDER < FILE), secondary = score descending. **Live app scan**: after scanning index, check `C:\Impossible\Bin\` and `C:\Program Files\` via `vfs_readdir_entry` for entries not already in results (freshly installed apps); append with score = 1 if name contains query. **Content search** (opt-in `SEARCH_INCLUDE_CONTENT` flag): if file size < 100 KB and type == FILE: `vfs_read()` file; `kstrcasestr(buf, query)` -- add to results with score = 0 (lowest). `SYS_SEARCH=58`: `sys_search(query_ptr, result_buf, max)` -- copy query from user; call `search_query()`; copy result array to user buf. `#define SYS_SEARCH 58` in `syscall.h`.
+> Score calculation per entry: `if kstrcasecmp(entry->name, query) == 0 → score = 3`; `else if kstrncasecmp(entry->name, query, len) == 0 → score = 2`; `else if kstrcasestr(entry->name, query) != NULL → score = 1`; `else score = 0` (skip). Sort result list: primary sort key = type (APP < FOLDER < FILE), secondary = score descending. **Live app scan**: after scanning index, check `C:\Universe\Bin\` and `C:\Program Files\` via `vfs_readdir_entry` for entries not already in results (freshly installed apps); append with score = 1 if name contains query. **Content search** (opt-in `SEARCH_INCLUDE_CONTENT` flag): if file size < 100 KB and type == FILE: `vfs_read()` file; `kstrcasestr(buf, query)` -- add to results with score = 0 (lowest). `SYS_SEARCH=58`: `sys_search(query_ptr, result_buf, max)` -- copy query from user; call `search_query()`; copy result array to user buf. `#define SYS_SEARCH 58` in `syscall.h`.
 
 - [ ] `typedef struct { search_entry_t entry; int score; } search_result_t;`
 - [ ] `int search_query(const char *query, search_result_t *results, int max)` -- scan `g_active_buf`; compute score; filter score > 0; collect; sort by (type, score_desc); return count
 - [ ] `static int search_result_cmp(const void *a, const void *b)` -- `qsort` comparator: APP before FOLDER before FILE; higher score first within type
 - [ ] `int search_query_scoped(const char *query, const char *root_path, search_result_t *results, int max)` -- same but filter `entry.full_path` starting with `root_path` (for File Manager §5)
-- [ ] Live app scan: after index scan, `vfs_readdir_entry()` on `C:\Impossible\Bin\` + `C:\Program Files\`; add missing entries as SEARCH_TYPE_APP, score 1
+- [ ] Live app scan: after index scan, `vfs_readdir_entry()` on `C:\Universe\Bin\` + `C:\Program Files\`; add missing entries as SEARCH_TYPE_APP, score 1
 - [ ] `int sys_search(const char *query, search_result_t *out, int max)` syscall handler; `#define SYS_SEARCH 58` in `syscall.h`
 - [ ] Commit: `"search: query API -- scoring 3/2/1, apps-first sort, live app scan, SYS_SEARCH=58"`
 
@@ -172,7 +172,7 @@ Hook `vfs_create`/`vfs_unlink`/`vfs_rename` to mark index dirty. `search_index_a
 ## OS Comparison
 
 
-| ⭐  | Feature              | 🪟 Win11                                  | 🐧 Linux                                                   | 🚀 Impossible OS                                                        |
+| ⭐  | Feature              | 🪟 Win11                                  | 🐧 Linux                                                   | 🚀 Universe OS                                                        |
 | --- | -------------------- | ----------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
 | ⭐  | Search index         | ✅ Windows Search (ETW-based, NTFS change | ✅ `locate`/`updatedb`; `mlocate.db` binary; `inotify` for | ⬜ §1 -- `⭐` no background daemon --                                   |
 | 💎  | Ranked query API     | ✅ Windows Search API; relevance ranking; | ✅ `locate -i`; `grep -r` for                              | ⬜ §2 -- scoring 3/2/1; type-primary sort; live                         |
@@ -181,15 +181,15 @@ Hook `vfs_create`/`vfs_unlink`/`vfs_rename` to mark index dirty. `search_index_a
 | 💎  | File Manager search  | ✅ File Explorer search bar (very         | ✅ Nautilus/Dolphin search bars; `tracker` for             | ⬜ §5 -- `search_query_scoped(root_path)` constrains results to subtree |
 | ⭐  | VFS change hooks     | ✅ NTFS change journal + USN              | ✅ `inotify` / `fanotify` kernel events;                   | ⬜ §6 -- `⭐` zero-daemon: VFS mutation hooks                           |
 
-> **After §1–§6:** Impossible OS has an always-on search index with no background daemon, no D-Bus, and no third-party indexer. The `⭐` differentiators: double-buffer PMM swap keeps queries live during index rebuild (no stall), VFS mutation hooks update the index inline in the kernel (no `inotify` userspace round-trip), and Start Menu search is guaranteed ad-free with local-only results.
+> **After §1–§6:** Universe OS has an always-on search index with no background daemon, no D-Bus, and no third-party indexer. The `⭐` differentiators: double-buffer PMM swap keeps queries live during index rebuild (no stall), VFS mutation hooks update the index inline in the kernel (no `inotify` userspace round-trip), and Start Menu search is guaranteed ad-free with local-only results.
 
 ## Verification
 
 - [ ] `bash scripts/build.sh clean` → `tail -1 build/build.log` → `=== BUILD OK ===`
 - [ ] Boot serial log: `[search] index: N entries (rebuilt)` or `(cached)` -- N > 0
 - [ ] `search_query("Inter", results, 10)` → returns entries matching `Inter.ttf` and any matching dirs; score sorted
-- [ ] `find inter` → prints `C:\Impossible\Fonts\Inter-Regular.ttf` and any other matching paths
-- [ ] `find note --type app` → returns only APP-type entries; `find System32 --path C:\Impossible` → constrained to subtree
+- [ ] `find inter` → prints `C:\Universe\Fonts\Inter-Regular.ttf` and any other matching paths
+- [ ] `find note --type app` → returns only APP-type entries; `find System32 --path C:\Universe` → constrained to subtree
 - [ ] Start Menu: type "note" → live filter shows Notepad (APP type, score 3 if exact); accent-highlighted match portion; Enter launches app
 - [ ] Start Menu: type "xyzzy_nonexistent" → "No results found" state displayed
 - [ ] `vfs_create("C:\\Users\\Default\\Documents\\newfile.txt", ...)` → within 60 s: `find newfile` → returns new path

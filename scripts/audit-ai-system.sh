@@ -42,7 +42,7 @@
 #   8. agy_workspace_wiring    -- GEMINI.md points at CLAUDE.md;
 #                                  .agents/skills.json loads .claude/skills
 #                                  with zero .agents/skills/ dir;
-#                                  .agents/plugins/impossible-os-mcp/mcp_config.json
+#                                  .agents/plugins/universe-os-mcp/mcp_config.json
 #                                  matches .mcp.json + repo-root wrapper;
 #                                  scripts/agy-hook-bridge.py --selftest passes.
 #   9. reviewer_pin_parity     -- scripts/review_pin.py --check confirms both
@@ -330,9 +330,9 @@ else:
         errors.append(f".agents/skills.json parse error: {exc}")
 
 mcp_claude_path = os.path.join(root, ".mcp.json")
-mcp_agy_path = os.path.join(root, ".agents/plugins/impossible-os-mcp/mcp_config.json")
+mcp_agy_path = os.path.join(root, ".agents/plugins/universe-os-mcp/mcp_config.json")
 if not os.path.isfile(mcp_agy_path):
-    errors.append(".agents/plugins/impossible-os-mcp/mcp_config.json missing")
+    errors.append(".agents/plugins/universe-os-mcp/mcp_config.json missing")
 elif os.path.isfile(mcp_claude_path):
     try:
         c_servers = json.load(open(mcp_claude_path, encoding="utf-8")).get("mcpServers", {})

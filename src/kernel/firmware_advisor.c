@@ -6,7 +6,7 @@
  * separate "live LVFS metadata refresh" follow-up, gated on TCP/TLS/crypto/
  * XML infrastructure landing first), joins each cache entry with the
  * corresponding ESRT record by FwClass GUID, and mirrors the resulting
- * per-component verdict to HKLM\SOFTWARE\Impossible\FirmwareAdvisor\<GUID>.
+ * per-component verdict to HKLM\SOFTWARE\Universe\FirmwareAdvisor\<GUID>.
  *
  * Cache schema (schema_version=1):
  *   {
@@ -48,7 +48,7 @@
  * in the same canonical brace form Win11 / fwupd / vendor tools all use. */
 #define ADV_GUID_BUF_LEN 40
 
-#define ADV_PATH_PREFIX "SOFTWARE\\Impossible\\FirmwareAdvisor\\"
+#define ADV_PATH_PREFIX "SOFTWARE\\Universe\\FirmwareAdvisor\\"
 #define ADV_PATH_CAP    96
 
 /* Cache file location.  Pinned because every consumer (this module, the
@@ -315,7 +315,7 @@ static void fa_write_header(enum firmware_advisor_cache_state state,
     RegSetQword(h,  "CacheFetchedUnixTime", fetched_unix_time);
     RegSetString(h, "CacheState",          firmware_advisor_cache_state_name(state));
     RegSetString(h, "RefusalNotice",
-        "Impossible OS does not write firmware. "
+        "Universe OS does not write firmware. "
         "Apply via the vendor's BIOS update tool.");
     RegCloseKey(h);
 }
@@ -471,7 +471,7 @@ static void fa_publish_json(struct cJSON *components, uint64_t fetched_unix_time
 
     jb_puts(&jb, ",\"refusal_notice\":");
     jb_str(&jb, "Apply via the vendor's BIOS update tool; "
-                "Impossible OS does not write firmware.");
+                "Universe OS does not write firmware.");
 
     jb_puts(&jb, ",\"components\":[");
     {
@@ -539,12 +539,12 @@ void firmware_advisor_init(void)
      * rebuilding it.  ERROR_FILE_NOT_FOUND is fine -- first-ever boot or a
      * previously empty tree both end up at the same state. */
     (void)RegDeleteTree(HKEY_LOCAL_MACHINE,
-                        "SOFTWARE\\Impossible\\FirmwareAdvisor");
+                        "SOFTWARE\\Universe\\FirmwareAdvisor");
     {
         HKEY h = (HKEY)0;
 
         /* Anew, and as before a fact of this boot that no hive holds. */
-        if (RegCreateKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\Impossible\\FirmwareAdvisor", 0, (const char *)0,
+        if (RegCreateKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\Universe\\FirmwareAdvisor", 0, (const char *)0,
                            REG_OPTION_VOLATILE, KEY_ALL_ACCESS, (void *)0, &h, (uint32_t *)0) == ERROR_SUCCESS)
             RegCloseKey(h);
     }
@@ -614,7 +614,7 @@ void firmware_advisor_init(void)
     uint32_t esrt_n = esrt_count();
     if (esrt_n == 0) {
         klog(LOG_INFO, "advisor",
-             "ESRT empty; SOFTWARE\\Impossible\\FirmwareAdvisor populated with header only");
+             "ESRT empty; SOFTWARE\\Universe\\FirmwareAdvisor populated with header only");
         /* Publish empty-components JSON so sysinfo.exe can render the
          * "no firmware components reported by ESRT" message without
          * special-casing the missing-file path. */

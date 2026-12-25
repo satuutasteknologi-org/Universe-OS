@@ -11,14 +11,14 @@ import subprocess
 from pathlib import Path
 
 RECORD_MAX = 64 * 1024
-_RUN_NAME = re.compile(r"(?!impossible-os-terminal-|impossible-os-watcher$)[A-Za-z0-9_-]{1,64}")   # those are the operator's terminals and the watcher
+_RUN_NAME = re.compile(r"(?!universe-os-terminal-|universe-os-watcher$)[A-Za-z0-9_-]{1,64}")   # those are the operator's terminals and the watcher
 
 
 def state_home() -> Path:
     base = os.environ.get("XDG_STATE_HOME", "")
     if not os.path.isabs(base):                    # the XDG rule: relative is ignored (it would differ per worktree)
         base = os.path.join(os.path.expanduser("~"), ".local", "state")
-    return Path(base) / "impossible-os"
+    return Path(base) / "universe-os"
 
 
 def push_lock_path() -> Path:

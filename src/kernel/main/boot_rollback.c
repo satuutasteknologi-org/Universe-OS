@@ -362,13 +362,13 @@ int boot_rollback_was_raised(void)
  * attributes come from the canonical definitions in
  * kernel/uefi_vars.h, NOT a local copy. The bootloader reads this
  * variable back pre-jump through its own mirror of the same GUID
- * (bootx64.c g_impossible_os_guid) and fail-closes when the attribute
+ * (bootx64.c g_universe_os_guid) and fail-closes when the attribute
  * set does not carry NV|BS|RT, so a private duplicate here could
  * drift out of the pair silently. Name is UCS-2 NUL-terminated. */
 static uint64_t boot_rollback_write_nvram(uint32_t value)
 {
     static const struct boot_uefi_guid ipos_guid =
-        IMPOSSIBLE_OS_VENDOR_GUID_INIT;
+        UNIVERSE_OS_VENDOR_GUID_INIT;
     static const uint16_t req_name[] = {
         'I','P','O','S','R','e','q','u','i','r','e','d',
         'S','e','c','V','e','r','s','i','o','n', 0

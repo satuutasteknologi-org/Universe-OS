@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # run-common.sh -- how the run's one session starts. Shared by run.sh and heartbeat.sh,
 # and frozen with them. Sourced with the working directory at the repo root.
-RUN_SESSION="${RUN_SESSION:-impossible-os-run}"
-RUN_HEARTBEAT_SESSION="${RUN_HEARTBEAT_SESSION:-impossible-os-heartbeat}"
+RUN_SESSION="${RUN_SESSION:-universe-os-run}"
+RUN_HEARTBEAT_SESSION="${RUN_HEARTBEAT_SESSION:-universe-os-heartbeat}"
 # tmux matches a bare -t name by prefix, so always target sessions exactly. A heartbeat
 # named after the run made a dead run look alive (found on review, 2026-11-07).
 run_target() { printf '=%s' "$1"; }
@@ -25,7 +25,7 @@ RUN_HEARTBEAT_SESSION_REQUESTED="$RUN_HEARTBEAT_SESSION"
 RUN_IDENTITY_MALFORMED=""
 # The operator's hands-on terminals (run-desktop.sh terminal) and the watcher own their names: the run never takes one,
 # so nothing that finds a session by name can mistake one for the other.
-run_name_is_reserved() { [[ "${1#=}" == impossible-os-terminal-* || "${1#=}" == impossible-os-watcher ]]; }
+run_name_is_reserved() { [[ "${1#=}" == universe-os-terminal-* || "${1#=}" == universe-os-watcher ]]; }
 run_identity_name_ok() { [[ "$1" =~ ^[A-Za-z0-9_-]{1,64}$ ]] && ! run_name_is_reserved "$1"; }
 run_identity_valid() {   # socket, writer session, heartbeat session
   [[ "$1" == /* ]] && [[ "$1" != *$'\r'* ]] && [[ "$1" != *$'\n'* ]] \
@@ -109,7 +109,7 @@ run_resolve_identity() {
   # What is resolved must be what a reader accepts: checked by the same validator before anything is
   # recorded or armed.
   if ! run_identity_valid "$sock" "$RUN_SESSION_REQUESTED" "$RUN_HEARTBEAT_SESSION_REQUESTED"; then
-    echo "REFUSED: the run's identity (tmux socket '$sock', sessions '$RUN_SESSION_REQUESTED' and '$RUN_HEARTBEAT_SESSION_REQUESTED') must be an absolute socket path and two different names of 1 to 64 characters from [A-Za-z0-9_-], neither of them impossible-os-terminal-* or impossible-os-watcher" >&2
+    echo "REFUSED: the run's identity (tmux socket '$sock', sessions '$RUN_SESSION_REQUESTED' and '$RUN_HEARTBEAT_SESSION_REQUESTED') must be an absolute socket path and two different names of 1 to 64 characters from [A-Za-z0-9_-], neither of them universe-os-terminal-* or universe-os-watcher" >&2
     return 2
   fi
   RUN_TMUX_SOCKET="$sock"; RUN_SESSION="$RUN_SESSION_REQUESTED"; RUN_HEARTBEAT_SESSION="$RUN_HEARTBEAT_SESSION_REQUESTED"
@@ -169,9 +169,9 @@ run_verify_session_owner() {
     return 1
   fi
   local env_line="" sess_root="" cur_common="" sess_common=""
-  if env_line="$(tmux show-environment -t "$target" IMPOSSIBLE_OS_PRIMARY_ROOT 2>/dev/null || true)" \
-     && [[ "$env_line" == IMPOSSIBLE_OS_PRIMARY_ROOT=* ]]; then
-    sess_root="${env_line#IMPOSSIBLE_OS_PRIMARY_ROOT=}"
+  if env_line="$(tmux show-environment -t "$target" UNIVERSE_OS_PRIMARY_ROOT 2>/dev/null || true)" \
+     && [[ "$env_line" == UNIVERSE_OS_PRIMARY_ROOT=* ]]; then
+    sess_root="${env_line#UNIVERSE_OS_PRIMARY_ROOT=}"
   fi
   if [ -z "$sess_root" ]; then
     # A session started before the marker existed (an upgrade with a run live) is ours when tmux started
@@ -182,10 +182,10 @@ run_verify_session_owner() {
     here_common="$(git -C "$PWD" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
     if [ -n "$legacy_common" ] && [ -n "$here_common" ] \
        && [ "$(cd "$legacy_common" 2>/dev/null && pwd -P)" = "$(cd "$here_common" 2>/dev/null && pwd -P)" ]; then
-      tmux set-environment -t "$target" IMPOSSIBLE_OS_PRIMARY_ROOT "$PWD" 2>/dev/null || true
+      tmux set-environment -t "$target" UNIVERSE_OS_PRIMARY_ROOT "$PWD" 2>/dev/null || true
       return 0
     fi
-    echo "REFUSED: running tmux session '${target#=}' has no IMPOSSIBLE_OS_PRIMARY_ROOT ownership marker" >&2
+    echo "REFUSED: running tmux session '${target#=}' has no UNIVERSE_OS_PRIMARY_ROOT ownership marker" >&2
     return 1
   fi
   cur_common="$(git -C "$PWD" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
@@ -209,7 +209,7 @@ run_xdg_state_home() {
     *) printf '%s/.local/state' "$HOME" ;;
   esac
 }
-RUN_MAIN_LOCK="${RUN_MAIN_LOCK:-$(run_xdg_state_home)/impossible-os/main-runner.lock}"
+RUN_MAIN_LOCK="${RUN_MAIN_LOCK:-$(run_xdg_state_home)/universe-os/main-runner.lock}"
 _RUN_MAIN_LOCK_HELD=0
 # Every start, stop and reconcile carries a deadline (epoch seconds) in RUN_START_DEADLINE, RUN_STOP_DEADLINE or
 # RUN_RECONCILE_DEADLINE (run.sh sets its own when the caller gave none). Every tmux call is then bounded by the
@@ -337,7 +337,7 @@ run_apply_engine_defaults
 # The run's goal, set by the operator 2026-11-09. Both prompts carry it, so every start
 # and every restart begins with it.
 RUN_GOAL="The aim: a product that rivals Windows and Linux. Finish the roadmap to a verified fixpoint at that standard: a section is done when it is complete, polished and works end to end, not when its checklist is ticked. File every adjacent gap a real user would hit next in its owning TODO, without duplicating existing work. You work under the Operating Mandate in CLAUDE.md: act autonomously, decide instead of asking, heal what breaks, improve the run's own machinery and methods as you go, and aim past every incumbent, with verification never lowered."
-RUN_PROMPT="$RUN_GOAL You are running the Impossible OS roadmap to completion. Invoke the overnight-sequencer skill and follow todo/TODO-Claude-Overnight-Runner.md. This one session does all the work: after a section ships, go straight on to the next one. Make decisions yourself and record them. A failure stops one item, never the run. Stop only at a verified fixpoint."
+RUN_PROMPT="$RUN_GOAL You are running the Universe OS roadmap to completion. Invoke the overnight-sequencer skill and follow todo/TODO-Claude-Overnight-Runner.md. This one session does all the work: after a section ships, go straight on to the next one. Make decisions yourself and record them. A failure stops one item, never the run. Stop only at a verified fixpoint."
 RUN_RESUME_PROMPT="$RUN_GOAL The session restarted. Read the state on disk (git status, git log, the run_phase_guard.py cursor) and continue the run. Invoke the overnight-sequencer skill if you no longer have it in context."
 
 # A bounded run: `run.sh start --ships N` stops after N sections are through their
@@ -437,14 +437,14 @@ run_launch() {
     tmux set-option -g history-limit 50000 \; \
       new-session -d -s "$RUN_SESSION" -x 200 -y 50 -c "$PWD" -e PATH="$PATH" \
       -e OVERNIGHT_SEQUENCER_RUN=1 -e CLAUDE_PROJECT_DIR="$PWD" \
-      -e IMPOSSIBLE_OS_PRIMARY_ROOT="$PWD" \
+      -e UNIVERSE_OS_PRIMARY_ROOT="$PWD" \
       -e MCP_NO_AUTO_CHROME=1 -e MCP_NO_AUTO_BRIDGE=1 \
       -e RUN_ENGINE=agy \
       -- "${argv[@]}" || return $?
     local pane_id=""
     pane_id="$(tmux list-panes -s -t "$(run_target "$RUN_SESSION")" -F '#{pane_id}' 2>/dev/null | head -n1 || true)"
     if [[ "$pane_id" == %* ]]; then
-      tmux set-environment -t "$(run_target "$RUN_SESSION")" IMPOSSIBLE_OS_WRITER_PANE "$pane_id" 2>/dev/null || true
+      tmux set-environment -t "$(run_target "$RUN_SESSION")" UNIVERSE_OS_WRITER_PANE "$pane_id" 2>/dev/null || true
       printf '%s\n' "$pane_id" > ".claude/state/run-pane-id"
     fi
     run_configure_tmux_io "$(run_target "$RUN_SESSION")"
@@ -467,7 +467,7 @@ run_launch() {
   tmux set-option -g history-limit 50000 \; \
     new-session -d -s "$RUN_SESSION" -x 200 -y 50 -c "$PWD" -e PATH="$PATH" \
     -e OVERNIGHT_SEQUENCER_RUN=1 -e CLAUDE_PROJECT_DIR="$PWD" \
-    -e IMPOSSIBLE_OS_PRIMARY_ROOT="$PWD" \
+    -e UNIVERSE_OS_PRIMARY_ROOT="$PWD" \
     -e MCP_NO_AUTO_CHROME=1 -e MCP_NO_AUTO_BRIDGE=1 \
     -e CLAUDE_CODE_AUTO_COMPACT_WINDOW="$RUN_COMPACT_AT" \
     -e RUN_ENGINE=claude \
@@ -475,7 +475,7 @@ run_launch() {
   local pane_id=""
   pane_id="$(tmux list-panes -s -t "$(run_target "$RUN_SESSION")" -F '#{pane_id}' 2>/dev/null | head -n1 || true)"
   if [[ "$pane_id" == %* ]]; then
-    tmux set-environment -t "$(run_target "$RUN_SESSION")" IMPOSSIBLE_OS_WRITER_PANE "$pane_id" 2>/dev/null || true
+    tmux set-environment -t "$(run_target "$RUN_SESSION")" UNIVERSE_OS_WRITER_PANE "$pane_id" 2>/dev/null || true
     printf '%s\n' "$pane_id" > ".claude/state/run-pane-id"
   fi
   run_configure_tmux_io "$(run_target "$RUN_SESSION")"

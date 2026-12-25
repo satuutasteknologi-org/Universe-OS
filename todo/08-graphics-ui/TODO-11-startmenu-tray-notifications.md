@@ -17,7 +17,7 @@ title: "TODO-11 -- Start Menu, System Tray & Notifications"
 
 - `include/desktop/desktop.h` -- `desktop_draw_start_menu()` (stub to extend), `TASKBAR_HEIGHT`, `desktop_in_taskbar()` -- §1 extends the static Start Menu
 - `include/icon_store.h` -- `icon_get(system_icon_t id, uint32_t size)`, `icon_get_by_name()` -- used by §1 app icons and §4 tray icons
-- `include/kernel/fs/vfs.h` -- `vfs_readdir_entry()`, `vfs_finddir()` -- used by §1 to scan `C:\Impossible\Bin\` + `C:\Program Files\`
+- `include/kernel/fs/vfs.h` -- `vfs_readdir_entry()`, `vfs_finddir()` -- used by §1 to scan `C:\Universe\Bin\` + `C:\Program Files\`
 - `include/kernel/sched/task.h` -- `task_exec(data, size)` -- used by §2 to launch pinned and All apps entries
 - `include/desktop/wm.h` -- `wm_create_window()`, `wm_composite()`, `wm_mark_dirty()`, `z_order` -- used by §4 tray flyouts, §5 toast overlay, §6 notification center
 - `include/gfx.h` -- `gfx_acrylic()`, `gfx_fill_rounded_rect()`, `gfx_drop_shadow()` -- Start Menu panel + tray flyouts + toast + notification center
@@ -70,12 +70,12 @@ title: "TODO-11 -- Start Menu, System Tray & Notifications"
 
 **Owner of:** the work planned in `06-desktop-foundation/TODO-05 §4`, which is superseded there so the shell has one implementation.
 
-Replace the current two-column Start menu in `src/desktop/desktop.c` with the Windows 11 layout: a single column with the search box on top, a Pinned grid of `THEME_SIZE_START_PINNED_COLS` x `THEME_SIZE_START_PINNED_ROWS` (6 x 3) tiles with an "All" pill, a Recommended list of up to six recent items in two columns, and a footer with the user and the power button. This section loads the data those regions show. `HKCU\Software\Impossible\Shell\PinnedApps` (CSV paths) → Pinned tiles; a VFS scan of `C:\Impossible\Bin\` + `C:\Program Files\` → the alphabetical "All apps" list behind the All pill; the recent-items store → Recommended.
+Replace the current two-column Start menu in `src/desktop/desktop.c` with the Windows 11 layout: a single column with the search box on top, a Pinned grid of `THEME_SIZE_START_PINNED_COLS` x `THEME_SIZE_START_PINNED_ROWS` (6 x 3) tiles with an "All" pill, a Recommended list of up to six recent items in two columns, and a footer with the user and the power button. This section loads the data those regions show. `HKCU\Software\Universe\Shell\PinnedApps` (CSV paths) → Pinned tiles; a VFS scan of `C:\Universe\Bin\` + `C:\Program Files\` → the alphabetical "All apps" list behind the All pill; the recent-items store → Recommended.
 
 **Files:** `src/desktop/startmenu_data.c` (new), `include/desktop/startmenu.h` (new), `src/desktop/desktop.c` (remove the two-column `SM_*` layout)
 
 > [!NOTE]
-> `struct app_entry { char name[64]; char path[256]; uint32_t icon_id; uint8_t is_heading; }`. Pins: max 18 visible (6 x 3), more page vertically; Registry CSV via `RegGetValue("HKCU\\...\\PinnedApps")` → `strsplit(csv, ',', ...)`; default pins when the key is absent: File Explorer, Settings, Terminal, Notepad, Photos, Control Panel. All apps: scan both roots for `.exe`, sort case-insensitively (`kstrcmpi`), insert a letter heading entry when the first letter changes; max 256 entries (`pmm_alloc_contiguous`). Recommended: the six most recent entries of `HKCU\Software\Impossible\Shell\RecentDocs` (name, path, timestamp), shown with a relative time. Icons: `icon_get_by_name(basename_no_ext)` → fall back to `icon_get(ICON_APP_GENERIC, 32)`; tiles draw 32 px icons (`THEME_SIZE_START_TILE_ICON`).
+> `struct app_entry { char name[64]; char path[256]; uint32_t icon_id; uint8_t is_heading; }`. Pins: max 18 visible (6 x 3), more page vertically; Registry CSV via `RegGetValue("HKCU\\...\\PinnedApps")` → `strsplit(csv, ',', ...)`; default pins when the key is absent: File Explorer, Settings, Terminal, Notepad, Photos, Control Panel. All apps: scan both roots for `.exe`, sort case-insensitively (`kstrcmpi`), insert a letter heading entry when the first letter changes; max 256 entries (`pmm_alloc_contiguous`). Recommended: the six most recent entries of `HKCU\Software\Universe\Shell\RecentDocs` (name, path, timestamp), shown with a relative time. Icons: `icon_get_by_name(basename_no_ext)` → fall back to `icon_get(ICON_APP_GENERIC, 32)`; tiles draw 32 px icons (`THEME_SIZE_START_TILE_ICON`).
 
 - [ ] `typedef struct { char name[64]; char path[256]; uint32_t icon_id; uint8_t is_heading; } app_entry_t;` and `typedef struct { char name[64]; char path[256]; uint32_t icon_id; uint64_t when_s; } recent_entry_t;` in `startmenu.h`
 - [ ] `#define STARTMENU_MAX_PINS 18`, `#define STARTMENU_MAX_ALLAPPS 256`, `#define STARTMENU_MAX_RECENT 6`
@@ -240,19 +240,19 @@ The bell beside the clock (and a clock click) opens the shared notifications-and
 
 **Design:** [`shell.md#notifications-and-calendar`](../../docs/design/shell.md#notifications-and-calendar), [`shell.md#toast-notifications`](../../docs/design/shell.md#toast-notifications)
 
-`HKCU\Software\Impossible\Shell\Notifications\Enabled` (global on/off). Per-app `\{app_name}\Enabled` and `\{app_name}\Sound`. Settings → Notifications page: lists all registered apps with toggle switches and sound toggles.
+`HKCU\Software\Universe\Shell\Notifications\Enabled` (global on/off). Per-app `\{app_name}\Enabled` and `\{app_name}\Sound`. Settings → Notifications page: lists all registered apps with toggle switches and sound toggles.
 
 **Files:** `src/desktop/notify_settings.c` (new), `include/desktop/notify_settings.h` (new)
 
 > [!NOTE]
-> Per-app opt-in: when `notify_send_with_app(app_name, ...)` is called (new variant of `notify_send` with an app_name parameter), the kernel checks `HKCU\Software\Impossible\Shell\Notifications\{app_name}\Enabled` (default 1 if key absent = allow). `app_name` is `current_task->name` for syscall-originated toasts. **Settings page**: `CTRL_LISTVIEW` of all apps that have ever sent a notification (enumerate Registry keys under `Notifications\`); per row: app icon + name + enabled `CTRL_CHECKBOX` + sound `CTRL_CHECKBOX`. Global enabled toggle at top: if 0, all toasts are suppressed regardless of per-app settings. Sound: `notify_play_sound(enabled)` stub (logs to serial until audio TODO is live).
+> Per-app opt-in: when `notify_send_with_app(app_name, ...)` is called (new variant of `notify_send` with an app_name parameter), the kernel checks `HKCU\Software\Universe\Shell\Notifications\{app_name}\Enabled` (default 1 if key absent = allow). `app_name` is `current_task->name` for syscall-originated toasts. **Settings page**: `CTRL_LISTVIEW` of all apps that have ever sent a notification (enumerate Registry keys under `Notifications\`); per row: app icon + name + enabled `CTRL_CHECKBOX` + sound `CTRL_CHECKBOX`. Global enabled toggle at top: if 0, all toasts are suppressed regardless of per-app settings. Sound: `notify_play_sound(enabled)` stub (logs to serial until audio TODO is live).
 
 - [ ] `int notify_is_allowed(const char *app_name)`: check global `Enabled` DWORD; then per-app `\{app_name}\Enabled`; return 1 if allowed
 - [ ] `void notify_send_from_app(const char *app_name, const char *title, const char *body, uint32_t icon_id, uint32_t timeout_ms)`: check `notify_is_allowed(app_name)`; if 0: push to history only, do not show; else: normal `notify_send()` flow
 - [ ] Update `sys_notify_send()` (§5): use `current_task->name` as `app_name` parameter
 - [ ] Settings page `notify_settings_open()`: enumerate `HKCU\...\Notifications\` subkeys → build app list; `CTRL_LISTVIEW` with per-row checkboxes; global toggle at top
 - [ ] Checkbox callbacks: `notify_set_app_enabled(app_name, 0/1)` → `RegSetValueEx()`; `notify_set_sound(app_name, 0/1)` → `RegSetValueEx()`
-- [ ] `void notify_play_sound(int enabled)`: if `enabled` and audio system live: play `C:\Impossible\Media\notify.wav`; else: serial log
+- [ ] `void notify_play_sound(int enabled)`: if `enabled` and audio system live: play `C:\Universe\Media\notify.wav`; else: serial log
 - [ ] Global toggle: `RegSetValueEx("HKCU\\...\\Notifications\\Enabled", 0/1)`; `notify_is_allowed()` always returns 0 when global disabled
 - [ ] Commit: `"notify_settings: per-app Registry toggle + sound, Settings page CTRL_LISTVIEW, global suppress"`
 
@@ -327,9 +327,9 @@ What a card does in the center of §6, measured in `docs/design/inventory/flyout
 ## OS Comparison
 
 
-| ⭐  | Feature                 | 🪟 Win11                                                          | 🐧 Linux                                               | 🚀 Impossible OS                                                              |
+| ⭐  | Feature                 | 🪟 Win11                                                          | 🐧 Linux                                               | 🚀 Universe OS                                                              |
 | --- | ----------------------- | ----------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| 💎  | Start Menu data loading | ✅ Start Menu from Start layout                                   | ✅ GNOME App Grid from `.desktop`                      | ⬜ §1 -- VFS scan of `C:\Impossible\Bin\` +                                   |
+| 💎  | Start Menu data loading | ✅ Start Menu from Start layout                                   | ✅ GNOME App Grid from `.desktop`                      | ⬜ §1 -- VFS scan of `C:\Universe\Bin\` +                                   |
 | 💎  | Start Menu interaction  | ✅ Win key toggle; click launch;                                  | ✅ GNOME Activities overlay; KDE Kickoff;              | ⬜ §2 -- `task_exec()` launch; dual `anim_mgr` tween                          |
 | 💎  | Start Menu search       | ✅ Start Menu search bar; instant                                 | ✅ GNOME search (Activities); KDE Runner               | ⬜ §3 -- `kstrcasestr` substring match; accent-color highlight                |
 | 💎  | System tray             | ✅ System Tray with volume/network/battery/keyboard/bell; fly-out | ✅ GNOME system indicators; KDE system                 | ⬜ §4 -- `tray_register/unregister`; volume `CTRL_SLIDER` flyout; conditional |
@@ -337,12 +337,12 @@ What a card does in the center of §6, measured in `docs/design/inventory/flyout
 | 💎  | Notification center     | ✅ Win+N notification center; grouped by                          | ✅ GNOME notification list (since 3.18);               | ⬜ §6 -- 100-entry Registry ring; "N min                                      |
 | 💎  | Notification settings   | ✅ Settings → System → Notifications;                             | ✅ GNOME per-app notification settings; KDE            | ⬜ §7 `Notifications\{app_name}\Enabled+Sound`; `CTRL_LISTVIEW` settings page |
 
-> **After §1–§7:** Impossible OS delivers the full Start Menu + tray + notification stack. The `⭐` differentiator is the toast notification system: a kernel-native ring-buffer queue with no separate daemon process, where both kernel subsystems and user-mode apps use the same code path via the `SYS_NOTIFY_SEND=54` syscall -- simpler, lower-latency, and zero IPC overhead compared to DBus-mediated Linux notification daemons.
+> **After §1–§7:** Universe OS delivers the full Start Menu + tray + notification stack. The `⭐` differentiator is the toast notification system: a kernel-native ring-buffer queue with no separate daemon process, where both kernel subsystems and user-mode apps use the same code path via the `SYS_NOTIFY_SEND=54` syscall -- simpler, lower-latency, and zero IPC overhead compared to DBus-mediated Linux notification daemons.
 
 ## Verification
 
 - [ ] `bash scripts/build.sh clean` → `tail -1 build/build.log` → `=== BUILD OK ===`
-- [ ] Win key → Start opens rising 48 px over 250 ms; search box on top, Pinned 6 x 3 grid populated, Recommended list, user + power footer (matches `impossibleos.co/design/?shot#start`)
+- [ ] Win key → Start opens rising 48 px over 250 ms; search box on top, Pinned 6 x 3 grid populated, Recommended list, user + power footer (matches `satuutasteknologi-org.github.io/universe-os/design/?shot#start`)
 - [ ] Click pinned app → `task_exec()` launches it; serial log `[startmenu] launched: C:\...`; menu closes
 - [ ] "All" pill → All apps list (letter headings) cross-fades in; "Back" returns to Pinned; letter heading → jump grid
 - [ ] Type "cmd" in Start Menu → filter shows cmd.exe; matched "cmd" highlighted in accent color; Enter → launches
@@ -353,5 +353,5 @@ What a card does in the center of §6, measured in `docs/design/inventory/flyout
 - [ ] Set `FOCUS_ALARMS` → `notify_send(…, PRIORITY_NORMAL)` → no toast shown; check serial log confirms history entry still written
 - [ ] Click the bell → the 360 px flyout shows notifications grouped by app above the calendar; × dismisses one; "Clear all" → "No new notifications"
 - [ ] Settings page → Notifications: per-app toggle off for one app; send toast from that app → no toast shown
-- [ ] Shell matches the design reference: a framebuffer capture of the running shell compared with the matching `impossibleos.co/design/?shot` render (dark and light) passes the perceptual diff of `00-infrastructure/TODO-05 §9` at default threshold
+- [ ] Shell matches the design reference: a framebuffer capture of the running shell compared with the matching `satuutasteknologi-org.github.io/universe-os/design/?shot` render (dark and light) passes the perceptual diff of `00-infrastructure/TODO-05 §9` at default threshold
 - [ ] Commit: `"startmenu+tray+notify: full Start Menu data, search, system tray, toast queue, notification center"`

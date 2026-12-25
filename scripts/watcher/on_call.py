@@ -47,16 +47,16 @@ import usage_left  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CONFIG = ROOT / ".conclave/on-call.toml"
-STATE = pathlib.Path(os.environ.get("XDG_STATE_HOME") or pathlib.Path.home() / ".local/state") / "impossible-on-call"
-UNIT = "impossible-on-call"
+STATE = pathlib.Path(os.environ.get("XDG_STATE_HOME") or pathlib.Path.home() / ".local/state") / "universe-on-call"
+UNIT = "universe-on-call"
 SETTLE_MIN = 5                                         # a sender may still correct or withdraw a new request
 WAIT_MIN = 360                                         # the watcher is told after an hour and removes the cause; this long, it could not
 LONG_MIN = 360
 KEEP_DAYS = 30
 WAITS = ("wait", "left")                               # the keys of a notification about a request nobody has taken
 STARTING_MIN = 240                                     # a campaign checks its project first, in its window: Brand for hours
-SDK = "impossible/apps"
-WATCHER = "impossible/watcher"                         # its requests wake an open runner and never start a stopped one
+SDK = "universe/apps"
+WATCHER = "universe/watcher"                         # its requests wake an open runner and never start a stopped one
 LEAST = 20                                             # percent of its usage a runner must have left to be started
 # No floor until then, in the operator's own time (operator, 2026-12-19, Telegram: "for the next week, please ignore the 20% for
 # Codex limit"; past its limit Codex runs on credits he holds for it). It ends by itself.

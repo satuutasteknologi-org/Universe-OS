@@ -15,6 +15,13 @@ LABEL org.opencontainers.image.source="https://github.com/satuutasteknologi-org/
 COPY scripts/ci/toolchain.sh scripts/ci/apt-install.sh scripts/ci/toolchain-packages.txt /tmp/ci/
 RUN bash /tmp/ci/toolchain.sh && rm -rf /tmp/ci
 
+# The Rust toolchain lives in /opt/rust (see toolchain.sh), and its rustup
+# proxies need these two env vars to find it; exported image-wide so uid 1001's
+# shells see them without sourcing anything. PATH picks up the
+# /usr/local/bin symlinks toolchain.sh leaves behind.
+ENV RUSTUP_HOME=/opt/rust \
+    CARGO_HOME=/opt/rust/cargo
+
 # The suites run unprivileged, as they do on a developer host: several assert that
 # a permission is refused, which root never sees. uid 1001 is the hosted runner's
 # own user, so the job's workspace mount is writable.

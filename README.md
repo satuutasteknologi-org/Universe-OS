@@ -41,7 +41,7 @@
 **Website:** [satuutasteknologi-org.github.io/universe-os](https://satuutasteknologi-org.github.io/universe-os/) · **Documentation:** [satuutasteknologi-org.github.io/universe-os/docs](https://satuutasteknologi-org.github.io/universe-os/docs/), generated from [`docs/`](docs/index.md) · **Design system:** [`docs/design/`](docs/design/index.md) · **Live design mockup:** [satuutasteknologi-org.github.io/universe-os/design](https://satuutasteknologi-org.github.io/universe-os/design/)
 
 > [!NOTE]
-> **Status: pre-alpha, targeting a first public release on <!-- project:release_date_long -->August 8, 2028<!-- /project -->.** It boots on real hardware and runs a desktop, but it is not ready for daily use. The roadmap spans <!-- project:stat_todo_files -->245<!-- /project --> planning files across <!-- project:stat_todo_domains -->18<!-- /project --> domains, and <!-- project:stat_test_suites -->4,634<!-- /project --> kernel test suites (<!-- project:stat_test_assertions -->28,399<!-- /project --> assertion sites) run after every commit.
+> **Status: pre-alpha, targeting a first public release on <!-- project:release_date_long -->August 8, 2028<!-- /project -->.** It boots on real hardware and runs a desktop, but it is not ready for daily use. The roadmap spans <!-- project:stat_todo_files -->245<!-- /project --> planning files across <!-- project:stat_todo_domains -->18<!-- /project --> domains, and <!-- project:stat_test_suites -->4,640<!-- /project --> kernel test suites (<!-- project:stat_test_assertions -->28,405<!-- /project --> assertion sites) run after every commit.
 
 ## Contents
 

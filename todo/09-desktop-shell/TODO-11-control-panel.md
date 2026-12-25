@@ -227,7 +227,7 @@ Personalization, Fonts, on the same catalog and the same service as the Fonts fo
 ## OS Comparison
 
 
-| ⭐  | Feature                                          | 🪟 Win11                                              | 🐧 Linux                                        | 🚀 Universe OS                                                              |
+| ⭐  | Feature                                          | 🪟 Win11                                              | 🐧 Linux                                        | 🚀 Universe OS                                                                |
 | --- | ------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
 | 💎  | CPL framework                                    | ✅ Full Win32 CPL ABI; `.cpl`                         | ❌ No CPL equivalent; GNOME uses                | ⬜ §1 -- `⭐` Win32-identical message IDs and                                 |
 | 💎  | Host app                                         | ✅ Control Panel + Settings app                       | ✅ GNOME Control Center; KDE System             | ⬜ §2 -- Settings frame, 980×640; `.cpl` scan                                 |

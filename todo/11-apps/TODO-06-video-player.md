@@ -207,7 +207,7 @@ Media Player is developed in its own repository and proved on Windows. This sect
 ## OS Comparison
 
 
-| ⭐  | Feature                                  | 🪟 Win11                    | 🐧 Linux              | 🚀 Universe OS                                     |
+| ⭐  | Feature                                  | 🪟 Win11                    | 🐧 Linux              | 🚀 Universe OS                                       |
 | --- | ---------------------------------------- | --------------------------- | --------------------- | ---------------------------------------------------- |
 | 💎  | MPEG-1 video decode                      | ✅ Windows Media Player     | ✅ VLC / mpv          | ⬜ §1 -- pl_mpeg single-header port                  |
 | 💎  | YCbCr → RGB                              | ✅ WMP (GPU)                | ✅ VLC (libyuv)       | ⬜ §2 -- SSE2 4-pixel-at-a-time                      |

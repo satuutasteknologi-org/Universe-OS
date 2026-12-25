@@ -258,7 +258,7 @@ Discover the virtio-rng device (PCI device ID 0x1005), drain host-provided entro
 ## OS Comparison
 
 
-| ⭐  | Feature                                 | 🪟 Win11                                                       | 🐧 Linux                                                       | 🚀 Universe OS                                                            |
+| ⭐  | Feature                                 | 🪟 Win11                                                       | 🐧 Linux                                                       | 🚀 Universe OS                                                              |
 | --- | --------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | 💎  | Hypervisor detection                    | ✅ `hvinfo`; Hyper-V detection built into                      | ✅ `hypervisor` CPUID leaf; `arch/x86/kernel/cpu/hypervisor.c` | ⬜ §1 -- `HV_NONE/VBOX/KVM/HYPERV` enum, PCI `80EE:CAFE` fallback           |
 | ⭐  | Unified cross-hypervisor dispatch table | ❌ Per-hypervisor drivers in separate kernel                   | ❌ No unified abstraction; hypervisor drivers                  | ⬜ §2 -- single `hv_ops_t` vtable; one `hypervisor_init()`                  |

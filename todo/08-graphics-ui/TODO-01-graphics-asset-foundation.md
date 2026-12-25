@@ -450,8 +450,8 @@ Impossible Brand draws the art; the OS owns what the art must satisfy ([brand sp
 
 The art of the OS comes from five public repositories, each pinned by its own commit. `scripts/imports.py` today accepts one destination folder under `src/` per source and replaces it whole, so it cannot bring art into `resources/` without putting fonts and boot files at risk. This section adds one `art` kind whose destinations are explicit, non-overlapping paths under `resources/`, so that none of the five needs code of its own. It is proved on fixtures; §13 registers the five sources and pulls them.
 
-| Source                  | Repository             | Mapping                                                                                                                                |
-| ----------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Source                | Repository           | Mapping                                                                                                                                |
+| --------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `universe-icons`      | `UniverseIcons`      | `icons/src`, `icons/color` and `icons/apps` (the program icons), each to the same name under `resources/icons`                         |
 | `universe-cursors`    | `UniverseCursors`    | `cursors` to `resources/cursors`                                                                                                       |
 | `universe-wallpapers` | `UniverseWallpapers` | `wallpapers` to `resources/backgrounds`                                                                                                |
@@ -802,7 +802,7 @@ Impossible Sounds is pinned by §12: three sets of six sounds (startup, shutdown
 
 ## OS Comparison
 
-| ⭐  | Feature                            | 🪟 Win11                    | 🐧 Linux                     | 🚀 Universe OS                    |
+| ⭐  | Feature                            | 🪟 Win11                    | 🐧 Linux                     | 🚀 Universe OS                      |
 | --- | ---------------------------------- | --------------------------- | ---------------------------- | ----------------------------------- |
 | 💎  | PMM-safe render targets            | ✅ DComp/D2D surfaces       | ✅ Cairo/Skia surfaces       | ✅ Views, PMM and glass caches (§1) |
 | 💎  | Clip + transform state             | ✅ GDI/D2D state            | ✅ Cairo/Qt painter          | ✅ Clip and Q16 stack (§2)          |

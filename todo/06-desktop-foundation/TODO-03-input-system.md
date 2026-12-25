@@ -377,7 +377,7 @@ Section 2 (Key Event Struct + Dispatch Pipeline) stopped its review chain (the s
 ## OS Comparison
 
 | ⭐  | Feature           | 🪟 Win11          | 🐧 Linux (Wayland) | 🚀 Universe OS |
-| --- | ----------------- | ----------------- | ------------------ | ---------------- |
-| 💎  | Modifier tracking | ✅ Full           | ✅ Full            | ⬜ §1            |
-| 💎  | Tab navigation    | ✅ Built-in       | ✅ Built-in        | ⬜ §3            |
-| 💎  | Global hotkeys    | ✅ RegisterHotKey | ✅ XGrabKey        | ⬜ §4            |
+| --- | ----------------- | ----------------- | ------------------ | -------------- |
+| 💎  | Modifier tracking | ✅ Full           | ✅ Full            | ⬜ §1          |
+| 💎  | Tab navigation    | ✅ Built-in       | ✅ Built-in        | ⬜ §3          |
+| 💎  | Global hotkeys    | ✅ RegisterHotKey | ✅ XGrabKey        | ⬜ §4          |

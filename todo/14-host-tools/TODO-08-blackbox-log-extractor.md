@@ -58,7 +58,7 @@ title: "TODO-08 -- BlackBox Log Extractor"
 
 ## OS Comparison
 
-| S   | Feature                   | 🪟 Win11        | 🐧 Linux         | 🚀 Universe OS                 |
+| S   | Feature                   | 🪟 Win11        | 🐧 Linux         | 🚀 Universe OS                   |
 | --- | ------------------------- | --------------- | ---------------- | -------------------------------- |
 | 💎  | Log extraction from image | ⚠️ Mount + copy | ✅ mount -o loop | ✅ read-blackbox.sh (gaps in §3) |
 

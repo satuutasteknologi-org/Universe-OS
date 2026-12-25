@@ -251,7 +251,7 @@ The review of `02-kernel-core/TODO-12-native-api-ssdt.md` section 47 led into th
 ## OS Comparison
 
 
-| ⭐  | Feature                                                             | 🪟 Win11                                                           | 🐧 Linux                                            | 🚀 Universe OS                                                         |
+| ⭐  | Feature                                                             | 🪟 Win11                                                           | 🐧 Linux                                            | 🚀 Universe OS                                                           |
 | --- | ------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------ |
 | 💎  | NTFS B+ tree insert/delete with split/merge + `$LogFile` journaling | ✅ `NTFS.sys`; full B+ tree mutation;                              | ✅ `ntfs3.ko`; B+ tree insert/delete; journal;      | ⚠️ §1 -- Partial -- cores exist; audits                                  |
 | 💎  | NTFS data write                                                     | ✅ `NTFS.sys`; full write path; `NtWriteFile`/`NtSetEndOfFile`     | ✅ `ntfs3.ko`; `file_write_iter()`; cluster alloc + | ⚠️ §2 -- Partial -- `ntfs_write_data()`/`ntfs_truncate()` exist; wires   |

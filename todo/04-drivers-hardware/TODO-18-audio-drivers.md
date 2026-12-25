@@ -214,7 +214,7 @@ Move AC97, HDA, VirtIO Sound, and USB Audio out of the built-in kernel and into 
 ## OS Comparison
 
 
-| ⭐  | Feature                                      | 🪟 Win11                                              | 🐧 Linux                                            | 🚀 Universe OS                                                                |
+| ⭐  | Feature                                      | 🪟 Win11                                              | 🐧 Linux                                            | 🚀 Universe OS                                                                  |
 | --- | -------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------- |
 | ⭐  | Single `audio_device_t` HAL vtable           | ❌ WaveRT→WASAPI; mixing in user-mode engine          | ❌ ALSA PCM + mixer layers;                         | ⬜ §1 -- 6-function vtable, passthrough only, desktop                           |
 | 💎  | AC97 PCM playback                            | ✅ `msac97.sys` inbox AC97 WDM audio                  | ✅ `snd_intel8x0` ALSA driver; BDL DMA;             | ⬜ §2 -- cold reset, NAM/NAB I/O, 32-entry                                      |

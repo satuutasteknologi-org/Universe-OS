@@ -553,7 +553,7 @@ Modern Windows binaries frequently import `api-ms-win-*` / `ext-ms-*` contract D
 
 ## OS Comparison
 
-| ⭐  | Feature                     | 🪟 Win11                 | 🐧 Linux            | 🚀 Universe OS                 |
+| ⭐  | Feature                     | 🪟 Win11                 | 🐧 Linux            | 🚀 Universe OS                   |
 | --- | --------------------------- | ------------------------ | ------------------- | -------------------------------- |
 | 💎  | Native binary format        | ✅ PE32+                 | ✅ ELF              | 🔄 §4 spec + §5 loader done      |
 | 💎  | ELF loading                 | ⚠️ WSL only              | ✅ Native           | ⚠️ §2 basic loader               |

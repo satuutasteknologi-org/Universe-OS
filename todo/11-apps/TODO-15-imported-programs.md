@@ -505,7 +505,7 @@ Calculator, Minesweeper, Sudoku and Screensavers are imported with their source 
 
 ## OS Comparison
 
-| ⭐  | Feature                           | 🪟 Win11           | 🐧 Linux             | 🚀 Universe OS     |
+| ⭐  | Feature                           | 🪟 Win11           | 🐧 Linux             | 🚀 Universe OS       |
 | --- | --------------------------------- | ------------------ | -------------------- | -------------------- |
 | 💎  | Games, tools and media programs   | ✅ Inbox and Store | ✅ Per desktop       | ⬜ Planned -- §3-§25 |
 | ⭐  | One source for the OS and Windows | ❌                 | ⚠️ Toolkit dependent | ⬜ Planned -- §1-§25 |

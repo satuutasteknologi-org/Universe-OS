@@ -451,7 +451,7 @@ Nothing runs until the machine boots, and a boot defect hides every defect behin
 | [ ]  | `D05 T04 §28` | The FAT32 in-use mark is on the device before the first change                                       | none       |     5 |
 | [ ]  | `D00 T06 §64` | The First Release Is Written Down                                                                    | none       |    11 |
 | [ ]  | `D11 T15 §24` | Copy Lists Take Everything a Source Needs                                                            | none       |     7 |
-| [ ]  | `D11 T15 §1`  | Import Universe SDK                                                                                | none       |     6 |
+| [ ]  | `D11 T15 §1`  | Import Universe SDK                                                                                  | none       |     6 |
 | [ ]  | `D00 T12 §13` | Review Follow-ups Converge                                                                           | none       |     9 |
 | [ ]  | `D06 T03 §2`  | Key Event Struct + Dispatch Pipeline                                                                 | none       |    50 |
 | [ ]  | `D06 T03 §6`  | Review follow-up: Key Event Struct + Dispatch Pipeline                                               | none       |     6 |
@@ -1958,7 +1958,7 @@ Memory protection, the allocators, paging and reclaim, the scheduler, SMP and th
 | [ ]  | `D03 T09 §6`  | Win32 Ob-Backed Named Sync Objects                                                 | none  |     9 |
 | [ ]  | `D03 T09 §7`  | LPC Basic -- Local Procedure Call                                                  | none  |    10 |
 | [ ]  | `D03 T09 §8`  | ALPC Extensions                                                                    | none  |     4 |
-| [ ]  | `D03 T09 §9`  | `UniverseRing` -- Async Submission Rings                                         | none  |    11 |
+| [ ]  | `D03 T09 §9`  | `UniverseRing` -- Async Submission Rings                                           | none  |    11 |
 | [ ]  | `D03 T09 §10` | IPC Syscalls Wired to SSDT                                                         | none  |    12 |
 
 ### Phase 4 -- Drivers and hardware
@@ -2585,7 +2585,7 @@ GDI, the compositor, fonts, text and the controls sit on the desktop foundation 
 | [ ]  | `D08 T15 §24` | USER Multi-Monitor and Display                                          | none     |     6 |
 | [ ]  | `D08 T15 §25` | USER Shell Integration                                                  | none     |     7 |
 | [ ]  | `D08 T15 §26` | GDI/USER DirectX and DXGI Kernel Integration                            | none     |    11 |
-| [ ]  | `D08 T15 §27` | Universe OS Exclusive Graphics Extensions                             | none     |    14 |
+| [ ]  | `D08 T15 §27` | Universe OS Exclusive Graphics Extensions                               | none     |    14 |
 | [ ]  | `D08 T16 §1`  | Dispatch split and guard rails                                          | none     |     3 |
 | [ ]  | `D08 T16 §2`  | NTSTATUS and user-buffer rules                                          | none     |     2 |
 | [ ]  | `D08 T16 §3`  | Static asserts, headers, and audits                                     | none     |     2 |
@@ -2723,7 +2723,7 @@ Audio, updates and packages, restore, accessibility, the Win32 PE loader and API
 | :--: | ------------- | ---------------------------------------------------------------------------------------------------------------------- | ----- | ----: |
 | [ ]  | `D10 T01 §1`  | Audio Abstraction Layer                                                                                                | none  |     9 |
 | [ ]  | `D10 T01 §2`  | Audio Mixer                                                                                                            | none  |    12 |
-| [ ]  | `D11 T15 §2`  | Universe SDK's parts here                                                                                            | none  |     4 |
+| [ ]  | `D11 T15 §2`  | Universe SDK's parts here                                                                                              | none  |     4 |
 | [ ]  | `D10 T01 §3`  | WAV Decoder                                                                                                            | none  |     2 |
 | [ ]  | `D09 T02 §7`  | System Sounds                                                                                                          | none  |     7 |
 | [ ]  | `D10 T01 §4`  | MP3 Decoder                                                                                                            | none  |     2 |
@@ -2762,7 +2762,7 @@ Audio, updates and packages, restore, accessibility, the Win32 PE loader and API
 | [ ]  | `D10 T09 §1`  | SDK C Headers                                                                                                          | none  |    15 |
 | [ ]  | `D10 T09 §2`  | SDK GUI Headers                                                                                                        | none  |    11 |
 | [ ]  | `D10 T09 §3`  | SDK Import Libraries                                                                                                   | none  |     9 |
-| [ ]  | `D10 T09 §4`  | Cross-Compile TCC for Universe OS                                                                                    | none  |    11 |
+| [ ]  | `D10 T09 §4`  | Cross-Compile TCC for Universe OS                                                                                      | none  |    11 |
 | [ ]  | `D10 T09 §5`  | Install TCC on OS Disk Image                                                                                           | none  |    10 |
 | [ ]  | `D10 T09 §6`  | TCC Self-Hosting Tests                                                                                                 | none  |     9 |
 | [ ]  | `D10 T09 §7`  | TCC IxUI Integration                                                                                                   | none  |     7 |
@@ -2886,14 +2886,14 @@ The bundled applications are the proof that the platform beneath them is complet
 | [ ]  | `D11 T05 §10` | Recto Source Import and Provenance                 | none        |     6 |
 | [ ]  | `D11 T05 §11` | C++23 User-Mode Runtime                            | none        |     7 |
 | [ ]  | `D11 T05 §12` | Recto Platform Seam                                | third-party |     5 |
-| [ ]  | `D11 T05 §13` | Recto PDF Engine on Universe OS                  | third-party |     6 |
-| [ ]  | `D11 T05 §14` | Recto UI Backend on Universe OS Engines          | third-party |     7 |
-| [ ]  | `D11 T05 §15` | Recto App on Universe OS                         | third-party |     7 |
+| [ ]  | `D11 T05 §13` | Recto PDF Engine on Universe OS                    | third-party |     6 |
+| [ ]  | `D11 T05 §14` | Recto UI Backend on Universe OS Engines            | third-party |     7 |
+| [ ]  | `D11 T05 §15` | Recto App on Universe OS                           | third-party |     7 |
 | [ ]  | `D11 T05 §16` | OCR Provider                                       | third-party |     5 |
 | [ ]  | `D11 T05 §17` | Convert and Organize Features                      | third-party |     5 |
 | [ ]  | `D11 T05 §18` | System Integration                                 | none        |     6 |
 | [ ]  | `D11 T05 §19` | Packaging and Updates                              | none        |     5 |
-| [ ]  | `D11 T05 §20` | Recto Conformance on Universe OS                 | none        |     4 |
+| [ ]  | `D11 T05 §20` | Recto Conformance on Universe OS                   | none        |     4 |
 | [ ]  | `D11 T06 §9`  | Import Media Player                                | none        |     5 |
 | [ ]  | `D11 T06 §1`  | pl_mpeg Integration                                | none        |     2 |
 | [ ]  | `D11 T06 §2`  | YCbCr → RGB Conversion                             | none        |     2 |
@@ -3003,18 +3003,18 @@ The bundled applications are the proof that the platform beneath them is complet
 | [ ]  | `D11 T15 §18` | Import Sound Recorder                              | none        |     5 |
 | [ ]  | `D11 T15 §20` | Import Weather                                     | none        |     5 |
 | [ ]  | `D11 T15 §21` | Moved Rows Carry the Old Text's Hash               | none        |     6 |
-| [ ]  | `D11 T15 §22` | Universe SDK's cxx part here                     | none        |     6 |
+| [ ]  | `D11 T15 §22` | Universe SDK's cxx part here                       | none        |     6 |
 | [ ]  | `D11 T15 §23` | Reproducible Build Check for Imported Programs     | none        |     5 |
 | [ ]  | `D11 T05 §21` | Recto Transfer to the SDK Build                    | none        |     7 |
 | [ ]  | `D11 T16 §1`  | Office Source Import and Provenance                | none        |     7 |
 | [ ]  | `D11 T16 §2`  | Office Boundary Check on Import                    | none        |     5 |
 | [ ]  | `D11 T16 §3`  | Office Build with the SDK Toolchain                | third-party |     5 |
-| [ ]  | `D11 T16 §4`  | Office App on Universe OS                        | third-party |     6 |
+| [ ]  | `D11 T16 §4`  | Office App on Universe OS                          | third-party |     6 |
 | [ ]  | `D11 T16 §5`  | Office Conformance and Performance                 | none        |     4 |
 | [ ]  | `D11 T17 §1`  | Isotone Source Import and Provenance               | none        |     7 |
 | [ ]  | `D11 T17 §2`  | Isotone Boundary Check on Import                   | none        |     5 |
 | [ ]  | `D11 T17 §3`  | Isotone Build with the SDK Toolchain               | third-party |     5 |
-| [ ]  | `D11 T17 §4`  | Isotone App on Universe OS                       | third-party |     6 |
+| [ ]  | `D11 T17 §4`  | Isotone App on Universe OS                         | third-party |     6 |
 | [ ]  | `D11 T17 §5`  | Isotone Canvas on the GPU Tier                     | third-party |     4 |
 | [ ]  | `D11 T17 §6`  | Isotone Conformance and Performance                | none        |     5 |
 
@@ -3092,8 +3092,8 @@ The kernel libraries, the process ABI, ntdll, the Win32 subsystem in user mode, 
 | [ ]  | `D12 T07 §13` | Tier 9 -- WinRT + DirectX + WinUI 3 / Windows App SDK Apps                  | none        |     5 |
 | [ ]  | `D11 T14 §2`  | Inkeys API Inventory                                                        | none        |     5 |
 | [ ]  | `D11 T14 §3`  | Inkeys Compatibility Probes                                                 | none        |     7 |
-| [ ]  | `D11 T14 §4`  | Inkeys Build for Universe OS                                              | third-party |     5 |
-| [ ]  | `D11 T14 §5`  | Inkeys App on Universe OS                                                 | none        |     7 |
+| [ ]  | `D11 T14 §4`  | Inkeys Build for Universe OS                                                | third-party |     5 |
+| [ ]  | `D11 T14 §5`  | Inkeys App on Universe OS                                                   | none        |     7 |
 | [ ]  | `D11 T14 §6`  | Inkeys Conformance and Performance                                          | none        |     4 |
 
 ### Phase 13 -- Tools and accessories
@@ -3245,7 +3245,7 @@ A hypervisor, a GPU compositor, an AI runtime, Android app compatibility and fur
 | [ ]  | `D18 T04 §2` | Measured Boot Chain (PCR 8–10 Extensions)          | none  |     6 |
 | [ ]  | `D18 T04 §3` | UEFI Secure Boot PK/KEK/db Key Hierarchy           | none  |     5 |
 | [ ]  | `D18 T04 §4` | AES-256-XTS Full Disk Encryption (FDE)             | none  |     4 |
-| [ ]  | `D18 T04 §5` | vTPM for UniverseHV Guests                       | none  |     4 |
+| [ ]  | `D18 T04 §5` | vTPM for UniverseHV Guests                         | none  |     4 |
 | [ ]  | `D18 T04 §6` | Research Deliverables                              | none  |     3 |
 | [ ]  | `D18 T05 §1` | Inference Runtime Options Survey                   | none  |     5 |
 | [ ]  | `D18 T05 §2` | SIMD Enablement for User Mode                      | none  |     5 |

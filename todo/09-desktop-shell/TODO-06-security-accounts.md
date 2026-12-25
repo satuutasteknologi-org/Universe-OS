@@ -348,7 +348,7 @@ Windows 11 enrols each sign-in method through its own wizard; Universe OS uses o
 ## OS Comparison
 
 
-| ⭐  | Feature          | 🪟 Win11                                          | 🐧 Linux                                                             | 🚀 Universe OS                                     |
+| ⭐  | Feature          | 🪟 Win11                                          | 🐧 Linux                                                             | 🚀 Universe OS                                       |
 | --- | ---------------- | ------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------- |
 | ⭐  | CSPRNG           | ✅ `CryptGenRandom` / `BCryptGenRandom`; RDRAND + | ✅ `/dev/urandom`, `/dev/random`; CSPRNG in kernel                   | ⬜ §11 -- `⭐` pool seeded RDRAND +                  |
 | ⭐  | Password hashing | ✅ NTLM / Kerberos (not argon2i);                 | ✅ `shadow` with yescrypt/SHA-512/bcrypt; PAM pluggable              | ⬜ §2 -- `⭐` argon2i (2015 Password Hashing         |

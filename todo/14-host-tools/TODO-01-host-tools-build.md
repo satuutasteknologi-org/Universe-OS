@@ -134,7 +134,7 @@ Found while writing the host-tools docs pages (`00-infrastructure/TODO-10` §26)
 
 ## OS Comparison
 
-| ⭐  | Feature         | 🪟 Win11           | 🐧 Linux          | 🚀 Universe OS           |
+| ⭐  | Feature         | 🪟 Win11           | 🐧 Linux          | 🚀 Universe OS             |
 | --- | --------------- | ------------------ | ----------------- | -------------------------- |
 | 💎  | Build system    | ✅ MSBuild / CMake | ✅ make / CMake   | ✅ §1 bash build script    |
 | ⭐  | Progress output | ❌ Verbose only    | ❌ Verbose only   | ✅ §1 colored progress bar |

@@ -944,7 +944,7 @@ One small benchmark, built from the same source for both systems and run in the 
 
 ## OS Comparison
 
-| ⭐  | Feature                       | 🪟 Win11                      | 🐧 Linux                   | 🚀 Universe OS                                |
+| ⭐  | Feature                       | 🪟 Win11                      | 🐧 Linux                   | 🚀 Universe OS                                  |
 | --- | ----------------------------- | ----------------------------- | -------------------------- | ----------------------------------------------- |
 | 💎  | Growable kernel heap          | ✅ Segment Heap auto-grows    | ✅ SLUB backed by buddy    | ✅ §1 -- request-sized segments, HeapMaxMiB cap |
 | 💎  | Memory pressure notifications | ✅ Memory resource events     | ✅ Shrinker + OOM notifier | ⬜ §2 -- 4-level, 1 Hz poll                     |

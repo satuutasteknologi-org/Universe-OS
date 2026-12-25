@@ -640,7 +640,7 @@ Everything that only a Pi 3 needs, last of all. "Basic" is a start, a screen, st
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11                     | 🐧 Linux                      | 🚀 Universe OS          |
+| ⭐  | Feature                              | 🪟 Win11                     | 🐧 Linux                      | 🚀 Universe OS            |
 | --- | ------------------------------------ | ---------------------------- | ----------------------------- | ------------------------- |
 | 💎  | Runs on Raspberry Pi 3, 4 and 5      | ❌ Community installers only | ✅ Raspberry Pi OS and others | ⬜ Planned -- §1-§23, §29 |
 | 💎  | ARM64 Windows programs               | ✅ Native                    | ⚠️ Through Wine               | ⬜ Planned -- §25         |

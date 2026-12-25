@@ -1548,7 +1548,7 @@ The site and `README.md` link Universe SDK. Impossible Brand and Impossible Font
 
 ## OS Comparison
 
-| ⭐  | Feature                          | 🪟 Win11                 | 🐧 Linux                   | 🚀 Universe OS          |
+| ⭐  | Feature                          | 🪟 Win11                 | 🐧 Linux                   | 🚀 Universe OS            |
 | --- | -------------------------------- | ------------------------ | -------------------------- | ------------------------- |
 | 💎  | Docs generated from in-tree text | ⚠️ Learn, separate repos | ✅ Sphinx `Documentation/` | ✅ §1 `docs/` to site     |
 | ⭐  | Build fails on dead doc links    | ❌ Not enforced          | ⚠️ Warnings only           | ✅ §1 Check 30 error      |

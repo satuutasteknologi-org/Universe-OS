@@ -639,7 +639,7 @@ A caller can ask klog what the current sequence is (`klog_get_seq`), how much of
 
 ## OS Comparison
 
-| ⭐  | Feature                | 🪟 Win11           | 🐧 Linux             | 🚀 Universe OS           |
+| ⭐  | Feature                | 🪟 Win11           | 🐧 Linux             | 🚀 Universe OS             |
 | --- | ---------------------- | ------------------ | -------------------- | -------------------------- |
 | 💎  | Unified kernel log     | ✅ Event Log       | ✅ journald/syslog   | ✅ klog ring buffer        |
 | 💎  | Log levels             | ✅ 5 levels        | ✅ 8 POSIX levels    | ✅ 5 levels                |

@@ -3555,7 +3555,7 @@ All five are in the NTFS driver and are fixed. The NTFS roadmap's section 8 revi
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11                          | 🐧 Linux                                 | 🚀 Universe OS                                                            |
+| ⭐  | Feature                    | 🪟 Win11                          | 🐧 Linux                                 | 🚀 Universe OS                                                              |
 | --- | -------------------------- | --------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- |
 | 💎  | SYSCALL/SYSRET fast path   | ✅ KiSystemCall64+LSTAR           | ✅ entry_SYSCALL_64                      | ✅ §2 LSTAR + SYSRET enabled                                                |
 | 💎  | Typed failure return       | ✅ NTSTATUS on all NtXxx          | ✅ -ERRNO signed                         | ✅ §1 NTSTATUS + 66 codes                                                   |

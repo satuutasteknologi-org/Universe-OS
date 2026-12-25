@@ -68,7 +68,7 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
 | 2    | Measured boot chain (PCR 8–10 extensions)         | ⭐    | §1 TPM commands; bootloader PCR extend                        |
 | 3    | UEFI Secure Boot PK/KEK/db hierarchy              | ⭐    | `TODO-01` shim; `D09T07 §7` code signing                      |
 | 4    | AES-256-XTS full disk encryption (FDE)            | ⭐    | §1 TPM sealing; §2 PCR policy; `cng_sha256`; `crypto_argon2i` |
-| 5    | vTPM for UniverseHV guests                      | ⭐    | `TODO-02` UniverseHV Phase 2; §1–§5 TPM architecture        |
+| 5    | vTPM for UniverseHV guests                        | ⭐    | `TODO-02` UniverseHV Phase 2; §1–§5 TPM architecture          |
 | 6    | Research deliverables (`secure-boot-tpm-plan.md`) | ⭐    | §1–§5 complete                                                |
 
 ---
@@ -278,14 +278,14 @@ A `docs/architecture/secure-boot-tpm-plan.md` document defining the full securit
 ## OS Comparison
 
 
-| ⭐  | Feature                                   | 🪟 Win11                                    | 🐧 Linux                                        | 🚀 Universe OS                                                              |
+| ⭐  | Feature                                   | 🪟 Win11                                    | 🐧 Linux                                        | 🚀 Universe OS                                                                |
 | --- | ----------------------------------------- | ------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
 | 💎  | UEFI Secure Boot chain of trust           | ✅ Required for Win11; PK/KEK/db +          | ✅ shim + MOK (distro-signed); grub2            | ⬜ §3 -- PK/KEK/db hierarchy; `sbsign`; `TODO-01` shim                        |
 | 💎  | TPM 2.0 measured boot                     | ✅ Bitlocker PCR policy; Windows VSB        | ✅ IMA (Integrity Measurement Architecture) PCR | ⬜ §2 -- PCR 8–10 extended by bootloader                                      |
 | 💎  | Full disk encryption sealed to TPM PCR    | ✅ BitLocker TPM 2.0 PCR policy             | ✅ `cryptsetup` LUKS2 with `clevis-tpm2` TPM    | ⬜ §4 -- AES-256-XTS; TPM2 `CC_Create` PCR policy                             |
 | 💎  | Remote attestation via TPM Quote          | ✅ Windows Health Attestation Service; WDAC | ✅ `tpm2-quote` + Keylime remote attestation    | ⬜ §2 -- `tpm2_quote()` + `attest.exe`; `HKLM\SYSTEM\SecureBoot\ExpectedPCRs` |
 | ⭐  | Hardware entropy from TPM fed into CSPRNG | ✅ Windows uses TPM RNG in                  | ✅ Linux: `hwrng` → `/dev/random`; `tpm_core`   | ⬜ §1 -- `tpm2_get_random()` → `csprng_add_entropy()` every 30                |
-| 💎  | vTPM per VM guest                         | ✅ Hyper-V vTPM (1.2 + 2.0                  | ✅ QEMU `swtpm` + `libtpms` per-VM              | ⬜ §5 -- `vtpm_t` per UniverseHV VM; co-process                             |
+| 💎  | vTPM per VM guest                         | ✅ Hyper-V vTPM (1.2 + 2.0                  | ✅ QEMU `swtpm` + `libtpms` per-VM              | ⬜ §5 -- `vtpm_t` per UniverseHV VM; co-process                               |
 
 Universe OS's `⭐` advantage: the `tpm2_get_random()` → CSPRNG entropy feed runs on a background task every 30 minutes -- not just at boot -- so entropy quality improves throughout uptime even on systems where RDRAND is unavailable or distrusted. The `bitlocker.cpl` FDE UI deliberately mirrors BitLocker's UX (Enable, Suspend, Backup recovery key) so enterprise administrators already trained on Windows can manage Universe OS encryption with zero retraining.
 

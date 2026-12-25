@@ -221,9 +221,9 @@ Section 47 of `02-kernel-core/TODO-12` had five performance findings in a row on
 ## OS Comparison
 
 | Priority  | Feature               | Windows              | Linux          | Universe OS |
-| --------- | --------------------- | -------------------- | -------------- | ------------- |
-| Parity    | AHCI/SATA             | storahci             | libata/ahci    | TODO-13 §2    |
-| Parity    | SD/eMMC               | sdstor               | sdhci/mmc      | TODO-13 §5    |
-| Parity    | Storage health        | Storage Spaces/SMART | smartctl/sysfs | TODO-13 §7    |
-| Exclusive | Unified driver report | scattered tools      | sysfs/dmesg    | TODO-13 §9    |
+| --------- | --------------------- | -------------------- | -------------- | ----------- |
+| Parity    | AHCI/SATA             | storahci             | libata/ahci    | TODO-13 §2  |
+| Parity    | SD/eMMC               | sdstor               | sdhci/mmc      | TODO-13 §5  |
+| Parity    | Storage health        | Storage Spaces/SMART | smartctl/sysfs | TODO-13 §7  |
+| Exclusive | Unified driver report | scattered tools      | sysfs/dmesg    | TODO-13 §9  |
 

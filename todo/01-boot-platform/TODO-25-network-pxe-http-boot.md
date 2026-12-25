@@ -309,7 +309,7 @@ title: "TODO-25 -- Network / PXE / HTTP Boot"
 
 ## OS Comparison
 
-| ⭐  | Feature                       | 🪟 Win11                | 🐧 Linux                | 🚀 Universe OS                  |
+| ⭐  | Feature                       | 🪟 Win11                | 🐧 Linux                | 🚀 Universe OS                    |
 | --- | ----------------------------- | ----------------------- | ----------------------- | --------------------------------- |
 | 💎  | PXE boot                      | ✅ WDS/MDT              | ✅ PXELINUX/iPXE        | ✅ §1-§3 discover + DHCP + TFTP   |
 | 💎  | HTTP boot                     | ✅ UEFI HTTP Boot       | ✅ iPXE/systemd-boot    | ✅ §4 EFI_HTTP client + probe     |

@@ -227,7 +227,7 @@ One place to choose a saver, see it move and change its own settings (operator, 
 ## OS Comparison
 
 
-| ⭐  | Feature                   | 🪟 Win11                                        | 🐧 Linux                                                   | 🚀 Universe OS                                                            |
+| ⭐  | Feature                   | 🪟 Win11                                        | 🐧 Linux                                                   | 🚀 Universe OS                                                              |
 | --- | ------------------------- | ----------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------- |
 | 💎  | Screensaver               | ✅ Built-in screensavers; idle timeout; lock    | ✅ GNOME/KDE screensavers; `xscreensaver`; idle timeout    | ⬜ §1 -- `⭐` `scr_entry_fn` pluggable API; 5                               |
 | 💎  | Screensaver → lock bridge | ✅ Windows lock screen shown on                 | ✅ `gnome-screensaver` + PAM; `xscreensaver-auth`; `slock` | ⬜ §2 -- direct `lock_screen_show()` callback from `scr_dismiss()`          |

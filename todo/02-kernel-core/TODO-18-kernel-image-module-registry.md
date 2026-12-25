@@ -301,7 +301,7 @@ title: "TODO-18 -- Kernel Image & Module Registry"
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11                       | 🐧 Linux                   | 🚀 Universe OS                     |
+| ⭐  | Feature                    | 🪟 Win11                       | 🐧 Linux                   | 🚀 Universe OS                       |
 | --- | -------------------------- | ------------------------------ | -------------------------- | ------------------------------------ |
 | 💎  | Loaded-image registry      | ✅ PsLoadedModuleList          | ✅ /proc/modules + vmap    | 🔄 §1-§2 KIMAGE_ENTRY registries     |
 | 💎  | Address-to-image lookup    | ✅ KLDR range tables           | ✅ __module_address        | 🔄 §3 interval index + per-CPU cache |

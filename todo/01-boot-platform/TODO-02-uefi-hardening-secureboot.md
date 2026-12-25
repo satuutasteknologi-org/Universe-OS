@@ -768,7 +768,7 @@ From the stamped section 12 -- "Make shim absence fail-loud after the 2026-07-01
 
 ## OS Comparison
 
-| ⭐  | Feature                | 🪟 Win11                           | 🐧 Linux                               | 🚀 Universe OS                                              |
+| ⭐  | Feature                | 🪟 Win11                           | 🐧 Linux                               | 🚀 Universe OS                                                |
 | --- | ---------------------- | ---------------------------------- | -------------------------------------- | ------------------------------------------------------------- |
 | 💎  | UEFI runtime post-EBS  | ✅ Full RT via hal.dll             | ✅ efi_call wrapper                    | ✅ §1 SVAM + 6 RT services                                    |
 | 💎  | UEFI variables         | ✅ NtQuery/SetSystemEnvValue       | ✅ efivarfs mount                      | ✅ §2 get/set/enum + SSDT wired                               |

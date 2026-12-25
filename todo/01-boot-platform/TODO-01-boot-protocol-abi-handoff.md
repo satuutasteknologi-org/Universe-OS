@@ -1322,7 +1322,7 @@ Found while closing §29, across two rounds of its review. `pmm_mark_region_used
 
 ## OS Comparison
 
-| ⭐  | Feature                               | 🪟 Win11                                     | 🐧 Linux                                | 🚀 Universe OS                                  |
+| ⭐  | Feature                               | 🪟 Win11                                     | 🐧 Linux                                | 🚀 Universe OS                                    |
 | --- | ------------------------------------- | -------------------------------------------- | --------------------------------------- | ------------------------------------------------- |
 | 💎  | Versioned loader/kernel ABI           | ✅ LPB + extensions                          | ✅ boot_params + kernel_info            | ✅ §1-§8 full: contract + manifest + drift detect |
 | 💎  | Typed initrd and module handoff       | ✅ ramdisk + boot drivers                    | ✅ initrd + initramfs                   | ✅ §4 ABI + §5 producer/consumer shipped          |
@@ -1336,7 +1336,7 @@ Found while closing §29, across two rounds of its review. `pmm_mark_region_used
 | 💎  | Handoff memory ownership table        | ⚠️ MDL chains + LoaderBlock                  | ⚠️ memblock + NOMAP regions             | ✅ §6 single table + overlap check + JSON dump    |
 | ⭐  | Authoritative capability gates        | ⚠️ advisory to drivers                       | ⚠️ advisory to drivers                  | ✅ §15 consumer retrofit to caps_present shipped  |
 | ⭐  | Compositor-steady rollback gate       | ❌                                           | ❌                                      | ✅ §16 withholds raise until first frame          |
-| ⭐  | Pre-jump ABI mismatch UI screen       | ⚠️ BSOD after kernel load                    | ⚠️ kernel panic text                    | ✅ §17 UEFI console + UniverseBootProtoFault    |
+| ⭐  | Pre-jump ABI mismatch UI screen       | ⚠️ BSOD after kernel load                    | ⚠️ kernel panic text                    | ✅ §17 UEFI console + UniverseBootProtoFault      |
 | ⭐  | Rollback vs ABI drift split UX        | ❌                                           | ❌                                      | ✅ §18 hint helper + halt-preserve screen         |
 | ⭐  | End-to-end stale-ABI CI gate          | ⚠️ manual HCK regression                     | ⚠️ kunit / kselftests partial           | ✅ §19 KVM+TCG harness wired to CI                |
 | ⭐  | Anti-rollback raise CI gate           | ❌ no public regression test                 | ❌ no equivalent gate                   | ✅ §24 4-boot NVRAM harness wired to CI           |

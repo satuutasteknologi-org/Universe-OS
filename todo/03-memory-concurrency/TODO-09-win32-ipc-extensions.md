@@ -48,7 +48,7 @@ title: "TODO-09 -- Win32 IPC Extensions & Async I/O"
 | 💎  |   6   | §6 Win32 Ob-backed sync objects -- Event, Mutant, Semaphore     | Ob namespace, TODO-08 §8 (`waitable_t`) |  [ ]   |
 | 💎  |   7   | §7 LPC basic -- `NtCreatePort`, request/reply, `PORT_MESSAGE`   | §6, Ob `\RPC Control\`                  |  [ ]   |
 | 💎  |   8   | §8 ALPC extensions -- shared section, handle attrs, direct mode | §7, TODO-05 §5 (Section Object)         |  [ ]   |
-| ⭐  |   9   | §9 `UniverseRing` SQ+CQ async submission rings                | §4, §5, TODO-05 §5 (NtMapViewOfSection) |  [ ]   |
+| ⭐  |   9   | §9 `UniverseRing` SQ+CQ async submission rings                  | §4, §5, TODO-05 §5 (NtMapViewOfSection) |  [ ]   |
 | 💎  |  10   | IPC syscalls wired to SSDT                                      | §1–§4, D02 T12 §4                       |  [ ]   |
 | 💎  |  11   | Anonymous-pipe hardening: SMP-safe slots, error codes, capacity | `pipe.c` baseline                       |  [ ]   |
 
@@ -303,7 +303,7 @@ This file's preamble records anonymous pipes as "already complete" and the basel
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                             | 🚀 Universe OS                                                         |
+| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                             | 🚀 Universe OS                                                           |
 | --- | -------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------ |
 | 💎  | Named pipes -- byte/message, duplex                | ✅ NPFS; `CreateNamedPipe`; message + byte                         | ✅ `mkfifo(3)` / `open(O_RDWR)`; byte only;          | ⬜ §1 -- NPFS, `NtCreateNamedPipeFile`, byte + message,                  |
 | 💎  | Overlapped I/O + multiple pipe instances           | ✅ `dwMaxInstances`; `FILE_FLAG_OVERLAPPED`; `GetOverlappedResult` | ❌ No named pipe instances; `O_NONBLOCK`             | ⬜ §2 -- `dwMaxInstances`, `irp_t`, `FILE_FLAG_OVERLAPPED`               |
@@ -313,7 +313,7 @@ This file's preamble records anonymous pipes as "already complete" and the basel
 | 💎  | Named cross-process sync objects                   | ✅ `CreateEvent(name)` / `OpenEvent(name)` via Ob                  | ❌ No named kernel sync objects;                     | ⬜ §6 -- Ob-backed, `NtCreateEvent/Mutant/Semaphore`, cross-process name |
 | 💎  | LPC -- synchronous request/reply 256-byte messages | ✅ `NtRequestWaitReplyPort`; used by CSRSS, Win32k                 | ❌ No equivalent kernel rendezvous IPC;              | ⬜ §7 -- `NtCreatePort`, rendezvous, `PORT_MESSAGE`, `\RPC Control\`     |
 | 💎  | ALPC                                               | ✅ ALPC in Vista+; `NtAlpcSendWaitReceivePort`                     | ❌ No equivalent; D-Bus operates in                  | ⬜ §8 -- view + handle attributes, direct/indirect,                      |
-| ⭐  | `UniverseRing` zero-syscall async submission     | ❌ IOCP still requires one `GetQueuedCompletionStatus`             | ✅ `io_uring` SQ+CQ rings; `io_uring_enter` doorbell | ⬜ §9 -- SQ+CQ `NtMapViewOfSection`, `NtSubmitRing` batch doorbell       |
+| ⭐  | `UniverseRing` zero-syscall async submission       | ❌ IOCP still requires one `GetQueuedCompletionStatus`             | ✅ `io_uring` SQ+CQ rings; `io_uring_enter` doorbell | ⬜ §9 -- SQ+CQ `NtMapViewOfSection`, `NtSubmitRing` batch doorbell       |
 
 > **After §1–8:** Universe OS achieves full Win32 IPC parity required for CSRSS and Win32k -- named pipes, mailslots, IOCP, named sync objects, LPC, and ALPC all present. Mailslots and named sync objects fill gaps that Linux never addressed at the kernel level. `UniverseRing` (§9) then surpasses classic Windows IOCP by providing io_uring–style zero-per-operation-syscall async I/O with a shared ring buffer -- the same architecture that made io_uring the Linux storage throughput benchmark leader.
 

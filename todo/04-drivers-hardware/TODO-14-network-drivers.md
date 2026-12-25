@@ -270,7 +270,7 @@ The wired controller inside most Intel office PCs and laptops from 2013 on is an
 ## OS Comparison
 
 
-| ⭐  | Feature                                       | 🪟 Win11                                          | 🐧 Linux                                                            | 🚀 Universe OS                                                      |
+| ⭐  | Feature                                       | 🪟 Win11                                          | 🐧 Linux                                                            | 🚀 Universe OS                                                        |
 | --- | --------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | 💎  | Intel e1000 / e1000e wired NIC                | ✅ `e1000e.sys` inbox NDIS driver                 | ✅ `drivers/net/ethernet/intel/e1000/`                              | ⬜ §2 -- loadable `.kmod`, VirtualBox default NIC,                    |
 | 💎  | VirtIO-net paravirtual NIC                    | ✅ `netkvm.sys` (Red Hat VirtIO drivers           | ✅ `drivers/net/virtio_net.c`; widely used in QEMU/KVM              | ⬜ §3 -- loadable `.kmod`, reuses VirtIO transport                    |

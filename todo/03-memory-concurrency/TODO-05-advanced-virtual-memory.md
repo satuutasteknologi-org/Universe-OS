@@ -326,7 +326,7 @@ Move user pages together so that free frames form long runs again. Windows and L
 ## OS Comparison
 
 
-| ⭐  | Feature                                   | 🪟 Win11                                                | 🐧 Linux                                                | 🚀 Universe OS                                          |
+| ⭐  | Feature                                   | 🪟 Win11                                                | 🐧 Linux                                                | 🚀 Universe OS                                            |
 | --- | ----------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
 | ⭐  | COW `fork()` -- instant process clone     | ❌ No `fork()`; uses `CreateProcess` with               | ✅ COW `fork()` -- standard POSIX,                      | ⬜ §1 -- beats Windows -- both `fork()`                   |
 | 💎  | 2 MiB huge pages                          | ✅ `VirtualAlloc(MEM_LARGE_PAGES)`; requires privilege  | ✅ `MAP_HUGETLB`; `hugepages=` kernel param             | ⬜ §2 -- `MAP_HUGE` flag, `pmm_alloc_huge()`              |

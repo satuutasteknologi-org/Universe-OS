@@ -179,12 +179,12 @@ SSH is developed in its own repository and proved on Windows. This section bring
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                         | 🐧 Linux                  | 🚀 Universe OS                                                |
+| ⭐  | Feature                                            | 🪟 Win11                                         | 🐧 Linux                  | 🚀 Universe OS                                                  |
 | --- | -------------------------------------------------- | ------------------------------------------------ | ------------------------- | --------------------------------------------------------------- |
 | 💎  | SSH2 transport -- ChaCha20-Poly1305 + RFC 4253 KDF | ✅ OpenSSH via `ssh.exe`                         | ✅ OpenSSH                | ⬜ §1 -- monocypher crypto; RFC 4253 section 7.2 key derivation |
 | 💎  | Password + pubkey (Ed25519) auth                   | ✅ OpenSSH                                       | ✅ OpenSSH                | ⬜ §2 -- Ed25519 auto-generate on first use                     |
 | 💎  | Interactive PTY relay + ANSI rendering             | ✅ OpenSSH + Windows Terminal                    | ✅ OpenSSH + any terminal | ⬜ §3 -- relay via `terminal_puts()`/`terminal_trygetchar()`    |
-| ⭐  | TOFU fingerprint stored in Registry                | ✅ OpenSSH uses `%USERPROFILE%\.ssh\known_hosts` | ✅ `~/.ssh/known_hosts`   | ⬜ §4 -- `HKCU\Software\Universe\SSH\KnownHosts\{host}`       |
+| ⭐  | TOFU fingerprint stored in Registry                | ✅ OpenSSH uses `%USERPROFILE%\.ssh\known_hosts` | ✅ `~/.ssh/known_hosts`   | ⬜ §4 -- `HKCU\Software\Universe\SSH\KnownHosts\{host}`         |
 | 💎  | SCP file transfer with progress                    | ✅ OpenSSH `scp.exe`                             | ✅ OpenSSH `scp`          | ⬜ §5 -- SCP C-mode protocol, 64 KiB                            |
 | ⭐  | Windows-style SSH config                           | ✅ `%USERPROFILE%\.ssh\config`                   | ✅ `~/.ssh/config`        | ⬜ §6 -- IxUI Registry fallback + auto-create                   |
 | 💎  | Interactive SFTP subsystem                         | ✅ OpenSSH `sftp.exe`                            | ✅ OpenSSH `sftp`         | ⬜ §7 -- (Stretch) -- ; `SSH2_FXP_*` protocol                   |

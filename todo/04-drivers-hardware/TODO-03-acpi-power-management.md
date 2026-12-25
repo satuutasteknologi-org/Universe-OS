@@ -312,7 +312,7 @@ Serialise all physical RAM pages to `C:\Universe\System\hiberfil.sys`, write an 
 ## OS Comparison
 
 
-| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                                           | 🚀 Universe OS                                                             |
+| ⭐  | Feature                                            | 🪟 Win11                                                           | 🐧 Linux                                                           | 🚀 Universe OS                                                               |
 | --- | -------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | 💎  | AML interpreter                                    | ✅ `ACPI.sys` -- Microsoft AML interpreter                         | ✅ `drivers/acpi/` -- ACPICA static                                | 🔶 §1 -- ACPICA + OSL vendored/linked (release flavor), `AcpiEvaluateObject` |
 | 💎  | S3 suspend/resume -- trampoline + state restore    | ✅ `ntoskrnl` power manager; `PO_S3_RESUME` wakeup                 | ✅ `kernel/power/suspend.c`; `arch/x86/power/hibernate_asm_64.S`   | ⬜ §9 -- 1 MiB real-mode trampoline, `cpu_sleep_state`,                      |

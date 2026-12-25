@@ -669,7 +669,7 @@ From the stamped section 2 (filed 2026-08-14 by the `01-boot-platform/TODO-10 §
 
 ## OS Comparison
 
-| ⭐  | Feature                           | 🪟 Win11                        | 🐧 Linux                          | 🚀 Universe OS                   |
+| ⭐  | Feature                           | 🪟 Win11                        | 🐧 Linux                          | 🚀 Universe OS                     |
 | --- | --------------------------------- | ------------------------------- | --------------------------------- | ---------------------------------- |
 | 💎  | Per-phase boot perf budgets       | ⚠️ ETW boot trace (post-hoc)    | ⚠️ systemd-analyze (post-hoc)     | ⬜ §1 boot-time alarms             |
 | ⭐  | Consolidated boot health JSON     | ⚠️ msinfo32 + Event Viewer      | ⚠️ journalctl + scattered tools   | ✅ §2 single boot-health.json      |

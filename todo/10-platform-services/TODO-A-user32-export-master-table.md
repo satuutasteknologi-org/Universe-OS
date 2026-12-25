@@ -1188,7 +1188,7 @@ Microsoft does not publish one MSDN page per `user32.dll` export. For **coverage
 
 ## OS Comparison
 
-| ⭐  | Feature                   | 🪟 Win11               | 🐧 Linux                     | 🚀 Universe OS                               |
+| ⭐  | Feature                   | 🪟 Win11               | 🐧 Linux                     | 🚀 Universe OS                                 |
 | --- | ------------------------- | ---------------------- | ---------------------------- | ---------------------------------------------- |
 | ⭐  | user32.dll export roadmap | Implicit in SDK + MSDN | N/A (Win32-specific surface) | Explicit rows: Owner, Done, Notes in this file |
 

@@ -120,8 +120,8 @@ title: "TODO-25 -- Driver Hardware Certification Matrix"
 ## OS Comparison
 
 | Priority  | Feature                | Windows           | Linux              | Universe OS |
-| --------- | ---------------------- | ----------------- | ------------------ | ------------- |
-| Parity    | Hardware certification | HLK/WHQL          | distro hardware QA | TODO-25       |
-| Parity    | Support bundle         | msinfo/Event logs | sosreport/hw-probe | TODO-25 §9    |
-| Exclusive | TODO-owner matrix      | internal          | scattered          | TODO-25 §1    |
+| --------- | ---------------------- | ----------------- | ------------------ | ----------- |
+| Parity    | Hardware certification | HLK/WHQL          | distro hardware QA | TODO-25     |
+| Parity    | Support bundle         | msinfo/Event logs | sosreport/hw-probe | TODO-25 §9  |
+| Exclusive | TODO-owner matrix      | internal          | scattered          | TODO-25 §1  |
 

@@ -227,7 +227,7 @@ Replace ad-hoc per-waiter event-ring draining and `retire_pending` state-machine
 
 ## OS Comparison
 
-| ⭐  | Feature             | 🪟 Win11       | 🐧 Linux         | 🚀 Universe OS             |
+| ⭐  | Feature             | 🪟 Win11       | 🐧 Linux         | 🚀 Universe OS               |
 | --- | ------------------- | -------------- | ---------------- | ---------------------------- |
 | 💎  | xHCI controller     | ✅ usbxhci.sys | ✅ xhci-hcd      | ✅ §1-§4 done                |
 | 💎  | USB MSC             | ✅ USBSTOR.SYS | ✅ usb-storage   | ✅ §3 BOT done               |

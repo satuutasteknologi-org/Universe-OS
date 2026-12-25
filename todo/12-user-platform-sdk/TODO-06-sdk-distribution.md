@@ -346,9 +346,9 @@ Filed 2026-11-21 from GitHub issue #5 (satuutasteknologi-org/universe-os#5). The
 ## OS Comparison
 
 
-| ⭐  | Feature                                    | 🪟 Win11                                   | 🐧 Linux                                          | 🚀 Universe OS                                                             |
+| ⭐  | Feature                                    | 🪟 Win11                                   | 🐧 Linux                                          | 🚀 Universe OS                                                               |
 | --- | ------------------------------------------ | ------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 💎  | SDK distribution                           | ✅ Windows SDK installer (GB-size); WinGet | ✅ `apt install build-essential`; distro packages | ⬜ §1 -- single-ZIP `universe-os-sdk-{ver}.zip` with SHA-256; `make        |
+| 💎  | SDK distribution                           | ✅ Windows SDK installer (GB-size); WinGet | ✅ `apt install build-essential`; distro packages | ⬜ §1 -- single-ZIP `universe-os-sdk-{ver}.zip` with SHA-256; `make          |
 | ⭐  | Doc-comment → Markdown API reference       | ✅ MSDN auto-generated; WinRT metadata     | ✅ Doxygen; kernel-doc                            | ⬜ §2 -- `tools/gendoc.c` extracts `/ */` from                               |
 | 💎  | Code samples                               | ✅ MSDN samples; `winui3gallery.exe`       | ✅ Linux kernel samples; GTK demos                | ⬜ §3 -- 7 samples each with Makefile                                        |
 | ⭐  | 1000 Hz PIT sampling profiler              | ✅ VTune; ETW/xperf; WPR/WPA               | ✅ `perf stat`/`perf record`; gprof               | ⬜ §4 -- PIT hook records RIP per-task                                       |

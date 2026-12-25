@@ -1424,7 +1424,7 @@ So the original concern is still open, and it moved rather than closed. It is a 
 
 ## OS Comparison
 
-| ⭐  | Feature                        | 🪟 Win11                           | 🐧 Linux                            | 🚀 Universe OS                                                        |
+| ⭐  | Feature                        | 🪟 Win11                           | 🐧 Linux                            | 🚀 Universe OS                                                          |
 | --- | ------------------------------ | ---------------------------------- | ----------------------------------- | ----------------------------------------------------------------------- |
 | 💎  | UC MMIO mapping                | ✅ MmMapIoSpace                    | ✅ ioremap_uc                       | ✅ §1 vmm_map_mmio_uc                                                   |
 | 💎  | IST stacks                     | ✅ All critical exceptions         | ✅ IST1-4 DF/NMI/MCE                | ⚠️ §2 BSP IST1-3 (AP: T09 §10)                                          |

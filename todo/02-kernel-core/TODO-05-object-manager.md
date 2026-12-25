@@ -645,7 +645,7 @@ Provide tagged reference tracking and optional per-handle event recording for di
 
 ## OS Comparison
 
-| ⭐  | Feature               | 🪟 Win11               | 🐧 Linux            | 🚀 Universe OS              |
+| ⭐  | Feature               | 🪟 Win11               | 🐧 Linux            | 🚀 Universe OS                |
 | --- | --------------------- | ---------------------- | ------------------- | ----------------------------- |
 | 💎  | Typed object header   | ✅ OBJECT_HEADER       | ✅ kobject + kref   | ✅ §1                         |
 | 💎  | Type descriptors      | ✅ OBJECT_TYPE hooks   | ✅ kobj_type        | ✅ §1                         |

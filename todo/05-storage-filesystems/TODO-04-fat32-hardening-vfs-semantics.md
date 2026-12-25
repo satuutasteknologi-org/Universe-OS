@@ -1301,7 +1301,7 @@ The VFS holds a name in 256 bytes and a path in 512. Windows allows 255 UTF-16 u
 ## OS Comparison
 
 
-| ⭐  | Feature                 | 🪟 Win11                  | 🐧 Linux                       | 🚀 Universe OS                                           |
+| ⭐  | Feature                 | 🪟 Win11                  | 🐧 Linux                       | 🚀 Universe OS                                             |
 | --- | ----------------------- | ------------------------- | ------------------------------ | ---------------------------------------------------------- |
 | 💎  | BPB validation + dirty  | ✅ fastfat strict check   | ✅ fat_fill_super + DIRTY      | ✅ §1 -- validate_bpb + dirty                              |
 | 💎  | FSInfo FreeCount        | ✅ maintained + scan      | ✅ count_free fallback         | ✅ §2 -- scan + sync                                       |

@@ -105,7 +105,7 @@ Sets `explorer.exe` as the default shell on boot unless the installer override f
 
 ## OS Comparison
 
-| ⭐  | Feature            | 🪟 Win11                 | 🐧 Linux                                | 🚀 Universe OS                             |
+| ⭐  | Feature            | 🪟 Win11                 | 🐧 Linux                                | 🚀 Universe OS                               |
 | --- | ------------------ | ------------------------ | --------------------------------------- | -------------------------------------------- |
 | 💎  | Shell host process | explorer.exe + DWM stack | DE-specific entry (`gnome-shell`, etc.) | explorer.exe PE + TODO-C Tier 1 export gates |
 

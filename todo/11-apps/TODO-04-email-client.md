@@ -220,7 +220,7 @@ Mail is developed in its own repository and proved on Windows. This section brin
 ## OS Comparison
 
 
-| ⭐  | Feature                                        | 🪟 Win11                              | 🐧 Linux                        | 🚀 Universe OS                                               |
+| ⭐  | Feature                                        | 🪟 Win11                              | 🐧 Linux                        | 🚀 Universe OS                                                 |
 | --- | ---------------------------------------------- | ------------------------------------- | ------------------------------- | -------------------------------------------------------------- |
 | 💎  | SMTP + STARTTLS                                | ✅ Outlook / New Outlook              | ✅ Thunderbird / Evolution      | ⬜ §1 -- EHLO + STARTTLS + AUTH                                |
 | 💎  | POP3 over TLS                                  | ✅ Outlook                            | ✅ Thunderbird                  | ⬜ §2 -- USER/PASS/STAT/LIST/RETR/DELE                         |

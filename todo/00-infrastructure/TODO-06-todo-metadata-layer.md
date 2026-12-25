@@ -3541,7 +3541,7 @@ A closed section is never opened again, so an unfinished item in it happens only
 
 ## OS Comparison
 
-| ⭐  | Feature                                                               | 🪟 Win11                | 🐧 Linux                            | 🚀 Universe OS                                                                 |
+| ⭐  | Feature                                                               | 🪟 Win11                | 🐧 Linux                            | 🚀 Universe OS                                                                   |
 | --- | --------------------------------------------------------------------- | ----------------------- | ----------------------------------- | -------------------------------------------------------------------------------- |
 | 💎  | Structured ownership metadata                                         | ⚠️ CODEOWNERS           | ✅ MAINTAINERS + get_maintainer.pl  | ✅ §1 frontmatter on 223/223 TODOs (§5)                                          |
 | ⭐  | Cross-file dependency graph                                           | ❌ Project boards (DB)  | ❌ Ad hoc cover letters             | ✅ §2 generator + JSON cache (0.4s)                                              |

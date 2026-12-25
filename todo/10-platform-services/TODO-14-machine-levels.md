@@ -183,7 +183,7 @@ The Light level needs no Raspberry Pi to be proved: an x86-64 machine with 1 GB 
 
 ## OS Comparison
 
-| ⭐  | Feature                                     | 🪟 Win11                                   | 🐧 Linux                         | 🚀 Universe OS |
+| ⭐  | Feature                                     | 🪟 Win11                                   | 🐧 Linux                         | 🚀 Universe OS   |
 | --- | ------------------------------------------- | ------------------------------------------ | -------------------------------- | ---------------- |
 | 💎  | Chooses its own costs from what it measures | ⚠️ Some effects, by memory and graphics    | ❌ The person picks a desktop    | ⬜ Planned -- §1 |
 | 💎  | Tells programs, and tells them of a change  | ⚠️ Memory and power signals, one at a time | ⚠️ Pressure files, no one answer | ⬜ Planned -- §2 |

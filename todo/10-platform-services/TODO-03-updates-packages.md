@@ -322,7 +322,7 @@ Found while planning §10: each slot is a whole `C:`, and no section says what h
 ## OS Comparison
 
 
-| ⭐  | Feature                                             | 🪟 Win11                                         | 🐧 Linux                                             | 🚀 Universe OS                                                      |
+| ⭐  | Feature                                             | 🪟 Win11                                         | 🐧 Linux                                             | 🚀 Universe OS                                                        |
 | --- | --------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------------------------- |
 | 💎  | Update check                                        | ✅ Windows Update: HTTPS WSUS/WU endpoint;       | ✅ `apt check`; `dnf check-update`; `pacman          | ⬜ §1 -- `http_get()` INI endpoint; Registry version                  |
 | 💎  | Update download + SHA-256 verification before apply | ✅ Windows Update: SHA-256 + code-signed         | ✅ `apt/dnf`: GPG-signed package files +             | ⬜ §2 -- `cng_sha256()` + `crypto_verify32()` constant-time compare   |

@@ -242,7 +242,7 @@ News Reader is developed in its own repository and proved on Windows. This secti
 ## OS Comparison
 
 
-| ⭐  | Feature                                          | 🪟 Win11                           | 🐧 Linux                          | 🚀 Universe OS                                       |
+| ⭐  | Feature                                          | 🪟 Win11                           | 🐧 Linux                          | 🚀 Universe OS                                         |
 | --- | ------------------------------------------------ | ---------------------------------- | --------------------------------- | ------------------------------------------------------ |
 | 💎  | VNC viewer                                       | ✅ no built-in; TightVNC / RealVNC | ✅ Remmina / TigerVNC             | ⬜ §1 -- DES auth, keyboard/mouse forward, viewer      |
 | 💎  | IRC client                                       | ✅ no built-in; HexChat / mIRC     | ✅ HexChat / irssi / WeeChat      | ⬜ §2 -- nick completion, colored usernames, PING/PONG |

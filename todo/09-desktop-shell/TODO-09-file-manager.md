@@ -305,7 +305,7 @@ The ways in that need the general menus (§5) and drag and drop (§7). Until the
 ## OS Comparison
 
 
-| ⭐  | Feature         | 🪟 Win11                                                       | 🐧 Linux                                                                   | 🚀 Universe OS                                                               |
+| ⭐  | Feature         | 🪟 Win11                                                       | 🐧 Linux                                                                   | 🚀 Universe OS                                                                 |
 | --- | --------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 💎  | Core layout     | ✅ File Explorer: Ribbon (simplified in                        | ✅ Nautilus/Dolphin: toolbar; sidebar; main area;                          | ⬜ §1 -- 4-zone layout; 16-entry history stack                                 |
 | 💎  | Sidebar         | ✅ File Explorer nav pane: Quick                               | ✅ Nautilus bookmarks + Drives (GIO                                        | ⬜ §2 -- nav pane: folders + drives hardcoded + `auth_get_userprofile()`       |

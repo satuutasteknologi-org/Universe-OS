@@ -380,7 +380,7 @@ This is the refinement step: test the workflow itself.
 
 ## OS Comparison
 
-| ⭐  | Feature                        | 🪟 Win11                              | 🐧 Linux                                   | 🚀 Universe OS                                      |
+| ⭐  | Feature                        | 🪟 Win11                              | 🐧 Linux                                   | 🚀 Universe OS                                        |
 | --- | ------------------------------ | ------------------------------------- | ------------------------------------------ | ----------------------------------------------------- |
 | 💎  | Repo-codified AI instructions  | ✅ `.github/copilot-instructions.md`  | ⚠️ AGENTS.md emerging                      | ✅ §1 ownership map + `CLAUDE.md` authority           |
 | 💎  | Skill/catalog ownership        | ⚠️ `.github/chatmodes/` + `/prompts/` | ❌ Ad hoc                                  | ✅ §2 skill lifecycle; no parallel trees              |

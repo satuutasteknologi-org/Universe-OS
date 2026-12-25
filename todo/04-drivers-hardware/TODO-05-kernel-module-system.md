@@ -209,13 +209,13 @@ PnP syscalls (`NtPlugPlayControl`, device-enumeration) are exposed through the n
 ## OS Comparison
 
 
-| ⭐  | Feature                                           | 🪟 Win11                                                   | 🐧 Linux                                                  | 🚀 Universe OS                                                         |
+| ⭐  | Feature                                           | 🪟 Win11                                                   | 🐧 Linux                                                  | 🚀 Universe OS                                                           |
 | --- | ------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------ |
 | 💎  | Kernel symbol export table                        | ✅ `HAL.dll` + `ntoskrnl.exe` export tables                | ✅ `EXPORT_SYMBOL` → `.kallsyms`; `ksym_lookup` via       | ⬜ §1 -- `EXPORT_SYMBOL` → `.ksymtab` linker section,                    |
 | 💎  | Loadable kernel module                            | ✅ `.sys` PE/COFF loaded by I/O                            | ✅ `insmod`/`modprobe`; ELF `.ko` with relocations        | ⬜ §4 -- `ET_REL` ELF loader, 4 reloc                                    |
 | 💎  | Module build system + freestanding compiler flags | ✅ WDK/MSBuild; driver project templates                   | ✅ Kbuild `obj-m`; `-ffreestanding` per module            | ⬜ §2 -- `src/modules/`, `Makefile.module`, IXFS install                 |
 | 💎  | Driver model + PCI match tables + HAL vtables     | ✅ WDM `DRIVER_OBJECT`; `IoCreateDevice`; miniport vtables | ✅ `struct bus_type`; `driver.probe()`; `platform_driver` | ⬜ §3 -- `struct driver`, `pci_match[]`, `blk_ops`/`net_ops`/`input_ops` |
-| 💎  | Auto-load drivers at boot from filesystem         | ✅ `HKLM\SYSTEM\CurrentControlSet\Services`; SCM loads     | ✅ `initrd` + `depmod`; `modprobe` at                     | ⬜ §5 -- scan `C:\Universe\System\Drivers\`, non-fatal on failure      |
+| 💎  | Auto-load drivers at boot from filesystem         | ✅ `HKLM\SYSTEM\CurrentControlSet\Services`; SCM loads     | ✅ `initrd` + `depmod`; `modprobe` at                     | ⬜ §5 -- scan `C:\Universe\System\Drivers\`, non-fatal on failure        |
 | 💎  | First-party driver as loadable module             | ✅ All NDIS miniport NIC drivers                           | ✅ Almost all NIC drivers are                             | ⬜ §6 -- RTL8139 migrated to `rtl8139.kmod`; networking                  |
 
 > **After §1–6:** Universe OS reaches full parity with Windows NT and Linux for the foundational driver-loading infrastructure. The key design difference: no separate HAL binary (`HAL.dll`) -- the HAL vtables (`blk_ops`, `net_ops`) live directly in kernel address space and are accessed via standard C function-pointer dispatch, eliminating one indirection level and one binary boundary Windows drivers must cross.

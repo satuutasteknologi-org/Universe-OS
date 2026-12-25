@@ -208,7 +208,7 @@ title: "TODO-08 -- Alternate Boot Protocols & Compatibility Boundary"
 
 ## OS Comparison
 
-| ⭐  | Feature                              | 🪟 Win11                    | 🐧 Linux                       | 🚀 Universe OS                 |
+| ⭐  | Feature                              | 🪟 Win11                    | 🐧 Linux                       | 🚀 Universe OS                   |
 | --- | ------------------------------------ | --------------------------- | ------------------------------ | -------------------------------- |
 | 💎  | UEFI primary boot                    | ✅ UEFI/GPT only since 24H2 | ✅ UEFI is default             | ✅ UEFI is the canonical path    |
 | 💎  | Legacy BIOS / CSM                    | ❌ removed in 24H2          | ⚠️ deprecated; distro-specific | ❌ unsupported -- §5 doc stance  |

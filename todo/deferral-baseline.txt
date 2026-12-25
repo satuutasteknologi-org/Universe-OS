@@ -28,7 +28,7 @@ f33e201a5790 00-infrastructure/TODO-08-automation-hardening.md section 22
 33b5c1371979 00-infrastructure/TODO-10-documentation-site.md section 22
 3157e06b7837 00-infrastructure/TODO-10-documentation-site.md section 25
 07f3b103d384 00-infrastructure/TODO-10-documentation-site.md section 30
-d5136953cc76 00-infrastructure/TODO-10-documentation-site.md section 30
+b739d99d003a 00-infrastructure/TODO-10-documentation-site.md section 30
 fd95e687286a 00-infrastructure/TODO-10-documentation-site.md section 30
 94e2c55e69a7 00-infrastructure/TODO-11-lanes-and-integration.md section 3
 4ec92fe9b957 00-infrastructure/TODO-11-lanes-and-integration.md section 4
@@ -165,7 +165,7 @@ d4052c1dcfbd 02-kernel-core/TODO-07-irql-model-dpcs.md section 17
 81559d20c84d 02-kernel-core/TODO-07-irql-model-dpcs.md section 18
 d9d62dd761b9 02-kernel-core/TODO-07-irql-model-dpcs.md section 18
 49991238635c 02-kernel-core/TODO-08-time-filetime-management.md section 12
-e8b2497de859 02-kernel-core/TODO-08-time-filetime-management.md section 12
+5efae7dbfcf9 02-kernel-core/TODO-08-time-filetime-management.md section 12
 67b8e59fd5fe 02-kernel-core/TODO-08-time-filetime-management.md section 14
 886c24bcefdd 02-kernel-core/TODO-08-time-filetime-management.md section 14
 cf81ea7f7319 02-kernel-core/TODO-08-time-filetime-management.md section 14
@@ -260,7 +260,7 @@ aa05e51edeec 02-kernel-core/TODO-17-binary-system.md section 2
 033f9fb9f7b1 02-kernel-core/TODO-17-binary-system.md section 14
 3cea4656c827 02-kernel-core/TODO-17-binary-system.md section 14
 7a60c4e51ff6 02-kernel-core/TODO-17-binary-system.md section 14
-8b677f71bcee 02-kernel-core/TODO-17-binary-system.md section 14
+b57522ba27a1 02-kernel-core/TODO-17-binary-system.md section 14
 a4aaff6b4259 02-kernel-core/TODO-17-binary-system.md section 14
 c54cd5fb2e9c 02-kernel-core/TODO-17-binary-system.md section 14
 ffd042f691c0 02-kernel-core/TODO-17-binary-system.md section 14

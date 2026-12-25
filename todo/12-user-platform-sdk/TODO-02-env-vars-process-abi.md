@@ -111,20 +111,20 @@ int         env_expand_path(struct task *t, const char *templ,
 
 - [ ] Confirm all the following are populated by `env_init_defaults()` before any user-mode app starts:
 
-| Variable                 | Default value                                           | Source                                    |
-| ------------------------ | ------------------------------------------------------- | ----------------------------------------- |
+| Variable                 | Default value                                       | Source                                    |
+| ------------------------ | --------------------------------------------------- | ----------------------------------------- |
 | `PATH`                   | `C:\Universe\Bin;C:\Universe\System32;C:\Programs\` | Registry + user `HKCU\Environment` append |
-| `SYSTEMROOT` / `WINDIR`  | `C:\Universe\`                                        | Registry                                  |
-| `SYSTEMDRIVE`            | `C:\`                                                   | Hardcoded                                 |
-| `TEMP` / `TMP`           | `C:\Temp\`                                              | Registry                                  |
-| `USERPROFILE`            | `C:\Users\{USERNAME}\`                                  | Computed from token                       |
-| `APPDATA`                | `C:\Users\{USERNAME}\AppData\Roaming\`                  | Computed                                  |
-| `LOCALAPPDATA`           | `C:\Users\{USERNAME}\AppData\Local\`                    | Computed                                  |
-| `USERNAME`               | current user account name                               | Token lookup                              |
-| `COMPUTERNAME`           | `HKLM\SYSTEM\ComputerName\ActiveComputerName`           | Registry                                  |
-| `OS`                     | `"Universe_OS"`                                       | Hardcoded                                 |
-| `PROCESSOR_ARCHITECTURE` | `"AMD64"`                                               | Hardcoded                                 |
-| `NUMBER_OF_PROCESSORS`   | CPU count string                                        | `acpi_get_cpu_count()`                    |
+| `SYSTEMROOT` / `WINDIR`  | `C:\Universe\`                                      | Registry                                  |
+| `SYSTEMDRIVE`            | `C:\`                                               | Hardcoded                                 |
+| `TEMP` / `TMP`           | `C:\Temp\`                                          | Registry                                  |
+| `USERPROFILE`            | `C:\Users\{USERNAME}\`                              | Computed from token                       |
+| `APPDATA`                | `C:\Users\{USERNAME}\AppData\Roaming\`              | Computed                                  |
+| `LOCALAPPDATA`           | `C:\Users\{USERNAME}\AppData\Local\`                | Computed                                  |
+| `USERNAME`               | current user account name                           | Token lookup                              |
+| `COMPUTERNAME`           | `HKLM\SYSTEM\ComputerName\ActiveComputerName`       | Registry                                  |
+| `OS`                     | `"Universe_OS"`                                     | Hardcoded                                 |
+| `PROCESSOR_ARCHITECTURE` | `"AMD64"`                                           | Hardcoded                                 |
+| `NUMBER_OF_PROCESSORS`   | CPU count string                                    | `acpi_get_cpu_count()`                    |
 
 - [ ] Per-user overrides from `HKCU\Environment` are applied **after** system defaults; user's `PATH` extension is **appended** with `;`, not replaced
 
@@ -265,7 +265,7 @@ int         env_expand_path(struct task *t, const char *templ,
 ## OS Comparison
 
 
-| ⭐  | Feature                                                      | 🪟 Win11                                                       | 🐧 Linux                                   | 🚀 Universe OS                                 |
+| ⭐  | Feature                                                      | 🪟 Win11                                                       | 🐧 Linux                                   | 🚀 Universe OS                                   |
 | --- | ------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------ |
 | 💎  | Per-process `KEY=VALUE` environ array                        | ✅ `PEB->ProcessParameters->Environment` UTF-16 block          | ✅ `execve` `envp[]`; `environ` global     | ⬜ §1 -- `D02T22 `; `struct task` environ        |
 | 💎  | System default variables                                     | ✅ Registry `HKLM\SYSTEM\...\Environment` + `HKCU\Environment` | ✅ `/etc/environment` + PAM + `~/.profile` | ⬜ §2 -- `D02T22 `; same dual-hive Registry      |

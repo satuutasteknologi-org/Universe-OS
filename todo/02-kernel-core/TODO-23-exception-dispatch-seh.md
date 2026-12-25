@@ -856,7 +856,7 @@ TWO findings from the `00-infrastructure/TODO-03` section 11 review that belong 
 
 ## OS Comparison
 
-| ⭐  | Feature                       | 🪟 Win11               | 🐧 Linux            | 🚀 Universe OS                                             |
+| ⭐  | Feature                       | 🪟 Win11               | 🐧 Linux            | 🚀 Universe OS                                               |
 | --- | ----------------------------- | ---------------------- | ------------------- | ------------------------------------------------------------ |
 | 💎  | EXCEPTION_RECORD/CONTEXT      | ✅ ntdll               | ❌                  | ✅ §1 `except.h`                                             |
 | 💎  | #PF user/kernel triage        | ✅                     | ✅                  | ✅ §2 triage+dispatch                                        |

@@ -395,7 +395,7 @@ From the stamped section 6:
 
 ## OS Comparison
 
-| ⭐  | Feature                                 | 🪟 Win11                                       | 🐧 Linux                                           | 🚀 Universe OS                                             |
+| ⭐  | Feature                                 | 🪟 Win11                                       | 🐧 Linux                                           | 🚀 Universe OS                                               |
 | --- | --------------------------------------- | ---------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------ |
 | 💎  | Boot entry policy store                 | ✅ BCD plus boot menu and recovery entries     | ✅ GRUB or systemd-boot plus kernel cmdline        | ⚠️ §1 parser done; §3,§4                                     |
 | 💎  | Safe and recovery boot modes            | ✅ `safeboot=minimal\|network` plus recovery   | ✅ `single`, rescue, emergency, and recovery menu  | ✅ `safe_mode_t` object, monotonic floor, KUSD mirror        |

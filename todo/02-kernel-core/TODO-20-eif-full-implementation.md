@@ -410,7 +410,7 @@ EIF is frozen (`todo/answers.md` Q163). Once the PE loader carries what EIF carr
 
 ## OS Comparison
 
-| ⭐  | Feature                 | 🪟 Win11                 | 🐧 Linux                 | 🚀 Universe OS                                        |
+| ⭐  | Feature                 | 🪟 Win11                 | 🐧 Linux                 | 🚀 Universe OS                                          |
 | --- | ----------------------- | ------------------------ | ------------------------ | ------------------------------------------------------- |
 | 💎  | Segment RWX pages       | ✅ PE section chars      | ✅ ELF p_flags           | ⬜ §2                                                   |
 | 💎  | ASLR                    | ✅ HighEntropyVA + reloc | ✅ PIE + mmap ASLR       | ⬜ §8 T17 §15                                           |

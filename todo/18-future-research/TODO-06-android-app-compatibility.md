@@ -245,10 +245,10 @@ deferred).
 ## OS Comparison
 
 
-| ⭐  | Feature                           | 🪟 Win11                                 | 🐧 Linux                                        | 🚀 Universe OS                                           |
+| ⭐  | Feature                           | 🪟 Win11                                 | 🐧 Linux                                        | 🚀 Universe OS                                             |
 | --- | --------------------------------- | ---------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------- |
 | ⭐  | Run Android apps on desktop       | ✅ WSA (deprecated); emulators common    | ✅ Waydroid; Anbox-class containers             | ⬜ §2 §4 VM-first guest; no host ART today                 |
-| ⭐  | Isolated Android from host kernel | ✅ Hyper-V VM boundary for WSA           | ✅ Namespaces; cgroups; (ARCVM VM trend)        | ⬜ §2 Option A; UniverseHV guest RAM                     |
+| ⭐  | Isolated Android from host kernel | ✅ Hyper-V VM boundary for WSA           | ✅ Namespaces; cgroups; (ARCVM VM trend)        | ⬜ §2 Option A; UniverseHV guest RAM                       |
 | 💎  | Google Play Store certified       | ✅ Official WSA used Amazon store        | ⬜ GAPPS scripts; no cert                       | ⬜ §7 pure AOSP default; no Play Integrity                 |
 | ⭐  | ARM APK on x86_64 silicon         | ✅ ARM64 WSA guest; emulator translation | ✅ Waydroid arm64 profile; binfmt misc patterns | ⬜ §6 AArch64 guest per `TODO-01` or x86_64 AOSP trade-off |
 | ⭐  | GPU composited Android UI         | ✅ Host compositor + guest GPU paravirt  | ✅ Mesa + Wayland pipewire stacks               | ⬜ §5 `TODO-03` VirtIO-GPU path                            |

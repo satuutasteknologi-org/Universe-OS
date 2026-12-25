@@ -178,7 +178,7 @@ Built in Universe SDK, where the items of this section are kept in `docs/os-road
 ## OS Comparison
 
 
-| ⭐  | Feature             | 🪟 Win11                                                 | 🐧 Linux                                                                | 🚀 Universe OS                                                                |
+| ⭐  | Feature             | 🪟 Win11                                                 | 🐧 Linux                                                                | 🚀 Universe OS                                                                  |
 | --- | ------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | 💎  | Checkbox            | ✅ WinUI3 `CheckBox`; BS_CHECKBOX; full state            | ✅ GTK `GtkCheckButton`; Qt `QCheckBox`; full                           | ⬜ §1 -- `gfx_fill_rounded_rect` + Fluent checkmark glyph                       |
 | 💎  | Radio button        | ✅ WinUI3 `RadioButton`; BS_RADIOBUTTON; `WM_COMMAND` on | ✅ GTK `GtkRadioButton`; `..._from_widget` group link                   | ⬜ §2 -- `gfx_fill_circle` outer ring + inner                                   |

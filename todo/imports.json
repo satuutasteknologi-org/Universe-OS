@@ -14,7 +14,7 @@
       ],
       "kind": "app",
       "path": "src/apps/calculator",
-      "section": "todo/11-apps/TODO-09-calculator.md §7",
+      "section": "todo/11-apps/TODO-09-calculator.md \u00a77",
       "commit": null,
       "tree": null,
       "open": null
@@ -32,7 +32,7 @@
       ],
       "kind": "app",
       "path": "src/apps/browser",
-      "section": "todo/11-apps/TODO-01-web-browser.md §9",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a79",
       "commit": null,
       "tree": null,
       "open": null
@@ -50,7 +50,7 @@
       ],
       "kind": "app",
       "path": "src/apps/ftp",
-      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md §7",
+      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md \u00a77",
       "commit": null,
       "tree": null,
       "open": null
@@ -68,7 +68,7 @@
       ],
       "kind": "app",
       "path": "src/apps/ssh",
-      "section": "todo/11-apps/TODO-03-ssh-client.md §8",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a78",
       "commit": null,
       "tree": null,
       "open": null
@@ -86,7 +86,7 @@
       ],
       "kind": "app",
       "path": "src/apps/mail",
-      "section": "todo/11-apps/TODO-04-email-client.md §10",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a710",
       "commit": null,
       "tree": null,
       "open": null
@@ -104,7 +104,7 @@
       ],
       "kind": "app",
       "path": "src/apps/media-player",
-      "section": "todo/11-apps/TODO-06-video-player.md §9",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a79",
       "commit": null,
       "tree": null,
       "open": null
@@ -122,7 +122,7 @@
       ],
       "kind": "app",
       "path": "src/apps/remote-desktop",
-      "section": "todo/11-apps/TODO-07-collaboration-apps.md §7",
+      "section": "todo/11-apps/TODO-07-collaboration-apps.md \u00a77",
       "commit": null,
       "tree": null,
       "open": null
@@ -140,7 +140,7 @@
       ],
       "kind": "app",
       "path": "src/apps/chat",
-      "section": "todo/11-apps/TODO-07-collaboration-apps.md §8",
+      "section": "todo/11-apps/TODO-07-collaboration-apps.md \u00a78",
       "commit": null,
       "tree": null,
       "open": null
@@ -158,7 +158,7 @@
       ],
       "kind": "app",
       "path": "src/apps/news-reader",
-      "section": "todo/11-apps/TODO-07-collaboration-apps.md §9",
+      "section": "todo/11-apps/TODO-07-collaboration-apps.md \u00a79",
       "commit": null,
       "tree": null,
       "open": null
@@ -177,7 +177,7 @@
       ],
       "kind": "app",
       "path": "src/apps/notepad",
-      "section": "todo/11-apps/TODO-08-notepad.md §13",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a713",
       "commit": null,
       "tree": null,
       "open": null
@@ -195,7 +195,7 @@
       ],
       "kind": "app",
       "path": "src/apps/wordpad",
-      "section": "todo/11-apps/TODO-10-wordpad.md §8",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a78",
       "commit": null,
       "tree": null,
       "open": null
@@ -213,7 +213,7 @@
       ],
       "kind": "app",
       "path": "src/apps/photos",
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §10",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a710",
       "commit": null,
       "tree": null,
       "open": null
@@ -231,7 +231,7 @@
       ],
       "kind": "app",
       "path": "src/apps/stillframe",
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §8",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a78",
       "commit": null,
       "tree": null,
       "open": null
@@ -249,7 +249,7 @@
       ],
       "kind": "app",
       "path": "src/apps/zip",
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §9",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a79",
       "commit": null,
       "tree": null,
       "open": null
@@ -267,7 +267,7 @@
       ],
       "kind": "app",
       "path": "src/apps/calendar",
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §11",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a711",
       "commit": null,
       "tree": null,
       "open": null
@@ -285,7 +285,7 @@
       ],
       "kind": "app",
       "path": "src/apps/sticky-notes",
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §12",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a712",
       "commit": null,
       "tree": null,
       "open": null
@@ -303,7 +303,7 @@
       ],
       "kind": "app",
       "path": "src/apps/on-screen-keyboard",
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §13",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a713",
       "commit": null,
       "tree": null,
       "open": null
@@ -321,7 +321,7 @@
       ],
       "kind": "app",
       "path": "src/apps/color-picker",
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §14",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a714",
       "commit": null,
       "tree": null,
       "open": null
@@ -339,7 +339,7 @@
       ],
       "kind": "app",
       "path": "src/apps/paint",
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §8",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a78",
       "commit": null,
       "tree": null,
       "open": null
@@ -357,7 +357,7 @@
       ],
       "kind": "app",
       "path": "src/apps/magnifier",
-      "section": "todo/10-platform-services/TODO-06-accessibility.md §9",
+      "section": "todo/10-platform-services/TODO-06-accessibility.md \u00a79",
       "commit": null,
       "tree": null,
       "open": null
@@ -375,7 +375,7 @@
       ],
       "kind": "app",
       "path": "src/apps/screensavers",
-      "section": "todo/10-platform-services/TODO-05-screensaver-widgets-display.md §7",
+      "section": "todo/10-platform-services/TODO-05-screensaver-widgets-display.md \u00a77",
       "commit": null,
       "tree": null,
       "open": null
@@ -399,7 +399,7 @@
       ],
       "kind": "part",
       "path": "src/libs/universe-sdk",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §1",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a71",
       "commit": null,
       "tree": null,
       "open": null
@@ -417,7 +417,7 @@
       ],
       "kind": "app",
       "path": "src/apps/command",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §3",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a73",
       "commit": null,
       "tree": null,
       "open": null
@@ -435,7 +435,7 @@
       ],
       "kind": "app",
       "path": "src/apps/character-map",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §4",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a74",
       "commit": null,
       "tree": null,
       "open": null
@@ -453,7 +453,7 @@
       ],
       "kind": "app",
       "path": "src/apps/chess",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §5",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a75",
       "commit": null,
       "tree": null,
       "open": null
@@ -471,7 +471,7 @@
       ],
       "kind": "app",
       "path": "src/apps/clock",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §6",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a76",
       "commit": null,
       "tree": null,
       "open": null
@@ -489,7 +489,7 @@
       ],
       "kind": "app",
       "path": "src/apps/colophon",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §7",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a77",
       "commit": null,
       "tree": null,
       "open": null
@@ -507,7 +507,7 @@
       ],
       "kind": "app",
       "path": "src/apps/compare",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §8",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a78",
       "commit": null,
       "tree": null,
       "open": null
@@ -525,7 +525,7 @@
       ],
       "kind": "app",
       "path": "src/apps/disk-map",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §9",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a79",
       "commit": null,
       "tree": null,
       "open": null
@@ -543,7 +543,7 @@
       ],
       "kind": "app",
       "path": "src/apps/icon-editor",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §10",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a710",
       "commit": null,
       "tree": null,
       "open": null
@@ -561,7 +561,7 @@
       ],
       "kind": "app",
       "path": "src/apps/imprint",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §11",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a711",
       "commit": null,
       "tree": null,
       "open": null
@@ -579,7 +579,7 @@
       ],
       "kind": "app",
       "path": "src/apps/minesweeper",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §12",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a712",
       "commit": null,
       "tree": null,
       "open": null
@@ -597,7 +597,7 @@
       ],
       "kind": "app",
       "path": "src/apps/music",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §13",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a713",
       "commit": null,
       "tree": null,
       "open": null
@@ -615,7 +615,7 @@
       ],
       "kind": "app",
       "path": "src/apps/nibble",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §14",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a714",
       "commit": null,
       "tree": null,
       "open": null
@@ -633,7 +633,7 @@
       ],
       "kind": "app",
       "path": "src/apps/perihelion",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §15",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a715",
       "commit": null,
       "tree": null,
       "open": null
@@ -651,7 +651,7 @@
       ],
       "kind": "app",
       "path": "src/apps/rename",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §16",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a716",
       "commit": null,
       "tree": null,
       "open": null
@@ -669,7 +669,7 @@
       ],
       "kind": "app",
       "path": "src/apps/solitaire",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §17",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a717",
       "commit": null,
       "tree": null,
       "open": null
@@ -687,7 +687,7 @@
       ],
       "kind": "app",
       "path": "src/apps/sound-recorder",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §18",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a718",
       "commit": null,
       "tree": null,
       "open": null
@@ -705,7 +705,7 @@
       ],
       "kind": "app",
       "path": "src/apps/sudoku",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §19",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a719",
       "commit": null,
       "tree": null,
       "open": null
@@ -723,7 +723,7 @@
       ],
       "kind": "app",
       "path": "src/apps/weather",
-      "section": "todo/11-apps/TODO-15-imported-programs.md §20",
+      "section": "todo/11-apps/TODO-15-imported-programs.md \u00a720",
       "commit": null,
       "tree": null,
       "open": null
@@ -740,7 +740,7 @@
       ],
       "kind": "app",
       "path": "src/apps/office",
-      "section": "todo/11-apps/TODO-16-office.md §1",
+      "section": "todo/11-apps/TODO-16-office.md \u00a71",
       "commit": null,
       "tree": null,
       "open": null
@@ -757,7 +757,7 @@
       ],
       "kind": "app",
       "path": "src/apps/isotone",
-      "section": "todo/11-apps/TODO-17-isotone.md §1",
+      "section": "todo/11-apps/TODO-17-isotone.md \u00a71",
       "commit": null,
       "tree": null,
       "open": null
@@ -765,802 +765,802 @@
   },
   "moved": [
     {
-      "section": "todo/11-apps/TODO-09-calculator.md §1",
+      "section": "todo/11-apps/TODO-09-calculator.md \u00a71",
       "source": "calculator",
       "to": "Calculator: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-09-calculator.md §2",
+      "section": "todo/11-apps/TODO-09-calculator.md \u00a72",
       "source": "calculator",
       "to": "Calculator: engine/"
     },
     {
-      "section": "todo/11-apps/TODO-09-calculator.md §3",
+      "section": "todo/11-apps/TODO-09-calculator.md \u00a73",
       "source": "calculator",
       "to": "Calculator: src/"
     },
     {
-      "section": "todo/11-apps/TODO-09-calculator.md §4",
+      "section": "todo/11-apps/TODO-09-calculator.md \u00a74",
       "source": "calculator",
       "to": "Calculator: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-09-calculator.md §5",
+      "section": "todo/11-apps/TODO-09-calculator.md \u00a75",
       "source": "calculator",
       "to": "Calculator: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-09-calculator.md §6",
+      "section": "todo/11-apps/TODO-09-calculator.md \u00a76",
       "source": "calculator",
       "to": "Calculator: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §1",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a71",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §2",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a72",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §3",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a73",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §4",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a74",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §5",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a75",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §6",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a76",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §7",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a77",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-01-web-browser.md §8",
+      "section": "todo/11-apps/TODO-01-web-browser.md \u00a78",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §1",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a71",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §2",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a72",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §3",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a73",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §4",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a74",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §5",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a75",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §6",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a76",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §7",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a77",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §8",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a78",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §9",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a79",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/07-networking/TODO-07-web-browser.md §10",
+      "section": "todo/07-networking/TODO-07-web-browser.md \u00a710",
       "source": "browser",
       "to": "Browser: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md §1",
+      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md \u00a71",
       "source": "ftp",
       "to": "FTP: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md §2",
+      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md \u00a72",
       "source": "ftp",
       "to": "FTP: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md §3",
+      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md \u00a73",
       "source": "ftp",
       "to": "FTP: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md §4",
+      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md \u00a74",
       "source": "ftp",
       "to": "FTP: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md §5",
+      "section": "todo/11-apps/TODO-02-ftp-wget-wifi.md \u00a75",
       "source": "ftp",
       "to": "FTP: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-03-ssh-client.md §1",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a71",
       "source": "ssh",
       "to": "SSH: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-03-ssh-client.md §2",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a72",
       "source": "ssh",
       "to": "SSH: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-03-ssh-client.md §3",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a73",
       "source": "ssh",
       "to": "SSH: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-03-ssh-client.md §4",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a74",
       "source": "ssh",
       "to": "SSH: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-03-ssh-client.md §5",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a75",
       "source": "ssh",
       "to": "SSH: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-03-ssh-client.md §6",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a76",
       "source": "ssh",
       "to": "SSH: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-03-ssh-client.md §7",
+      "section": "todo/11-apps/TODO-03-ssh-client.md \u00a77",
       "source": "ssh",
       "to": "SSH: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §1",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a71",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §2",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a72",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §3",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a73",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §4",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a74",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §5",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a75",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §6",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a76",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §7",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a77",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §8",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a78",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-04-email-client.md §9",
+      "section": "todo/11-apps/TODO-04-email-client.md \u00a79",
       "source": "mail",
       "to": "Mail: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §1",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a71",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §2",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a72",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §3",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a73",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §4",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a74",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §5",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a75",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §6",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a76",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §7",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a77",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-06-video-player.md §8",
+      "section": "todo/11-apps/TODO-06-video-player.md \u00a78",
       "source": "media-player",
       "to": "MediaPlayer: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-07-collaboration-apps.md §1",
+      "section": "todo/11-apps/TODO-07-collaboration-apps.md \u00a71",
       "source": "remote-desktop",
       "to": "RemoteDesktop: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-07-collaboration-apps.md §2",
+      "section": "todo/11-apps/TODO-07-collaboration-apps.md \u00a72",
       "source": "chat",
       "to": "Chat: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-07-collaboration-apps.md §3",
+      "section": "todo/11-apps/TODO-07-collaboration-apps.md \u00a73",
       "source": "news-reader",
       "to": "NewsReader: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §1",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a71",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §2",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a72",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §3",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a73",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §4",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a74",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §5",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a75",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §6",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a76",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §7",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a77",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §8",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a78",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §9",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a79",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §10",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a710",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §11",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a711",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-08-notepad.md §12",
+      "section": "todo/11-apps/TODO-08-notepad.md \u00a712",
       "source": "notepad",
       "to": "Notepad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-10-wordpad.md §1",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a71",
       "source": "wordpad",
       "to": "WordPad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-10-wordpad.md §2",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a72",
       "source": "wordpad",
       "to": "WordPad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-10-wordpad.md §3",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a73",
       "source": "wordpad",
       "to": "WordPad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-10-wordpad.md §4",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a74",
       "source": "wordpad",
       "to": "WordPad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-10-wordpad.md §5",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a75",
       "source": "wordpad",
       "to": "WordPad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-10-wordpad.md §6",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a76",
       "source": "wordpad",
       "to": "WordPad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-10-wordpad.md §7",
+      "section": "todo/11-apps/TODO-10-wordpad.md \u00a77",
       "source": "wordpad",
       "to": "WordPad: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §1",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a71",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §2",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a72",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §3",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a73",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §4",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a74",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §5",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a75",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §6",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a76",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §7",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a77",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §8",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a78",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-11-photos-image-viewer.md §9",
+      "section": "todo/11-apps/TODO-11-photos-image-viewer.md \u00a79",
       "source": "photos",
       "to": "Photos: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §1",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a71",
       "source": "stillframe",
       "to": "Stillframe: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §2",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a72",
       "source": "stillframe",
       "to": "Stillframe: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §3",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a73",
       "source": "stillframe",
       "to": "Stillframe: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §6",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a76",
       "source": "stillframe",
       "to": "Stillframe: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §4",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a74",
       "source": "zip",
       "to": "Zip: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-12-screenshot-archive.md §7",
+      "section": "todo/11-apps/TODO-12-screenshot-archive.md \u00a77",
       "source": "zip",
       "to": "Zip: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §1",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a71",
       "source": "calendar",
       "to": "Calendar: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §8",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a78",
       "source": "calendar",
       "to": "Calendar: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §2",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a72",
       "source": "sticky-notes",
       "to": "StickyNotes: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §4",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a74",
       "source": "on-screen-keyboard",
       "to": "OnScreenKeyboard: engine/, src/"
     },
     {
-      "section": "todo/11-apps/TODO-13-calendar-utilities.md §5",
+      "section": "todo/11-apps/TODO-13-calendar-utilities.md \u00a75",
       "source": "color-picker",
       "to": "ColorPicker: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §1",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a71",
       "source": "paint",
       "to": "Paint: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §2",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a72",
       "source": "paint",
       "to": "Paint: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §3",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a73",
       "source": "paint",
       "to": "Paint: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §4",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a74",
       "source": "paint",
       "to": "Paint: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §5",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a75",
       "source": "paint",
       "to": "Paint: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §6",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a76",
       "source": "paint",
       "to": "Paint: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-02-paint-app.md §7",
+      "section": "todo/10-platform-services/TODO-02-paint-app.md \u00a77",
       "source": "paint",
       "to": "Paint: engine/, src/"
     },
     {
-      "section": "todo/10-platform-services/TODO-06-accessibility.md §5",
+      "section": "todo/10-platform-services/TODO-06-accessibility.md \u00a75",
       "source": "magnifier",
       "to": "Magnifier: engine/, src/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §1",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a71",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §2",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a72",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §3",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a73",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §4",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a74",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §5",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a75",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §6",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a76",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §7",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a77",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §8",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a78",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §9",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a79",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §10",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a710",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §11",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a711",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §12",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a712",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §13",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a713",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §14",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a714",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §15",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a715",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §16",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a716",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §17",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a717",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §18",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a718",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §19",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a719",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §20",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a720",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §21",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a721",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §22",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a722",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §23",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a723",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §24",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a724",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §25",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a725",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md §26",
+      "section": "todo/08-graphics-ui/TODO-19-fluent-component-library.md \u00a726",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §1",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a71",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §2",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a72",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §3",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a73",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §4",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a74",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §5",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a75",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §6",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a76",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §7",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a77",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §8",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a78",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md §9",
+      "section": "todo/08-graphics-ui/TODO-05-widget-library-core.md \u00a79",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §1",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a71",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §2",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a72",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §3",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a73",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §4",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a74",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §5",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a75",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §6",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a76",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §7",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a77",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §8",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a78",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md §9",
+      "section": "todo/08-graphics-ui/TODO-06-widget-dialogs.md \u00a79",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/10-platform-services/TODO-01-audio-system.md §3",
+      "section": "todo/10-platform-services/TODO-01-audio-system.md \u00a73",
       "source": "universe-sdk",
       "to": "UniverseSDK: parts/"
     },
     {
-      "section": "todo/10-platform-services/TODO-01-audio-system.md §4",
+      "section": "todo/10-platform-services/TODO-01-audio-system.md \u00a74",
       "source": "universe-sdk",
       "to": "UniverseSDK: parts/"
     },
     {
-      "section": "todo/10-platform-services/TODO-01-audio-system.md §5",
+      "section": "todo/10-platform-services/TODO-01-audio-system.md \u00a75",
       "source": "universe-sdk",
       "to": "UniverseSDK: parts/"
     },
     {
-      "section": "todo/10-platform-services/TODO-01-audio-system.md §6",
+      "section": "todo/10-platform-services/TODO-01-audio-system.md \u00a76",
       "source": "universe-sdk",
       "to": "UniverseSDK: parts/"
     },
     {
-      "section": "todo/10-platform-services/TODO-01-audio-system.md §8",
+      "section": "todo/10-platform-services/TODO-01-audio-system.md \u00a78",
       "source": "music",
       "to": "Music: engine/, src/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §1",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a71",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §2",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a72",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §3",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a73",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §5",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a75",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §6",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a76",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §7",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a77",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §11",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a711",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     },
     {
-      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md §12",
+      "section": "todo/08-graphics-ui/TODO-18-ui-framework-engines.md \u00a712",
       "source": "universe-sdk",
       "to": "UniverseSDK: ui/"
     }
@@ -1570,147 +1570,235 @@
       "id": "universe-sdk-tier-0",
       "source": "universe-sdk",
       "what": "the Windows functions of tier 0",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §1"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a71"
     },
     {
       "id": "universe-sdk-tier-1",
       "source": "universe-sdk",
       "what": "the Windows functions of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §2"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a72"
     },
     {
       "id": "universe-sdk-tier-2",
       "source": "universe-sdk",
       "what": "the Windows functions of tier 2",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §3"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a73"
     },
     {
       "id": "universe-sdk-tier-3",
       "source": "universe-sdk",
       "what": "the Windows functions of tier 3",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §4"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a74"
     },
     {
       "id": "universe-sdk-tier-4",
       "source": "universe-sdk",
       "what": "the Windows functions of tier 4",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §5"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a75"
     },
     {
       "id": "universe-sdk-tier-5",
       "source": "universe-sdk",
       "what": "the Windows functions of tier 5",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §6"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a76"
     },
     {
       "id": "universe-sdk-tier-0-flsalloc",
       "source": "universe-sdk",
       "what": "11 more Windows function(s) of tier 0",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §10"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a710"
     },
     {
       "id": "universe-sdk-tier-0-formatmessagea",
       "source": "universe-sdk",
       "what": "9 more Windows function(s) of tier 0",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §11"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a711"
     },
     {
       "id": "universe-sdk-tier-6-getprocaddress",
       "source": "universe-sdk",
       "what": "2 more Windows function(s) of tier 6",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §12"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a712"
     },
     {
       "id": "universe-sdk-tier-1-createbitmap",
       "source": "universe-sdk",
       "what": "9 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §13"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a713"
     },
     {
       "id": "universe-sdk-tier-1-enumdisplaymonitors",
       "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §14"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a714"
     },
     {
       "id": "universe-sdk-tier-2-globalfree",
       "source": "universe-sdk",
       "what": "7 more Windows function(s) of tier 2",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §15"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a715"
     },
     {
       "id": "universe-sdk-tier-1-getcaretblinktime",
       "source": "universe-sdk",
       "what": "3 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §16"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a716"
     },
     {
       "id": "universe-sdk-tier-1-getpointerinfo",
       "source": "universe-sdk",
       "what": "4 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §17"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a717"
     },
     {
       "id": "screensavers-selector",
       "source": "screensavers",
       "what": "The screen saver selector lists the savers, previews them and opens each one's settings",
-      "section": "todo/10-platform-services/TODO-05-screensaver-widgets-display.md §8"
+      "section": "todo/10-platform-services/TODO-05-screensaver-widgets-display.md \u00a78"
     },
     {
       "id": "universe-sdk-tier-0-removedirectoryw",
       "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 0",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §18"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a718"
     },
     {
       "id": "universe-sdk-tier-1-getcapture",
       "source": "universe-sdk",
       "what": "3 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §19"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a719"
     },
     {
       "id": "universe-sdk-tier-0-filetimetosystemtime",
       "source": "universe-sdk",
       "what": "2 more Windows function(s) of tier 0",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §20"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a720"
     },
     {
       "id": "universe-sdk-tier-1-enumdisplaysettingsw",
       "source": "universe-sdk",
       "what": "6 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §21"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a721"
     },
     {
       "id": "universe-sdk-tier-1-adjustwindowrectexfordpi",
       "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §22"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a722"
     },
     {
       "id": "universe-sdk-tier-3-waveoutgetposition",
       "source": "universe-sdk",
       "what": "3 more Windows function(s) of tier 3",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §23"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a723"
     },
     {
       "id": "universe-sdk-tier-1-updatewindow",
       "source": "universe-sdk",
       "what": "1 more Windows function(s) of tier 1",
-      "section": "todo/10-platform-services/TODO-13-program-needs.md §25"
+      "section": "todo/10-platform-services/TODO-13-program-needs.md \u00a725"
     }
   ],
   "removed": [
     {
       "name": "source fonts",
-      "reason": "the owner withdrew the separate font program on 2026-12-15, and its repository became the system font pack; the pack is imported by todo/08-graphics-ui/TODO-01 §21"
+      "reason": "the owner withdrew the separate font program on 2026-12-15, and its repository became the system font pack; the pack is imported by todo/08-graphics-ui/TODO-01 \u00a721"
     },
     {
-      "name": "moved todo/11-apps/TODO-13-calendar-utilities.md §6",
-      "reason": "the owner withdrew the separate font program on 2026-12-15, and its repository became the system font pack; §6 is now part of the font viewer built here"
+      "name": "moved todo/11-apps/TODO-13-calendar-utilities.md \u00a76",
+      "reason": "the owner withdrew the separate font program on 2026-12-15, and its repository became the system font pack; \u00a76 is now part of the font viewer built here"
     },
     {
-      "name": "moved todo/11-apps/TODO-13-calendar-utilities.md §10",
-      "reason": "the owner withdrew the separate font program on 2026-12-15, and its repository became the system font pack; §10 is now part of the font viewer built here"
+      "name": "moved todo/11-apps/TODO-13-calendar-utilities.md \u00a710",
+      "reason": "the owner withdrew the separate font program on 2026-12-15, and its repository became the system font pack; \u00a710 is now part of the font viewer built here"
+    },
+    {
+      "name": "source impossible-sdk",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-0",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-0-filetimetosystemtime",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-0-flsalloc",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-0-formatmessagea",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-0-removedirectoryw",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-adjustwindowrectexfordpi",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-createbitmap",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-enumdisplaymonitors",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-enumdisplaysettingsw",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-getcapture",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-getcaretblinktime",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-getpointerinfo",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-1-updatewindow",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-2",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-2-globalfree",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-3",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-3-waveoutgetposition",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-4",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-5",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
+    },
+    {
+      "name": "need impossible-sdk-tier-6-getprocaddress",
+      "reason": "renamed by the Universe OS rebrand on 2026-12-24: impossible-sdk and its tiers became universe-sdk and universe-sdk-tier-*; nothing was withdrawn, the same work continues under the new names"
     }
   ]
 }

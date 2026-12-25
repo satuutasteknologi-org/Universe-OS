@@ -63,10 +63,10 @@ title: "TODO-09 -- C/C++ Compiler & SDK"
 
 | #   | Section                                                   | Tag        | Dep               | Mark |
 | --- | --------------------------------------------------------- | ---------- | ----------------- | ---- |
-| 1   | SDK C headers (`universe.h` + subsystem headers)        | `[Sonnet]` | TODO-08 §5        | ⭐   |
+| 1   | SDK C headers (`universe.h` + subsystem headers)          | `[Sonnet]` | TODO-08 §5        | ⭐   |
 | 2   | SDK GUI headers (`window.h`, `gdi.h`, `controls.h`, etc.) | `[Sonnet]` | TODO-08 §10–11,13 | 💎   |
 | 3   | SDK import libraries (`kernel32.lib`, `user32.lib`, etc.) | `[Sonnet]` | §1–2              | 💎   |
-| 4   | Cross-compile TCC for Universe OS                       | `[Opus]`   | §1–3, TODO-08 §4  | 💎   |
+| 4   | Cross-compile TCC for Universe OS                         | `[Opus]`   | §1–3, TODO-08 §4  | 💎   |
 | 5   | Install TCC on OS disk image                              | `[Sonnet]` | §4                | 💎   |
 | 6   | TCC self-hosting tests                                    | `[Sonnet]` | §5                | 💎   |
 | 7   | TCC IxUI integration                                      | `[Sonnet]` | §6, TODO-08 §13   | ⭐   |
@@ -314,17 +314,17 @@ Packages the SDK for host cross-compilation and pre-installs it on the OS disk i
 
 
 | ⭐  | Feature                                              | 🪟 Win11                         | 🐧 Linux                    | 🚀 Universe OS                              |
-| --- | ---------------------------------------------------- | -------------------------------- | --------------------------- | --------------------------------------------- |
-| 💎  | Native C compiler on OS                              | ✅ MSVC                          | ✅ GCC/Clang                | ⬜ TCC natively, self-hosting                 |
-| 💎  | GCC/Clang C++ compiler                               | ✅ MSVC C++                      | ✅ GCC/Clang                | ⬜ §11 -- (long-term, )                       |
+| --- | ---------------------------------------------------- | -------------------------------- | --------------------------- | ------------------------------------------- |
+| 💎  | Native C compiler on OS                              | ✅ MSVC                          | ✅ GCC/Clang                | ⬜ TCC natively, self-hosting               |
+| 💎  | GCC/Clang C++ compiler                               | ✅ MSVC C++                      | ✅ GCC/Clang                | ⬜ §11 -- (long-term, )                     |
 | 💎  | SDK headers                                          | ✅ Windows SDK                   | ✅ glibc headers            | ⬜ `universe.h` + subsystem headers         |
-| 💎  | Import libraries for linker                          | ✅ Windows SDK                   | ✅ `.so` stubs              | ⬜ COFF `.lib` from `mkimportlib`             |
-| 💎  | Cross-compilation toolchain                          | ✅ VS Build Tools                | ✅ `gcc`/`clang`            | ⬜ §15 -- MinGW wrapper (`TODO-08 `)          |
-| 💎  | `make` build utility                                 | ✅ nmake/MSBuild                 | ✅ GNU make                 | ⬜ lightweight Makefile parser                |
-| ⭐  | Self-hosting TCC on OS                               | ❌ Can't run TCC on Windows      | ❌ TCC runs but targets ELF | ⬜ TCC outputs PE on Impossible               |
+| 💎  | Import libraries for linker                          | ✅ Windows SDK                   | ✅ `.so` stubs              | ⬜ COFF `.lib` from `mkimportlib`           |
+| 💎  | Cross-compilation toolchain                          | ✅ VS Build Tools                | ✅ `gcc`/`clang`            | ⬜ §15 -- MinGW wrapper (`TODO-08 `)        |
+| 💎  | `make` build utility                                 | ✅ nmake/MSBuild                 | ✅ GNU make                 | ⬜ lightweight Makefile parser              |
+| ⭐  | Self-hosting TCC on OS                               | ❌ Can't run TCC on Windows      | ❌ TCC runs but targets ELF | ⬜ TCC outputs PE on Impossible             |
 | ⭐  | SDK pre-installed out-of-the-box on OS image         | ❌ Separate SDK install required | ❌ distro-specific headers  | ⬜ headers + libs at `C:\Universe\Include\` |
-| ⭐  | `cc`/`run` shell built-ins for instant C compilation | ❌ No equivalent                 | ❌ No equivalent            | ⬜ `run hello.c` compiles and executes        |
-| ⭐  | IxUI GUI framework compilable natively with TCC      | ❌ Requires full Win32 SDK       | ❌ No native Win32          | ⬜ `tcc gui.c -lixui -o app.exe`              |
+| ⭐  | `cc`/`run` shell built-ins for instant C compilation | ❌ No equivalent                 | ❌ No equivalent            | ⬜ `run hello.c` compiles and executes      |
+| ⭐  | IxUI GUI framework compilable natively with TCC      | ❌ Requires full Win32 SDK       | ❌ No native Win32          | ⬜ `tcc gui.c -lixui -o app.exe`            |
 
 **Universe OS advantage:** The SDK ships pre-installed on the OS -- a developer can boot Universe OS, type `run hello.c`, and their program runs, with zero additional setup. TCC self-hosting on a custom OS is a milestone that neither Windows nor Linux achieve with their native formats. The `run` shell built-in makes C feel like a scripting language.
 

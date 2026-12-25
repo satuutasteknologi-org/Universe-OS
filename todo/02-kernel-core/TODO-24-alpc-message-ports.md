@@ -633,7 +633,7 @@ From the stamped section 5:
 
 ## OS Comparison
 
-| ⭐  | Feature                      | 🪟 Win11               | 🐧 Linux                | 🚀 Universe OS                     |
+| ⭐  | Feature                      | 🪟 Win11               | 🐧 Linux                | 🚀 Universe OS                       |
 | --- | ---------------------------- | ---------------------- | ----------------------- | ------------------------------------ |
 | 💎  | Connection-oriented ports    | ✅ ALPC                | ⚠️ SOCK_SEQPACKET       | ⬜ §2-§3                             |
 | 💎  | Sync send+wait+reply         | ✅ Full                | ⚠️ No typed reply       | ✅ §4 done (datagram + sync + reply) |

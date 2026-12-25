@@ -2756,7 +2756,7 @@ The first live pass of the second reviewer (Gemini 4 Carbon, 2026-11-14, candida
 
 ## OS Comparison
 
-| ⭐  | Feature                                                     | 🪟 Win11                                             | 🐧 Linux                                             | 🚀 Universe OS                                                        |
+| ⭐  | Feature                                                     | 🪟 Win11                                             | 🐧 Linux                                             | 🚀 Universe OS                                                          |
 | --- | ----------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------- |
 | 💎  | User-mode test bins                                         | ✅ HLK                                               | ✅ kselftest                                         | ✅ §1-§15 15 binaries                                                   |
 | 💎  | Multi-format loader                                         | ✅ PE + .NET via HLK                                 | ✅ ELF + a.out kselftest                             | ✅ §15 ELF+PE32+ +EIF                                                   |

@@ -930,7 +930,7 @@ The counted `RtlQueryEnvironmentVariable` / `RtlExpandEnvironmentStrings` (raw p
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11              | 🐧 Linux              | 🚀 Universe OS      |
+| ⭐  | Feature                    | 🪟 Win11              | 🐧 Linux              | 🚀 Universe OS        |
 | --- | -------------------------- | --------------------- | --------------------- | --------------------- |
 | 💎  | Per-process env storage    | ✅ PEB UTF-16         | ✅ POSIX environ      | ✅ §1 kernel API      |
 | 💎  | `%VAR%` / `$VAR`           | ✅ cmd `%VAR%`        | ✅ bash `$VAR`        | ✅ §3 `env_expand`    |

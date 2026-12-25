@@ -342,7 +342,7 @@ Basic signal delivery for foreground process control. Full POSIX signal semantic
 ## OS Comparison
 
 
-| ⭐  | Feature                                          | 🪟 Win11                 | 🐧 Linux      | 🚀 Universe OS                 |
+| ⭐  | Feature                                          | 🪟 Win11                 | 🐧 Linux      | 🚀 Universe OS                   |
 | --- | ------------------------------------------------ | ------------------------ | ------------- | -------------------------------- |
 | 💎  | Run static Linux ELF binaries                    | ✅ WSL2 (full VM)        | ✅ Native     | ⬜ in-kernel compat, no VM       |
 | 💎  | 🐧 Linux syscall translation                     | ✅ WSL2 NT layer         | ✅ Native     | ⬜ `linux_syscall_table[]`       |

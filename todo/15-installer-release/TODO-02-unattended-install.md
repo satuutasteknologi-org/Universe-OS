@@ -320,7 +320,7 @@ A machine booted from the release ISO with an `answer.ini` on the same media ins
 ## OS Comparison
 
 
-| ⭐  | Feature                                  | 🪟 Win11                                            | 🐧 Linux                                          | 🚀 Universe OS                                                               |
+| ⭐  | Feature                                  | 🪟 Win11                                            | 🐧 Linux                                          | 🚀 Universe OS                                                                 |
 | --- | ---------------------------------------- | --------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 💎  | Unattended install via answer file       | ✅ `unattend.xml`; Windows SIM; WDS                 | ✅ Kickstart (RHEL); `preseed` (Debian); AutoYaST | ⬜ §1 -- §2; `answer.ini` INI format; auto-proceed                             |
 | 💎  | `sysprep /generalize`                    | ✅ `sysprep.exe /generalize`; full SID regeneration | ✅ `virt-sysprep`; cloud-init; `cloud-utils`      | ⬜ §3 -- CSPRNG 96-bit SID; hostname/GUID/credential/log clear                 |

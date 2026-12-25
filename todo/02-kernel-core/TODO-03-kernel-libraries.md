@@ -440,7 +440,7 @@ SHA-3 (FIPS 202, Keccak) is a both-platform baseline the §5 Monocypher set (Bla
 
 ## OS Comparison
 
-| ⭐  | Feature                                                         | 🪟 Win11                    | 🐧 Linux                        | 🚀 Universe OS                                           |
+| ⭐  | Feature                                                         | 🪟 Win11                    | 🐧 Linux                        | 🚀 Universe OS                                             |
 | --- | --------------------------------------------------------------- | --------------------------- | ------------------------------- | ---------------------------------------------------------- |
 | 💎  | snprintf safe                                                   | ✅ Rtl safe                 | ✅ vsprintf                     | ✅ §1 libc                                                 |
 | 💎  | Core string ops                                                 | ✅ Rtl mem                  | ✅ string.c                     | ✅ §1 libc                                                 |

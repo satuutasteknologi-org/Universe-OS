@@ -129,8 +129,8 @@ title: "TODO-06 -- Firmware Loader & Device Blob Policy"
 ## OS Comparison
 
 | Priority  | Feature                    | Windows                | Linux                   | Universe OS |
-| --------- | -------------------------- | ---------------------- | ----------------------- | ------------- |
-| Parity    | Firmware API               | WDF/PNP package        | request_firmware        | TODO-06       |
-| Parity    | License metadata           | driver package catalog | linux-firmware licenses | TODO-06 §8    |
-| Exclusive | BlackBox firmware failures | Event Viewer           | dmesg                   | TODO-06 §7    |
+| --------- | -------------------------- | ---------------------- | ----------------------- | ----------- |
+| Parity    | Firmware API               | WDF/PNP package        | request_firmware        | TODO-06     |
+| Parity    | License metadata           | driver package catalog | linux-firmware licenses | TODO-06 §8  |
+| Exclusive | BlackBox firmware failures | Event Viewer           | dmesg                   | TODO-06 §7  |
 

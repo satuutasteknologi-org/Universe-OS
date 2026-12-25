@@ -379,7 +379,7 @@ Windows shows "37% complete" during crash dump collection. When T27 implements b
 
 ## OS Comparison
 
-| ⭐  | Feature                             | 🪟 Win11      | 🐧 Linux      | 🚀 Universe OS            |
+| ⭐  | Feature                             | 🪟 Win11      | 🐧 Linux      | 🚀 Universe OS              |
 | --- | ----------------------------------- | ------------- | ------------- | --------------------------- |
 | 💎  | GUI panic UI                        | ✅ Black 2025 | ✅ DRM panic  | ⬜ §1 through §2 TTF        |
 | 💎  | Stop code text                      | ✅ Yes        | ✅ String     | ✅ today                    |

@@ -443,7 +443,7 @@ A later pack adds, renames or retires families. The slot it arrives in is the up
 
 ## OS Comparison
 
-| ⭐  | Feature                           | 🪟 Win11                | 🐧 Linux                 | 🚀 Universe OS     |
+| ⭐  | Feature                           | 🪟 Win11                | 🐧 Linux                 | 🚀 Universe OS       |
 | --- | --------------------------------- | ----------------------- | ------------------------ | -------------------- |
 | 💎  | Font catalog + enumeration        | ✅ DirectWrite catalog  | ✅ Fontconfig + toolkit  | ⬜ Planned - §1      |
 | 💎  | Fallback + emoji/color fonts      | ✅ DirectWrite fallback | ✅ HarfBuzz/Pango stacks | ⬜ Planned - §2      |

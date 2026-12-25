@@ -400,7 +400,7 @@ Five non-negotiable rules for correct framebuffer/GOP handling on real hardware.
 
 ## OS Comparison
 
-| ⭐  | Feature                | 🪟 Win11  | 🐧 Linux        | 🚀 Universe OS    |
+| ⭐  | Feature                | 🪟 Win11  | 🐧 Linux        | 🚀 Universe OS      |
 | --- | ---------------------- | --------- | --------------- | ------------------- |
 | ⭐  | Compile struct asserts | ❌ sparse | ⚠️ BUILD_BUG_ON | ✅ §1--§15          |
 | ⭐  | Boot invariant verify  | ❌ hidden | ⚠️ BUG_ON       | ✅ §1--§15          |

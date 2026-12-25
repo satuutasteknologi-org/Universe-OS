@@ -348,7 +348,7 @@ The post-ship adversarial review of [TODO-07 §24](TODO-07-boot-entry-store-menu
 
 ## OS Comparison
 
-| ⭐  | Feature                   | 🪟 Win11                   | 🐧 Linux                    | 🚀 Universe OS                       |
+| ⭐  | Feature                   | 🪟 Win11                   | 🐧 Linux                    | 🚀 Universe OS                         |
 | --- | ------------------------- | -------------------------- | --------------------------- | -------------------------------------- |
 | ⭐  | In-bootloader OS menu     | ❌ Separate BCD/bootmgr    | ❌ GRUB is separate         | ✅ §1 detect + chainload menu          |
 | ⭐  | Firmware update advisor   | ⚠️ silent WU push only     | ⚠️ fwupd writes flash       | ✅ §2 read-only LVFS; no UpdateCapsule |

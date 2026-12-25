@@ -242,7 +242,7 @@ Comprehensive USB input status in serial log.
 
 ## OS Comparison
 
-| ⭐  | Feature                  | 🪟 Win11               | 🐧 Linux             | 🚀 Universe OS              |
+| ⭐  | Feature                  | 🪟 Win11               | 🐧 Linux             | 🚀 Universe OS                |
 | --- | ------------------------ | ---------------------- | -------------------- | ----------------------------- |
 | 💎  | USB HID interrupt EP     | ✅ usbxhci.sys         | ✅ xhci-hcd          | ✅ §1 Configure Endpoint      |
 | 💎  | USB keyboard in boot     | ✅ HID minidriver      | ✅ usbhid + usbkbd   | ✅ §3 boot-proto parse        |

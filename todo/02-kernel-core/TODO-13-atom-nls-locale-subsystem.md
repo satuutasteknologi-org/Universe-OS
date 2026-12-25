@@ -364,7 +364,7 @@ title: "TODO-13 -- Atom, NLS & Locale Subsystem"
 
 ## OS Comparison
 
-| ⭐  | Feature                        | 🪟 Win11                                          | 🐧 Linux                         | 🚀 Universe OS                                                                |
+| ⭐  | Feature                        | 🪟 Win11                                          | 🐧 Linux                         | 🚀 Universe OS                                                                  |
 | --- | ------------------------------ | ------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- |
 | 💎  | Global + local atom tables     | ✅ Global/Local `AddAtom`                         | ⚠️ no direct equivalent          | 🔄 global NLS-folded + bounded (§3); local user-mode (ntdll, see §3)            |
 | 💎  | Unicode case-fold authority    | ✅ `RtlUpcaseUnicodeString` NLS                   | ✅ ICU / glibc `towupper`        | 🔄 invariant ASCII+Latin-1 fold + Rtl compare (§2/§4); full-BMP §10-deferred    |

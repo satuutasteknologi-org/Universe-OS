@@ -609,7 +609,7 @@ The default `async_init=0` path (sequential, shipped + tested) is unaffected; al
 
 ## OS Comparison
 
-| ⭐  | Feature              | 🪟 Win11            | 🐧 Linux              | 🚀 Universe OS         |
+| ⭐  | Feature              | 🪟 Win11            | 🐧 Linux              | 🚀 Universe OS           |
 | --- | -------------------- | ------------------- | --------------------- | ------------------------ |
 | 💎  | Formal phase model   | ✅ Phase 0/1        | ✅ initcall levels    | ✅ §2--§5 4 phases       |
 | 💎  | Interrupts-off phase | ✅ Phase 0          | ✅ early start_kernel | ✅ §2 boot_phase0        |
@@ -621,7 +621,7 @@ The default `async_init=0` path (sequential, shipped + tested) is unaffected; al
 | 💎  | Boot config gating   | ✅ Registry         | ✅ cmdline            | ✅ §2 boot.conf          |
 | 💎  | Tests separated      | ✅ Separate env     | ✅ initcall_debug     | ✅ §5 debug/test gate    |
 | ⭐  | Recovery UI at boot  | ❌ Separate WinRE   | ❌ Text-only shell    | ✅ §9 graphical recovery |
-| ⭐  | POST to UEFI NVRAM   | ❌ Firmware-only    | ❌ Not implemented    | ✅ §10 UniversePOST    |
+| ⭐  | POST to UEFI NVRAM   | ❌ Firmware-only    | ❌ Not implemented    | ✅ §10 UniversePOST      |
 | ⭐  | Readiness oracle API | ⚠️ Private internal | ⚠️ system_state only  | ✅ §1 public API         |
 | 💎  | Deferred init        | ✅ Delayed services | ✅ deferred_initcall  | ✅ §11 boot_defer()      |
 | ⭐  | Boot perf regression | ❌ Manual ETW       | ❌ Manual bootchart   | ✅ §12 auto NVRAM diff   |

@@ -372,7 +372,8 @@ void boot_halt(const char *reason)
                         "See serial output for details.", 0x00AAAAAA);
             text_y += FONT_H + 4;
             blit_string(fb, pitch, w, h, 8, text_y,
-                        "https://satuutasteknologi-org.github.io/universe-os/docs/boot/bootloader-error-recovery", 0x004080FF);
+                        "https://satuutasteknologi-org.github.io/universe-os"
+                        "/docs/boot/bootloader-error-recovery", 0x004080FF);
         }
 
         if (need_swap)

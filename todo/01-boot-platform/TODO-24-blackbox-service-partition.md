@@ -551,7 +551,7 @@ A kernel crash followed by a power-off leaves nothing about it on BlackBox. Meas
 
 ## OS Comparison
 
-| ⭐  | Feature                    | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe OS                    |
+| ⭐  | Feature                    | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe OS                      |
 | --- | -------------------------- | -------------------------- | ------------------------ | ----------------------------------- |
 | 💎  | Separate log partition     | ✅ Recovery + WinRE        | ⚠️ /var/log on root      | ✅ §1 -- 3-part GPT + X:\           |
 | 💎  | Cross-platform readable    | ✅ NTFS (with drivers)     | ✅ ext4 (with drivers)   | ✅ §1 -- FAT32 universal            |

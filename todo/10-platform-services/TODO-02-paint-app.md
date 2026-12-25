@@ -152,7 +152,7 @@ Paint is developed in its own repository and proved on Windows. This section bri
 ## OS Comparison
 
 
-| ⭐  | Feature           | 🪟 Win11                                            | 🐧 Linux                                                  | 🚀 Universe OS                                         |
+| ⭐  | Feature           | 🪟 Win11                                            | 🐧 Linux                                                  | 🚀 Universe OS                                           |
 | --- | ----------------- | --------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------- |
 | 💎  | Canvas & viewport | ✅ MS Paint: GDI-backed canvas; scroll;             | ✅ GIMP, Pinta, KolourPaint; Cairo/GDK backed;            | ⬜ §1 -- `⭐` PMM `gfx_surface_t` canvas (no             |
 | 💎  | Drawing tools     | ✅ MS Paint: all standard tools;                    | ✅ Pinta / KolourPaint: full standard                     | ⬜ §2 -- BFS flood fill via PMM                          |

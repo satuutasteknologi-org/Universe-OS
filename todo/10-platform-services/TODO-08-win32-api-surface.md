@@ -81,9 +81,9 @@ title: "TODO-08 -- Win32 API Surface Completion"
 | 10  | Window Management (`user32.dll`)                            | `[Sonnet]` | §1, TODO-07 §7 | 💎   |
 | 11  | GDI Rendering (`gdi32.dll`)                                 | `[Sonnet]` | §10            | 💎   |
 | 12  | Shell & Icon API (`shell32.dll`)                            | `[Sonnet]` | §10            | 💎   |
-| 13  | IxUI Native Toolkit (`UniverseSDK/include/ixui.h`)        | `[Opus]`   | §10–11         | ⭐   |
+| 13  | IxUI Native Toolkit (`UniverseSDK/include/ixui.h`)          | `[Opus]`   | §10–11         | ⭐   |
 | 14  | Win32 Shell Integration (`ShellExecute`, `SHGetFolderPath`) | `[Sonnet]` | §12            | 💎   |
-| 15  | Developer SDK (`windows.h`, `universe-cc`)                | `[Sonnet]` | §1–14          | ⭐   |
+| 15  | Developer SDK (`windows.h`, `universe-cc`)                  | `[Sonnet]` | §1–14          | ⭐   |
 
 ---
 
@@ -378,7 +378,7 @@ Provides the cross-compilation toolchain for targeting Universe OS from a host L
 ## OS Comparison
 
 
-| ⭐  | Feature                                                 | 🪟 Win11                 | 🐧 Linux                      | 🚀 Universe OS                               |
+| ⭐  | Feature                                                 | 🪟 Win11                 | 🐧 Linux                      | 🚀 Universe OS                                 |
 | --- | ------------------------------------------------------- | ------------------------ | ----------------------------- | ---------------------------------------------- |
 | 💎  | Console API                                             | ✅ Win32                 | ✅ POSIX tty                  | ⬜ routes to terminal emulator                 |
 | 💎  | Process management                                      | ✅ Win32                 | ✅ `fork`/`waitpid`           | ⬜ wraps native task scheduler                 |

@@ -500,7 +500,7 @@ Impossible UI holds the controls of Universe SDK, drawn from the values of WinUI
 
 ## OS Comparison
 
-| ⭐  | Feature                                 | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe OS      |
+| ⭐  | Feature                                 | 🪟 Win11                   | 🐧 Linux                 | 🚀 Universe OS        |
 | --- | --------------------------------------- | -------------------------- | ------------------------ | --------------------- |
 | 💎  | Modern control set                      | ✅ WinUI controls          | ✅ GTK 4, libadwaita, Qt | ⬜ Planned -- §2-§23  |
 | 💎  | Navigation view, tab view, command bar  | ✅ Present                 | ✅ Present               | ⬜ Planned -- §13-§17 |

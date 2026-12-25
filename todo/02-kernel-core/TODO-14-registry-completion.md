@@ -1137,7 +1137,7 @@ Section 14 (Registry SMP Synchronization) stopped its review chain with this ope
 
 ## OS Comparison
 
-| ⭐  | Feature                                   | 🪟 Win11                     | 🐧 Linux                          | 🚀 Universe OS                                        |
+| ⭐  | Feature                                   | 🪟 Win11                     | 🐧 Linux                          | 🚀 Universe OS                                          |
 | --- | ----------------------------------------- | ---------------------------- | --------------------------------- | ------------------------------------------------------- |
 | 💎  | Hierarchical typed key/value store        | ✅ Full                      | ⚠️ dconf (GNOME), ini files       | ✅ Done -- `reg_key_t` tree                             |
 | 💎  | Win32 `RegXxx` API                        | ✅ Native                    | ❌ N/A                            | ✅ Done -- complete native API                          |

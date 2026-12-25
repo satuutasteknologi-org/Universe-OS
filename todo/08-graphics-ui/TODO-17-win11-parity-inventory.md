@@ -1593,7 +1593,7 @@ The host updated itself from 26300.9974 to 26300.10253 (seen 2026-12-23). The ho
 
 ## OS Comparison
 
-| ⭐  | Feature                                 | 🪟 Win11                   | 🐧 Linux             | 🚀 Universe OS     |
+| ⭐  | Feature                                 | 🪟 Win11                   | 🐧 Linux             | 🚀 Universe OS       |
 | --- | --------------------------------------- | -------------------------- | -------------------- | -------------------- |
 | 💎  | Machine-readable UI tree                | ✅ UI Automation           | ✅ AT-SPI            | ⬜ Planned in T07 §1 |
 | 💎  | Published design measurements           | ⚠️ Partial design docs     | ⚠️ GNOME HIG, prose  | ⬜ Planned in §17    |

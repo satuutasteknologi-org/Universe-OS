@@ -439,7 +439,7 @@ UKI (Unified Kernel Image, single signed PE containing kernel + cmdline + `.init
 
 ## OS Comparison
 
-| ⭐  | Feature                                | 🪟 Win11                                | 🐧 Linux                      | 🚀 Universe OS                                                      |
+| ⭐  | Feature                                | 🪟 Win11                                | 🐧 Linux                      | 🚀 Universe OS                                                        |
 | --- | -------------------------------------- | --------------------------------------- | ----------------------------- | --------------------------------------------------------------------- |
 | 💎  | USB / raw disk image                   | ✅ Media Creation Tool                  | ✅ distro raw images          | ✅ §2 build-image.sh + verify                                         |
 | 💎  | ISO UEFI boot (El Torito)              | ✅ Windows ISO                          | ✅ distro hybrid ISO          | ✅ §4 build-iso.sh + boot-test                                        |

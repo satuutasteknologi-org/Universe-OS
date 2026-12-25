@@ -239,7 +239,7 @@ The driver starts before the registry exists, since the hives may be on its disk
 ## OS Comparison
 
 
-| ⭐  | Feature                                                        | 🪟 Win11                                                                 | 🐧 Linux                                                           | 🚀 Universe OS                                                    |
+| ⭐  | Feature                                                        | 🪟 Win11                                                                 | 🐧 Linux                                                           | 🚀 Universe OS                                                      |
 | --- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------- |
 | 💎  | VirtIO-blk flush (`VIRTIO_BLK_T_FLUSH`) + `fsync()`            | ✅ `storport.sys` flush via `SCSI_SYNCHRONIZE_CACHE`; `FlushFileBuffers` | ✅ `virtio_blk.c` `REQ_OP_FLUSH`; `fsync()` via `submit_bio()`     | ⬜ §1 -- `VIRTIO_BLK_T_FLUSH`, write-back queue, blocking `fsync()` |
 | 💎  | VirtIO-blk error recovery                                      | ✅ `storport.sys` request retry + error                                  | ✅ `virtio_blk.c` `VIRTIO_BLK_S_IOERR` → `BLK_STS_IOERR`; retry    | ⬜ §2 -- status byte parse, 3× retry,                               |

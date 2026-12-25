@@ -327,9 +327,9 @@ What a card does in the center of §6, measured in `docs/design/inventory/flyout
 ## OS Comparison
 
 
-| ⭐  | Feature                 | 🪟 Win11                                                          | 🐧 Linux                                               | 🚀 Universe OS                                                              |
+| ⭐  | Feature                 | 🪟 Win11                                                          | 🐧 Linux                                               | 🚀 Universe OS                                                                |
 | --- | ----------------------- | ----------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| 💎  | Start Menu data loading | ✅ Start Menu from Start layout                                   | ✅ GNOME App Grid from `.desktop`                      | ⬜ §1 -- VFS scan of `C:\Universe\Bin\` +                                   |
+| 💎  | Start Menu data loading | ✅ Start Menu from Start layout                                   | ✅ GNOME App Grid from `.desktop`                      | ⬜ §1 -- VFS scan of `C:\Universe\Bin\` +                                     |
 | 💎  | Start Menu interaction  | ✅ Win key toggle; click launch;                                  | ✅ GNOME Activities overlay; KDE Kickoff;              | ⬜ §2 -- `task_exec()` launch; dual `anim_mgr` tween                          |
 | 💎  | Start Menu search       | ✅ Start Menu search bar; instant                                 | ✅ GNOME search (Activities); KDE Runner               | ⬜ §3 -- `kstrcasestr` substring match; accent-color highlight                |
 | 💎  | System tray             | ✅ System Tray with volume/network/battery/keyboard/bell; fly-out | ✅ GNOME system indicators; KDE system                 | ⬜ §4 -- `tray_register/unregister`; volume `CTRL_SLIDER` flyout; conditional |

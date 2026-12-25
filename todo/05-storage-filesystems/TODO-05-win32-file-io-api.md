@@ -360,7 +360,7 @@ Win32 `DeviceIoControl(hDev, dwIoControlCode, ...)` is the single entry point fo
 ## OS Comparison
 
 
-| ⭐  | Feature                                                                | 🪟 Win11                                                                       | 🐧 Linux                                                      | 🚀 Universe OS                                                                |
+| ⭐  | Feature                                                                | 🪟 Win11                                                                       | 🐧 Linux                                                      | 🚀 Universe OS                                                                  |
 | --- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | 💎  | IRP engine                                                             | ✅ `ntoskrnl.exe`; full IRP + stack                                            | ❌ VFS `file_operations` vtable; no IRP                       | ⬜ §1 -- `IoAllocateIrp/Complete/CallDriver`, 7 major functions, VFS            |
 | 💎  | MDL -- safe user↔kernel buffer mapping                                 | ✅ `ntoskrnl.exe`; full MDL with physical                                      | ❌ `copy_to/from_user()`; no MDL                              | ⬜ §2 -- `MmCreateMdl/ProbeAndLock/GetSystemAddressForMdl`                      |

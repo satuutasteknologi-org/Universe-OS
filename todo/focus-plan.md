@@ -94,7 +94,7 @@ The Universe SDK imported and wired. Its own engine and glyph work is tracked in
 | Done | Section       | Deliverable                               | Needs | Items |
 | :--: | ------------- | ----------------------------------------- | ----- | ----: |
 | [ ]  | `D11 T15 §24` | Copy Lists Take Everything a Source Needs | none  |     7 |
-| [ ]  | `D11 T15 §1`  | Import Universe SDK                     | none  |     6 |
+| [ ]  | `D11 T15 §1`  | Import Universe SDK                       | none  |     6 |
 | [ ]  | `D00 T12 §13` | Review Follow-ups Converge                | none  |     9 |
 
 ## 4. What the critics hit first
@@ -528,4 +528,4 @@ The ARM64 port, then the boards, one image for all of them: the Pi 4 and 5 fully
 | [ ]  | `D16 T04 §28` | Pages for Pi Owners                       | none       |     6 |
 | [ ]  | `D16 T04 §29` | The Pi 3, Basic                           | none       |     8 |
 
-<!-- track: end sha256=0801bce4fde22f5470c59e75eb8687baaba1964795baf114597437d3738023d2 -->
+<!-- track: end sha256=5d9a880c288f46e975cb81dc69c7f563898c940665585311015bcd01bf759660 -->

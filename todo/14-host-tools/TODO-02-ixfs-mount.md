@@ -202,7 +202,7 @@ Found while writing the host-tools docs pages (`00-infrastructure/TODO-10` §26)
 
 ## OS Comparison
 
-| ⭐  | Feature               | 🪟 Win11            | 🐧 Linux          | 🚀 Universe OS         |
+| ⭐  | Feature               | 🪟 Win11            | 🐧 Linux          | 🚀 Universe OS           |
 | --- | --------------------- | ------------------- | ----------------- | ------------------------ |
 | 💎  | Cross-OS FS mount     | ✅ ext2fsd          | ✅ ntfs-3g        | ✅ §3 IXFS FUSE mount    |
 | ⭐  | USB auto-mount        | ❌ No custom FS     | ❌ No custom FS   | ✅ §5 detect + mount USB |

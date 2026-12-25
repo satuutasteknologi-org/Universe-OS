@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/04-drivers-hardware/TODO-15-wifi-drivers.md sources=src/kernel/net/ethernet.c,include/kernel/net/net.h,include/kernel/csprng.h reviewed=2026-09-28 order=15 -->
+<!-- docs: covers=todo/04-drivers-hardware/TODO-15-wifi-drivers.md sources=src/rust_net/src/eth.rs,include/kernel/net/net.h,include/kernel/csprng.h reviewed=2026-09-28 order=15 -->
 # Wi-Fi Drivers
 
 ## What is it?

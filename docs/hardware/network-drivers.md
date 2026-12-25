@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/04-drivers-hardware/TODO-14-network-drivers.md sources=include/kernel/drivers/rtl8139.h,src/kernel/drivers/rtl8139.c,src/kernel/net/ethernet.c,include/kernel/net/net.h,src/kernel/main/boot_storage.c,include/kernel/drivers/virtio/virtio.h reviewed=2026-09-28 order=14 -->
+<!-- docs: covers=todo/04-drivers-hardware/TODO-14-network-drivers.md sources=include/kernel/drivers/rtl8139.h,src/kernel/drivers/rtl8139.c,src/rust_net/src/eth.rs,include/kernel/net/net.h,src/kernel/main/boot_storage.c,include/kernel/drivers/virtio/virtio.h reviewed=2026-09-28 order=14 -->
 # Network Drivers
 
 ## What is it?

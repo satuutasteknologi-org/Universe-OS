@@ -1,4 +1,4 @@
-<!-- docs: covers=todo/07-networking/TODO-05-firewall.md sources=src/kernel/net/ip.c,src/kernel/net/udp.c,src/kernel/net/dhcp.c,include/kernel/net/net.h,include/registry.h reviewed=2026-09-29 order=5 -->
+<!-- docs: covers=todo/07-networking/TODO-05-firewall.md sources=src/rust_net/src/ip.rs,src/rust_net/src/udp.rs,src/rust_net/src/dhcp.rs,include/kernel/net/net.h,include/registry.h reviewed=2026-09-29 order=5 -->
 # Network Firewall
 
 ## What is it?

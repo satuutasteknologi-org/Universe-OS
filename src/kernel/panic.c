@@ -3666,8 +3666,18 @@ static void panic_screen_impl(struct interrupt_frame *frame, uint64_t error_code
     /* Error code and addresses */
     fb_set_color(PANIC_FG_COLOR, PANIC_BG_COLOR);
     if (frame) {
+        const char *rip_sym;
+        uint64_t rip_off = 0;
+
         printk("    Error code: %p\n", error_code);
         printk("    RIP:        %p\n", frame->rip);
+        /* The stack trace below resolves RETURN addresses; the faulting
+         * instruction itself was never named. Resolve it here too, so a
+         * wrong frame walk cannot hide where the fault actually is. */
+        rip_sym = symtab_resolve(frame->rip, &rip_off);
+        if (rip_sym)
+            printk("    RIP sym:    %s+0x%llx\n",
+                   (uint64_t)(uintptr_t)rip_sym, rip_off);
         printk("    CR2:        %p\n", cr2_val);
     }
 

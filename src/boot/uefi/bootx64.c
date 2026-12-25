@@ -15518,6 +15518,26 @@ static void setup_page_tables(void)
             boot_fatal(BOOT_ERR_HHDM_FAIL, "HHDM interval overflow (install)",
                        "too many usable-RAM intervals to install the direct map.");
         }
+        /* DIAGNOSTIC (2026-12-25): a HHDM page fault at phys 0x2bf1000 showed a
+         * PMM-allocated frame whose direct-map leaf is absent. Print the usable
+         * intervals the installer is about to alias so the serial log can name
+         * the hole. Bounded: at most BL_HHDM_MAX_IV lines, once, at boot. */
+        {
+            UINT32 di;
+
+            serial_early_print("[BOOT] HHDM diag: usable intervals (");
+            serial_early_print_uint(s_hhdm_iv_n);
+            serial_early_print("):\n");
+            for (di = 0; di < s_hhdm_iv_n; di++) {
+                serial_early_print("  [BOOT]   iv ");
+                serial_early_print_uint(di);
+                serial_early_print(" base=0x");
+                serial_early_print_hex64(s_hhdm_iv[di].base);
+                serial_early_print(" end=0x");
+                serial_early_print_hex64(s_hhdm_iv[di].end);
+                serial_early_print("\n");
+            }
+        }
         bl_hhdm_install_leaves();
         if (bl_hhdm_collect_fw() != 0) {
             boot_fatal(BOOT_ERR_HHDM_FAIL, "HHDM firmware interval overflow",

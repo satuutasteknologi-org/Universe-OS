@@ -40,6 +40,7 @@
 #include "kernel/panic.h"
 #include "kernel/except.h"              /* #PF triage: EXCEPTION_RECORD/CONTEXT + dispatch ABI */
 #include "kernel/wer.h"                  /* WerpReportFault -- serial WER hook on the user terminal */
+#include "kernel/drivers/serial.h"       /* serial_write_emergency: HHDM fault PTE diagnostic */
 #include "kernel/boot_halt.h"           /* boot_halt: fatal NX-policy enforcement failure */
 #include "kernel/bugcheck.h"            /* KeBugCheckEx: pt_walk hard-error on a corrupt PTE */
 #include "kernel/pe_loader.h"           /* pe_root_clone_consistent */
@@ -1787,6 +1788,54 @@ static uint64_t page_fault_handler(struct interrupt_frame *frame)
         if (label) {
             panic_screen(frame, err_code, label, "vmm.c", 0);
             return (uint64_t)frame;  /* unreachable */
+        }
+    }
+
+    /* A kernel fault inside the direct map is a mapping bug between the PMM's
+     * bitmap and the bootloader's HHDM leaves, and the bugcheck below names
+     * only the address. Walk the live tables for the faulting page and say
+     * which level is missing, straight to the serial emergency writer (no
+     * locks, no heap -- safe inside #PF). */
+    if (!(err_code & PF_EC_USER) &&
+        fault_addr >= MM_HHDM_BASE && fault_addr < MM_HHDM_END) {
+        char hex[18];
+        uintptr_t va = fault_addr & ~0xFFFULL;
+        pte_t *pml4 = vmm_root_of(va), *pdpt, *pd, *pt;
+        pte_t pml4e, pdpte, pde;
+        uint64_t v = (uint64_t)va;
+        int i;
+
+        for (i = 15; i >= 0; i--) {
+            hex[i] = "0123456789abcdef"[(v >> ((15 - i) * 4)) & 0xFu];
+        }
+        hex[16] = '\n';
+        hex[17] = '\0';
+        serial_write_emergency("[PF-HHDM] walk for 0x");
+        serial_write_emergency(hex);
+        pml4e = pml4[pml4_index(va)];
+        if (!(pml4e & VMM_FLAG_PRESENT)) {
+            serial_write_emergency("[PF-HHDM] PML4E missing\n");
+        } else {
+            pdpt = pt_walk(pml4e & PTE_ADDR_MASK);
+            pdpte = pdpt[pdpt_index(va)];
+            if (!(pdpte & VMM_FLAG_PRESENT)) {
+                serial_write_emergency("[PF-HHDM] PDPTE missing\n");
+            } else if (pdpte & VMM_FLAG_HUGE) {
+                serial_write_emergency("[PF-HHDM] PDPTE huge present\n");
+            } else {
+                pd = pt_walk(pdpte & PTE_ADDR_MASK);
+                pde = pd[pd_index(va)];
+                if (!(pde & VMM_FLAG_PRESENT))
+                    serial_write_emergency("[PF-HHDM] PDE missing\n");
+                else if (pde & VMM_FLAG_HUGE)
+                    serial_write_emergency("[PF-HHDM] PDE huge present\n");
+                else {
+                    pt = pt_walk(pde & PTE_ADDR_MASK);
+                    serial_write_emergency((pt[pt_index(va)] & VMM_FLAG_PRESENT)
+                                           ? "[PF-HHDM] PTE present\n"
+                                           : "[PF-HHDM] PTE missing\n");
+                }
+            }
         }
     }
 

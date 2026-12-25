@@ -90,7 +90,10 @@ static void test_pmm_bitmap_place(void)
     TEST_ASSERT_EQ(kept[0].base, 0ULL, "kept: the low 1 MiB");
     TEST_ASSERT_EQ(kept[0].bytes, 0x100000ULL, "kept: the low 1 MiB");
     TEST_ASSERT_EQ(kept[1].base, kimage_phys_start(), "kept: the image");
-    TEST_ASSERT_EQ(kept[1].bytes, kimage_phys_end() - kimage_phys_start(), "kept: the image");
+    /* c34ae01d9 widened the PMM keep to kimage_phys_keep_end(): one frame
+     * past the image so the loader's HHDM exclusion envelope (whole frames)
+     * and the bitmap agree. The test follows the policy, not the raw span. */
+    TEST_ASSERT_EQ(kept[1].bytes, kimage_phys_keep_end() - kimage_phys_start(), "kept: the image");
     TEST_ASSERT_EQ(kept[2].base, (uint64_t)USER_PT_WINDOW_BASE, "kept: the user window");
     for (uint32_t i = 0; i < reserved; i++) {
         TEST_ASSERT_EQ(kept[n - reserved + i].base, boot_reserved_get(i)->phys_start, "kept");

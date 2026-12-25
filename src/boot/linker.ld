@@ -39,11 +39,19 @@ SECTIONS
     . = KERNEL_VIRT_BASE + KERNEL_PHYS_BASE;
     __kernel_start = .;
 
-    /* Code section */
+    /* Code section. `*(.text .text.*)` collects the orphan code sections the
+     * toolchains emit: rustc's -Cfunction-sections puts every Rust function
+     * in `.text.<name>` and Clang's -O2 reordering puts cold/hot functions in
+     * `.text.unlikely` / `.text.hot`. Without the glob those sections orphan
+     * past __text_end -- the same drift the `.rodata .rodata.*`, `.data
+     * .data.*` and `.bss .bss.*` globs below already caught (rust_net.o's
+     * whole-archive Rust functions landed past __text_end, so the W^X RO
+     * split left their pages' PTEs poison and the first Rust call, or any
+     * cold/hot C function, fetched a reserved-bit page fault). */
     .text ALIGN(4K) : AT(ADDR(.text) - KERNEL_VIRT_BASE)
     {
         __text_start = .;
-        *(.text)
+        *(.text .text.*)
         __text_end = .;
     } :text
 
